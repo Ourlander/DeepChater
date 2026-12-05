@@ -1,0 +1,14 @@
+{
+  "initial": {"grain": 30, "bread": 20, "treasury": 100},
+  "needs": {"hourly_hunger": 5, "eat_threshold": 40, "bread_relief": 25},
+  "market": {"minimum_price": 2, "maximum_price": 8, "stock_per_price_step": 5, "reserve": 40, "bread_capacity": 72},
+  "jobs": {
+    "农民": {"hour": 8, "grain_cost": 0, "grain_output": 12, "bread_output": 0},
+    "面包师": {"hour": 9, "grain_cost": 12, "grain_output": 0, "bread_output": 24},
+    "商人": {"hour": 10, "grain_cost": 0, "grain_output": 0, "bread_output": 0},
+    "铁匠": {"hour": 10, "grain_cost": 0, "grain_output": 0, "bread_output": 0},
+    "学徒": {"hour": 10, "grain_cost": 0, "grain_output": 0, "bread_output": 0}
+  },
+  "settlement_hour": 11,
+  "crisis_grain_output": 2
+}
