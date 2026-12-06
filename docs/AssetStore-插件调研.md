@@ -99,3 +99,32 @@
 - 没有核对每个资产的 EULA 原文（座位数、二次分发、商业使用）。
 
 以上四项中，**第 2 和第 4 项在花钱前必须补上**。
+
+## 八、入口链接（2026-12-06 逐个验证过标题，均可打开）
+
+### 商店商品
+
+| 商品 | 价格 | 链接 |
+| --- | --- | --- |
+| Medieval Village (URP) — DEXSOFT | $39.99 | https://assetstore.unity.com/packages/3d/environments/historic/medieval-village-urp-368166 |
+| Medieval Lakeside Town — Leartes | $79.99（促销 $40） | https://assetstore.unity.com/packages/3d/environments/medieval-lakeside-town-338476 |
+| Townsmith: Modular Medieval Town | $79.99（促销 $40） | https://assetstore.unity.com/packages/3d/environments/fantasy/townsmith-modular-medieval-town-355790 |
+| Modular Medieval Village Kit | $15 | https://assetstore.unity.com/packages/3d/environments/historic/modular-medieval-village-kit-410014 |
+| UMA 3（免费） | $0 | https://assetstore.unity.com/packages/3d/characters/uma-3-35611 |
+| Magica Cloth 2 | $35（促销 $17.50） | https://assetstore.unity.com/packages/tools/physics/magica-cloth-2-242307 |
+
+### 商店搜索（自己挑时用）
+
+- 中世纪村庄：https://assetstore.unity.com/search?q=medieval%20village
+- 意大利村庄：https://assetstore.unity.com/search?q=italian%20village
+- 托斯卡纳：https://assetstore.unity.com/search?q=tuscany
+- 人形动画：https://assetstore.unity.com/search?q=humanoid%20animation
+- 角色创建：https://assetstore.unity.com/search?q=character%20creator
+
+### 非商店入口
+
+- Mixamo（免费人形与动画）：https://www.mixamo.com
+- Blender 下载：https://www.blender.org/download/
+- Unity 官方包：编辑器内 **Window → Package Manager → 左上角选 “Unity Registry” → 搜索** `ProBuilder` / `Polybrush` / `Terrain Tools` / `Cinemachine` / `Input System` / `TextMeshPro`。
+
+打开商店前先登录，并确认账号在**国际区还是中国区**——结算与价格可能不同。
