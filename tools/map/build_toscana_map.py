@@ -476,29 +476,23 @@ def _font(size):
 
 
 def _terrain_layer(locations):
-    """按节点地形做反距离加权，得到一张平滑的地形色调层。
+    """按节点地形做高斯核反距离加权，得到地形色调层，并叠加山体阴影。
 
-    这不是高程数据，是**由节点地形分类外推的示意**，用于让平原/丘陵/山地有区分。
+    这不是高程数据，是**由节点地形分类外推的示意**；山体阴影让起伏可读。
     """
+    import numpy as np
     from PIL import Image
 
     step = 8
     gw, gh = WIDTH // step, HEIGHT // step
-    small = Image.new('RGB', (gw, gh), LAND_COLOR)
-    px = small.load()
 
-    score_color = {
-        1.0: LAND_COLOR,
-        2.0: HILL_COLOR,
-        3.0: MOUNT_COLOR,
-    }
     score_of = {'plain': 1.0, 'coast': 1.0, 'marsh': 0.9, 'hill': 2.0, 'mountain': 3.0}
-
     pts = []
     for l in locations:
         x, y = to_px(l['lon'], l['lat'])
         pts.append((x, y, score_of.get(l['terrain'], 1.0)))
 
+    scores = np.zeros((gh, gw), dtype=np.float64)
     for gy in range(gh):
         cy = gy * step + step / 2
         for gx in range(gw):
@@ -507,25 +501,31 @@ def _terrain_layer(locations):
             for (pxx, pyy, s) in pts:
                 dx, dy = cx - pxx, cy - pyy
                 d2 = dx * dx + dy * dy
-                # 高斯核：让山地/丘陵的影响局部化，而不是整片糊成一片
                 w = math.exp(-d2 / (2.0 * 95.0 * 95.0)) + 0.15 / (d2 + 2500.0)
                 num += w * s
                 den += w
-            s = num / den if den else 1.0
-            # 拉开对比：把 1.0–2.2 映射到 1.0–3.0 的视觉区间
-            s = 1.0 + (s - 1.0) * 1.7
-            if s <= 1.0:
-                c = LAND_COLOR
-            elif s < 2.0:
-                t = s - 1.0
-                c = tuple(int(LAND_COLOR[i] + (HILL_COLOR[i] - LAND_COLOR[i]) * t) for i in range(3))
-            elif s < 3.0:
-                t = s - 2.0
-                c = tuple(int(HILL_COLOR[i] + (MOUNT_COLOR[i] - HILL_COLOR[i]) * t) for i in range(3))
-            else:
-                c = MOUNT_COLOR
-            px[gx, gy] = c
+            scores[gy, gx] = num / den if den else 1.0
 
+    s = 1.0 + (scores - 1.0) * 1.7
+
+    # 颜色插值：平原 -> 丘陵 -> 山地
+    c_plain = np.array(LAND_COLOR, dtype=np.float64)
+    c_hill = np.array(HILL_COLOR, dtype=np.float64)
+    c_mount = np.array(MOUNT_COLOR, dtype=np.float64)
+    t = np.clip(s - 1.0, 0.0, 2.0)
+    t1 = np.clip(t, 0.0, 1.0)[..., None]
+    t2 = np.clip(t - 1.0, 0.0, 1.0)[..., None]
+    rgb = c_plain + (c_hill - c_plain) * t1 + (c_mount - c_hill) * t2
+
+    # 山体阴影：光源在西北，坡面朝光则亮、背光则暗
+    gy_grad, gx_grad = np.gradient(s)
+    relief = -(gx_grad * 0.75 + gy_grad * 0.75)
+    scale = np.percentile(np.abs(relief), 98) or 1.0
+    relief = np.clip(relief / scale, -1.0, 1.0)
+    shade = 1.0 + 0.20 * relief
+    rgb = np.clip(rgb * shade[..., None], 0, 255)
+
+    small = Image.fromarray(rgb.astype(np.uint8), 'RGB')
     return small.resize((WIDTH, HEIGHT), Image.BILINEAR)
 
 
@@ -619,6 +619,7 @@ def render(meta, polities, provinces, locations, roads, out_path, mode='polity',
     prov_color = {p['id']: palette[i % len(palette)] for i, p in enumerate(provinces)}
 
     labels = []
+    placed_ab = []
     for l in sorted(locations, key=lambda x: 'ABCD'.index(x['tier'])):
         x, y = to_px(l['lon'], l['lat'])
         r = TIER_R.get(l['tier'], 4)
@@ -629,7 +630,10 @@ def render(meta, polities, provinces, locations, roads, out_path, mode='polity',
 
         if l['tier'] not in ('A', 'B', 'C'):
             continue
-        fs = 22 if l['tier'] == 'A' else 17
+        # C 级村庄如果紧贴重要城镇，就不标，避免糊成一团
+        if l['tier'] == 'C' and any(math.hypot(x - px, y - py) < 30 for (px, py) in placed_ab):
+            continue
+        fs = 22 if l['tier'] == 'A' else (17 if l['tier'] == 'B' else 15)
         text = l['name_zh']
         tw = len(text) * fs * 0.98
         th = fs + 4
@@ -655,6 +659,8 @@ def render(meta, polities, provinces, locations, roads, out_path, mode='polity',
             continue
         labels.append(placed)
         dr.text((placed[0], placed[1]), text, fill=INK, font=_font(fs))
+        if l['tier'] in ('A', 'B'):
+            placed_ab.append((x, y))
         # 引线：位置明显偏离默认右侧时，画一条细线指回节点
         if abs(placed[1] - (y - th / 2)) > 3 or abs(placed[0] - (x + r + 4)) > 3:
             lx = placed[0] if placed[0] > x else placed[2]

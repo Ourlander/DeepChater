@@ -34,13 +34,13 @@
   },
   {
    "file": "art/toscana_1450.png",
-   "bytes": 228794,
-   "sha256": "7ca79f0d9403f8f8b2a3f2c8a5f8801a2476fd975522adb7248423ba442b0947"
+   "bytes": 264230,
+   "sha256": "fb617927a5a1b2075d596a13a7564496fdecdc14ece69d48e6b9442b051a0246"
   },
   {
    "file": "art/toscana_1450_provinces.png",
-   "bytes": 228695,
-   "sha256": "9a53a63f74004d74bcef6b9e5f6b50c0217c7404fa953a798d304f19c97435f1"
+   "bytes": 263959,
+   "sha256": "c403fe0c1c01817897c429d183720d791be4c27736c5713c299131c7a05649a9"
   }
  ]
 }
