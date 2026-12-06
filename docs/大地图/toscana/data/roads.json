@@ -9,7 +9,8 @@
   "terrain": "plain",
   "danger": 1,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0002",
@@ -21,7 +22,8 @@
   "terrain": "hill",
   "danger": 2,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0003",
@@ -33,7 +35,8 @@
   "terrain": "hill",
   "danger": 2,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0004",
@@ -45,7 +48,8 @@
   "terrain": "plain",
   "danger": 1,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0005",
@@ -57,7 +61,8 @@
   "terrain": "mountain",
   "danger": 3,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0006",
@@ -69,7 +74,8 @@
   "terrain": "mountain",
   "danger": 3,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0007",
@@ -81,7 +87,8 @@
   "terrain": "plain",
   "danger": 1,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0008",
@@ -93,7 +100,8 @@
   "terrain": "hill",
   "danger": 2,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0009",
@@ -105,7 +113,8 @@
   "terrain": "coast",
   "danger": 2,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0010",
@@ -117,7 +126,8 @@
   "terrain": "plain",
   "danger": 1,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0011",
@@ -129,7 +139,8 @@
   "terrain": "mountain",
   "danger": 3,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0012",
@@ -141,7 +152,8 @@
   "terrain": "mountain",
   "danger": 3,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0013",
@@ -153,7 +165,8 @@
   "terrain": "mountain",
   "danger": 3,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0014",
@@ -165,7 +178,8 @@
   "terrain": "plain",
   "danger": 1,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "main"
  },
  {
   "id": "t_road_0015",
@@ -177,7 +191,8 @@
   "terrain": "plain",
   "danger": 1,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "main"
  },
  {
   "id": "t_road_0016",
@@ -189,7 +204,8 @@
   "terrain": "plain",
   "danger": 1,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0017",
@@ -201,7 +217,8 @@
   "terrain": "plain",
   "danger": 1,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "main"
  },
  {
   "id": "t_road_0018",
@@ -213,7 +230,8 @@
   "terrain": "plain",
   "danger": 1,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0019",
@@ -225,7 +243,8 @@
   "terrain": "plain",
   "danger": 1,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0020",
@@ -237,7 +256,8 @@
   "terrain": "plain",
   "danger": 1,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0021",
@@ -249,7 +269,8 @@
   "terrain": "hill",
   "danger": 2,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0022",
@@ -261,7 +282,8 @@
   "terrain": "plain",
   "danger": 1,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0023",
@@ -273,7 +295,8 @@
   "terrain": "plain",
   "danger": 1,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0024",
@@ -285,7 +308,8 @@
   "terrain": "hill",
   "danger": 2,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0025",
@@ -297,7 +321,8 @@
   "terrain": "plain",
   "danger": 1,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0026",
@@ -309,7 +334,8 @@
   "terrain": "plain",
   "danger": 1,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0027",
@@ -321,7 +347,8 @@
   "terrain": "plain",
   "danger": 1,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0028",
@@ -333,7 +360,8 @@
   "terrain": "hill",
   "danger": 2,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0029",
@@ -345,7 +373,8 @@
   "terrain": "hill",
   "danger": 2,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0030",
@@ -357,7 +386,8 @@
   "terrain": "plain",
   "danger": 1,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0031",
@@ -369,7 +399,8 @@
   "terrain": "plain",
   "danger": 1,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0032",
@@ -381,7 +412,8 @@
   "terrain": "hill",
   "danger": 2,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0033",
@@ -393,7 +425,8 @@
   "terrain": "hill",
   "danger": 2,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "main"
  },
  {
   "id": "t_road_0034",
@@ -405,7 +438,8 @@
   "terrain": "hill",
   "danger": 2,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0035",
@@ -417,7 +451,8 @@
   "terrain": "hill",
   "danger": 2,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0036",
@@ -429,7 +464,8 @@
   "terrain": "hill",
   "danger": 2,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0037",
@@ -441,7 +477,8 @@
   "terrain": "plain",
   "danger": 1,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0038",
@@ -453,7 +490,8 @@
   "terrain": "hill",
   "danger": 2,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0039",
@@ -465,7 +503,8 @@
   "terrain": "plain",
   "danger": 1,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0040",
@@ -477,7 +516,8 @@
   "terrain": "plain",
   "danger": 1,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "main"
  },
  {
   "id": "t_road_0041",
@@ -489,7 +529,8 @@
   "terrain": "hill",
   "danger": 2,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0042",
@@ -501,7 +542,8 @@
   "terrain": "hill",
   "danger": 2,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "main"
  },
  {
   "id": "t_road_0043",
@@ -513,7 +555,8 @@
   "terrain": "mountain",
   "danger": 3,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0044",
@@ -525,7 +568,8 @@
   "terrain": "hill",
   "danger": 2,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0045",
@@ -537,7 +581,8 @@
   "terrain": "hill",
   "danger": 2,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0046",
@@ -549,7 +594,8 @@
   "terrain": "hill",
   "danger": 2,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0047",
@@ -561,7 +607,8 @@
   "terrain": "plain",
   "danger": 1,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0048",
@@ -573,7 +620,8 @@
   "terrain": "plain",
   "danger": 1,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0049",
@@ -585,7 +633,8 @@
   "terrain": "coast",
   "danger": 2,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0050",
@@ -597,7 +646,8 @@
   "terrain": "plain",
   "danger": 1,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0051",
@@ -609,7 +659,8 @@
   "terrain": "plain",
   "danger": 1,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "main"
  },
  {
   "id": "t_road_0052",
@@ -621,7 +672,8 @@
   "terrain": "plain",
   "danger": 1,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "main"
  },
  {
   "id": "t_road_0053",
@@ -633,7 +685,8 @@
   "terrain": "plain",
   "danger": 1,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "main"
  },
  {
   "id": "t_road_0054",
@@ -645,7 +698,8 @@
   "terrain": "plain",
   "danger": 1,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0055",
@@ -657,7 +711,8 @@
   "terrain": "hill",
   "danger": 2,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0056",
@@ -669,7 +724,8 @@
   "terrain": "hill",
   "danger": 2,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0057",
@@ -681,7 +737,8 @@
   "terrain": "hill",
   "danger": 2,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0058",
@@ -693,7 +750,8 @@
   "terrain": "hill",
   "danger": 2,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0059",
@@ -705,7 +763,8 @@
   "terrain": "hill",
   "danger": 2,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0060",
@@ -717,7 +776,8 @@
   "terrain": "plain",
   "danger": 1,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0061",
@@ -729,7 +789,8 @@
   "terrain": "hill",
   "danger": 2,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0062",
@@ -741,7 +802,8 @@
   "terrain": "hill",
   "danger": 2,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0063",
@@ -753,7 +815,8 @@
   "terrain": "hill",
   "danger": 2,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0064",
@@ -765,7 +828,8 @@
   "terrain": "hill",
   "danger": 2,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0065",
@@ -777,7 +841,8 @@
   "terrain": "hill",
   "danger": 2,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0066",
@@ -789,7 +854,8 @@
   "terrain": "plain",
   "danger": 1,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "main"
  },
  {
   "id": "t_road_0067",
@@ -801,7 +867,8 @@
   "terrain": "hill",
   "danger": 2,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "main"
  },
  {
   "id": "t_road_0068",
@@ -813,7 +880,8 @@
   "terrain": "plain",
   "danger": 1,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0069",
@@ -825,7 +893,8 @@
   "terrain": "plain",
   "danger": 1,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0070",
@@ -837,7 +906,8 @@
   "terrain": "plain",
   "danger": 1,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0071",
@@ -849,7 +919,8 @@
   "terrain": "hill",
   "danger": 2,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0072",
@@ -861,7 +932,8 @@
   "terrain": "hill",
   "danger": 2,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0073",
@@ -873,7 +945,8 @@
   "terrain": "hill",
   "danger": 2,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0074",
@@ -885,7 +958,8 @@
   "terrain": "hill",
   "danger": 2,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0075",
@@ -897,7 +971,8 @@
   "terrain": "plain",
   "danger": 1,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0076",
@@ -909,7 +984,8 @@
   "terrain": "plain",
   "danger": 1,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0077",
@@ -921,7 +997,8 @@
   "terrain": "hill",
   "danger": 2,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0078",
@@ -933,7 +1010,8 @@
   "terrain": "hill",
   "danger": 2,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0079",
@@ -945,7 +1023,8 @@
   "terrain": "hill",
   "danger": 2,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0080",
@@ -957,7 +1036,8 @@
   "terrain": "hill",
   "danger": 2,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0081",
@@ -969,7 +1049,8 @@
   "terrain": "plain",
   "danger": 1,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0082",
@@ -981,7 +1062,8 @@
   "terrain": "mountain",
   "danger": 3,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0083",
@@ -993,7 +1075,8 @@
   "terrain": "hill",
   "danger": 2,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0084",
@@ -1005,7 +1088,8 @@
   "terrain": "hill",
   "danger": 2,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0085",
@@ -1017,7 +1101,8 @@
   "terrain": "hill",
   "danger": 2,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0086",
@@ -1029,7 +1114,8 @@
   "terrain": "hill",
   "danger": 2,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0087",
@@ -1041,7 +1127,8 @@
   "terrain": "hill",
   "danger": 2,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0088",
@@ -1053,7 +1140,8 @@
   "terrain": "hill",
   "danger": 2,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0089",
@@ -1065,7 +1153,8 @@
   "terrain": "hill",
   "danger": 2,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0090",
@@ -1077,7 +1166,8 @@
   "terrain": "hill",
   "danger": 2,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0091",
@@ -1089,7 +1179,8 @@
   "terrain": "hill",
   "danger": 2,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0092",
@@ -1101,7 +1192,8 @@
   "terrain": "hill",
   "danger": 2,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0093",
@@ -1113,7 +1205,8 @@
   "terrain": "hill",
   "danger": 2,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0094",
@@ -1125,7 +1218,8 @@
   "terrain": "sea",
   "danger": 2,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0095",
@@ -1137,7 +1231,8 @@
   "terrain": "sea",
   "danger": 2,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0096",
@@ -1149,7 +1244,8 @@
   "terrain": "sea",
   "danger": 2,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  },
  {
   "id": "t_road_0097",
@@ -1161,6 +1257,7 @@
   "terrain": "sea",
   "danger": 2,
   "seasonal": false,
-  "waypoints": []
+  "waypoints": [],
+  "class": "secondary"
  }
 ]

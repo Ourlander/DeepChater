@@ -1,0 +1,46 @@
+{
+ "schema_version": "manifest-1",
+ "generated_by": "tools/map/build_toscana_map.py",
+ "files": [
+  {
+   "file": "data/meta.json",
+   "bytes": 634,
+   "sha256": "567dc2621de841a2fe2519f9c125775d2aa4d15419076e04c0360273c87dce20"
+  },
+  {
+   "file": "data/polities.json",
+   "bytes": 775,
+   "sha256": "fa0188087b38126c1ebb66b9ca2e22b5ddf2876b03cae790be35d3d08bd3a8e7"
+  },
+  {
+   "file": "data/provinces.json",
+   "bytes": 2177,
+   "sha256": "4fff86ee22b395b0cd0addfd5ba89163a4adb9c876391cc393d1b478e3713007"
+  },
+  {
+   "file": "data/locations.json",
+   "bytes": 29509,
+   "sha256": "862544f2a866195986a51482d5e4ddc589509da0c774df80f221707c49ea14b9"
+  },
+  {
+   "file": "data/roads.json",
+   "bytes": 22910,
+   "sha256": "02cdc65cfc5fdf10a03e38986cfcfff76db30dfa388312016a571d8e84e33134"
+  },
+  {
+   "file": "data/link.json",
+   "bytes": 1249,
+   "sha256": "b8181db54057bcccc1fef72160904c78dfb025a26189bb9985244ca729e79247"
+  },
+  {
+   "file": "art/toscana_1450.png",
+   "bytes": 228794,
+   "sha256": "7ca79f0d9403f8f8b2a3f2c8a5f8801a2476fd975522adb7248423ba442b0947"
+  },
+  {
+   "file": "art/toscana_1450_provinces.png",
+   "bytes": 228695,
+   "sha256": "9a53a63f74004d74bcef6b9e5f6b50c0217c7404fa953a798d304f19c97435f1"
+  }
+ ]
+}

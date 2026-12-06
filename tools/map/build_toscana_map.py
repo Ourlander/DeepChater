@@ -295,6 +295,32 @@ TERRAIN_KM_PER_DAY = {
 }
 DANGER = {'plain': 1, 'hill': 2, 'coast': 2, 'mountain': 3, 'marsh': 2, 'sea': 2}
 
+# 主干道：这些走廊上的边标记为 class=main，渲染时更粗更深
+MAIN_CORRIDORS = [
+    ['loc_pi_pisa', 'loc_pi_empoli', 'loc_el_poggibonsi', 'loc_el_monteriggioni', 'loc_si_siena'],
+    ['loc_fi_florence', 'loc_fi_sesto', 'loc_pt_prato', 'loc_pt_pistoia', 'loc_lu_lucca'],
+    ['loc_fi_florence', 'loc_fi_pontassieve', 'loc_va_figline', 'loc_va_montevarchi', 'loc_ar_arezzo'],
+    ['loc_si_siena', 'loc_si_buonconvento', 'loc_si_sanquirico', 'loc_si_radicofani'],
+    ['loc_lu_lucca', 'loc_pi_pisa'],
+    ['loc_pi_pisa', 'loc_pi_livorno'],
+]
+MAIN_PAIRS = set()
+for _c in MAIN_CORRIDORS:
+    for _i in range(len(_c) - 1):
+        MAIN_PAIRS.add(tuple(sorted((_c[_i], _c[_i + 1]))))
+
+# 主要河流（手工勾勒，近似走向；不是精确河网）
+RIVERS = [
+    ('阿尔诺河', [(11.88, 43.46), (11.62, 43.60), (11.42, 43.71), (11.26, 43.77),
+                (11.05, 43.76), (10.95, 43.72), (10.75, 43.72), (10.55, 43.70),
+                (10.40, 43.72), (10.27, 43.67)]),
+    ('翁布罗内河', [(11.56, 43.21), (11.45, 43.14), (11.30, 43.03), (11.16, 42.89),
+                 (11.11, 42.76), (11.02, 42.67)]),
+    ('塞尔基奥河', [(10.42, 44.18), (10.45, 44.05), (10.48, 43.94), (10.50, 43.84),
+                 (10.42, 43.78), (10.33, 43.73)]),
+    ('切奇纳河', [(10.92, 43.32), (10.78, 43.31), (10.62, 43.30), (10.50, 43.30)]),
+]
+
 
 def haversine_km(lon1, lat1, lon2, lat2):
     r = 6371.0
@@ -337,6 +363,7 @@ def build():
                 id='t_road_%04d' % idx, from_id=a, to_id=b, mode=mode,
                 km=round(km, 1), days=days, terrain=terrain,
                 danger=DANGER.get(terrain, 2), seasonal=False, waypoints=[],
+                **{'class': 'main' if tuple(sorted((a, b))) in MAIN_PAIRS else 'secondary'},
             ))
 
     meta = dict(
@@ -393,6 +420,7 @@ HILL_COLOR = (222, 205, 172)
 MOUNT_COLOR = (196, 180, 150)
 RIVER_COLOR = (120, 150, 170)
 ROAD_COLOR = (139, 94, 60)
+ROAD_MAIN = (108, 68, 42)
 SEA_ROUTE_COLOR = (70, 105, 135)
 INK = (60, 50, 40)
 
@@ -540,6 +568,13 @@ def render(meta, polities, provinces, locations, roads, out_path, mode='polity',
             if len(pts) > 1:
                 dr.line(pts, fill=RIVER_COLOR, width=2)
 
+    # 主要河流（手工勾勒）
+    for name, raw in RIVERS:
+        pts = [to_px(lon, lat) for (lon, lat) in raw]
+        dr.line(pts, fill=(96, 132, 158), width=5)
+        mid = pts[len(pts) // 2]
+        dr.text((mid[0] + 6, mid[1] + 3), name, fill=(64, 96, 122), font=_font(15))
+
     # 4. 经纬网
     grid_font = _font(14)
     lon = math.ceil(BOUNDS['west'] * 2) / 2
@@ -574,8 +609,9 @@ def render(meta, polities, provinces, locations, roads, out_path, mode='polity',
                          (p1[0] + (p2[0] - p1[0]) * t1, p1[1] + (p2[1] - p1[1]) * t1)],
                         fill=SEA_ROUTE_COLOR, width=3)
         else:
-            w = 4 if r['terrain'] in ('plain', 'coast') else 3
-            dr.line([p1, p2], fill=ROAD_COLOR, width=w)
+            is_main = r.get('class') == 'main'
+            dr.line([p1, p2], fill=ROAD_MAIN if is_main else ROAD_COLOR,
+                    width=6 if is_main else 3)
 
     # 6. 节点
     palette = [(200, 170, 140), (170, 190, 160), (180, 170, 200), (210, 180, 160),
@@ -649,11 +685,35 @@ def render(meta, polities, provinces, locations, roads, out_path, mode='polity',
     print('已输出', out_path)
 
 
+def write_manifest():
+    """生成导入清单：文件大小与 sha256，便于 Codex 确认拷进 Unity 的是同一批。"""
+    import hashlib
+    items = []
+    for name in ('meta', 'polities', 'provinces', 'locations', 'roads', 'link'):
+        p = os.path.join(DATA, name + '.json')
+        blob = open(p, 'rb').read()
+        items.append(dict(file='data/%s.json' % name, bytes=len(blob),
+                          sha256=hashlib.sha256(blob).hexdigest()))
+    for name in ('toscana_1450.png', 'toscana_1450_provinces.png'):
+        p = os.path.join(ART, name)
+        if os.path.exists(p):
+            blob = open(p, 'rb').read()
+            items.append(dict(file='art/' + name, bytes=len(blob),
+                              sha256=hashlib.sha256(blob).hexdigest()))
+    manifest = dict(schema_version='manifest-1',
+                    generated_by='tools/map/build_toscana_map.py',
+                    files=items)
+    with io.open(os.path.join(DATA, 'manifest.json'), 'w', encoding='utf-8', newline='\n') as f:
+        json.dump(manifest, f, ensure_ascii=False, indent=1)
+    print('已输出 manifest.json（%d 个文件）' % len(items))
+
+
 if __name__ == '__main__':
     os.makedirs(ART, exist_ok=True)
     data = write_json()
     render(*data, os.path.join(ART, 'toscana_1450.png'), mode='polity')
     render(*data, os.path.join(ART, 'toscana_1450_provinces.png'), mode='province',
            title='新纪元 · 托斯卡纳行省 1450')
+    write_manifest()
 
 
