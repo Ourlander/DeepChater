@@ -46,6 +46,11 @@
    "file": "art/toscana_1450_provinces.png",
    "bytes": 904179,
    "sha256": "918d0bf73f4a5507bd608b3ca5b4b9c6d875e883cc50b045c75b6b7620a2db13"
+  },
+  {
+   "file": "art/toscana_1450_terrain.png",
+   "bytes": 684085,
+   "sha256": "db9a1793fe0e19fe9040bcd5a1e6803162f26fe73746b254bbb410114f043bd8"
   }
  ]
 }

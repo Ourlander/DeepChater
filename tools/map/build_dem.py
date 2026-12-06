@@ -84,6 +84,8 @@ def main():
     # 16 位高度图（米，负值截到 0）
     hm = np.clip(crop, 0, 65535).astype(np.uint16)
     Image.fromarray(hm, mode='I;16').save(os.path.join(OUT, 'heightmap.png'))
+    # 供 Blender 读取的 numpy 版本（避免在 Blender 里解析 16 位 PNG）
+    np.save(os.path.join(OUT, 'heightmap.npy'), hm)
 
     # 晕渲预览
     gy, gx = np.gradient(crop)
