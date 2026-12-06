@@ -1,10 +1,877 @@
 {
  "world_width": 250.0,
  "world_depth": 270.82395317424584,
- "height_exaggeration": 2.0,
- "settlement_scale": 1.2,
- "terrain_grid": [
-  53743
- ],
- "count": 87
+ "height_exaggeration": 2.4,
+ "settlements": [
+  {
+   "id": "loc_fi_florence",
+   "kind": "capital",
+   "polity": "pol_firenze",
+   "x": 11.57,
+   "y": 38.067,
+   "z": 0.113,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_fi_fiesole",
+   "kind": "town",
+   "polity": "pol_firenze",
+   "x": 13.528,
+   "y": 41.937,
+   "z": 0.11,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_fi_sesto",
+   "kind": "village",
+   "polity": "pol_firenze",
+   "x": 9.102,
+   "y": 44.781,
+   "z": 0.089,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_fi_calenzano",
+   "kind": "village",
+   "polity": "pol_firenze",
+   "x": 7.325,
+   "y": 49.241,
+   "z": 0.115,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_fi_impruneta",
+   "kind": "village",
+   "polity": "pol_firenze",
+   "x": 10.993,
+   "y": 28.455,
+   "z": 0.454,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_fi_pontassieve",
+   "kind": "town",
+   "polity": "pol_firenze",
+   "x": 20.403,
+   "y": 37.401,
+   "z": 0.36,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_fi_incisa",
+   "kind": "village",
+   "polity": "pol_firenze",
+   "x": 20.532,
+   "y": 25.533,
+   "z": 0.629,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_mu_borgo",
+   "kind": "town",
+   "polity": "pol_firenze",
+   "x": 18.62,
+   "y": 58.01,
+   "z": 0.646,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_mu_scarperia",
+   "kind": "town",
+   "polity": "pol_firenze",
+   "x": 16.84,
+   "y": 62.463,
+   "z": 0.912,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_mu_firenzuola",
+   "kind": "castle",
+   "polity": "pol_firenze",
+   "x": 18.663,
+   "y": 75.243,
+   "z": 2.148,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_mu_barberino",
+   "kind": "village",
+   "polity": "pol_firenze",
+   "x": 11.59,
+   "y": 62.891,
+   "z": 0.893,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_mu_marradi",
+   "kind": "village",
+   "polity": "pol_firenze",
+   "x": 29.497,
+   "y": 70.1,
+   "z": 1.834,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_va_figline",
+   "kind": "town",
+   "polity": "pol_firenze",
+   "x": 21.368,
+   "y": 21.157,
+   "z": 0.749,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_va_sangiovanni",
+   "kind": "town",
+   "polity": "pol_firenze",
+   "x": 24.097,
+   "y": 15.559,
+   "z": 1.526,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_va_montevarchi",
+   "kind": "town",
+   "polity": "pol_firenze",
+   "x": 25.9,
+   "y": 11.109,
+   "z": 1.121,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_va_laterina",
+   "kind": "castle",
+   "polity": "pol_firenze",
+   "x": 33.065,
+   "y": 8.425,
+   "z": 1.459,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_ch_greve",
+   "kind": "village",
+   "polity": "pol_firenze",
+   "x": 13.542,
+   "y": 17.468,
+   "z": 0.718,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_ch_panzano",
+   "kind": "village",
+   "polity": "pol_firenze",
+   "x": 13.892,
+   "y": 13.127,
+   "z": 0.984,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_ch_castellina",
+   "kind": "castle",
+   "polity": "pol_firenze",
+   "x": 12.215,
+   "y": 5.714,
+   "z": 0.485,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_ch_rada",
+   "kind": "village",
+   "polity": "pol_firenze",
+   "x": 15.172,
+   "y": 7.632,
+   "z": 1.174,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_el_certaldo",
+   "kind": "town",
+   "polity": "pol_firenze",
+   "x": 0.447,
+   "y": 15.337,
+   "z": 0.262,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_el_castelfiorentino",
+   "kind": "town",
+   "polity": "pol_firenze",
+   "x": -2.705,
+   "y": 22.083,
+   "z": 0.19,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_el_sangimignano",
+   "kind": "town",
+   "polity": "pol_firenze",
+   "x": 0.3,
+   "y": 6.505,
+   "z": 0.35,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_el_poggibonsi",
+   "kind": "town",
+   "polity": "pol_firenze",
+   "x": 5.465,
+   "y": 6.278,
+   "z": 0.204,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_el_colle",
+   "kind": "town",
+   "polity": "pol_firenze",
+   "x": 4.155,
+   "y": -4.398,
+   "z": 0.444,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_el_monteriggioni",
+   "kind": "castle",
+   "polity": "pol_firenze",
+   "x": 8.57,
+   "y": -2.611,
+   "z": 0.526,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_pi_pisa",
+   "kind": "city",
+   "polity": "pol_firenze",
+   "x": -29.647,
+   "y": 36.504,
+   "z": 0.192,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_pi_livorno",
+   "kind": "port",
+   "polity": "pol_firenze",
+   "x": -34.678,
+   "y": 18.679,
+   "z": 0.103,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_pi_pontedera",
+   "kind": "town",
+   "polity": "pol_firenze",
+   "x": -18.853,
+   "y": 28.967,
+   "z": 0.187,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_pi_cascina",
+   "kind": "town",
+   "polity": "pol_firenze",
+   "x": -25.013,
+   "y": 31.727,
+   "z": 0.041,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_pi_vicopisano",
+   "kind": "village",
+   "polity": "pol_firenze",
+   "x": -21.095,
+   "y": 33.498,
+   "z": 0.046,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_pi_sanminiat",
+   "kind": "town",
+   "polity": "pol_firenze",
+   "x": -8.212,
+   "y": 30.126,
+   "z": 0.185,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_pi_fucecchio",
+   "kind": "town",
+   "polity": "pol_firenze",
+   "x": -10.425,
+   "y": 35.722,
+   "z": 0.072,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_pi_empoli",
+   "kind": "town",
+   "polity": "pol_firenze",
+   "x": -3.267,
+   "y": 33.994,
+   "z": 0.192,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_pi_vinci",
+   "kind": "village",
+   "polity": "pol_firenze",
+   "x": -2.57,
+   "y": 40.399,
+   "z": 0.07,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_pt_pistoia",
+   "kind": "city",
+   "polity": "pol_firenze",
+   "x": -4.073,
+   "y": 57.025,
+   "z": 0.132,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_pt_prato",
+   "kind": "city",
+   "polity": "pol_firenze",
+   "x": 4.298,
+   "y": 50.576,
+   "z": 0.113,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_pt_sanmarcello",
+   "kind": "village",
+   "polity": "pol_firenze",
+   "x": -9.698,
+   "y": 70.146,
+   "z": 2.002,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_pt_cutigliano",
+   "kind": "village",
+   "polity": "pol_firenze",
+   "x": -11.415,
+   "y": 75.693,
+   "z": 1.402,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_ar_arezzo",
+   "kind": "city",
+   "polity": "pol_firenze",
+   "x": 40.635,
+   "y": 2.502,
+   "z": 1.337,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_ar_castiglion",
+   "kind": "town",
+   "polity": "pol_firenze",
+   "x": 42.235,
+   "y": -10.543,
+   "z": 0.576,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_ar_cortona",
+   "kind": "town",
+   "polity": "pol_firenze",
+   "x": 45.455,
+   "y": -17.23,
+   "z": 0.778,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_ar_lucignano",
+   "kind": "village",
+   "polity": "pol_firenze",
+   "x": 33.812,
+   "y": -17.506,
+   "z": 0.461,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_ar_foiano",
+   "kind": "village",
+   "polity": "pol_firenze",
+   "x": 37.173,
+   "y": -18.822,
+   "z": 0.574,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_ar_montepulciano",
+   "kind": "town",
+   "polity": "pol_firenze",
+   "x": 35.257,
+   "y": -35.946,
+   "z": 0.514,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_ar_chiusi",
+   "kind": "town",
+   "polity": "pol_firenze",
+   "x": 42.807,
+   "y": -45.095,
+   "z": 0.756,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_ar_chianciano",
+   "kind": "village",
+   "polity": "pol_firenze",
+   "x": 37.088,
+   "y": -40.388,
+   "z": 0.773,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_ar_sinalunga",
+   "kind": "village",
+   "polity": "pol_firenze",
+   "x": 33.638,
+   "y": -23.965,
+   "z": 0.485,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_vo_volterra",
+   "kind": "city",
+   "polity": "pol_firenze",
+   "x": -8.773,
+   "y": -0.022,
+   "z": 0.962,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_vo_pomarance",
+   "kind": "village",
+   "polity": "pol_firenze",
+   "x": -8.66,
+   "y": -10.822,
+   "z": 0.492,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_vo_montecatini",
+   "kind": "village",
+   "polity": "pol_firenze",
+   "x": -14.118,
+   "y": -0.607,
+   "z": 0.49,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_vo_lari",
+   "kind": "castle",
+   "polity": "pol_firenze",
+   "x": -15.837,
+   "y": 18.974,
+   "z": 0.331,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_vo_peccioli",
+   "kind": "village",
+   "polity": "pol_firenze",
+   "x": -14.953,
+   "y": 16.732,
+   "z": 0.54,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_si_siena",
+   "kind": "capital",
+   "polity": "pol_siena",
+   "x": 13.65,
+   "y": -10.578,
+   "z": 0.658,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_si_sovicille",
+   "kind": "village",
+   "polity": "pol_siena",
+   "x": 8.68,
+   "y": -14.486,
+   "z": 1.32,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_si_monteroni",
+   "kind": "village",
+   "polity": "pol_siena",
+   "x": 17.712,
+   "y": -20.61,
+   "z": 0.468,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_si_asciano",
+   "kind": "town",
+   "polity": "pol_siena",
+   "x": 24.978,
+   "y": -21.17,
+   "z": 0.408,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_si_buonconvento",
+   "kind": "village",
+   "polity": "pol_siena",
+   "x": 20.302,
+   "y": -31.602,
+   "z": 0.571,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_si_montalcino",
+   "kind": "town",
+   "polity": "pol_siena",
+   "x": 20.567,
+   "y": -39.175,
+   "z": 0.727,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_si_sanquirico",
+   "kind": "village",
+   "polity": "pol_siena",
+   "x": 26.397,
+   "y": -39.616,
+   "z": 0.893,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_si_pienza",
+   "kind": "village",
+   "polity": "pol_siena",
+   "x": 29.858,
+   "y": -37.715,
+   "z": 1.008,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_si_radicofani",
+   "kind": "castle",
+   "polity": "pol_siena",
+   "x": 33.708,
+   "y": -57.415,
+   "z": 1.349,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_si_sancasciano",
+   "kind": "village",
+   "polity": "pol_siena",
+   "x": 38.498,
+   "y": -60.99,
+   "z": 1.608,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_si_massamarittima",
+   "kind": "town",
+   "polity": "pol_siena",
+   "x": -8.615,
+   "y": -37.807,
+   "z": 1.042,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_si_grosseto",
+   "kind": "town",
+   "polity": "pol_siena",
+   "x": 1.06,
+   "y": -69.973,
+   "z": 0.019,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_si_roccastrada",
+   "kind": "village",
+   "polity": "pol_siena",
+   "x": 4.918,
+   "y": -41.149,
+   "z": 1.231,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_si_castiglione",
+   "kind": "port",
+   "polity": "pol_siena",
+   "x": -10.172,
+   "y": -68.982,
+   "z": 0.007,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_si_montieri",
+   "kind": "village",
+   "polity": "pol_siena",
+   "x": -2.015,
+   "y": -29.758,
+   "z": 1.354,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_si_chiusdino",
+   "kind": "village",
+   "polity": "pol_siena",
+   "x": 1.485,
+   "y": -26.825,
+   "z": 0.986,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_lu_lucca",
+   "kind": "capital",
+   "polity": "pol_lucca",
+   "x": -24.358,
+   "y": 49.239,
+   "z": 0.034,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_lu_bagnidilucca",
+   "kind": "village",
+   "polity": "pol_lucca",
+   "x": -18.913,
+   "y": 66.709,
+   "z": 1.742,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_lu_barga",
+   "kind": "town",
+   "polity": "pol_lucca",
+   "x": -24.395,
+   "y": 73.713,
+   "z": 1.522,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_lu_castelnuovo",
+   "kind": "town",
+   "polity": "pol_lucca",
+   "x": -27.565,
+   "y": 78.341,
+   "z": 1.985,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_lu_piazza",
+   "kind": "village",
+   "polity": "pol_lucca",
+   "x": -32.982,
+   "y": 86.442,
+   "z": 3.134,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_lu_viareggio",
+   "kind": "port",
+   "polity": "pol_lucca",
+   "x": -36.202,
+   "y": 53.358,
+   "z": 0.271,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_lu_pietrasanta",
+   "kind": "town",
+   "polity": "pol_lucca",
+   "x": -36.818,
+   "y": 62.048,
+   "z": 1.738,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_lu_camaiore",
+   "kind": "village",
+   "polity": "pol_lucca",
+   "x": -33.518,
+   "y": 60.624,
+   "z": 1.087,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_ma_massa",
+   "kind": "town",
+   "polity": "pol_malaspina",
+   "x": -40.765,
+   "y": 71.091,
+   "z": 1.418,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_ma_carrara",
+   "kind": "town",
+   "polity": "pol_malaspina",
+   "x": -44.357,
+   "y": 76.871,
+   "z": 1.814,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_ma_fivizzano",
+   "kind": "castle",
+   "polity": "pol_malaspina",
+   "x": -40.325,
+   "y": 93.683,
+   "z": 3.79,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_ma_pontremoli",
+   "kind": "town",
+   "polity": "pol_malaspina",
+   "x": -51.597,
+   "y": 108.934,
+   "z": 1.534,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_ma_aulla",
+   "kind": "village",
+   "polity": "pol_malaspina",
+   "x": -48.057,
+   "y": 91.292,
+   "z": 3.938,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_ma_sarzana",
+   "kind": "town",
+   "polity": "pol_malaspina",
+   "x": -48.982,
+   "y": 80.613,
+   "z": 1.846,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_pb_piombino",
+   "kind": "port",
+   "polity": "pol_piombino",
+   "x": -27.067,
+   "y": -49.019,
+   "z": 0.37,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_pb_suvereto",
+   "kind": "village",
+   "polity": "pol_piombino",
+   "x": -18.698,
+   "y": -33.634,
+   "z": 0.72,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_pb_campiglia",
+   "kind": "village",
+   "polity": "pol_piombino",
+   "x": -21.808,
+   "y": -38.733,
+   "z": 0.722,
+   "scale": 1.2,
+   "rot": 0.0
+  },
+  {
+   "id": "loc_pb_follonica",
+   "kind": "village",
+   "polity": "pol_piombino",
+   "x": -15.422,
+   "y": -51.218,
+   "z": 0.146,
+   "scale": 1.2,
+   "rot": 0.0
+  }
+ ]
 }

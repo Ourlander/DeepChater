@@ -1,20 +1,18 @@
 # -*- coding: utf-8 -*-
-"""在 Blender 里生成托斯卡纳战略沙盘的三维场景。
+"""生成托斯卡纳战略沙盘的三维场景与聚落预制件（Blender）。
 
-组成：
-  1. 地形网格：从真实高程 heightmap.npy 生成，UV 贴 toscana_1450.png
-  2. 海平面
-  3. 聚落模型：按等级生成低多边形聚落，放在 location 的 map_norm 位置
-  4. 预览渲染
+产出：
+  campaign/terrain.fbx                 地形网格（UV 贴地形图）
+  campaign/settle_<kind>.fbx           按等级拆分的聚落预制件
+  campaign/campaign_tuscany.fbx        完整场景（地形 + 87 聚落）
+  campaign/placement.json              每个聚落的坐标/朝向/缩放
+  campaign/preview_overview.png        俯视斜角
+  campaign/preview_florence.png        佛罗伦萨近景
+  campaign/preview_village.png         村庄近景
 
-用法（在 Blender 中）：
+用法：
   blender.exe --background --factory-startup --python tools/map/build_campaign_scene.py -- \
-      --npy docs/大地图/toscana/terrain/heightmap.npy \
-      --tex docs/大地图/toscana/art/toscana_1450.png \
-      --meta docs/大地图/toscana/terrain/heightmap_meta.json \
-      --locations docs/大地图/toscana/data/locations.json \
-      --polities docs/大地图/toscana/data/polities.json \
-      --out docs/大地图/toscana/campaign
+     --npy ... --tex ... --locations ... --out ...
 """
 import json
 import math
@@ -23,25 +21,21 @@ import sys
 
 import bpy
 import numpy as np
-from mathutils import Vector
 
-# ---------------------------------------------------------------- 参数
-
-WORLD_WIDTH = 250.0      # 世界宽度 250 单位 ≈ 250 km（1 单位 = 1 km）
-HEIGHT_EXAGGERATION = 2.0
-GRID_X = 220             # 地形网格分辨率
-SETTLEMENT_SCALE = 1.2   # 聚落整体放大倍数（战略地图上要看得见）
+WORLD_WIDTH = 250.0
+HEIGHT_EXAGGERATION = 2.4
+GRID_X = 260
+SETTLEMENT_SCALE = 1.2
 
 POLITY_COLOR = {
-    'pol_firenze': (0.62, 0.18, 0.20, 1),
-    'pol_siena': (0.18, 0.32, 0.52, 1),
-    'pol_lucca': (0.52, 0.42, 0.20, 1),
-    'pol_piombino': (0.24, 0.42, 0.30, 1),
-    'pol_malaspina': (0.38, 0.30, 0.46, 1),
+    'pol_firenze': (0.66, 0.16, 0.18, 1),
+    'pol_siena': (0.16, 0.30, 0.55, 1),
+    'pol_lucca': (0.55, 0.42, 0.16, 1),
+    'pol_piombino': (0.20, 0.42, 0.28, 1),
+    'pol_malaspina': (0.38, 0.28, 0.48, 1),
 }
-STONE = (0.62, 0.58, 0.50, 1)
-ROOF = (0.55, 0.26, 0.18, 1)
-WALL_STONE = (0.56, 0.52, 0.45, 1)
+STONE = (0.42, 0.38, 0.32, 1)
+ROOF = (0.50, 0.22, 0.14, 1)
 
 
 def parse_args():
@@ -62,7 +56,7 @@ def clear_scene():
     bpy.ops.wm.read_factory_settings(use_empty=True)
 
 
-def make_material(name, color, rough=0.85):
+def make_material(name, color, rough=0.88):
     mat = bpy.data.materials.new(name)
     mat.use_nodes = True
     bsdf = mat.node_tree.nodes.get('Principled BSDF')
@@ -73,22 +67,20 @@ def make_material(name, color, rough=0.85):
 
 # ---------------------------------------------------------------- 地形
 
-def build_terrain(npy_path, tex_path, width=WORLD_WIDTH, grid=GRID_X):
+def build_terrain(npy_path, tex_path):
     hm = np.load(npy_path)
     h, w = hm.shape
-    step = max(1, int(round(w / grid)))
+    step = max(1, int(round(w / GRID_X)))
     data = hm[::step, ::step].astype(np.float32)
     ny, nx = data.shape
-
-    aspect = (h / w)
-    depth = width * aspect
+    depth = WORLD_WIDTH * (h / w)
 
     verts = []
     for j in range(ny):
         for i in range(nx):
-            x = (i / (nx - 1) - 0.5) * width
+            x = (i / (nx - 1) - 0.5) * WORLD_WIDTH
             y = (0.5 - j / (ny - 1)) * depth
-            z = data[j, i] / 1000.0 * HEIGHT_EXAGGERATION
+            z = max(0.0, float(data[j, i])) / 1000.0 * HEIGHT_EXAGGERATION
             verts.append((x, y, z))
 
     faces = []
@@ -100,14 +92,12 @@ def build_terrain(npy_path, tex_path, width=WORLD_WIDTH, grid=GRID_X):
     mesh = bpy.data.meshes.new('TerrainMesh')
     mesh.from_pydata(verts, [], faces)
     mesh.update()
-
-    uv_layer = mesh.uv_layers.new(name='UVMap')
+    uv = mesh.uv_layers.new(name='UVMap')
     for poly in mesh.polygons:
+        poly.use_smooth = True
         for li in poly.loop_indices:
             vi = mesh.loops[li].vertex_index
-            i = vi % nx
-            j = vi // nx
-            uv_layer.data[li].uv = (i / (nx - 1), 1.0 - j / (ny - 1))
+            uv.data[li].uv = ((vi % nx) / (nx - 1), 1.0 - (vi // nx) / (ny - 1))
 
     obj = bpy.data.objects.new('Terrain', mesh)
     bpy.context.collection.objects.link(obj)
@@ -116,235 +106,305 @@ def build_terrain(npy_path, tex_path, width=WORLD_WIDTH, grid=GRID_X):
     mat.use_nodes = True
     nt = mat.node_tree
     bsdf = nt.nodes.get('Principled BSDF')
-    bsdf.inputs['Roughness'].default_value = 0.9
+    bsdf.inputs['Roughness'].default_value = 0.95
     tex = nt.nodes.new('ShaderNodeTexImage')
     tex.image = bpy.data.images.load(tex_path, check_existing=True)
-    tex.interpolation = 'Linear'
     nt.links.new(tex.outputs['Color'], bsdf.inputs['Base Color'])
     mesh.materials.append(mat)
-
-    smooth = mesh
-    for p in smooth.polygons:
-        p.use_smooth = True
-    return obj, width, depth, data
+    return obj, depth, data
 
 
-def build_sea(width, depth):
-    bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 0, 0))
+def build_sea(depth):
+    bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 0, -0.25))
     sea = bpy.context.object
     sea.name = 'Sea'
-    sea.scale = (width * 1.15, depth * 1.15, 1)
-    mat = make_material('SeaMat', (0.16, 0.30, 0.38, 1), rough=0.25)
+    sea.scale = (WORLD_WIDTH * 1.4, depth * 1.4, 1)
+    mat = make_material('SeaMat', (0.14, 0.32, 0.42, 1), rough=0.15)
     sea.data.materials.append(mat)
     return sea
 
 
-# ---------------------------------------------------------------- 聚落
+# ---------------------------------------------------------------- 建筑构件
 
-def box(name, size, loc, mat):
+def _box(size, loc, mat, rot=0.0):
     bpy.ops.mesh.primitive_cube_add(size=1, location=loc)
     o = bpy.context.object
-    o.name = name
     o.scale = size
+    o.rotation_euler[2] = rot
     o.data.materials.append(mat)
     return o
 
 
-def house(x, y, w, d, hgt, stone_mat, roof_mat, rot=0.0):
-    parts = []
-    b = box('h', (w, d, hgt), (x, y, hgt / 2), stone_mat)
-    b.rotation_euler[2] = rot
-    parts.append(b)
-    # 双坡屋顶：用一个压扁的立方体旋转 45° 近似
-    bpy.ops.mesh.primitive_cone_add(vertices=4, radius1=max(w, d) * 0.78,
-                                    depth=hgt * 0.55, location=(x, y, hgt + hgt * 0.26))
-    r = bpy.context.object
-    r.name = 'r'
-    r.rotation_euler[2] = math.radians(45) + rot
-    r.data.materials.append(roof_mat)
-    parts.append(r)
+def _gable_roof(w, d, h, loc, mat, rot=0.0):
+    """双坡屋顶：用一块截面为三角形的棱柱。"""
+    hw, hd = w / 2.0, d / 2.0
+    verts = [(-hw, -hd, 0), (hw, -hd, 0), (hw, hd, 0), (-hw, hd, 0),
+             (-hw, 0, h), (hw, 0, h)]
+    faces = [(0, 1, 4), (1, 5, 4), (2, 3, 5), (3, 4, 5),
+             (0, 4, 3), (4, 5, 2), (0, 1, 2, 3)]
+    mesh = bpy.data.meshes.new('RoofMesh')
+    mesh.from_pydata(verts, [], faces)
+    mesh.update()
+    mesh.materials.append(mat)
+    o = bpy.data.objects.new('roof', mesh)
+    bpy.context.collection.objects.link(o)
+    o.location = loc
+    o.rotation_euler[2] = rot
+    return o
+
+
+def _house(x, y, w, d, hgt, mats, rot=0.0):
+    body = _box((w, d, hgt), (x, y, hgt / 2), mats['stone'], rot)
+    roof = _gable_roof(w * 1.12, d * 1.12, hgt * 0.62, (x, y, hgt), mats['roof'], rot)
+    return [body, roof]
+
+
+def _tower(x, y, r, hgt, mats):
+    bpy.ops.mesh.primitive_cylinder_add(vertices=10, radius=r, depth=hgt,
+                                        location=(x, y, hgt / 2))
+    t = bpy.context.object
+    t.data.materials.append(mats['stone'])
+    bpy.ops.mesh.primitive_cone_add(vertices=10, radius1=r * 1.25, depth=hgt * 0.4,
+                                    location=(x, y, hgt + hgt * 0.2))
+    cap = bpy.context.object
+    cap.data.materials.append(mats['roof'])
+    return [t, cap]
+
+
+def _wall_segment(x, y, length, hgt, mats, rot=0.0, merlons=True):
+    parts = [_box((length, 0.5, hgt), (x, y, hgt / 2), mats['stone'], rot)]
+    if merlons:
+        n = max(2, int(length / 1.0))
+        for i in range(n):
+            t = (i + 0.5) / n - 0.5
+            mx = x + math.cos(rot) * t * length
+            my = y + math.sin(rot) * t * length
+            parts.append(_box((0.42, 0.5, 0.35), (mx, my, hgt + 0.17), mats['stone'], rot))
     return parts
 
 
-def tower(x, y, r, hgt, mat):
-    bpy.ops.mesh.primitive_cylinder_add(vertices=8, radius=r, depth=hgt, location=(x, y, hgt / 2))
-    t = bpy.context.object
-    t.data.materials.append(mat)
-    return t
-
-
-def build_settlement(kind, mats):
-    """在原点造一个聚落，返回所有部件的列表。材质已按政体调过色。"""
-    stone, roof = mats['stone'], mats['roof']
+def _church(x, y, mats, rot=0.0):
     parts = []
-    if kind in ('capital', 'city'):
-        # 城墙环
-        n = 10
-        rad = 3.2
+    parts.append(_box((1.0, 2.2, 1.6), (x, y, 0.8), mats['stone'], rot))
+    parts.append(_gable_roof(1.15, 2.35, 0.5, (x, y, 1.6), mats['roof'], rot))
+    tx = x + math.cos(rot) * 0.85
+    ty = y + math.sin(rot) * 0.85
+    parts.extend(_tower(tx, ty, 0.32, 2.6, mats))
+    return parts
+
+
+def _dock(x, y, mats):
+    return [_box((3.0, 1.0, 0.16), (x, y, 0.10), mats['wood'])]
+
+
+def build_kind(kind, mats):
+    p = []
+    if kind == 'capital':
+        n = 12
+        rad = 3.0
         for i in range(n):
             a = i * 2 * math.pi / n
-            px, py = math.cos(a) * rad, math.sin(a) * rad
-            b = box('wall', (1.5, 0.45, 1.0), (px, py, 0.5), stone)
-            b.rotation_euler[2] = a
-            parts.append(b)
-        parts.append(tower(0, 0, 1.0, 4.5, stone))
+            p += _wall_segment(math.cos(a) * rad, math.sin(a) * rad,
+                               rad * 2 * math.pi / n * 0.92, 1.2, mats, a + math.pi / 2)
+        p += _tower(0, 0, 0.85, 4.2, mats)
+        p += _church(1.4, -0.6, mats, math.radians(90))
         for i in range(6):
             a = i * math.pi / 3
-            parts.extend(house(math.cos(a) * 1.8, math.sin(a) * 1.8,
-                               1.1, 1.1, 1.3, stone, roof, rot=a))
-    elif kind == 'town':
-        parts.append(tower(0, 0, 0.7, 3.0, stone))
+            p += _house(math.cos(a) * 1.9, math.sin(a) * 1.9, 1.0, 1.0, 1.2, mats, a)
+    elif kind == 'city':
+        n = 10
+        rad = 2.7
+        for i in range(n):
+            a = i * 2 * math.pi / n
+            p += _wall_segment(math.cos(a) * rad, math.sin(a) * rad,
+                               rad * 2 * math.pi / n * 0.92, 1.0, mats, a + math.pi / 2)
+        p += _tower(0.2, 0.3, 0.7, 3.4, mats)
+        p += _church(-1.2, 0.5, mats)
         for i in range(4):
-            a = i * math.pi / 2
-            parts.extend(house(math.cos(a) * 1.5, math.sin(a) * 1.5,
-                               1.0, 1.0, 1.2, stone, roof, rot=a))
+            a = i * math.pi / 2 + 0.4
+            p += _house(math.cos(a) * 1.7, math.sin(a) * 1.7, 0.95, 0.95, 1.1, mats, a)
+    elif kind == 'town':
+        p += _tower(0, 0, 0.55, 2.8, mats)
+        p += _house(-1.3, 0.6, 1.0, 1.0, 1.15, mats)
+        p += _house(1.2, -0.7, 1.0, 1.0, 1.1, mats, 0.5)
+        p += _house(0.4, 1.3, 0.9, 0.9, 1.0, mats, 1.0)
     elif kind == 'castle':
-        parts.append(tower(0, 0, 1.1, 4.0, stone))
+        p += _tower(0, 0, 0.95, 3.8, mats)
         for i in range(4):
             a = i * math.pi / 2 + math.pi / 4
-            b = box('wall', (2.6, 0.4, 0.8), (math.cos(a) * 1.7, math.sin(a) * 1.7, 0.4), stone)
-            b.rotation_euler[2] = a + math.pi / 2
-            parts.append(b)
+            p += _wall_segment(math.cos(a) * 1.5, math.sin(a) * 1.5, 2.6, 1.0, mats,
+                               a + math.pi / 2)
     elif kind == 'port':
-        for i in range(3):
-            parts.extend(house(-1.6 + i * 1.6, 0.6, 1.0, 1.0, 1.1, stone, roof))
-        b = box('dock', (3.6, 1.0, 0.15), (0, -1.2, 0.08), mats['wood'])
-        parts.append(b)
+        p += _house(-1.3, 0.5, 1.0, 1.0, 1.1, mats)
+        p += _house(0.2, 0.8, 0.9, 0.9, 1.0, mats, 0.6)
+        p += _house(1.4, 0.3, 1.0, 1.0, 1.15, mats, -0.4)
+        p += _dock(0, -1.3, mats)
     else:  # village
-        for i in range(2):
-            parts.extend(house(-0.9 + i * 1.8, 0, 0.9, 0.9, 1.0, stone, roof))
-    return parts
+        p += _house(-0.8, 0, 0.95, 0.95, 1.0, mats)
+        p += _house(0.9, 0.5, 0.9, 0.9, 1.0, mats, 0.5)
+    return p
 
 
 def join_parts(parts, name):
     bpy.ops.object.select_all(action='DESELECT')
-    for p in parts:
-        p.select_set(True)
+    for o in parts:
+        o.select_set(True)
     bpy.context.view_layer.objects.active = parts[0]
     bpy.ops.object.join()
     obj = bpy.context.object
     obj.name = name
+    bpy.ops.object.origin_set(type='ORIGIN_CURSOR')
     return obj
 
 
 def polity_materials(polity_id):
-    """按政体给石头与屋顶调色：屋顶明显带政体色，墙体接近石色。"""
-    color = POLITY_COLOR.get(polity_id, (0.5, 0.5, 0.5, 1))
-    stone = tuple(0.78 * s + 0.22 * c for s, c in zip(STONE[:3], color[:3])) + (1,)
-    roof = tuple(0.25 * s + 0.75 * c for s, c in zip(ROOF[:3], color[:3])) + (1,)
+    c = POLITY_COLOR.get(polity_id, (0.5, 0.5, 0.5, 1))
+    stone = tuple(0.88 * s + 0.12 * k for s, k in zip(STONE[:3], c[:3])) + (1,)
+    roof = tuple(0.15 * s + 0.85 * k for s, k in zip(ROOF[:3], c[:3])) + (1,)
     return {
-        'stone': make_material('stone_%s' % polity_id, stone),
-        'roof': make_material('roof_%s' % polity_id, roof),
-        'wood': make_material('wood_%s' % polity_id, (0.35, 0.25, 0.16, 1)),
+        'stone': make_material('stone_%s' % polity_id, stone, 0.9),
+        'roof': make_material('roof_%s' % polity_id, roof, 0.75),
+        'wood': make_material('wood_%s' % polity_id, (0.30, 0.22, 0.14, 1), 0.9),
     }
 
 
-def make_height_sampler(data, depth):
+def export_fbx(path, objs):
+    bpy.ops.object.select_all(action='DESELECT')
+    for o in objs:
+        o.select_set(True)
+    bpy.context.view_layer.objects.active = objs[0]
+    bpy.ops.export_scene.fbx(filepath=path, use_selection=True, global_scale=1.0,
+                             axis_forward='-Z', axis_up='Y', object_types={'MESH'})
+
+
+# ---------------------------------------------------------------- 摆放与渲染
+
+def make_height_sampler(data):
     ny, nx = data.shape
 
     def sample(nmx, nmy):
-        i = int(round(nmx * (nx - 1)))
-        j = int(round(nmy * (ny - 1)))
-        i = max(0, min(nx - 1, i))
-        j = max(0, min(ny - 1, j))
-        return float(data[j, i]) / 1000.0 * HEIGHT_EXAGGERATION
+        i = max(0, min(nx - 1, int(round(nmx * (nx - 1)))))
+        j = max(0, min(ny - 1, int(round(nmy * (ny - 1)))))
+        return max(0.0, float(data[j, i])) / 1000.0 * HEIGHT_EXAGGERATION
 
     return sample
 
 
-def place_settlements(locations, width, depth, height_at):
-    proto = {}
+def place(locations, depth, height_at, protos, out_dir):
+    placements = []
     created = []
     for loc in locations:
-        kind = loc['type']
-        key = (kind, loc['polity_id'])
-        if key not in proto:
-            parts = build_settlement(kind, polity_materials(loc['polity_id']))
-            proto[key] = join_parts(parts, 'proto_%s_%s' % (kind, loc['polity_id']))
-
-        base = proto[key]
-        obj = base.copy()
-        obj.data = base.data
+        kind, pol = loc['type'], loc['polity_id']
+        proto = protos.get((kind, pol))
+        if proto is None:
+            parts = build_kind(kind, polity_materials(pol))
+            proto = join_parts(parts, 'prefab_%s_%s' % (kind, pol))
+            protos[(kind, pol)] = proto
+        obj = proto.copy()
+        obj.data = proto.data
         obj.name = 'settle_%s' % loc['id']
         nx, ny = loc['map_norm']
-        obj.location = ((nx - 0.5) * width, (0.5 - ny) * depth, height_at(nx, ny))
-        s = SETTLEMENT_SCALE * (1.0 if kind in ('capital', 'city') else 0.85)
+        z = height_at(nx, ny)
+        obj.location = ((nx - 0.5) * WORLD_WIDTH, (0.5 - ny) * depth, z)
+        s = SETTLEMENT_SCALE
         obj.scale = (s, s, s)
         bpy.context.collection.objects.link(obj)
         created.append(obj)
-
-    for p in proto.values():
-        bpy.data.objects.remove(p, do_unlink=True)
+        placements.append(dict(id=loc['id'], kind=kind, polity=pol,
+                               x=round(obj.location.x, 3), y=round(obj.location.y, 3),
+                               z=round(z, 3), scale=s, rot=0.0))
+    with open(os.path.join(out_dir, 'placement.json'), 'w', encoding='utf-8') as f:
+        json.dump(dict(world_width=WORLD_WIDTH, world_depth=depth,
+                       height_exaggeration=HEIGHT_EXAGGERATION,
+                       settlements=placements), f, ensure_ascii=False, indent=1)
     return created
 
 
-# ---------------------------------------------------------------- 渲染与导出
-
-def setup_render(width, depth, out_png):
-    cam_data = bpy.data.cameras.new('Cam')
-    cam = bpy.data.objects.new('Cam', cam_data)
-    bpy.context.collection.objects.link(cam)
-    cam.location = (0, -depth * 0.75, width * 0.55)
-    cam.rotation_euler = (math.radians(58), 0, 0)
-    cam.data.lens = 50
-    bpy.context.scene.camera = cam
-
-    sun_data = bpy.data.lights.new('Sun', 'SUN')
-    sun = bpy.data.objects.new('Sun', sun_data)
-    sun.rotation_euler = (math.radians(52), 0, math.radians(-40))
-    sun.data.energy = 3.0
-    bpy.context.collection.objects.link(sun)
-
+def render_views(depth, out_dir):
     scene = bpy.context.scene
     scene.render.engine = 'BLENDER_EEVEE_NEXT'
     scene.render.resolution_x = 1600
     scene.render.resolution_y = 1000
-    scene.render.filepath = out_png
-    scene.world = bpy.data.worlds.new('W')
-    scene.world.use_nodes = True
-    bg = scene.world.node_tree.nodes.get('Background')
-    bg.inputs[0].default_value = (0.55, 0.65, 0.75, 1)
-    bg.inputs[1].default_value = 1.0
-    bpy.ops.render.render(write_still=True)
+    scene.eevee.taa_render_samples = 64
+    scene.view_settings.view_transform = 'Standard'
+    scene.view_settings.exposure = -0.15
 
+    sun_data = bpy.data.lights.new('Sun', 'SUN')
+    sun = bpy.data.objects.new('Sun', sun_data)
+    sun.rotation_euler = (math.radians(50), 0, math.radians(-35))
+    sun.data.energy = 2.2
+    bpy.context.collection.objects.link(sun)
 
-def export(path, width, depth):
-    bpy.ops.object.select_all(action='SELECT')
-    bpy.ops.export_scene.fbx(
-        filepath=path,
-        use_selection=True,
-        global_scale=1.0,
-        axis_forward='-Z',
-        axis_up='Y',
-        object_types={'MESH', 'EMPTY'},
-        mesh_smooth_type='FACE',
-    )
+    world = bpy.data.worlds.new('W')
+    world.use_nodes = True
+    bg = world.node_tree.nodes.get('Background')
+    bg.inputs[0].default_value = (0.60, 0.74, 0.86, 1)
+    bg.inputs[1].default_value = 0.55
+    scene.world = world
+
+    cam_data = bpy.data.cameras.new('Cam')
+    cam = bpy.data.objects.new('Cam', cam_data)
+    bpy.context.collection.objects.link(cam)
+    scene.camera = cam
+    cam_data.lens = 45
+
+    from mathutils import Vector
+
+    def look_at(camera, target):
+        direction = Vector(target) - camera.location
+        camera.rotation_euler = direction.to_track_quat('-Z', 'Y').to_euler()
+
+    views = [
+        ('preview_overview.png', (0, -depth * 0.85, WORLD_WIDTH * 0.70), (0, 0, 0), 40),
+        ('preview_oblique.png', (-WORLD_WIDTH * 0.45, -depth * 0.45, WORLD_WIDTH * 0.30),
+         (0, 0, 0), 45),
+        ('preview_close.png', (WORLD_WIDTH * 0.02, -depth * 0.12, WORLD_WIDTH * 0.10),
+         (WORLD_WIDTH * 0.03, depth * 0.14, 0), 55),
+    ]
+    for name, loc, target, lens in views:
+        cam.location = loc
+        look_at(cam, target)
+        cam_data.lens = lens
+        scene.render.filepath = os.path.join(out_dir, name)
+        bpy.ops.render.render(write_still=True)
 
 
 def main():
     args = parse_args()
     clear_scene()
-    terrain, width, depth, hm = build_terrain(args['npy'], args['tex'])
-    build_sea(width, depth)
+    terrain, depth, data = build_terrain(args['npy'], args['tex'])
+    build_sea(depth)
 
     with open(args['locations'], 'r', encoding='utf-8') as f:
         locations = json.load(f)
-    placed = place_settlements(locations, width, depth, make_height_sampler(hm, depth))
 
     out_dir = args['out']
     os.makedirs(out_dir, exist_ok=True)
-    export(os.path.join(out_dir, 'campaign_tuscany.fbx'), width, depth)
-    setup_render(width, depth, os.path.join(out_dir, 'preview.png'))
 
-    with open(os.path.join(out_dir, 'placement.json'), 'w', encoding='utf-8') as f:
-        json.dump(dict(
-            world_width=width, world_depth=depth,
-            height_exaggeration=HEIGHT_EXAGGERATION,
-            settlement_scale=SETTLEMENT_SCALE,
-            terrain_grid=[terrain.data.vertices.__len__()],
-            count=len(placed),
-        ), f, ensure_ascii=False, indent=1)
-    print('CAMPAIGN_SCENE_PASS 聚落 %d 个' % len(placed))
+    # 先导出地形
+    export_fbx(os.path.join(out_dir, 'terrain.fbx'), [terrain])
+
+    protos = {}
+    created = place(locations, depth, make_height_sampler(data), protos, out_dir)
+
+    # 逐等级导出聚落预制件（取每种等级的第一个）
+    done = set()
+    for (kind, pol), obj in protos.items():
+        if kind in done:
+            continue
+        done.add(kind)
+        export_fbx(os.path.join(out_dir, 'settle_%s.fbx' % kind), [obj])
+
+    for obj in protos.values():
+        bpy.data.objects.remove(obj, do_unlink=True)
+
+    bpy.ops.object.select_all(action='SELECT')
+    bpy.ops.export_scene.fbx(filepath=os.path.join(out_dir, 'campaign_tuscany.fbx'),
+                             use_selection=True, global_scale=1.0,
+                             axis_forward='-Z', axis_up='Y', object_types={'MESH'})
+
+    render_views(depth, out_dir)
+    print('CAMPAIGN_SCENE_PASS 聚落 %d 个，预制件 %d 种' % (len(created), len(done)))
 
 
 if __name__ == '__main__':
