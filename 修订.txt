@@ -1,0 +1,454 @@
+为降低成本，现在进行修改：不做全欧洲3D,只做关键交互地点或玩家所处地区的3D,大量的跑路阶段就在上帝视角和时间快速流逝下带过，除非有突发事件比如遭遇打劫等等。建筑系统采用预设模板，参考绿色地狱，玩家通过学习获得配方来建造
+
+
+这个修改非常关键。我建议将它正式确立为《新纪元》的**核心世界呈现与地图成本控制方案**：从“全欧洲无缝 3D 开放世界”，转为“战略地图驱动 + 关键区域 3D 实景 + 事件触发式 3D 遭遇”。
+
+这样既能保留欧洲大陆尺度的历史沙盒体验，也能大幅减少地形、建筑、NPC、动画和环境资产的制作成本。更重要的是，它不只是删减地图，而是改变整个游戏的组织方式。
+
+## **一、地图系统：战略地图为主，3D 场景为辅**
+
+建议作为正式设计决策
+
+[Cenega.pl](https://images.openai.com/static-rsc-4/8HMcy-XmCrzsNhLwiNDr18nT0XYy5TbbkJXfpxeQ5gpJ1Qg685QYOjesWqBxKTDu4Oq268J3T3PAgqTf3erLwuyj492kUxkaKbtYPrGcPvlw8-n_OewzQ0WYFxSKkNjHeYbwv_HksWsGXb0eLBjY4w-qN86LETvFS5c0VeKr0r4?purpose=inline)
+
+**1. 世界战略地图**
+
+展示欧洲大陆及周边地区。玩家在这里移动、规划路线、管理队伍、查看势力和城市、安排旅行速度。它承担大部分长距离移动和世界信息展示。
+
+[Medieval village - Finished Projects - Blender Artists Community](https://images.openai.com/static-rsc-4/YPCgT05nOhD3z9rlHwiWv_Y3-KFyHaa3hzpw-ZB0AAbnFGbSOXtsvIObjwUxAUrMZ_5AgV5HYCz6nL66U_Dt4u4tVX6g10fVYSQU4ZEjmwrno8KyJPR8ML9EO-VHyg69gL_iEDemRE5hHt_517gc88TTAxypEbMclgH2Z7IRO68?purpose=inline)
+
+**2. 关键地点 3D 场景**
+
+城镇、村庄、城堡、住宅、市场、营地、战场等玩家真正需要观察、交互和探索的地方，才制作 3D 场景。
+
+[Caravan Attack | Witcher Wiki | Fandom](https://images.openai.com/static-rsc-4/cRnSaIC3QCWuAJwFqdvUfhrgLDNDk1_Uz1Kkfh9kcY5Jf_aTWZiDlzHnEhJg7kJZ2WXUBn2zOjdVOpYHQW-gXPlzVjYHVfVpH77OFrfk7E16HdZZvLPNMLTOAFbdN6PrOxgFBxGZe2BWjmS8GKnBubhMVvm4TkmoRdn6hOl6Vyo?purpose=inline)
+
+**3. 事件触发式 3D 场景**
+
+玩家在战略地图旅行时，若遭遇劫匪、商队求助、巡逻队盘查、道路封锁、天气灾害等事件，可切入对应的 3D 场景。
+
+这意味着：**不需要把两座城市之间的每一公里都做成 3D 地图。** 只需要让玩家在真正值得体验的地点进入 3D 世界。
+
+## **二、旅行系统：把“跑路”变成真正的战略玩法**
+
+我建议不要把长途旅行简单处理成一个加载画面，而是做成**可参与、可管理、可能发生意外的旅行过程**。
+
+[Cenega.pl](https://images.openai.com/static-rsc-4/8HMcy-XmCrzsNhLwiNDr18nT0XYy5TbbkJXfpxeQ5gpJ1Qg685QYOjesWqBxKTDu4Oq268J3T3PAgqTf3erLwuyj492kUxkaKbtYPrGcPvlw8-n_OewzQ0WYFxSKkNjHeYbwv_HksWsGXb0eLBjY4w-qN86LETvFS5c0VeKr0r4?purpose=inline)
+
+[Manor Lords: How to trade and make money | Windows Central](https://images.openai.com/static-rsc-4/6_yvCeb7DnmfFejf65utdrQovq0GqVa0_AN-fWGe38JvKUzvy0iFSbnchmsUGIEf6vNT69wxR1rup86Qs-ivLsi_BDqNyvzlRjpyMDlDgAf2GvQgR5WksGrkK-8gBkI726NBCapMSzqD6i2Jpn6hmqKeWxuaaKJM2CoCfxwJM2E?purpose=inline)
+
+[Picture of Wolfhound of the Grey Dog Clan](https://images.openai.com/static-rsc-4/RaUl7WQPGyWRtKgy5455bL6ODkWP3hbWg6_OiImtnqkIrBhLhjQ-4M4ecszXQvT8kt0OtwkKt314FnKLtef4RAh4fpT7PhBnxgm_3eN5uWdy8yU_x7VAIbGONcnkHobfSe9ZlGbyG8PeshiA_1UdYesxwM_4VreKTdl72sfOvwA?purpose=inline)
+
+15
+
+### **1. 正常旅行流程**
+
+例如，玩家准备从英格兰的一座城镇前往另一座城镇：
+
+1. 在战略地图上选择目的地。
+2. 系统计算路线、距离、预计时间和旅行风险。
+3. 玩家选择旅行速度、路线和队伍配置。
+4. 时间快速流逝，地图上的玩家队伍沿道路移动。
+5. 期间可能发生随机事件。
+6. 抵达目的地后，进入对应的 3D 场景。
+
+玩家可以随时暂停旅行、改变路线或调整速度。
+
+### **2. 旅行事件系统**
+
+旅行不能只是无脑等待。它应当成为一个独立的玩法系统。
+
+| 事件    | 处理方式                |
+| ----- | ------------------- |
+| 遭遇劫匪  | 可进入 3D 战斗，也可尝试交涉、逃跑 |
+| 遇到商队  | 交易、护送、打听消息          |
+| 遇到巡逻队 | 接受盘查、贿赂、逃避或战斗       |
+| 道路被封锁 | 绕路、等待或寻找其他通道        |
+| 天气恶化  | 旅行速度下降，可能损失补给       |
+| 队员生病  | 消耗药物、休息或继续赶路        |
+| 发现遗迹  | 进入临时探索场景            |
+| 遇到求助者 | 救援、拒绝或利用事件          |
+
+### **3. 旅行速度与时间系统**
+
+建议设置四种旅行模式：
+
+- **正常行进**：正常速度，兼顾补给和风险。
+- **快速行进**：消耗更多体力或补给，缩短旅行时间。
+- **谨慎行进**：降低遭遇危险的概率，但耗时更长。
+- **夜间行进**：可能避开部分巡逻，也可能增加迷路和遭遇危险的风险。
+
+这些模式不应只是简单的速度倍率，而应影响补给消耗、队伍疲劳、遭遇概率和事件结果。
+
+### **4. 3D 场景如何衔接**
+
+这里有一个重要的技术原则：**战略地图上的旅行状态必须是真实的游戏状态，而不是纯动画。**
+
+例如：
+
+- 玩家在战略地图上有明确坐标。
+- 队伍有成员、装备、物资、士气和疲劳。
+- 玩家拥有旅行路线和当前行程进度。
+- 劫匪事件发生时，系统根据双方位置、地形和队伍状态生成遭遇场景。
+- 3D 战斗结束后，结果写回战略地图。
+
+这样，玩家在战斗中受伤、损失物品、俘虏敌人或救下商人，都会影响后续旅程。
+
+**重要：** 遭遇战不必制作一张全新的专属地图。可以准备森林道路、山间小路、桥梁、平原、村庄外围等有限的场景模板，根据事件类型和地形进行组合。
+
+## **三、建筑系统：从自由搭建转为配方驱动的模板建造**
+
+建议作为正式设计决策
+
+你的想法很适合当前团队规模。我们不再追求玩家从零开始自由拼装每一块木头，而是让玩家通过学习和探索获得建筑配方，再利用材料建造完整建筑。
+
+[Скриншоты Feudal Baron: King's Land - галерея, снимки экрана, скриншоты](https://images.openai.com/static-rsc-4/dih0u2Weo7qE2fS3XksEl7QqmGWVFEs-4sLNEyiyV6cc3rf8r2z4G1Rcn1lwQWQL5VqiChUPB6Id6iWLF0qy3HePFX2RiptnbIsHNpu3qwiMFyZDsO4d_EUdPDUyatoqSZF27elU8Z_OVnz8BdVCf8GdXowq7m74o7solujzrjw?purpose=inline)
+
+[Medieval Frontiers - Screenshots zum Aufbauspiel mit Ego-Perspektive](https://images.openai.com/static-rsc-4/ygpYMr_GwaL7ArdhPuCsRi-rNSiGliK16ynEsWaWSmVFPHeHmnmiukUpkkT6xspJaG5fafHiD8tbulCjfPWXDpds7-PvfaoWviNW-L3xR36AFpQE26-__Lc8Ch1EZdU147Wi2elNKEWd14xGSHVPhlHyonWkZjKRnAzl_KLK6IQ?purpose=inline)
+
+[Bergfried, a Passion Project Castle-Building Sim, Announced by Solo Developer | PixelWave](https://images.openai.com/static-rsc-4/B_zeRT1ch7l0N7J8xjafS5VCUq-bH6ovqotnTK2iwGmMkgqPAKc2_IxVHqRYvMF0kdgXA62-aSYxPKcMleNMZ1W0BF4NVYZHYo-0GIDloxjkgfkBiSXVg0cJCK4UBqjI8iZd1bwsS57fG639oUSF-Yhnurb8vMdQlbx8yhPIL3w?purpose=inline)
+
+6
+
+### **1. 建造的基本流程**
+
+玩家建造一座木屋：
+
+1. 玩家找到或学习木屋建造配方。
+2. 在建造菜单中解锁木屋。
+3. 选择合适地点放置建筑蓝图。
+4. 系统检查地形、空间和建造条件。
+5. 显示所需材料。
+6. 玩家收集木材、石头、绳索等材料。
+7. 按照建造阶段投入材料。
+8. 建筑逐步完成，成为可以使用的实体。
+
+例如：
+
+**建筑配方：简易木屋**
+
+已学习示例
+
+[Nendriniai stogai Rumšiškių Lietuvos liaudies buities muziejuje | GALERIJA | 15min.lt](https://images.openai.com/static-rsc-4/fq_74sM45bVqKvivhybFVQZT5Pgypz4pSczyIObVn1p4Ajq6aHyxPYRhxJxqSMBg5SdQZ4boWraaqNrVx2IyHwnYnX2VVGOSSCTvP_dWvA2_xoF_skj_BKRnJFxPxZPJw0tj8LMHdVZupR8mC85CxfVvrSPb-45mniUTuxb8qGc?purpose=inline)
+
+[15min.lt](https://www.15min.lt/galerija/nendriniai-stogai-rumsiskiu-lietuvos-liaudies-buities-muziejuje-206588?utm_source=chatgpt.com)
+
+建筑类型
+
+**居住建筑**
+
+建造难度
+
+**初级**
+
+占地
+
+**小型**
+
+解锁方式
+
+**学习建造技术**
+
+**材料需求（示意）**
+
+- 木材：40
+- 石材：10
+- 绳索：8
+- 茅草：20
+
+以上材料数量仅用于说明系统，不是最终平衡数值。
+
+### **2. 建筑配方解锁方式**
+
+不要让玩家一开始就拥有所有建筑。配方应该成为探索、成长和社会互动的奖励。
+
+| 解锁方式   | 示例             |
+| ------ | -------------- |
+| 技能学习   | 学会木工后解锁木制建筑    |
+| NPC 教授 | 向木匠、石匠学习       |
+| 书籍和手稿  | 阅读建筑手册         |
+| 探索发现   | 在废弃营地发现特殊建筑结构  |
+| 职业成长   | 成为熟练工匠后解锁高级配方  |
+| 势力关系   | 获得某个工会或领主的建筑技术 |
+| 购买     | 从工匠、商人处购买设计图   |
+
+这也可以和职业系统结合：木匠擅长木结构，石匠擅长石结构，工程师能够建造攻城器械和大型防御设施。
+
+### **3. 建筑模板分类**
+
+建议首发版本先准备以下类型：
+
+[How to Build a Bushcraft Shelter (Step-by-Step Guide)](https://images.openai.com/static-rsc-4/pEaEEIOVvoRiPV6LZjI8W8C2EPpwn-Ap9UfhVMLM_2ndfxOHJUKfmQyeWbkmWLeULxsuPuD8GlZKk2DLdeeiNoyRAda17CYmKGOqEVMxatI7tpcahKl859rIuhTOBcwTNWeCwdpkblEfTfD-_msJdujlgR3btgWC0J5BizDUnZg?purpose=inline)
+
+**生存建筑**
+
+简易庇护所、营地、篝火、储物架、睡觉地点。
+
+[Peasant houses in Midland England - Current Archaeology](https://images.openai.com/static-rsc-4/EOsrzn7SBLxNUErG2YhU05jg4-Q8HvlfyKez930rwTkNOqCHLwlbkafO-ohqykZlI27kEpPy5IDGj-bf3TWqB9xZGK0z9rO0ipLhF6v_e62hUHX7VPj1-yoZYV08XEi3VqGbfC_s1lW4Ea9x3kVOSolidn2AuUkH9-XDBIk-7bY?purpose=inline)
+
+**居住建筑**
+
+木屋、石屋、多人住宅、工匠住宅。
+
+[Medieval Blacksmith Forge & Workshop | Fab](https://images.openai.com/static-rsc-4/HvbcPZZmHq_QGu8Sc6ZYtHtWUNxag397hSZcbS5iy8rS2QaKvRl-zPupd1KIpVurduNVAXmUcKEXZr3m43VcZyM5rqCpcBjR8FffQ_ALXpF6N_TEXhm7TNUeE7DksEnIXbl3UXgn8pMjA8CHR_uktlgm0M5oMnQtsWPuFRYvDRI?purpose=inline)
+
+**生产建筑**
+
+铁匠铺、木工坊、磨坊、仓库、农场。
+
+[Medieval settlement Slavs and Vikings, Wolin, Poland](https://images.openai.com/static-rsc-4/kzPMJLY2gPgCiHJTlJSJWxJLili-TtXUS5uoKmuFOqihW0YYm-_3C8h7G4uIS0dGTyKiD8yOKmxv-lsBplEBnG-jcm64reiKs_kyLQMPai2xyLntUE0n5Pt72bnJiXSr8Ua7hdBjIm09EcN1XanuALNhKD1yoiYOS1qo9gxSNsXTkQTA2fJ3c2i7rqGaSsRg?purpose=inline)
+
+**防御建筑**
+
+木栅栏、瞭望塔、城墙、箭塔、城门。
+
+[A glimpse into the Monastery of Santa Maria de Vallbona](https://images.openai.com/static-rsc-4/biZUys_5sVq-TOo6ToV4kKDpiAJRn_c5YOHO6mIMsyKhRCoWwelRixsnOEcElaZZ5BvTkXfYb4yFnKBZG8Ld1NdP00bwQ9FmsJqB7CVTq4dF8876VSVatJxqm--Jm4tLb_W-zq0SP11gZvZ-ZcOjXofYTbme-z2HfUK9dHGYNbg?purpose=inline)
+
+**公共与特殊建筑**
+
+教堂、酒馆、市场、学校、医院、行政建筑。
+
+### **4. 模板建造不等于完全固定**
+
+我建议采用三层结构：
+
+- **第一层：固定建筑模板。** 决定建筑整体形状、规模和功能。
+- **第二层：有限模块选择。** 例如屋顶、墙体、门窗、材料等级可以选择不同方案。
+- **第三层：功能配置。** 例如住宅可以设置床铺、储物空间、家具和工作区域。
+
+这样既能控制资产数量，也能让玩家觉得自己的建筑具有个性。
+
+例如，同样是木屋，可以选择茅草屋顶或木瓦屋顶、普通木墙或加固木墙。它们不需要成为完全不同的建筑模型。
+
+## **四、这两项修改对整个技术架构的影响**
+
+这不是局部修改，而是会改变《新纪元》的底层架构。我建议同步调整以下设计。
+
+### **1. 世界地图架构**
+
+原先设想的全欧洲无缝 3D 世界，调整为：
+
+**欧洲战略地图层**
+
+大陆地图、势力、城市、道路、军队、旅行、时间
+
+**区域管理层**
+
+人口、经济、治安、生产、势力关系
+
+**事件调度层**
+
+遭遇、任务、战斗、灾害、突发事件
+
+**3D 场景层**
+
+城镇、室内、营地、野外、战场、玩家建造区域
+
+其中最重要的是：战略地图、区域模拟和 3D 场景必须共享同一套人物、物品、队伍、时间和世界状态。
+
+例如，玩家在战略地图上让一支军队围攻城堡，围城状态会持续推进；当玩家决定亲自参与攻城时，才进入 3D 战场。
+
+### **2. 建筑系统架构**
+
+建筑也不应该只是一个模型，而是一个有数据、有功能、有生命周期的游戏实体。
+
+每个建筑至少需要：
+
+- 唯一建筑 ID。
+- 建筑配方 ID。
+- 所属玩家、家族或势力。
+- 位置和朝向。
+- 建筑材料与完成程度。
+- 耐久度和损坏状态。
+- 功能模块。
+- 工作人员和居住人口。
+- 储存物资。
+- 升级状态。
+
+比如，玩家建造一座铁匠铺，它不仅是一个可以进入的 3D 房子，还应当能够生产武器、雇佣铁匠、储存材料、产生收入，并受到战争和破坏影响。
+
+## **五、我建议增加三个非常重要的设计**
+
+### **1. 战略地图和 3D 场景之间必须有真实的空间对应关系**
+
+不能出现战略地图上是一座城，进入 3D 后却变成完全无关的场景。
+
+至少应当保证：
+
+- 城镇的道路方向和大致布局一致。
+- 河流、山脉、桥梁和城门位置一致。
+- 重要建筑的位置能够对应。
+- 军队、商队和玩家的所在位置能够对应。
+
+但不要求战略地图上的每个小细节都在 3D 中精确复现。
+
+### **2. 玩家建造的东西应该真实改变世界**
+
+例如：
+
+- 在道路旁建造一座旅店，可以吸引旅客。
+- 建造瞭望塔，可以扩大附近区域的警戒能力。
+- 建造木栅栏，可以提高营地防御能力。
+- 建造磨坊，可以改变当地粮食生产。
+- 建造桥梁，可以改变商队和军队的行进路线。
+
+这能让建筑系统与经济、军事、交通和政治系统产生联系，而不是单纯的装饰玩法。
+
+### **3. 不同身份应该拥有不同的建造权限**
+
+普通旅行者可以建造营地，但不能随意在城镇中心修建城堡。
+
+建议考虑：
+
+| 身份    | 建造权限        |
+| ----- | ----------- |
+| 普通旅行者 | 营地、简易庇护所    |
+| 定居者   | 住宅、农场、仓库    |
+| 工匠    | 工坊、生产建筑     |
+| 商人    | 商铺、仓库、旅店    |
+| 贵族    | 庄园、城堡、领地设施  |
+| 领主    | 城镇设施、军事防御   |
+| 君主    | 大型公共工程、王室建筑 |
+
+权限可以通过土地所有权、许可证、金钱、政治关系和劳动力等条件决定。
+
+## **六、调整后的首发开发规模**
+
+这次修改后，我建议适当降低首发版本的内容目标。
+
+| 内容      | 首发建议      |
+| ------- | --------- |
+| 战略地图    | 1 张欧洲压缩地图 |
+| 首发可玩地区  | 1 个主要区域   |
+| 3D 城镇   | 2–3 座     |
+| 3D 村庄   | 3–5 座     |
+| 野外场景模板  | 5–8 种     |
+| 旅行遭遇事件  | 15–25 种   |
+| 建筑模板    | 20–30 种   |
+| 可解锁建造配方 | 30–50 种   |
+| 首发势力    | 2–4 个     |
+| 主要 NPC  | 20–40 个   |
+
+这些是规划目标，不是要求第一阶段全部完成。尤其是建筑配方数量，可以通过同一模板的不同材料、升级和功能变体扩展。
+
+## **七、开发优先级也要调整**
+
+我建议不要马上开始制作欧洲地图，更不要先制作几十种建筑。
+
+应该先验证这套新模式能不能真正玩起来：
+
+**第一阶段：最小可玩原型**
+
+最高优先级
+
+1. 一张简单的战略地图，包含两个城镇和一条道路。
+2. 玩家能够在战略地图上选择目的地并自动旅行。
+3. 旅行过程中能够发生一次劫匪事件。
+4. 进入 3D 场景，完成战斗，再回到战略地图。
+5. 玩家可以学习一个木屋配方，收集材料并完成建造。
+6. 保存游戏后，重新加载仍然保留旅行和建筑状态。
+
+**第二阶段：验证核心循环**
+
+- 增加商队、巡逻队和旅行事件。
+- 增加多个野外遭遇场景。
+- 增加建筑配方学习和职业技能。
+- 增加建筑功能和物资管理。
+- 增加城镇内的 NPC 和交易。
+
+  **第三阶段：扩展世界**
+- 增加更多战略地图地区。
+- 增加城镇、村庄和势力。
+- 增加领地管理、经济、战争和外交。
+- 增加更多建筑、职业和历史事件。
+
+## **八、需要正式修改的项目原则**
+
+我建议把此前的部分设计决策替换成下面这版，作为以后 GPT、Codex、Claude Code 和 DSH 的共同依据。
+
+# 《新纪元》核心设计修订 V1.1
+
+## 一、世界地图与场景呈现
+
+项目不再采用全欧洲连续无缝 3D 世界。
+
+采用战略地图与局部 3D 场景相结合的混合架构：
+
+1. 欧洲及周边地区主要通过战略地图呈现。
+2. 长距离旅行主要在战略地图上进行，游戏时间可以加速流逝。
+3. 只有关键交互地点、玩家当前活动区域和特殊事件需要 3D 场景。
+4. 城镇、村庄、城堡、室内、营地、战场等根据实际玩法需求制作 3D 内容。
+5. 玩家旅行时可能遭遇劫匪、商队、巡逻队、天气灾害、道路封锁等事件。
+6. 重要事件可以触发对应的 3D 场景。
+7. 3D 场景结束后，人物、物品、伤亡、队伍、任务和世界状态必须同步回战略地图。
+
+战略地图不是单纯的菜单，而是实际的世界运行界面。
+
+## 二、旅行系统
+
+旅行应具备路线选择、速度控制、时间推进、队伍管理、补给消耗和随机事件。
+
+旅行速度和方式应当影响旅行时间、疲劳、补给、遭遇风险等因素。
+
+玩家可以暂停旅行、调整路线、改变速度。
+
+遭遇事件应根据玩家队伍、地形、天气、时间和其他参与者的状态生成。
+
+优先使用有限数量的可复用 3D 遭遇场景模板，不为每次事件单独制作地图。
+
+## 三、建筑系统
+
+建筑系统采用预设建筑模板与配方解锁机制。
+
+不以完全自由的逐件拼装为主要建造方式。
+
+玩家通过技能学习、NPC 教授、书籍、探索、职业成长、势力关系和购买设计图等方式获得建筑配方。
+
+建造流程：
+
+学习配方 → 选择建筑模板 → 放置蓝图 → 检查建造条件 → 收集材料 → 分阶段施工 → 建筑完成。
+
+建筑可以具有有限的外观和功能变体，例如材料、屋顶、墙体、门窗、内部家具和功能模块。
+
+建筑必须是具有持久化数据和实际游戏功能的实体，而不只是装饰模型。
+
+建筑可以影响生产、居住、储存、交通、防御、经济和政治。
+
+## 四、统一世界状态
+
+战略地图、区域模拟和 3D 场景共享统一的世界状态。
+
+人物、队伍、物品、建筑、资源、任务和事件不能因为场景切换而丢失或产生矛盾。
+
+3D 场景是世界状态的一种具体呈现方式，而不是独立于世界的临时小游戏。
+
+## 五、开发优先级
+
+首先制作最小可玩原型：
+
+- 两个战略地图城镇。
+- 一条可旅行路线。
+- 时间加速和旅行状态。
+- 一次劫匪遭遇。
+- 一个可进入的 3D 战斗场景。
+- 一个可学习的建筑配方。
+- 一个可完成的木屋建造。
+- 完整的存档与加载。
+
+验证核心循环后，再扩展地区、建筑、NPC、经济、军事和政治系统。
+
+## 六、技术原则
+
+优先使用 Unreal Engine 5。
+
+不再将全欧洲 World Partition 无缝 3D 世界作为技术前提。
+
+战略地图、区域模拟、3D 场景应当分层实现，并通过统一数据接口交互。
+
+采用模板复用、数据驱动、事件驱动和分层模拟降低内容生产与运行成本。
+
+任何系统扩展都应优先复用现有规则和接口，避免为每个地区或事件重新编写独立系统。
+
+**我的判断：** 这次修改让《新纪元》的目标更加可执行了。它仍然可以是一款拥有欧洲大陆尺度、长期历史演化、旅行冒险、城镇经营、建筑、战争和政治的开放世界沙盒，但不再需要承担全欧洲 3D 世界的巨大制作成本。
+
+下一步最值得做的是重新设计整个游戏的**战略地图—旅行—事件遭遇—3D 场景—返回战略地图**这一核心循环，因为它将成为整款游戏的基础。

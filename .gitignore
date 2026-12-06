@@ -1,2 +1,10 @@
+# 引擎缓存
 **/.godot/
-tools/local/
+
+# 便携工具（Blender 等），体积大且可重新下载
+**/tools/local/
+
+# 其他不该入库的产物
+**/*.blend1
+**/*.blend2
+**/.import/

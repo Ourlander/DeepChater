@@ -3,7 +3,8 @@ extends RefCounted
 const Clock = preload("res://simulation/world_clock.gd")
 const World = preload("res://simulation/world.gd")
 const Exploration = preload("res://game/exploration_state.gd")
-const SAVE_VERSION := 1
+const SAVE_VERSION := 2
+const LEGACY_VERSIONS := [1]
 const SAVE_PATH := "user://village.json"
 
 var clock = Clock.new()
@@ -39,10 +40,11 @@ func valid_integer(value: Variant, maximum: int = 1000000000) -> bool:
 		return false
 	return is_finite(float(value)) and value >= 0 and value <= maximum and float(value) == floor(float(value))
 
+func supported_version(value: Variant) -> bool:
+	return value == SAVE_VERSION or value in LEGACY_VERSIONS
+
 func validate(data: Variant) -> bool:
-	if not data is Dictionary or data.get("version") != SAVE_VERSION:
-		return false
-	if not Exploration.valid(data.get("exploration", Exploration.initial())):
+	if not data is Dictionary or not supported_version(data.get("version")):
 		return false
 	var c: Variant = data.get("clock")
 	var w: Variant = data.get("world")
@@ -56,6 +58,10 @@ func validate(data: Variant) -> bool:
 	if not (remainder is float or remainder is int):
 		return false
 	if not is_finite(float(remainder)) or remainder < 0 or remainder >= 1:
+		return false
+	# Exploration is validated after the clock so harvest days can be bounded by
+	# the saved time; legacy layouts are normalised before the check.
+	if not Exploration.valid(Exploration.normalized(data.get("exploration", Exploration.initial())), int(c.minutes) / 1440):
 		return false
 	for key in ["grain", "bread", "treasury"]:
 		if not valid_integer(w.get(key)):
@@ -100,8 +106,7 @@ func restore(data: Variant) -> bool:
 	# Validate the complete snapshot before touching the live simulation.
 	if not validate(data):
 		return false
-	exploration = data.get("exploration", Exploration.initial()).duplicate(true)
-	exploration.wood = int(exploration.wood)
+	exploration = Exploration.normalized(data.get("exploration", Exploration.initial()))
 	clock.total_minutes = int(data.clock.minutes)
 	clock.set_speed(float(data.clock.speed))
 	clock.accumulator = float(data.clock.accumulator)

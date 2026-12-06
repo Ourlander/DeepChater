@@ -4,6 +4,8 @@ const Session = preload("res://simulation/session.gd")
 const State = preload("res://game/exploration_state.gd")
 const Player = preload("res://game/player.gd")
 const Visuals = preload("res://game/visuals.gd")
+const Activities = preload("res://game/activities.gd")
+const VillageArt = preload("res://game/art/village_art.gd")
 var session = Session.new()
 var player: CharacterBody3D
 var targets: Dictionary = {}
@@ -17,6 +19,8 @@ var active_target := ""
 var save_path := "user://exploration.json"
 var test_mode := false
 var notice_seconds := 0.0
+var bedding: Node3D
+var last_day := -1
 
 func _ready() -> void:
 	setup_inputs()
@@ -41,53 +45,7 @@ func setup_inputs() -> void:
 			InputMap.action_add_event(action, key)
 
 func build_world() -> void:
-	var environment := WorldEnvironment.new()
-	var settings := Environment.new()
-	settings.background_mode = Environment.BG_COLOR
-	settings.background_color = Color("#96bdcb")
-	settings.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	settings.ambient_light_color = Color("#d7e2d5")
-	settings.ambient_light_energy = 0.35
-	settings.tonemap_mode = Environment.TONE_MAPPER_LINEAR
-	environment.environment = settings
-	add_child(environment)
-	var sun := DirectionalLight3D.new()
-	sun.rotation_degrees = Vector3(-48, -30, 0)
-	sun.light_color = Color("#fff4da")
-	sun.light_energy = 0.8
-	sun.shadow_enabled = true
-	add_child(sun)
-	Visuals.box(self, Vector3(120, 0.5, 120), Vector3(0, -0.25, 0), Color("#6d874e"), true)
-	Visuals.box(self, Vector3(7, 0.04, 100), Vector3(0, 0.015, -5), Color("#aaa18b"))
-	Visuals.box(self, Vector3(65, 0.05, 4), Vector3(-12, 0.025, -15), Color("#a6a08a"))
-	Visuals.box(self, Vector3(15, 0.06, 13), Vector3(-3, 0.03, -1), Color("#b7b3a0"))
-	build_house(Vector3(-10, 0, -5), Color("#d3d1bd"))
-	build_house(Vector3(9, 0, -1), Color("#dad8c6"))
-	build_house(Vector3(10, 0, -25), Color("#b9c2b6"))
-	build_house(Vector3(-10, 0, -30), Color("#c6cbbd"))
-	# Field rows and woods are distinct destinations, not a single corridor.
-	Visuals.box(self, Vector3(16, 0.06, 16), Vector3(17, 0.03, -13), Color("#707149"))
-	for i in range(10):
-		Visuals.box(self, Vector3(0.3, 0.12, 15), Vector3(10.3 + i * 1.4, 0.12, -13), Color("#b2aa67"))
-	var rng := RandomNumberGenerator.new()
-	rng.seed = 1450
-	for i in range(44):
-		var at := Vector3(rng.randf_range(-48, -14), 0, rng.randf_range(-40, 18))
-		if at.distance_to(Vector3(-24, 0, -18)) < 4:
-			continue
-		Visuals.cylinder(self, 0.28, 0.18, 2.5, at + Vector3.UP * 1.25, Color("#6b6751"))
-		Visuals.cylinder(self, 1.7, 0.15, 3.3, at + Vector3.UP * 3.3, Color("#365c40"))
-		var trunk := StaticBody3D.new()
-		var collider := CollisionShape3D.new()
-		var bounds := CylinderShape3D.new()
-		bounds.radius = 0.25
-		bounds.height = 2.5
-		collider.shape = bounds
-		trunk.position = at + Vector3.UP * 1.25
-		trunk.add_child(collider)
-		add_child(trunk)
-	Visuals.box(self, Vector3(2.5, 0.85, 0.8), Vector3(-4, 0.425, -1.3), Color("#776c55"), true)
-	Visuals.box(self, Vector3(3, 0.14, 2), Vector3(-4, 2.3, -1.3), Color("#784e55"))
+	VillageArt.build(self)
 	for entry in State.targets():
 		var target := Node3D.new()
 		target.name = entry.id
@@ -105,7 +63,16 @@ func build_world() -> void:
 				Visuals.box(target, Vector3(0.65, 0.15, 0.5), Vector3(0, 0.12, 0), Color("#c9a76c"))
 			"discovery":
 				Visuals.box(target, Vector3(0.65, 1.5, 0.45), Vector3(0, 0.75, 0), Color("#b8bdb2"), true)
-		if entry.kind in ["merchant", "farmer"]:
+			"workbench":
+				Visuals.box(target, Vector3(1.8, 0.16, 0.8), Vector3(0, 0.9, 0), Color("#858578"), true)
+				for side in [-1, 1]:
+					Visuals.box(target, Vector3(0.15, 0.85, 0.65), Vector3(side * 0.65, 0.425, 0), Color("#626553"))
+				Visuals.box(target, Vector3(0.4, 0.08, 0.22), Vector3(0.3, 1.02, 0), Color("#b4b7ad"))
+			"camp":
+				for i in range(9):
+					var angle := i * TAU / 9
+					Visuals.box(target, Vector3(0.27, 0.18, 0.27), Vector3(cos(angle) * 0.55, 0.09, sin(angle) * 0.55), Color("#9ca39b"))
+		if entry.kind in ["merchant", "farmer", "workbench", "camp"]:
 			var label := Label3D.new()
 			label.text = entry.name
 			label.font_size = 36
@@ -113,19 +80,13 @@ func build_world() -> void:
 			label.position.y = 2.2
 			label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 			target.add_child(label)
+	bedding = Node3D.new()
+	bedding.name = "Bedding"
+	add_child(bedding)
+	Visuals.box(bedding, Vector3(0.8, 0.13, 1.8), Vector3(0, 0.1, 0), Color("#a4ad93"))
+	Visuals.cylinder(bedding, 0.2, 0.2, 0.8, Vector3(0, 0.23, -0.7), Color("#697c78")).rotation.z = PI / 2
 	player = Player.new()
 	add_child(player)
-
-func build_house(at: Vector3, wall: Color) -> void:
-	var building := Node3D.new()
-	building.position = at
-	add_child(building)
-	Visuals.box(building, Vector3(5.5, 3.4, 5), Vector3(0, 1.7, 0), wall, true)
-	Visuals.box(building, Vector3(1.1, 2.1, 0.08), Vector3(0, 1.05, 2.54), Color("#565d55"))
-	for side in [-1, 1]:
-		Visuals.box(building, Vector3(0.8, 0.85, 0.08), Vector3(side * 1.7, 2.1, 2.55), Color("#526867"))
-		var roof := Visuals.box(building, Vector3(3.5, 0.18, 5.8), Vector3(side * 1.4, 3.9, 0), Color("#a0675c"))
-		roof.rotation.z = -side * 0.4
 
 func build_hud() -> void:
 	var layer := CanvasLayer.new()
@@ -225,14 +186,32 @@ func interact(id: String) -> bool:
 		return false
 	var entry: Dictionary = targets[id].get_meta("data")
 	match entry.kind:
-		"wood", "bread":
+		"workbench":
+			active_target = id
+			open_panel("公共工作台", "台边备有旧布与绑绳，可自由取用。\n在工作台边制作能省下两分钟，但手工活不必非得在这里做。\n木料 %d · 铺盖 %d\n手艺经验 %d" % [
+				session.exploration.wood, session.exploration.bedrolls, session.exploration.craft_xp])
+			button("制作简易铺盖 · 木料 1 · %d 分钟" % Activities.craft_minutes(session.exploration, true),
+				func(): run_activity("craft_bedroll", {"at_workbench": true}))
+			button("离开", close_panel)
+		"camp":
+			active_target = id
+			open_panel("旧路营地", "石圈是旧日旅人留下的歇脚处。\n这里可以扎营；不过铺盖随处都能铺开，也随时能收起。\n疲劳 %d / 100" % session.world.person_by_id("p5").fatigue)
+			button("继续赶路", close_panel)
+		"wood":
+			# Branches regrow with the world day, so finishing the map does not
+			# leave the woods permanently empty.
+			if int(session.exploration.harvested.get(id, -1)) == today():
+				return false
+			session.exploration.harvested[id] = today()
+			session.exploration.harvests = int(session.exploration.harvests) + 1
+			session.exploration.wood = int(session.exploration.wood) + 1
+			targets[id].hide()
+			message("获得：" + entry.name)
+		"bread":
 			if id in session.exploration.collected:
 				return false
 			session.exploration.collected.append(id)
-			if entry.kind == "wood":
-				session.exploration.wood += 1
-			else:
-				session.world.person_by_id("p5").bread += 1
+			session.world.person_by_id("p5").bread += 1
 			targets[id].hide()
 			message("获得：" + entry.name)
 		"discovery":
@@ -270,6 +249,23 @@ func interact(id: String) -> bool:
 			button("告别", close_panel)
 	return true
 
+func run_activity(action: String, context: Dictionary = {}) -> bool:
+	var payload := context.duplicate(true)
+	if action == "place_bedroll" and not payload.has("position"):
+		payload["position"] = player.global_position
+	if action in ["rest", "place_bedroll", "pack_bedroll"] and not player.is_on_floor():
+		message("站稳之后再做这件事")
+		return false
+	var result := Activities.perform(session, action, payload)
+	refresh_targets()
+	if panel.visible:
+		if active_target.is_empty() or not targets.has(active_target):
+			inventory()
+		else:
+			interact(active_target)
+	message(result.message)
+	return result.ok
+
 func complete_quest() -> String:
 	if not near_target("farmer") or session.exploration.quest != "accepted":
 		return "无法交付"
@@ -286,9 +282,21 @@ func complete_quest() -> String:
 
 func inventory() -> void:
 	var person: Dictionary = session.world.person_by_id("p5")
-	open_panel("随身物品", "钱币  %d\n面包  %d\n木料  %d\n\n木料委托：%s" % [
+	active_target = ""
+	var camp: Array = session.exploration.camp_pos
+	open_panel("随身物品", "钱币  %d\n面包  %d\n木料  %d\n简易铺盖  %d\n手艺经验  %d\n疲劳  %d / 100\n\n木料委托：%s\n扎营：%s" % [
 		person.money, person.bread, session.exploration.wood,
-		{"available": "未接受", "accepted": "进行中", "completed": "已完成"}[session.exploration.quest]])
+		session.exploration.bedrolls, session.exploration.craft_xp, person.fatigue,
+		{"available": "未接受", "accepted": "进行中", "completed": "已完成"}[session.exploration.quest],
+		"铺盖已展开" if camp.size() == 3 else "未扎营"])
+	button("制作铺盖 · 木料 1 · %d 分钟" % Activities.craft_minutes(session.exploration, false),
+		func(): run_activity("craft_bedroll"))
+	if camp.size() == 3:
+		button("休息一小时 · 恢复 %d" % Activities.rest_relief(session.exploration),
+			func(): run_activity("rest"))
+		button("收起铺盖 · %d 分钟" % Activities.PACK_MINUTES, func(): run_activity("pack_bedroll"))
+	else:
+		button("就地铺开铺盖 · %d 分钟" % Activities.PLACE_MINUTES, func(): run_activity("place_bedroll"))
 	button("吃一份面包", func():
 		message(session.world.perform("p5", "eat_bread").message)
 		inventory()
@@ -306,8 +314,28 @@ func apply_state() -> void:
 	player.velocity = Vector3.ZERO
 	player.pivot.rotation.y = state.yaw
 	player.arm.rotation.x = state.pitch
+	last_day = -1
+	refresh_targets()
+
+func today() -> int:
+	return session.clock.total_minutes / 1440
+
+func refresh_targets() -> void:
+	var day := today()
 	for id in targets:
-		targets[id].visible = not id in state.collected
+		var entry: Dictionary = targets[id].get_meta("data")
+		match entry.kind:
+			"wood":
+				targets[id].visible = int(session.exploration.harvested.get(id, -1)) != day
+			"bread":
+				targets[id].visible = not id in session.exploration.collected
+			_:
+				targets[id].visible = true
+	last_day = day
+	var camp: Array = session.exploration.camp_pos
+	bedding.visible = camp.size() == 3
+	if bedding.visible:
+		bedding.position = Vector3(camp[0], camp[1], camp[2])
 
 func save_progress() -> Error:
 	capture_state()
@@ -345,6 +373,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _process(delta: float) -> void:
 	session.clock.advance(delta)
+	if today() != last_day:
+		refresh_targets()
 	var person: Dictionary = session.world.person_by_id("p5")
 	hud.text = "托斯卡纳 · 村外旧路\n%s    钱币 %d    饥饿 %d" % [session.clock.text(), person.money, person.hunger]
 	notice_seconds -= delta

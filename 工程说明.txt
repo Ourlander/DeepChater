@@ -1,0 +1,920 @@
+有没有工程技术开发上的建议或者具体实施细则
+
+有，而且我认为现在应该把工程技术方案进一步具体化。对于《新纪元》，最重要的不是先做出一张漂亮的欧洲地图，而是先建立一套**能够支撑数年开发、允许不断增加地区和玩法、又不会因为功能扩张而推倒重来的底层工程架构**。
+
+我建议采用以下技术路线：
+
+- **Unreal Engine 5**：负责 3D 场景、角色、战斗、动画、物理和场景渲染。
+- **独立战略地图系统**：负责欧洲地图、旅行、时间推进、势力、商队、军队和区域状态。
+- **统一世界数据层**：负责人物、物品、建筑、队伍、资源、事件和存档。
+- **数据驱动的内容系统**：建筑、物品、配方、事件和 NPC 配置尽量使用数据，而不是把具体内容写死在代码里。
+- **事件驱动的场景切换**：战略地图发生事件后，按需创建或加载 3D 场景；场景结束后，将结果写回统一世界状态。
+
+这里有一条必须坚持的原则：
+
+**战略地图不是 3D 世界的简化版，3D 场景也不是战略地图的独立副本。它们是同一个游戏世界的两种表现形式。**
+
+下面给出可以交给开发 AI 执行的工程方案。
+
+# **一、先确定技术架构：不要把所有系统塞进一个关卡**
+
+我建议把游戏拆成五个相互独立、通过接口通信的模块。
+
+**游戏表现层**
+
+战略地图 UI / 第三人称角色 / 战斗 UI / 建造 UI
+
+**游戏玩法层**
+
+旅行 / 遭遇 / 战斗 / 建造 / 交易 / NPC / 任务
+
+**世界模拟层**
+
+时间 / 路线 / 事件 / 人物状态 / 资源 / 势力
+
+**数据与存档层**
+
+世界数据 / 配置数据 / 存档 / 版本迁移
+
+**Unreal Engine 运行环境**
+
+关卡加载 / 资源管理 / 渲染 / 物理 / 动画 / 输入
+
+这里需要特别注意：战略地图和 3D 场景应该是两个不同的表现界面，但共用同一套世界数据。
+
+例如：
+
+- 战略地图显示玩家有 12 名队员、20 份食物。
+- 进入 3D 场景后，角色和背包系统读取同一份队伍及物资数据。
+- 战斗中消耗了 3 份箭矢，返回战略地图后，箭矢数量仍然是减少后的数量。
+- 不允许战略地图和 3D 场景各自维护一份互不相关的背包。
+
+## **1. Unreal 工程中具体应该使用什么**
+
+| 功能     | 推荐技术                                      | 用途           |
+| ------ | ----------------------------------------- | ------------ |
+| 3D 场景  | UE5 Level                                 | 城镇、营地、野外、战场  |
+| 战略地图界面 | UMG + 自定义地图数据                             | 欧洲地图、路线、势力显示 |
+| 场景切换   | Open Level / Level Streaming              | 进入和退出 3D 场景  |
+| 建筑模板   | Actor Blueprint + Data Asset              | 建筑模型和配方数据    |
+| 物品配置   | Primary Data Asset                        | 物品基础信息       |
+| 事件配置   | Primary Data Asset                        | 遭遇事件、任务和奖励   |
+| 玩家输入   | Enhanced Input                            | 操作映射         |
+| 角色动画   | Animation Blueprint                       | 角色动作         |
+| 物理     | Chaos Physics                             | 物理碰撞和互动      |
+| NPC 行为 | AI Controller + Behavior Tree / StateTree | 普通 NPC       |
+| 存档     | SaveGame + 自定义数据序列化                       | 世界状态保存       |
+| 资源加载   | Asset Manager                             | 按需加载内容       |
+
+Epic 官方文档中，Data Asset 可以把系统配置和具体运行逻辑分离，Primary Data Asset 还能配合 Asset Manager 按需加载和管理资源。对建筑配方、物品和遭遇事件，这种方式很合适。
+
+[image](https://www.google.com/s2/favicons?domain=https://dev.epicgames.com\&sz=32)
+
+Epic Developer Community+1
+
+
+
+**我的建议：第一阶段以 Blueprint 为主，少量关键系统使用 C++。** 你们没有编程基础，不应该一开始就把整个项目做成复杂的 C++ 工程。但也不要把所有逻辑都塞在一个巨型蓝图中。
+
+# **二、战略地图系统：具体怎么实现**
+
+这是整个项目最重要的系统之一。
+
+## **1. 不要直接把一张图片当成战略地图**
+
+地图可以用一张历史风格的底图作为视觉背景，但底层应该有独立的地图数据。
+
+建议把地图抽象为一个**道路网络图（Graph）**。
+
+[Grand Ages: Medieval – Erste Infos | Game-2.de](https://images.openai.com/static-rsc-4/35EIuEMLfMDAMw0oTaRqcMzGKI6XhSlvyqoinAc9BLHVOg8ZK80onR7WVvUnPYcP0hGFtWkcwP9UcFhtRuovDWi0RtlKF3NDeUZUTLf1JXPzadrrGclFcMbTC3m9Zzin1yfXi8rTuseU8bS8kPWkDDgdINHQZHqLRBjLWrr_VhI?purpose=inline)
+
+[game-2.de](https://www.game-2.de/grand-ages-medieval-erste-infos/?utm_source=chatgpt.com)
+
+由两种数据构成：
+
+**地点 Node：**
+
+- 城镇
+- 村庄
+- 城堡
+- 港口
+- 营地
+- 遗迹
+- 关隘
+- 旅行检查点
+
+**道路 Edge：**
+
+- 起点和终点。
+- 距离。
+- 道路类型。
+- 地形类型。
+- 危险程度。
+- 通行条件。
+- 是否存在桥梁、渡口或关卡。
+
+例如：
+
+示意：地点是节点，道路是连接节点的边；实际地图可以有多条备选路线。
+
+地图节点数据示例：
+
+```
+struct FWorldLocationData
+{
+    FName LocationID;
+    FText DisplayName;
+
+    FVector2D MapPosition;
+
+    ELocationType LocationType;
+    FName RegionID;
+
+    TArray<FName> ConnectedRoadIDs;
+};
+```
+
+道路数据示例：
+
+```
+struct FWorldRoadData
+{
+    FName RoadID;
+
+    FName StartLocationID;
+    FName EndLocationID;
+
+    float Distance;
+    float DangerLevel;
+
+    ERoadType RoadType;
+    ETerrainType TerrainType;
+
+    bool bIsBlocked;
+};
+```
+
+这是概念性 C++ 结构，实际项目中可以先用 UE 的 Struct、Data Table 或 Data Asset 实现，不必马上写代码。
+
+## **2. 路线计算**
+
+当玩家选择目的地，系统应该计算可行路线。
+
+初期使用 A\* 算法即可。
+
+路线成本不只是距离，可以考虑：
+
+\\[ Cost = Distance \times TerrainFactor \times RiskFactor \\]
+
+例如：
+
+| 路线   | 距离 | 地形 | 危险 | 特点    |
+| ---- | -- | -- | -- | ----- |
+| 山路   | 10 | 山地 | 高  | 较短但危险 |
+| 主干道  | 14 | 平原 | 低  | 安全但较远 |
+| 森林小道 | 8  | 森林 | 很高 | 距离最短  |
+
+最终应该允许玩家选择：
+
+- 最短路线
+- 最安全路线
+- 最快路线
+- 自定义路线
+
+注意：实际计算中还要考虑队伍移动速度、天气、道路封锁和通行权限。
+
+## **3. 时间推进系统**
+
+不要直接让每个系统各自使用现实时间计算。
+
+应该建立统一的游戏时间管理器，例如：
+
+`UWorldTimeSubsystem`
+
+它负责：
+
+- 当前游戏日期。
+- 当前时间。
+- 时间倍率。
+- 暂停状态。
+- 游戏日、周、月、年。
+- 定时事件触发。
+
+初期可以采用游戏时间刻度：
+
+- 1 个游戏小时。
+- 1 个游戏日。
+- 1 个游戏周。
+
+长途旅行不必每一帧更新所有 NPC，只需要根据时间刻度更新重要状态。
+
+例如，玩家选择快速旅行 12 小时：
+
+1. 计算旅行预计耗时。
+2. 计算期间应该发生的模拟事件。
+3. 按时间顺序处理事件。
+4. 更新队伍状态和位置。
+5. 如果有需要玩家处理的事件，则暂停自动旅行。
+6. 其余时间继续推进。
+
+不要简单地把 12 小时压缩成一次无条件结算，否则容易出现商队、战争、任务和玩家旅行的时间冲突。
+
+## **4. 旅行事件系统**
+
+建议将事件做成数据配置，而不是每一种事件都写一套代码。
+
+例如：
+
+```
+Event_Bandit_Ambush
+    事件类型：旅行遭遇
+    触发条件：
+        玩家正在旅行
+        当前道路危险等级较高
+        玩家没有受到安全保护
+
+    事件结果：
+        进入战斗
+        交涉
+        逃跑
+        支付赎金
+```
+
+每个事件应该有：
+
+- 触发条件。
+- 发生概率或触发权重。
+- 参与者。
+- 地点和地形。
+- 选项。
+- 结果。
+- 奖励与惩罚。
+- 是否需要 3D 场景。
+
+建议使用事件调度器，避免多个随机事件同一时刻连续弹出。
+
+# **三、3D 场景系统：不要为每次遭遇单独做地图**
+
+你们应该制作一套有限数量的场景模板，然后根据事件类型复用。
+
+## **1. 场景分类**
+
+| 场景模板 | 使用情况     |
+| ---- | -------- |
+| 森林道路 | 劫匪、商队、巡逻 |
+| 山间道路 | 伏击、天气灾害  |
+| 平原营地 | 商队、临时营地  |
+| 河流渡口 | 检查、交易、战斗 |
+| 村庄外围 | 任务、袭击、救援 |
+| 城镇街区 | 交易、对话、犯罪 |
+| 城堡外围 | 围城、攻城    |
+| 室内空间 | 住宅、酒馆、工坊 |
+
+[Lurkit](https://images.openai.com/static-rsc-4/gnrFJzr6QzmaI_NKiKfY3Lei9nEN51fwuTN3G6SB9CRy2z_b05CC-mHSDpKU5Gd8TaF1qpoEq76C7rEQPHOhEdu7150r2IezHxfD_DTmcqwxBkt3tFow-eFJcUeCLwgPkeo021nPi02BG2YZHoc90aBevDIxWaE5FxMvOpNh_tA?purpose=inline)
+
+[Gothic Remake - Screenshots](https://images.openai.com/static-rsc-4/fihSDt7M9bGSL0HdtTZjLtfFOCcSTY0KaL4rjUqXPuq77r0oXq8zD89RHauvBqdRoPrh-M-9JxWtesGPuytTsFY97Ec1ifzV31bwWrgOj4LutpOQfDwxZvfJ201BZTgP8irLafGIdobasYw5sDLa6A6fi63l0tOOq_M1s4LGjNY?purpose=inline)
+
+[Forbidden Fruit Quest Guide (Save the Dog) | KCD2 100% Completion Hub](https://images.openai.com/static-rsc-4/tfAxJhE6D1c4RIBxMf5xIQ6LWagsgmvFvBvr1wDDzW_SbthrDNXgfUhqWTg0oY1CWV4gkLBj5k1fLUTuBY3qMpVOd5rgtkJI3y7YW3YNI1uy7r6kgMRnnVnOuoq2vSkH_byJUalFlQYyIssrgYpjkzlaQqbsnvj4qyk8Dppn8-c?purpose=inline)
+
+15
+
+## **2. 建立场景模板配置**
+
+例如：
+
+```
+Scenario_Forest_Road
+    场景地图：LV_ForestRoad
+    可用事件：
+        劫匪伏击
+        商队遭袭
+        巡逻盘查
+
+    可用出生点：
+        PlayerSpawn_A
+        EnemySpawn_A
+        CaravanSpawn_A
+
+    地形：
+        Forest
+
+    可用战斗规模：
+        Small
+        Medium
+```
+
+触发劫匪事件时：
+
+1. 战略地图系统确定遭遇位置和事件。
+2. 场景管理器根据地形选择森林道路模板。
+3. 加载对应场景。
+4. 根据事件数据生成双方角色。
+5. 将玩家队伍状态和装备带入场景。
+6. 战斗结束后收集结果。
+7. 写回世界数据。
+8. 返回战略地图。
+
+场景管理器应当负责加载和卸载，而不是让战斗蓝图自己决定游戏世界如何保存。
+
+Unreal 支持通过 Level Streaming 异步加载和卸载关卡；如果只是有限的独立遭遇场景，初期用独立 Level 管理就足够，不需要为了它们强行建立一个全局 World Partition 世界。
+
+[image](https://www.google.com/s2/favicons?domain=https://dev.epicgames.com\&sz=32)
+
+Epic Developer Community+2
+
+
+
+# **四、建筑系统：工程上如何实现配方和模板建造**
+
+我建议建筑系统分成三个部分：
+
+1. 建筑定义：这个建筑是什么。
+2. 建筑配方：玩家如何解锁和建造它。
+3. 建筑实例：玩家实际建造出来的建筑现在是什么状态。
+
+这三个概念一定要分开。
+
+## **1. 建筑定义与建筑实例分离**
+
+例如：
+
+[Medieval Timber Frame House Exterior Prop 08 Daz by YuriBarinov](https://images.openai.com/static-rsc-4/hmDSx3ChmHd3FvdnJpb3ZUcBzSqMg1U_9AhWN2apHGHISJr_Ul7oB4LpFvLTL48EpBSIPcVlIFmE38GSGVWJUTgGJKcCyz2EFX-x-SAkg7pTRQrL-M5tz3A0ofY2BLb7dYw28O3-rh4FbBpgqfyXc-S8KRjuJBYkIEnJxEQTQjM?purpose=inline)
+
+**建筑定义：BP_Building_WoodHouse**
+
+静态模板
+
+- 外观模型
+- 碰撞体
+- 建筑尺寸
+- 可用功能插槽
+- 建筑类别
+
+[Modular Medieval Fantasy Village (Medieval Village, Medieval Town, Town)](https://images.openai.com/static-rsc-4/j_RVCcpOChZqdu50aog3ucM8a6Rb_dGxmm_mx8UEysB-zDx4rd2liqnsLPwJMD19II23l0XTqMTwFtM-9n-QYBu4ETFt5PxqHh6ANCs2lxuzTl8E2gRj11UGVeIyHeJzm6T2m-ii0M3Eol4Xf0_dqKIKKHK9ILlgHvfGtEIyXxQ?purpose=inline)
+
+**建筑实例：Building_000128**
+
+运行时数据
+
+- 所属玩家
+- 坐标和朝向
+- 当前耐久
+- 建筑完成度
+- 储存物品
+- 工作人员
+- 升级状态
+
+同一种建筑可以被玩家建造一百次，但不需要复制一百份建筑模型资产。
+
+## **2. 配方系统**
+
+建议建立三个数据类型：
+
+| 数据类型               | 主要字段                 |
+| ------------------ | -------------------- |
+| BuildingDefinition | 建筑 ID、模型、尺寸、功能插槽     |
+| BuildingRecipe     | 配方 ID、材料需求、技能需求、解锁条件 |
+| BuildingInstance   | 实例 ID、位置、耐久、所有权、功能状态 |
+
+例如，木屋配方：
+
+```
+Recipe_WoodHouse
+    BuildingID: Building_WoodHouse
+
+    RequiredMaterials:
+        Wood: 40
+        Stone: 10
+        Rope: 8
+        Thatch: 20
+
+    RequiredSkills:
+        Carpentry: 1
+
+    ConstructionStages:
+        Foundation
+        Frame
+        Walls
+        Roof
+        Finished
+```
+
+这里的数值只是测试数据。
+
+## **3. 建造流程的具体实现**
+
+[Lost Legions - Screenshots](https://images.openai.com/static-rsc-4/4qcoSK8HwhyDs49wfWklBmfA-2Q4lJpHI4SzkArvsDOw3PerQFMfUmDKv4wwel1gnuzE4R7Wpt0k6Tcoyrkwqtl2ZwR4j8YFXY_O-l_NSYgHxciQcRKAeUDN5aH2AmMwR3gnxfsR_luj-gJz0cHu18GlvM9t2OkyMqnLRriVyEs?purpose=inline)
+
+[gamestar.de](https://www.gamestar.de/galerien/lost_legions%2C136789.html?utm_source=chatgpt.com)
+
+建议制作一个 `BuildingPlacementComponent`：
+
+**阶段 A：选择配方**
+
+- 打开建造菜单。
+- 显示已解锁配方。
+- 选择建筑类型。
+- 读取建筑尺寸、材料和建造要求。
+
+**阶段 B：放置蓝图**
+
+- 生成半透明的建筑预览模型。
+- 根据鼠标射线确定位置。
+- 检查地面坡度。
+- 检查建筑碰撞。
+- 检查是否在允许建造的土地上。
+- 检查是否与道路、其他建筑或特殊区域冲突。
+
+**阶段 C：施工**
+
+- 创建建筑实例。
+- 扣除或锁定材料。
+- 生成施工进度。
+- 玩家或 NPC 投入材料。
+- 按施工阶段切换建筑外观。
+
+**阶段 D：完成**
+
+- 建筑变为正常实体。
+- 激活相应功能。
+- 写入存档。
+- 触发 `BuildingCompleted` 世界事件。
+
+### **特别建议：施工进度不要依赖单纯的动画**
+
+例如，木屋施工到 40%，即使玩家离开场景、退出游戏、几天后再回来，也应该保持 40%。
+
+因此，施工进度应该是建筑实例的数据：
+
+```
+Building_000128
+    ConstructionProgress: 0.40
+    CurrentStage: Frame
+    MaterialsDeposited:
+        Wood: 20
+        Stone: 10
+```
+
+场景加载时根据数据显示相应的施工模型。
+
+## **4. 如何控制建筑资产成本**
+
+不要为每种材料和每种外观组合单独制作一套模型。
+
+推荐：
+
+- 一套主体结构。
+- 多种墙面材质。
+- 多种屋顶组件。
+- 少量门窗变体。
+- 若干家具和功能组件。
+
+例如：
+
+[Maison médiévale de St-Sulpice-de-Grimbouville - Eureka](https://images.openai.com/static-rsc-4/EqXvviG2m4E2bGodZ8CjP0WMXM-sqwc-MCwnV_Y7PMMBlmUgKoMwzf7IUHAdvGKNQA7H7zPVoIh0IaXcOM7M0ihUpq8yORRC3BOB8HLP9SaGkTSBrtMa_01eAcR7IrtvvAeVTGzDBc8v4CY4SK85a8p5l6v0ycJ9PccpTx4sxM0?purpose=inline)
+
+[Gród Pędzików](https://images.openai.com/static-rsc-4/EkWPiv5lyQtjCCaDE_CgNBMrToegwJyqEqUHk-Xx8g_nZqL3UCmpKATTrXgEgs_CxdHOmUEfSJ_dwO45Spiinkza2CH0r66yee0lGOPrk92njbK1Etxuwi5pq_DrajkFFPlKcDAM3AsQCUVtxBTx6-FFq9MSv_49rbPZdFrQ6BE?purpose=inline)
+
+[Djurdjevina Family Farm - Kolašin, Montenegro - Updated 2026: Prices and reviews | Planet of Hotels](https://images.openai.com/static-rsc-4/uYORwtXI_IrTarIB84604iNJ_dAFcbh3eitrxaIBJEGG8pDMC3gk7b8jZYEaF3m8AOhJzg3WYlfDDLIVrjceY77SNgsrkfMJfLKwrspT3chR6MaycHS2bNpEzQIT8YbF3fpcZYN4bMZ-_kgbOxq23QSOcgvwDIQrgGNmi7blDd8?purpose=inline)
+
+12
+
+同一木屋模板可以通过材质、屋顶和部件组合产生不同外观。
+
+但要注意：第一阶段不要做一个复杂的通用建筑编辑器。先把 5 种建筑做通，再考虑自动组合系统。
+
+# **五、存档系统：这是必须提前设计的底层功能**
+
+对于《新纪元》，存档绝不是最后才添加的功能。
+
+因为游戏有：
+
+- 长期旅行。
+- 多个地区。
+- NPC 生死。
+- 玩家建造。
+- 物品消耗。
+- 势力战争。
+- 任务进度。
+- 建筑施工。
+- 时间流逝。
+
+如果这些数据没有统一管理，后期很容易出现玩家离开场景后状态丢失的问题。
+
+## **1. 不要直接保存整个 3D 场景**
+
+建议采用：
+
+**静态世界配置 + 动态世界状态 + 场景表现恢复。**
+
+例如：
+
+静态配置：
+
+- 某个城镇的位置。
+- 某个建筑的基础模型。
+- 某种物品的重量。
+- 某个 NPC 的初始设定。
+
+动态状态：
+
+- 城镇是否被占领。
+- 建筑是否被摧毁。
+- NPC 是否死亡。
+- 玩家是否拿走某件物品。
+- 建筑是否完成施工。
+- 商队目前在哪里。
+
+场景加载时，读取静态配置，再应用动态状态。
+
+## **2. 存档结构**
+
+建议初期设计为：
+
+```
+SaveGame
+│
+├── SaveMetadata
+│   ├── SaveVersion
+│   ├── SaveDate
+│   └── PlayTime
+│
+├── WorldState
+│   ├── CurrentDate
+│   ├── CurrentRegion
+│   ├── FactionStates
+│   └── WorldEvents
+│
+├── PlayerState
+│   ├── Character
+│   ├── Inventory
+│   ├── Skills
+│   └── Reputation
+│
+├── PartyState
+│   ├── Members
+│   ├── Equipment
+│   ├── Supplies
+│   └── Morale
+│
+├── TravelState
+│   ├── CurrentRoute
+│   ├── Destination
+│   └── TravelProgress
+│
+└── BuildingStates
+    ├── BuildingID
+    ├── Location
+    ├── ConstructionProgress
+    └── Ownership
+```
+
+**存档技术要求：**
+
+- 每个运行时实体有稳定的唯一 ID。
+- 存档记录版本号。
+- 重要操作后保存或记录待保存事件。
+- 定期自动存档。
+- 保存失败不能覆盖最后一个有效存档。
+- 更新游戏版本时，要有旧存档迁移方案。
+
+UE 的 SaveGame 系统可以作为初始实现基础，但持久化数据的组织、版本迁移和损坏恢复需要你们自己设计。
+
+[image](https://www.google.com/s2/favicons?domain=https://dev.epicgames.com\&sz=32)
+
+Epic Developer Community+1
+
+
+
+## **3. 一个非常重要的设计：唯一 ID**
+
+不要使用数组下标作为建筑、NPC、物品的永久身份。
+
+例如：
+
+```
+NPC_000001
+NPC_000002
+NPC_000003
+
+Building_000001
+Building_000002
+
+ItemInstance_000001
+ItemInstance_000002
+```
+
+这样即使 NPC 死亡、建筑被拆除、物品被交易，也不会导致其他对象的身份混乱。
+
+# **六、推荐的项目文件结构**
+
+你们可以从第一天就采用规范目录，避免 AI 随意创建文件。
+
+```
+NewEra/
+│
+├── Config/
+│
+├── Content/
+│   │
+│   ├── Core/
+│   │   ├── Blueprints/
+│   │   ├── Interfaces/
+│   │   └── Data/
+│   │
+│   ├── StrategicMap/
+│   │   ├── Maps/
+│   │   ├── UI/
+│   │   ├── Routes/
+│   │   └── Locations/
+│   │
+│   ├── Scenarios/
+│   │   ├── ForestRoad/
+│   │   ├── MountainPass/
+│   │   ├── Village/
+│   │   └── Camp/
+│   │
+│   ├── Characters/
+│   ├── Combat/
+│   ├── Items/
+│   ├── Inventory/
+│   ├── Building/
+│   │   ├── Definitions/
+│   │   ├── Recipes/
+│   │   ├── Templates/
+│   │   └── Components/
+│   │
+│   ├── NPC/
+│   ├── Economy/
+│   ├── Military/
+│   ├── Politics/
+│   ├── Quests/
+│   ├── Audio/
+│   └── UI/
+│
+├── Source/
+│   └── NewEra/
+│       ├── Core/
+│       ├── WorldSimulation/
+│       ├── StrategicMap/
+│       ├── Travel/
+│       ├── Events/
+│       ├── Scenario/
+│       ├── Building/
+│       ├── SaveSystem/
+│       └── Character/
+│
+├── Documentation/
+│   ├── GDD.md
+│   ├── TECH_ARCHITECTURE.md
+│   ├── DATA_SCHEMA.md
+│   ├── API_CONTRACTS.md
+│   ├── BUILDING_SYSTEM.md
+│   ├── TRAVEL_SYSTEM.md
+│   ├── SAVE_SYSTEM.md
+│   └── TEST_PLAN.md
+│
+└── Tests/
+```
+
+这只是初始组织方案。不要为了目录看起来完整，就一次性创建几十个空模块。
+
+# **七、三人团队如何分工，以及 AI 如何参与**
+
+你们现在三个人没有开发经验，所以不建议按传统游戏公司的程序员、美术、策划岗位严格分工。应该按照**系统负责人**分工。
+
+| 负责人        | 负责系统                 | 验收成果       |
+| ---------- | -------------------- | ---------- |
+| A：项目负责人    | 架构、战略地图、旅行、时间、项目管理   | 旅行闭环可运行    |
+| B：角色与玩法负责人 | 角色、战斗、物品、NPC、交互      | 遭遇场景可玩     |
+| C：建造与内容负责人 | 建筑模板、配方、UI、场景内容、存档协作 | 能学习配方并完成建造 |
+
+AI 的职责：
+
+| AI               | 主要工作                          |
+| ---------------- | ----------------------------- |
+| GPT              | 架构设计、接口定义、技术审查、测试设计           |
+| Codex            | 代码实现、重构、单元测试                  |
+| Claude Code      | 独立审查、复杂代码实现、问题定位              |
+| DSH              | Windows 环境操作、运行 UE、编译、测试、日志收集 |
+| Gemini / MiniMax | 资料研究、美术概念、设计方案比较              |
+
+注意：不要让三个 AI 同时修改同一个核心文件。每个模块要有唯一实现负责人。
+
+## **工程协作规则**
+
+每次开发任务都必须提交以下内容：
+
+1. 任务目标。
+2. 修改文件清单。
+3. 设计方案。
+4. 接口和依赖。
+5. 实现内容。
+6. 编译结果。
+7. 测试结果。
+8. 已知问题。
+9. Git 提交记录。
+
+任何 AI 说“已经完成”，都不能作为验收依据。必须以实际编译和运行测试为准。
+
+# **八、真正开始开发时，应该按什么顺序实施？**
+
+这是我最建议你们执行的部分。
+
+不要同时开发旅行、战斗、建造、经济、NPC、政治。应该按照系统依赖关系推进。
+
+## **第一阶段：工程环境和基础框架**
+
+第一个里程碑
+
+建议先完成以下工作：
+
+- 安装 Unreal Engine 5 和 Visual Studio。
+- 创建 Git 仓库，配置 Git LFS。
+- 创建 UE5 第三人称模板项目。
+- 创建一个空白战略地图关卡。
+- 创建一个森林道路 3D 场景。
+- 创建一个测试城镇 3D 场景。
+- 建立统一的项目目录。
+- 建立游戏数据 ID 规范。
+- 建立基础存档功能。
+
+**验收标准：** 游戏可以在战略地图、森林道路和城镇场景之间切换，且不会崩溃。
+
+## **第二阶段：战略地图与旅行**
+
+第二个里程碑
+
+实现顺序：
+
+1. 地图底图显示。
+2. 地图地点节点。
+3. 道路连接。
+4. 鼠标选择目的地。
+5. A\* 路线计算。
+6. 玩家队伍地图图标。
+7. 旅行时间推进。
+8. 旅行速度调整。
+9. 补给和疲劳消耗。
+10. 旅行事件触发。
+
+**验收标准：**
+
+玩家能够从 A 城镇出发，选择 B 城镇，经过一段游戏时间后抵达；途中可以发生事件，旅行进度能够保存和恢复。
+
+## **第三阶段：遭遇事件与 3D 场景**
+
+实现顺序：
+
+1. 建立 Scenario Manager。
+2. 建立森林道路场景。
+3. 设置玩家出生点。
+4. 设置敌人出生点。
+5. 从战略地图读取玩家队伍。
+6. 生成对应角色。
+7. 实现战斗。
+8. 记录伤亡和物品变化。
+9. 返回战略地图。
+10. 验证世界数据同步。
+
+**验收标准：**
+
+玩家在旅行时遭遇劫匪，进入 3D 战斗，击败敌人后返回战略地图，人物伤亡和物品消耗正确保留。
+
+## **第四阶段：建筑与配方**
+
+实现顺序：
+
+1. 建立建筑定义数据。
+2. 建立建筑配方数据。
+3. 建立配方解锁系统。
+4. 建立建筑菜单。
+5. 建立半透明放置预览。
+6. 建立碰撞和地形检查。
+7. 建立材料需求检查。
+8. 建立分阶段施工。
+9. 建筑完成后激活功能。
+10. 存档和加载建筑状态。
+
+**验收标准：**
+
+玩家能够通过学习获得木屋配方，收集材料，在指定地点放置蓝图，完成施工，退出游戏再进入时木屋仍然存在。
+
+## **第五阶段：整合与压力测试**
+
+测试重点：
+
+- 连续旅行数十个游戏日。
+- 多次触发不同遭遇事件。
+- 在战斗中死亡、受伤、损失装备。
+- 建筑施工中退出游戏。
+- NPC 死亡后重新加载。
+- 城镇易主后重新进入场景。
+- 不同地区之间多次切换。
+- 多个建筑同时施工。
+- 大量 NPC 和队伍同时进行区域模拟。
+
+**验收标准：** 没有明显的数据丢失、重复生成、状态错乱或无法恢复的存档问题。
+
+# **九、几个我强烈建议提前避免的工程错误**
+
+| 错误做法              | 后果        | 正确做法         |
+| ----------------- | --------- | ------------ |
+| 所有逻辑写在一个蓝图        | 后期难以维护    | 模块化组件和子系统    |
+| 战略地图和 3D 场景分别保存数据 | 状态冲突      | 统一世界数据       |
+| 每个事件制作独立地图        | 资产量暴涨     | 场景模板复用       |
+| 每个建筑单独制作全部变体      | 资产量暴涨     | 模板、材质和组件组合   |
+| 每帧更新所有 NPC        | 性能浪费      | 按模拟层级和时间刻度更新 |
+| 直接保存所有场景 Actor    | 存档复杂、容易损坏 | 保存动态状态并重建表现  |
+| 先制作大量地图和模型        | 不能验证玩法    | 先做最小闭环       |
+| AI 生成代码后不编译       | 问题累积      | 每个任务必须通过实际测试 |
+
+另外，我想特别提醒三个问题：
+
+**第一，不要过早上 Mass Entity、复杂 ECS 或大型分布式模拟架构。** 你们现在最需要的是能够理解、调试和维护的系统。先用 UE 的 Actor、Component、Subsystem 和 Data Asset 建立清晰边界，等 NPC 数量和性能测试真的证明需要时再升级。
+
+**第二，不要把所有历史事件都做成实时模拟。** 远距离地区可以按游戏时间结算，只有玩家附近的场景才进行细粒度模拟。
+
+**第三，不要让 AI 直接决定世界状态。** AI 可以帮助生成任务、对话和内容，但旅行时间、物资扣除、建筑合法性、战斗结果和存档必须由游戏规则系统验证。
+
+# **十、我建议采用的具体技术决策**
+
+把这些作为当前工程基准：
+
+| 项目     | 当前建议                                      |
+| ------ | ----------------------------------------- |
+| 引擎     | Unreal Engine 5                           |
+| 主要开发方式 | Blueprint + 必要的 C++                       |
+| 战略地图   | UMG 地图界面 + 道路图数据                          |
+| 路径寻路   | A\*                                       |
+| 时间系统   | World Time Subsystem                      |
+| 世界数据   | Data Asset + 运行时数据结构                      |
+| 事件系统   | 事件调度器 + 数据驱动事件                            |
+| 3D 场景  | 独立 Level 模板                               |
+| 场景管理   | Scenario Manager                          |
+| 建筑系统   | 建筑模板 + 配方 + 建筑实例                          |
+| NPC    | AI Controller + Behavior Tree / StateTree |
+| 存档     | SaveGame + 版本化数据                          |
+| 版本管理   | Git + Git LFS                             |
+| 自动测试   | UE Automation Tests + 实际运行验收              |
+
+UE 的 World Partition 和 Data Layers 仍然可以用于某些大型 3D 城镇或区域内部的分块加载，但不再需要把它作为全欧洲地图的基础。官方文档也指出，World Partition 是针对大型可流式世界设计的，较小且不需要流式加载的关卡未必适合启用它。
+
+[image](https://www.google.com/s2/favicons?domain=https://dev.epicgames.com\&sz=32)
+
+Epic Developer Community+1
+
+
+
+# **十一、现在最应该做的事情：先完成技术验证原型**
+
+我建议你们不要立刻启动正式内容生产，而是先建立一个可以证明架构可行的原型。
+
+**《新纪元》技术验证原型 V0.1**
+
+[Save 40% on Legends of Eisenwald: Road to Iron Forest on Steam](https://images.openai.com/static-rsc-4/uHGnO0DAJOfmSwLzT2MPgaUXERx9fX4T5oqmSmAYbN1C7gKtFUhWLtqK5WeXtWniyGj_I2h5Z5onS91tX2rDkhD2piOXtZghTxZUgRqTg88xlPOT7Pfp-85x9mSbulO39OHzMZRLlZ0vFMEjKQO5NZlBR5K_SDxtBUKFjKgHdg4?purpose=inline)
+
+[store.steampowered.com](https://store.steampowered.com/app/416750/Legends_of_Eisenwald_Road_to_Iron_Forest/?utm_source=chatgpt.com)
+
+**原型内容**
+
+- 一张战略地图。
+- 两座城镇。
+- 一条森林道路。
+- 一个可操作角色。
+- 一个小型队伍。
+- 一次劫匪遭遇。
+- 一个森林战斗场景。
+- 一个木屋建筑模板。
+- 一个木屋学习配方。
+- 一个基础存档系统。
+
+**完成标准**
+
+从战略地图出发 → 旅行 → 遭遇劫匪 → 进入战斗 → 返回战略地图 → 抵达城镇 → 学习建筑配方 → 收集材料 → 建造木屋 → 保存 → 重启游戏 → 所有状态恢复。
+
+这一个闭环如果能够稳定运行，就说明我们选定的核心工程架构有了初步依据。
+
+## **还有一个需要你们现在决定的技术问题**
+
+战略地图的呈现方式有两条路线：
+
+[Crusader Kings 3’s New Legends Beautifully Canonise the Weird Stuff | by Pascal Wagner | Medium](https://images.openai.com/static-rsc-4/6lDZdlr3eVAChSMv1gYGNP1SJqbDxQcK_GgKLNbZDnVZFtlwloGT_DW3dch0gHcRbGVhUF0HfIkGqT16u6uqj4nJFxhKHTcpfJ0h_tDV_9l6_YiAiNjIKdE4Eq9Egso64ob4yrwxRKUZtvRCtWQNbNPxqNupNY0-6zTKCH0JnBE?purpose=inline)
+
+**A. 纯 2D 战略地图**
+
+类似《十字军之王》的地图界面。道路、城镇、军队、势力以图标和地图图层表示。
+
+优点：开发成本低，容易实现大范围地图、路线和信息显示。
+
+[Mount & Blade 2: Bannerlord Preview - Im Schneckentempo zum Meisterwerk](https://images.openai.com/static-rsc-4/-_6cOtxZgh8UXlPj0ok-08nf9r9Sz1MmL1DSi_PPZPO0kLZLdZLjOfZ05wntyXa-xWeiiILg_xYASBCEech8ioBFeRpmVC5e3dB5r54iPVvzPpr_Hx5jJY8Yv1Brwg_OmLEDq9bGsBHzohoQSAW0YII3lGSnPDF1RFGsWQojnss?purpose=inline)
+
+**B. 3D 俯视战略地图**
+
+类似《骑马与砍杀》的大地图，有地形起伏、河流、山脉、道路和可移动队伍模型。
+
+优点：视觉沉浸感强，能够让战略地图也具有一定的空间探索感，但开发和优化成本更高。
+
+**我的建议是：先做 A，把地图数据、旅行和事件系统做好；未来可以升级成 B，而不重写底层逻辑。**
+
+你们现在应该优先投资在世界模拟规则上，而不是战略地图的视觉效果上。

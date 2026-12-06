@@ -6,5 +6,7 @@
   {"id":"wood_03","kind":"wood","name":"干木料","position":[-22,0,-6]},
   {"id":"wood_04","kind":"wood","name":"枯枝","position":[-28,0,-12]},
   {"id":"bread_01","kind":"bread","name":"旅人留下的面包","position":[-24,0,-18]},
-  {"id":"overlook","kind":"discovery","name":"旧路碑","position":[-32,0,-24]}
+  {"id":"overlook","kind":"discovery","name":"旧路碑","position":[-32,0,-24]},
+  {"id":"workbench","kind":"workbench","name":"公共工作台","position":[2,0,4]},
+  {"id":"camp","kind":"camp","name":"旧路营地","position":[-24,0,-20.5]}
 ]
