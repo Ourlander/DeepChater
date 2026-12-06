@@ -2456,5 +2456,212 @@
     "danger": 2,
     "seasonal": false,
     "waypoints": []
+  },
+  {
+    "id": "road_0186",
+    "from_id": "loc_assisi",
+    "to_id": "loc_perugia",
+    "mode": "land",
+    "km": 19.2,
+    "days": 1,
+    "terrain": "hills",
+    "danger": 2,
+    "seasonal": false,
+    "waypoints": []
+  },
+  {
+    "id": "road_0187",
+    "from_id": "loc_trento",
+    "to_id": "loc_verona",
+    "mode": "land",
+    "km": 70.8,
+    "days": 4,
+    "terrain": "mountains",
+    "danger": 3,
+    "seasonal": false,
+    "waypoints": []
+  },
+  {
+    "id": "road_0188",
+    "from_id": "loc_pavia",
+    "to_id": "loc_milan",
+    "mode": "land",
+    "km": 31.2,
+    "days": 2,
+    "terrain": "mountains",
+    "danger": 3,
+    "seasonal": false,
+    "waypoints": []
+  },
+  {
+    "id": "road_0189",
+    "from_id": "loc_zurich",
+    "to_id": "loc_milan",
+    "mode": "land",
+    "km": 218.1,
+    "days": 12,
+    "terrain": "mountains",
+    "danger": 3,
+    "seasonal": false,
+    "waypoints": []
+  },
+  {
+    "id": "road_0190",
+    "from_id": "loc_salzburg",
+    "to_id": "loc_munich",
+    "mode": "land",
+    "km": 115.4,
+    "days": 4,
+    "terrain": "plains",
+    "danger": 1,
+    "seasonal": false,
+    "waypoints": []
+  },
+  {
+    "id": "road_0191",
+    "from_id": "loc_nicosia",
+    "to_id": "loc_famagusta",
+    "mode": "land",
+    "km": 53.0,
+    "days": 2,
+    "terrain": "plains",
+    "danger": 1,
+    "seasonal": false,
+    "waypoints": []
+  },
+  {
+    "id": "road_0192",
+    "from_id": "loc_bakhchisaray",
+    "to_id": "loc_kaffa",
+    "mode": "land",
+    "km": 113.1,
+    "days": 4,
+    "terrain": "plains",
+    "danger": 1,
+    "seasonal": false,
+    "waypoints": []
+  },
+  {
+    "id": "road_0193",
+    "from_id": "loc_suceava",
+    "to_id": "loc_lviv",
+    "mode": "land",
+    "km": 293.3,
+    "days": 9,
+    "terrain": "plains",
+    "danger": 1,
+    "seasonal": false,
+    "waypoints": []
+  },
+  {
+    "id": "road_0194",
+    "from_id": "loc_targoviste",
+    "to_id": "loc_buda",
+    "mode": "land",
+    "km": 570.4,
+    "days": 18,
+    "terrain": "plains",
+    "danger": 1,
+    "seasonal": false,
+    "waypoints": []
+  },
+  {
+    "id": "road_0195",
+    "from_id": "loc_bergen",
+    "to_id": "loc_trondheim",
+    "mode": "sea",
+    "km": 429.9,
+    "days": 3,
+    "terrain": "sea",
+    "danger": 2,
+    "seasonal": false,
+    "waypoints": []
+  },
+  {
+    "id": "road_0196",
+    "from_id": "loc_oslo",
+    "to_id": "loc_copenhagen",
+    "mode": "sea",
+    "km": 487.8,
+    "days": 4,
+    "terrain": "sea",
+    "danger": 2,
+    "seasonal": false,
+    "waypoints": [
+      [
+        12.0,
+        57.4
+      ],
+      [
+        12.7,
+        56.4
+      ]
+    ]
+  },
+  {
+    "id": "road_0197",
+    "from_id": "loc_sassari",
+    "to_id": "loc_genoa",
+    "mode": "sea",
+    "km": 467.6,
+    "days": 4,
+    "terrain": "sea",
+    "danger": 2,
+    "seasonal": false,
+    "waypoints": [
+      [
+        9.0,
+        40.95
+      ],
+      [
+        9.6,
+        41.3
+      ],
+      [
+        9.85,
+        42.1
+      ],
+      [
+        9.6,
+        43.1
+      ]
+    ]
+  },
+  {
+    "id": "road_0198",
+    "from_id": "loc_bastia",
+    "to_id": "loc_genoa",
+    "mode": "sea",
+    "km": 194.7,
+    "days": 1,
+    "terrain": "sea",
+    "danger": 2,
+    "seasonal": false,
+    "waypoints": []
+  },
+  {
+    "id": "road_0199",
+    "from_id": "loc_malta",
+    "to_id": "loc_palermo",
+    "mode": "sea",
+    "km": 490.3,
+    "days": 4,
+    "terrain": "sea",
+    "danger": 2,
+    "seasonal": false,
+    "waypoints": [
+      [
+        13.5,
+        36.5
+      ],
+      [
+        12.6,
+        37.2
+      ],
+      [
+        11.9,
+        38.3
+      ]
+    ]
   }
 ]

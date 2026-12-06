@@ -38,7 +38,7 @@
     "time": "day"
   },
   "node_count": 170,
-  "road_count": 185,
+  "road_count": 199,
   "polity_count": 45,
   "caveats": [
     "政治边界没有可靠公开矢量数据，图上只标实体名与首都，不画精确边界。",

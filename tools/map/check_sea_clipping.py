@@ -23,6 +23,7 @@ RIVER_PORTS = {
     'loc_bruges',   # 泽温潟湖
     'loc_tunis',    # 突尼斯潟湖
     'loc_venice',   # 威尼斯礁湖
+    'loc_sassari',  # 撒丁岛内陆港，离海岸约 10 km
 }
 
 

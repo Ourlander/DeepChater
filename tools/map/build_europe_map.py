@@ -138,6 +138,31 @@ def to_norm(lon, lat):
     return MAIN.norm(lon, lat)
 
 
+# 补连：数据检查发现这些地点原本没有任何道路（孤立点）。
+# 一律追加在 LAND_CORRIDORS / SEA_ROUTES 之后生成，保证已有 road id 不变。
+EXTRA_ROADS = [
+    # 内陆补路
+    ('loc_assisi', 'loc_perugia', 'land'),
+    ('loc_trento', 'loc_verona', 'land'),
+    ('loc_pavia', 'loc_milan', 'land'),
+    ('loc_zurich', 'loc_milan', 'land'),
+    ('loc_salzburg', 'loc_munich', 'land'),
+    ('loc_nicosia', 'loc_famagusta', 'land'),
+    ('loc_bakhchisaray', 'loc_kaffa', 'land'),
+    ('loc_suceava', 'loc_lviv', 'land'),
+    ('loc_targoviste', 'loc_buda', 'land'),
+    # 岛屿与沿海
+    ('loc_oslo', 'loc_bergen', 'land'),
+    ('loc_bergen', 'loc_trondheim', 'sea'),
+    ('loc_oslo', 'loc_copenhagen', 'sea'),
+    ('loc_sassari', 'loc_cagliari', 'land'),
+    ('loc_sassari', 'loc_genoa', 'sea'),
+    ('loc_bastia', 'loc_ajaccio', 'land'),
+    ('loc_bastia', 'loc_genoa', 'sea'),
+    ('loc_malta', 'loc_palermo', 'sea'),
+]
+
+
 def haversine_km(lon1, lat1, lon2, lat2):
     r = 6371.0
     p1, p2 = math.radians(lat1), math.radians(lat2)
@@ -575,6 +600,18 @@ SEA_WAYPOINTS = {
     ('loc_beirut', 'loc_famagusta'): [
         (35.35, 34.10), (35.20, 34.50), (34.60, 34.95),
     ],
+    # 马耳他到巴勒莫：绕到西西里北侧再东行
+    ('loc_malta', 'loc_palermo'): [
+        (13.50, 36.50), (12.60, 37.20), (11.90, 38.30),
+    ],
+    # 萨萨里到热那亚：先到托雷斯港外海，再沿科西嘉东侧北上
+    ('loc_genoa', 'loc_sassari'): [
+        (9.00, 40.95), (9.60, 41.30), (9.85, 42.10), (9.60, 43.10),
+    ],
+    # 奥斯陆到哥本哈根：走厄勒海峡外侧
+    ('loc_copenhagen', 'loc_oslo'): [
+        (12.70, 56.40), (12.00, 57.40),
+    ],
 }
 
 # 地形系数与每日行程（公里）。数值是玩法参数，不是史料数据。
@@ -681,6 +718,10 @@ def build():
     for corridor in SEA_ROUTES:
         for i in range(len(corridor) - 1):
             add_edge(corridor[i], corridor[i + 1], 'sea')
+    # 补连孤立地点。必须放在最后：road id 按生成顺序递增，
+    # 已有 id 若前移会破坏存档里的 roadIds。
+    for a, b, mode in EXTRA_ROADS:
+        add_edge(a, b, mode)
 
     polities = []
     for (pid, zh, local, cap, typ, ruler, conf, note) in POLITIES:
