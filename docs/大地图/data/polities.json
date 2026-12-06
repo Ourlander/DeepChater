@@ -1,0 +1,452 @@
+[
+  {
+    "id": "pol_france",
+    "name_zh": "法兰西王国",
+    "name_local": "Royaume de France",
+    "capital_id": "loc_paris",
+    "type": "kingdom",
+    "ruler": "查理七世",
+    "confidence": "史料",
+    "notes": ""
+  },
+  {
+    "id": "pol_england",
+    "name_zh": "英格兰王国",
+    "name_local": "Kingdom of England",
+    "capital_id": "loc_london",
+    "type": "kingdom",
+    "ruler": "亨利六世",
+    "confidence": "史料",
+    "notes": "1450 年仍在法国保有加来与部分领地"
+  },
+  {
+    "id": "pol_scotland",
+    "name_zh": "苏格兰王国",
+    "name_local": "Kingdom of Scotland",
+    "capital_id": "loc_edinburgh",
+    "type": "kingdom",
+    "ruler": "詹姆斯二世",
+    "confidence": "史料",
+    "notes": ""
+  },
+  {
+    "id": "pol_castile",
+    "name_zh": "卡斯蒂利亚王国",
+    "name_local": "Corona de Castilla",
+    "capital_id": "loc_toledo",
+    "type": "kingdom",
+    "ruler": "胡安二世",
+    "confidence": "史料",
+    "notes": ""
+  },
+  {
+    "id": "pol_aragon",
+    "name_zh": "阿拉贡王冠",
+    "name_local": "Corona d'Aragó",
+    "capital_id": "loc_barcelona",
+    "type": "crown",
+    "ruler": "阿方索五世",
+    "confidence": "史料",
+    "notes": "与那不勒斯共主"
+  },
+  {
+    "id": "pol_naples",
+    "name_zh": "那不勒斯王国",
+    "name_local": "Regno di Napoli",
+    "capital_id": "loc_naples",
+    "type": "kingdom",
+    "ruler": "阿方索五世",
+    "confidence": "史料",
+    "notes": ""
+  },
+  {
+    "id": "pol_portugal",
+    "name_zh": "葡萄牙王国",
+    "name_local": "Reino de Portugal",
+    "capital_id": "loc_lisbon",
+    "type": "kingdom",
+    "ruler": "阿方索五世",
+    "confidence": "史料",
+    "notes": ""
+  },
+  {
+    "id": "pol_granada",
+    "name_zh": "格拉纳达酋长国",
+    "name_local": "Emirato de Granada",
+    "capital_id": "loc_granada",
+    "type": "emirate",
+    "ruler": "穆罕默德九世",
+    "confidence": "待核",
+    "notes": ""
+  },
+  {
+    "id": "pol_navarre",
+    "name_zh": "纳瓦拉王国",
+    "name_local": "Reino de Navarra",
+    "capital_id": "loc_pamplona",
+    "type": "kingdom",
+    "ruler": "胡安二世",
+    "confidence": "待核",
+    "notes": ""
+  },
+  {
+    "id": "pol_papal",
+    "name_zh": "教宗国",
+    "name_local": "Stato Pontificio",
+    "capital_id": "loc_rome",
+    "type": "theocracy",
+    "ruler": "尼古拉五世",
+    "confidence": "史料",
+    "notes": ""
+  },
+  {
+    "id": "pol_venice",
+    "name_zh": "威尼斯共和国",
+    "name_local": "Serenissima Repubblica",
+    "capital_id": "loc_venice",
+    "type": "republic",
+    "ruler": "总督弗朗切斯科·福斯卡里",
+    "confidence": "史料",
+    "notes": "海上领地包括干地亚、扎拉、拉古萨以外诸港"
+  },
+  {
+    "id": "pol_milan",
+    "name_zh": "米兰公国",
+    "name_local": "Ducato di Milano",
+    "capital_id": "loc_milan",
+    "type": "duchy",
+    "ruler": "弗朗切斯科·斯福尔扎",
+    "confidence": "史料",
+    "notes": "1450 年斯福尔扎夺取米兰"
+  },
+  {
+    "id": "pol_florence",
+    "name_zh": "佛罗伦萨共和国",
+    "name_local": "Repubblica Fiorentina",
+    "capital_id": "loc_florence",
+    "type": "republic",
+    "ruler": "科西莫·德·美第奇主导",
+    "confidence": "史料",
+    "notes": ""
+  },
+  {
+    "id": "pol_siena",
+    "name_zh": "锡耶纳共和国",
+    "name_local": "Repubblica di Siena",
+    "capital_id": "loc_siena",
+    "type": "republic",
+    "ruler": "—",
+    "confidence": "史料",
+    "notes": ""
+  },
+  {
+    "id": "pol_genoa",
+    "name_zh": "热那亚共和国",
+    "name_local": "Repubblica di Genova",
+    "capital_id": "loc_genoa",
+    "type": "republic",
+    "ruler": "—",
+    "confidence": "待核",
+    "notes": ""
+  },
+  {
+    "id": "pol_lucca",
+    "name_zh": "卢卡共和国",
+    "name_local": "Repubblica di Lucca",
+    "capital_id": "loc_lucca",
+    "type": "republic",
+    "ruler": "—",
+    "confidence": "史料",
+    "notes": ""
+  },
+  {
+    "id": "pol_mantua",
+    "name_zh": "曼托瓦侯国",
+    "name_local": "Marchesato di Mantova",
+    "capital_id": "loc_mantua",
+    "type": "marquisate",
+    "ruler": "卢多维科三世·贡扎加",
+    "confidence": "待核",
+    "notes": ""
+  },
+  {
+    "id": "pol_ferrara",
+    "name_zh": "费拉拉公国",
+    "name_local": "Ducato di Ferrara",
+    "capital_id": "loc_ferrara",
+    "type": "duchy",
+    "ruler": "莱昂内洛·德斯特",
+    "confidence": "待核",
+    "notes": ""
+  },
+  {
+    "id": "pol_urbino",
+    "name_zh": "乌尔比诺公国",
+    "name_local": "Ducato di Urbino",
+    "capital_id": "loc_urbino",
+    "type": "duchy",
+    "ruler": "费德里科·达·蒙特费尔特罗",
+    "confidence": "待核",
+    "notes": ""
+  },
+  {
+    "id": "pol_savoy",
+    "name_zh": "萨伏依公国",
+    "name_local": "Duché de Savoie",
+    "capital_id": "loc_geneva",
+    "type": "duchy",
+    "ruler": "路易一世",
+    "confidence": "待核",
+    "notes": "首都尚贝里"
+  },
+  {
+    "id": "pol_hre",
+    "name_zh": "神圣罗马帝国",
+    "name_local": "Heiliges Römisches Reich",
+    "capital_id": "loc_vienna",
+    "type": "empire",
+    "ruler": "腓特烈三世",
+    "confidence": "史料",
+    "notes": "高度碎片化，图上只标皇帝直辖与主要邦国"
+  },
+  {
+    "id": "pol_bohemia",
+    "name_zh": "波希米亚王国",
+    "name_local": "České království",
+    "capital_id": "loc_prague",
+    "type": "kingdom",
+    "ruler": "拉迪斯劳斯五世（空位争议）",
+    "confidence": "待核",
+    "notes": ""
+  },
+  {
+    "id": "pol_hungary",
+    "name_zh": "匈牙利王国",
+    "name_local": "Magyar Királyság",
+    "capital_id": "loc_buda",
+    "type": "kingdom",
+    "ruler": "拉迪斯劳斯五世，匈雅提摄政",
+    "confidence": "史料",
+    "notes": ""
+  },
+  {
+    "id": "pol_poland",
+    "name_zh": "波兰王国",
+    "name_local": "Królestwo Polskie",
+    "capital_id": "loc_krakow",
+    "type": "kingdom",
+    "ruler": "卡齐米日四世",
+    "confidence": "史料",
+    "notes": ""
+  },
+  {
+    "id": "pol_lithuania",
+    "name_zh": "立陶宛大公国",
+    "name_local": "Lietuvos Didžioji Kunigaikštystė",
+    "capital_id": "loc_vilnius",
+    "type": "grand_duchy",
+    "ruler": "卡齐米日四世",
+    "confidence": "史料",
+    "notes": ""
+  },
+  {
+    "id": "pol_teutonic",
+    "name_zh": "条顿骑士团国",
+    "name_local": "Ordensstaat",
+    "capital_id": "loc_gdansk",
+    "type": "order",
+    "ruler": "—",
+    "confidence": "待核",
+    "notes": "1454 年普鲁士起事"
+  },
+  {
+    "id": "pol_muscovy",
+    "name_zh": "莫斯科大公国",
+    "name_local": "Великое княжество Московское",
+    "capital_id": "loc_moscow",
+    "type": "grand_duchy",
+    "ruler": "瓦西里二世",
+    "confidence": "史料",
+    "notes": ""
+  },
+  {
+    "id": "pol_novgorod",
+    "name_zh": "诺夫哥罗德共和国",
+    "name_local": "Господин Великий Новгород",
+    "capital_id": "loc_novgorod",
+    "type": "republic",
+    "ruler": "—",
+    "confidence": "史料",
+    "notes": ""
+  },
+  {
+    "id": "pol_kalmar",
+    "name_zh": "卡尔马联合",
+    "name_local": "Kalmarunionen",
+    "capital_id": "loc_copenhagen",
+    "type": "union",
+    "ruler": "克里斯蒂安一世",
+    "confidence": "待核",
+    "notes": ""
+  },
+  {
+    "id": "pol_ottoman",
+    "name_zh": "奥斯曼帝国",
+    "name_local": "Devlet-i ʿAlīye-i ʿOsmānīye",
+    "capital_id": "loc_adrianople",
+    "type": "empire",
+    "ruler": "穆拉德二世",
+    "confidence": "史料",
+    "notes": "1451 年穆罕默德二世继位；1453 年攻陷君士坦丁堡"
+  },
+  {
+    "id": "pol_byzantium",
+    "name_zh": "拜占庭帝国",
+    "name_local": "Βασιλεία Ῥωμαίων",
+    "capital_id": "loc_constantinople",
+    "type": "empire",
+    "ruler": "君士坦丁十一世",
+    "confidence": "史料",
+    "notes": "1450 年尚存，1453 年灭亡"
+  },
+  {
+    "id": "pol_trebizond",
+    "name_zh": "特拉比松帝国",
+    "name_local": "Αυτοκρατορία της Τραπεζούντας",
+    "capital_id": "loc_trebizond",
+    "type": "empire",
+    "ruler": "约翰四世",
+    "confidence": "待核",
+    "notes": ""
+  },
+  {
+    "id": "pol_mamluk",
+    "name_zh": "马穆鲁克苏丹国",
+    "name_local": "سلطنة المماليك",
+    "capital_id": "loc_cairo",
+    "type": "sultanate",
+    "ruler": "扎克马克",
+    "confidence": "待核",
+    "notes": ""
+  },
+  {
+    "id": "pol_hafsid",
+    "name_zh": "哈夫斯王朝",
+    "name_local": "الدولة الحفصية",
+    "capital_id": "loc_tunis",
+    "type": "sultanate",
+    "ruler": "—",
+    "confidence": "待核",
+    "notes": ""
+  },
+  {
+    "id": "pol_marinid",
+    "name_zh": "马林王朝",
+    "name_local": "الدولة المرينية",
+    "capital_id": "loc_fez",
+    "type": "sultanate",
+    "ruler": "—",
+    "confidence": "待核",
+    "notes": ""
+  },
+  {
+    "id": "pol_tlemcen",
+    "name_zh": "特莱姆森王国",
+    "name_local": "Zayyanid",
+    "capital_id": "loc_tlemcen",
+    "type": "kingdom",
+    "ruler": "—",
+    "confidence": "待核",
+    "notes": ""
+  },
+  {
+    "id": "pol_cyprus",
+    "name_zh": "塞浦路斯王国",
+    "name_local": "Kingdom of Cyprus",
+    "capital_id": "loc_nicosia",
+    "type": "kingdom",
+    "ruler": "约翰二世",
+    "confidence": "待核",
+    "notes": ""
+  },
+  {
+    "id": "pol_rhodes",
+    "name_zh": "罗德岛骑士团",
+    "name_local": "Knights Hospitaller",
+    "capital_id": "loc_rhodes",
+    "type": "order",
+    "ruler": "—",
+    "confidence": "待核",
+    "notes": ""
+  },
+  {
+    "id": "pol_bosnia",
+    "name_zh": "波斯尼亚王国",
+    "name_local": "Bosansko Kraljevstvo",
+    "capital_id": "loc_jajce",
+    "type": "kingdom",
+    "ruler": "斯捷潘·托马斯",
+    "confidence": "待核",
+    "notes": ""
+  },
+  {
+    "id": "pol_serbia",
+    "name_zh": "塞尔维亚专制国",
+    "name_local": "Српска деспотовина",
+    "capital_id": "loc_smederevo",
+    "type": "despotate",
+    "ruler": "久拉吉·布兰科维奇",
+    "confidence": "待核",
+    "notes": ""
+  },
+  {
+    "id": "pol_albania",
+    "name_zh": "阿尔巴尼亚联盟",
+    "name_local": "Lidhja e Lezhës",
+    "capital_id": "loc_scutari",
+    "type": "league",
+    "ruler": "斯坎德培",
+    "confidence": "待核",
+    "notes": ""
+  },
+  {
+    "id": "pol_ragusa",
+    "name_zh": "拉古萨共和国",
+    "name_local": "Respublica Ragusina",
+    "capital_id": "loc_ragusa",
+    "type": "republic",
+    "ruler": "—",
+    "confidence": "史料",
+    "notes": ""
+  },
+  {
+    "id": "pol_wallachia",
+    "name_zh": "瓦拉几亚",
+    "name_local": "Țara Românească",
+    "capital_id": "loc_targoviste",
+    "type": "principality",
+    "ruler": "—",
+    "confidence": "待核",
+    "notes": ""
+  },
+  {
+    "id": "pol_moldavia",
+    "name_zh": "摩尔达维亚",
+    "name_local": "Moldova",
+    "capital_id": "loc_suceava",
+    "type": "principality",
+    "ruler": "—",
+    "confidence": "待核",
+    "notes": ""
+  },
+  {
+    "id": "pol_crimea",
+    "name_zh": "克里米亚汗国",
+    "name_local": "Qırım Hanlığı",
+    "capital_id": "loc_bakhchisaray",
+    "type": "khanate",
+    "ruler": "哈吉·格来",
+    "confidence": "待核",
+    "notes": ""
+  }
+]

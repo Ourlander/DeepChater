@@ -1,0 +1,97 @@
+[
+  {
+    "id": "reg_iberia",
+    "name_zh": "伊比利亚",
+    "parent_id": null
+  },
+  {
+    "id": "reg_france",
+    "name_zh": "法兰西",
+    "parent_id": null
+  },
+  {
+    "id": "reg_britain",
+    "name_zh": "不列颠",
+    "parent_id": null
+  },
+  {
+    "id": "reg_lowlands",
+    "name_zh": "低地国家",
+    "parent_id": null
+  },
+  {
+    "id": "reg_germany",
+    "name_zh": "德意志与阿尔卑斯",
+    "parent_id": null
+  },
+  {
+    "id": "reg_italy_n",
+    "name_zh": "北意大利",
+    "parent_id": null
+  },
+  {
+    "id": "reg_tuscany",
+    "name_zh": "托斯卡纳",
+    "parent_id": null
+  },
+  {
+    "id": "reg_italy_c",
+    "name_zh": "中意大利",
+    "parent_id": null
+  },
+  {
+    "id": "reg_italy_s",
+    "name_zh": "南意大利与西西里",
+    "parent_id": null
+  },
+  {
+    "id": "reg_balkan",
+    "name_zh": "巴尔干与亚得里亚",
+    "parent_id": null
+  },
+  {
+    "id": "reg_danube",
+    "name_zh": "多瑙河中游",
+    "parent_id": null
+  },
+  {
+    "id": "reg_baltic",
+    "name_zh": "波罗的海与东欧",
+    "parent_id": null
+  },
+  {
+    "id": "reg_russia",
+    "name_zh": "罗斯",
+    "parent_id": null
+  },
+  {
+    "id": "reg_anatolia",
+    "name_zh": "安纳托利亚",
+    "parent_id": null
+  },
+  {
+    "id": "reg_levant",
+    "name_zh": "黎凡特",
+    "parent_id": null
+  },
+  {
+    "id": "reg_egypt",
+    "name_zh": "埃及",
+    "parent_id": null
+  },
+  {
+    "id": "reg_maghreb",
+    "name_zh": "马格里布",
+    "parent_id": null
+  },
+  {
+    "id": "reg_scandinavia",
+    "name_zh": "斯堪的纳维亚",
+    "parent_id": null
+  },
+  {
+    "id": "reg_islands",
+    "name_zh": "地中海岛屿",
+    "parent_id": null
+  }
+]

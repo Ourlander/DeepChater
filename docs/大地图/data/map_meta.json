@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "title": "新纪元 · 欧洲与地中海战略地图",
+  "era": {
+    "start_year": 1450,
+    "label": "文艺复兴前期"
+  },
+  "source": {
+    "base": "Natural Earth 1:50m（公有领域）",
+    "base_layers": [
+      "ne_50m_land",
+      "ne_50m_rivers_lake_centerlines",
+      "ne_50m_lakes"
+    ]
+  },
+  "crs": {
+    "source": "EPSG:4326",
+    "projection": "lambert_conformal_conic",
+    "params": {
+      "lat1": 35.0,
+      "lat2": 65.0,
+      "lat0": 50.0,
+      "lon0": 15.0
+    }
+  },
+  "bounds": {
+    "west": -12.0,
+    "east": 48.0,
+    "south": 24.0,
+    "north": 72.0
+  },
+  "texture": {
+    "width": 4096,
+    "height": 2560
+  },
+  "units": {
+    "distance": "km",
+    "time": "day"
+  },
+  "node_count": 170,
+  "road_count": 185,
+  "polity_count": 45,
+  "caveats": [
+    "政治边界没有可靠公开矢量数据，图上只标实体名与首都，不画精确边界。",
+    "道路为战略抽象走廊，不是史实道路的精确走向。",
+    "km/天数/危险度为玩法参数，不是史料数据。",
+    "城市坐标取现代同名城市位置，用作近似。"
+  ]
+}
