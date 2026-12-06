@@ -4,6 +4,8 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using UnityEngine;
+using NewEra.Time;
+using GameCalendar = NewEra.Time.JulianCalendar;
 
 namespace NewEra.Strategy
 {
@@ -18,9 +20,10 @@ namespace NewEra.Strategy
         List<Road> route;
         float zoom = 1, progress;
         Vector2 pan, scroll;
-        bool sea = true, showRoads = true, playing, dragging;
+        bool sea = true, showRoads = true, playing, dragging, showFlorentine;
         int speed = 1;
-        double elapsedDays;
+        GameClock clock = new GameClock();
+        const double MaxMinutes = 100000d * 1440;
         Rect viewport, mapRect;
         string testSavePath;
         readonly Color ink = new Color(.88f, .92f, .88f);
@@ -28,12 +31,20 @@ namespace NewEra.Strategy
 
         [Serializable] public class TravelSave
         {
-            public int version = 1;
+            public int version;
             public string current, selected;
             public float progress;
             public double elapsedDays;
             public bool sea;
             public string[] roadIds;
+            public SavedClock clock;
+        }
+
+        [Serializable] public class SavedClock
+        {
+            public long totalMinutes = -1;
+            public double accumulator = -1;
+            public double speed = -1;
         }
 
         void Awake()
@@ -53,7 +64,7 @@ namespace NewEra.Strategy
         void Update()
         {
             if (!playing || route == null || route.Count == 0) return;
-            Advance(Time.deltaTime * speed * .12);
+            Advance(UnityEngine.Time.deltaTime * speed * .12);
         }
 
         void Advance(double budget)
@@ -62,8 +73,16 @@ namespace NewEra.Strategy
             {
                 var edge = route[0];
                 var used = Math.Min(budget, (1 - progress) * edge.days);
+                var minutes = clock.Accumulator + used * 1440;
+                if (clock.TotalMinutes + minutes > MaxMinutes)
+                {
+                    playing = false;
+                    message = "已达到原型支持的时间上限";
+                    return;
+                }
                 progress += (float)(used / edge.days);
-                elapsedDays += used;
+                clock.AdvanceMinutes((long)Math.Floor(minutes));
+                clock.Restore(new ClockSnapshot(clock.TotalMinutes, clock.Speed, minutes - Math.Floor(minutes)));
                 budget -= used;
                 if (progress < .999999f) break;
                 current = edge.from_id == current ? edge.to_id : edge.from_id;
@@ -83,28 +102,86 @@ namespace NewEra.Strategy
             Plan();
             Advance(.25);
             var expectedProgress = progress;
+            speed = 5;
+            clock.SetSpeed(speed);
             Save();
             if (!File.Exists(SavePath)) throw new IOException("Smoke save failed");
             progress = 0;
             Load();
-            if (Math.Abs(progress - expectedProgress) > .00001 || elapsedDays != .25)
+            if (Math.Abs(progress - expectedProgress) > .00001 || clock.TotalMinutes != 360 ||
+                speed != 5 || clock.Speed != 5 || playing)
                 throw new Exception("Travel save roundtrip failed");
-            File.WriteAllText(SavePath, "{\"version\":99}");
+            var valid = JsonUtility.ToJson(CaptureSave());
+            var invalidSaves = new List<string> { "{\"version\":99}", "{}", "null", "{" };
+            foreach (Action<TravelSave> corrupt in new Action<TravelSave>[]
+            {
+                s => s.clock = null,
+                s => s.clock.totalMinutes = -1,
+                s => s.clock.totalMinutes = (long)MaxMinutes + 1,
+                s => s.clock.accumulator = 2,
+                s => s.clock.speed = 100,
+                s => s.current = "missing",
+                s => s.progress = 1,
+                s => s.roadIds = new[] { "missing" }
+            })
+            {
+                var broken = CaptureSave();
+                corrupt(broken);
+                invalidSaves.Add(JsonUtility.ToJson(broken));
+            }
+            foreach (var invalid in invalidSaves)
+            {
+                File.WriteAllText(SavePath, invalid);
+                Load();
+                if (!message.StartsWith("读取失败") || JsonUtility.ToJson(CaptureSave()) != valid ||
+                    File.ReadAllText(SavePath) != invalid)
+                    throw new Exception("Invalid save mutated memory/disk: " + invalid);
+            }
+            var legacy = CaptureSave();
+            legacy.version = 1;
+            legacy.elapsedDays = 2.25025;
+            legacy.clock = null;
+            File.WriteAllText(SavePath, JsonUtility.ToJson(legacy));
             Load();
-            if (Math.Abs(progress - expectedProgress) > .00001)
-                throw new Exception("Invalid save mutated travel");
+            var migrated = JsonUtility.ToJson(CaptureSave());
+            if (clock.TotalMinutes != 3240 || Math.Abs(clock.Accumulator - .36) > 1e-8 ||
+                Math.Abs(progress - expectedProgress) > .00001 || speed != 1)
+                throw new Exception("Legacy migration failed");
+            clock.AdvanceMinutes(100);
+            Load();
+            if (JsonUtility.ToJson(CaptureSave()) != migrated)
+                throw new Exception("Legacy migration is not deterministic");
+            Save();
+            Load();
+            if (JsonUtility.ToJson(CaptureSave()) != migrated)
+                throw new Exception("Migrated v2 roundtrip failed");
+            clock = new GameClock(GameCalendar.ToDayNumber(1450, 12, 31) * 1440 + 1439);
+            clock.AdvanceMinutes(1);
+            if (clock.Date != new CalendarDate(1451, 1, 1) || clock.FlorentineDate.Year != 1450)
+                throw new Exception("Calendar new year failed");
+            clock = new GameClock(GameCalendar.ToDayNumber(1451, 3, 24) * 1440 + 1439);
+            if (clock.FlorentineDate.Year != 1450) throw new Exception("Florentine eve failed");
+            clock.AdvanceMinutes(1);
+            if (clock.FlorentineDate.Year != 1451) throw new Exception("Florentine new year failed");
+            clock = new GameClock();
+            progress = 0;
+            Plan();
+            Advance(.12);
+            if (clock.TotalMinutes != 172 || Math.Abs(clock.Accumulator - .8) > 1e-8)
+                throw new Exception("Travel rate changed");
             Advance(1000);
             if (current != "loc_rome" || progress != 0 || route.Count != 0)
                 throw new Exception("Travel arrival failed");
             File.Delete(SavePath);
+            if (File.Exists(SavePath + ".bak")) File.Delete(SavePath + ".bak");
             testSavePath = null;
-            current = "loc_florence"; selected = "loc_siena"; elapsedDays = 0;
+            current = "loc_florence"; selected = "loc_siena"; clock = new GameClock(); speed = 1;
             Plan(); message = "";
             yield return new WaitForSeconds(2);
             yield return new WaitForEndOfFrame();
             ScreenCapture.CaptureScreenshot(args[capture + 1]);
             yield return new WaitForSeconds(2);
-            Debug.Log("MAP_RUNTIME_PASS save/load/rejection/arrival/screenshot");
+            Debug.Log("MAP_RUNTIME_PASS v2/migration/determinism/rejection-memory-disk/rate/calendar/arrival/screenshot");
             Application.Quit();
         }
 
@@ -137,10 +214,9 @@ namespace NewEra.Strategy
             Fill(new Rect(0, 0, w, h), new Color(.09f, .13f, .13f));
             GUI.Label(new Rect(24, 15, 220, 38), "新纪元", title);
             GUI.Label(new Rect(180, 25, 400, 25), "欧洲与地中海  /  战略地图", text);
-            var calendar = new System.Globalization.JulianCalendar();
-            var date = calendar.ToDateTime(1450, 3, 25, 0, 0, 0, 0).AddDays(elapsedDays);
-            GUI.Label(new Rect(w - 270, 25, 250, 25),
-                $"{calendar.GetYear(date):0000} 年 {calendar.GetMonth(date):00} 月 {calendar.GetDayOfMonth(date):00} 日  {date:HH:mm}", text);
+            GUI.Label(new Rect(w - 320, 18, 305, 25), DateFormatter.Modern(clock), text);
+            if (showFlorentine)
+                GUI.Label(new Rect(w - 320, 44, 305, 23), DateFormatter.Florentine(clock), small);
             viewport = new Rect(16, 70, w - 326, h - 115);
             Fill(viewport, new Color(.22f, .37f, .40f));
             float fit = Mathf.Min(viewport.width / 2048, viewport.height / 1280);
@@ -211,10 +287,12 @@ namespace NewEra.Strategy
         void Fill(Rect r, Color c) { var old = GUI.color; GUI.color = c; GUI.DrawTexture(r, white); GUI.color = old; }
         void Line(Vector2 a, Vector2 b, Color color, float width)
         {
-            var matrix = GUI.matrix;
-            GUIUtility.RotateAroundPivot(Mathf.Atan2(b.y - a.y, b.x - a.x) * Mathf.Rad2Deg, a);
-            Fill(new Rect(a.x, a.y - width / 2, Vector2.Distance(a, b), width), color);
-            GUI.matrix = matrix;
+            int steps = Mathf.Max(1, Mathf.CeilToInt(Vector2.Distance(a, b)));
+            for (int i = 0; i <= steps; i++)
+            {
+                var p = Vector2.Lerp(a, b, i / (float)steps);
+                Fill(new Rect(p.x - width / 2, p.y - width / 2, width, width), color);
+            }
         }
 
         void HandleInput()
@@ -269,7 +347,11 @@ namespace NewEra.Strategy
             for (int i = 0; i < 3; i++)
             {
                 int value = new[] { 1, 5, 20 }[i];
-                if (GUI.Toggle(new Rect(i * 90, 345, 85, 26), speed == value, value + "x", button)) speed = value;
+                if (GUI.Toggle(new Rect(i * 90, 345, 85, 26), speed == value, value + "x", button))
+                {
+                    speed = value;
+                    clock.SetSpeed(value);
+                }
             }
             if (GUI.Button(new Rect(0, 386, 130, 30), "保存", button)) Save();
             if (GUI.Button(new Rect(140, 386, 130, 30), "读取", button)) Load();
@@ -281,10 +363,11 @@ namespace NewEra.Strategy
                 var f = atlas.Nodes["loc_florence"].map_norm;
                 pan = new Vector2((.5f - f.x) * 2048 * fit * zoom, (.5f - f.y) * 1280 * fit * zoom);
             }
-            if (route != null && route.Count > 0 && rect.height > 540)
+            showFlorentine = GUI.Toggle(new Rect(0, 466, 270, 25), showFlorentine, "显示佛罗伦萨纪年");
+            if (route != null && route.Count > 0 && rect.height > 570)
             {
-                GUI.Label(new Rect(0, 479, 270, 25), "行程", text);
-                scroll = GUI.BeginScrollView(new Rect(0, 510, 275, rect.height - 515), scroll,
+                GUI.Label(new Rect(0, 509, 270, 25), "行程", text);
+                scroll = GUI.BeginScrollView(new Rect(0, 540, 275, rect.height - 545), scroll,
                     new Rect(0, 0, 245, route.Count * 28));
                 var at = current;
                 for (int i = 0; i < route.Count; i++)
@@ -303,8 +386,7 @@ namespace NewEra.Strategy
         {
             try
             {
-                var data = new TravelSave { current = current, selected = selected, progress = progress,
-                    elapsedDays = elapsedDays, sea = sea, roadIds = route?.Select(r => r.id).ToArray() };
+                var data = CaptureSave();
                 var temp = SavePath + ".tmp";
                 File.WriteAllText(temp, JsonUtility.ToJson(data, true));
                 if (File.Exists(SavePath)) File.Replace(temp, SavePath, SavePath + ".bak");
@@ -313,16 +395,38 @@ namespace NewEra.Strategy
             }
             catch (Exception ex) { message = "保存失败：" + ex.Message; }
         }
+        TravelSave CaptureSave() => new TravelSave
+        {
+            version = 2, current = current, selected = selected, progress = progress,
+            sea = sea, roadIds = route?.Select(r => r.id).ToArray(),
+            clock = new SavedClock { totalMinutes = clock.TotalMinutes,
+                accumulator = clock.Accumulator, speed = clock.Speed }
+        };
+
         void Load()
         {
             try
             {
                 var data = JsonUtility.FromJson<TravelSave>(File.ReadAllText(SavePath));
-                if (data.version != 1 || !atlas.Nodes.ContainsKey(data.current) ||
+                if (data == null || (data.version != 1 && data.version != 2) ||
+                    string.IsNullOrEmpty(data.current) || string.IsNullOrEmpty(data.selected) ||
+                    !atlas.Nodes.ContainsKey(data.current) ||
                     !atlas.Nodes.ContainsKey(data.selected) || !float.IsFinite(data.progress) ||
-                    data.progress < 0 || data.progress >= 1 || !double.IsFinite(data.elapsedDays) ||
-                    data.elapsedDays < 0 || data.elapsedDays > 100000)
+                    data.progress < 0 || data.progress >= 1)
                     throw new InvalidDataException("无效的旅行存档");
+                var candidate = new GameClock();
+                if (data.version == 1)
+                {
+                    if (!double.IsFinite(data.elapsedDays) || data.elapsedDays < 0 || data.elapsedDays > 100000)
+                        throw new InvalidDataException("无效的旧版时间");
+                    var minutes = data.elapsedDays * 1440;
+                    candidate.Restore(new ClockSnapshot((long)Math.Floor(minutes), 1, minutes - Math.Floor(minutes)));
+                }
+                else if (data.clock == null || data.clock.totalMinutes > MaxMinutes ||
+                    !candidate.Restore(new ClockSnapshot(data.clock.totalMinutes, data.clock.speed, data.clock.accumulator)) ||
+                    (candidate.Speed != 1 && candidate.Speed != 5 && candidate.Speed != 20) ||
+                    candidate.TotalMinutes + candidate.Accumulator > MaxMinutes)
+                    throw new InvalidDataException("无效的时钟存档");
                 var loaded = data.roadIds == null ? null :
                     data.roadIds.Select(id => atlas.roads.Single(r => r.id == id)).ToList();
                 var at = data.current;
@@ -337,7 +441,7 @@ namespace NewEra.Strategy
                     (data.progress > 0 && (loaded == null || loaded.Count == 0)))
                     throw new InvalidDataException("行程终点无效");
                 current = data.current; selected = data.selected; progress = data.progress;
-                elapsedDays = data.elapsedDays; sea = data.sea; route = loaded; playing = false;
+                clock = candidate; speed = (int)clock.Speed; sea = data.sea; route = loaded; playing = false;
                 message = "旅行进度已恢复";
             }
             catch (Exception ex) { message = "读取失败，当前状态保持不变：" + ex.Message; }
