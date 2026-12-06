@@ -570,6 +570,48 @@ def _terrain_layer(locations):
     return small.resize((WIDTH, HEIGHT), Image.BILINEAR)
 
 
+PROVINCE_PALETTE = [
+    (198, 168, 138), (166, 188, 160), (178, 168, 200), (208, 178, 158),
+    (158, 184, 200), (194, 188, 148), (184, 164, 184), (168, 198, 184),
+    (200, 176, 150), (172, 190, 170), (186, 172, 196), (204, 184, 160),
+    (162, 180, 196), (190, 186, 152), (180, 168, 190), (170, 194, 176),
+    (206, 172, 144), (160, 186, 168),
+]
+
+
+def _province_layers(locations, provinces):
+    """按最近地点把陆地划成行省色块，并生成省界遮罩。"""
+    import numpy as np
+    from PIL import Image
+
+    step = 8
+    gw, gh = WIDTH // step, HEIGHT // step
+    pid = {p['id']: i for i, p in enumerate(provinces)}
+    pts = []
+    for l in locations:
+        x, y = to_px(l['lon'], l['lat'])
+        pts.append((x, y, pid.get(l['province_id'], 0)))
+    xy = np.array([[p[0], p[1]] for p in pts], dtype=np.float64)
+    pidx = np.array([p[2] for p in pts], dtype=np.int16)
+
+    xs = (np.arange(gw) * step + step / 2)[None, :]
+    ys = (np.arange(gh) * step + step / 2)[:, None]
+    d = ((xs[..., None] - xy[None, None, :, 0]) ** 2 +
+         (ys[..., None] - xy[None, None, :, 1]) ** 2)
+    grid = pidx[np.argmin(d, axis=2)]
+
+    cols = np.array([PROVINCE_PALETTE[i % len(PROVINCE_PALETTE)]
+                     for i in range(len(provinces))], dtype=np.uint8)
+    fill = Image.fromarray(cols[grid], 'RGB').resize((WIDTH, HEIGHT), Image.BILINEAR)
+
+    b = np.zeros_like(grid, dtype=bool)
+    b[:-1, :] |= grid[:-1, :] != grid[1:, :]
+    b[:, :-1] |= grid[:, :-1] != grid[:, 1:]
+    border = Image.fromarray((b * 255).astype(np.uint8), 'L').resize((WIDTH, HEIGHT), Image.BILINEAR)
+    border = border.point(lambda v: 255 if v > 110 else 0)
+    return fill, border
+
+
 def render(meta, polities, provinces, locations, roads, out_path, mode='polity', title=None):
     from PIL import Image, ImageDraw
 
@@ -588,6 +630,16 @@ def render(meta, polities, provinces, locations, roads, out_path, mode='polity',
     # 2. 地形层压到陆地上
     img = Image.new('RGB', (WIDTH, HEIGHT), SEA_COLOR)
     img.paste(_terrain_layer(locations), (0, 0), mask)
+
+    # 2b. 行省图层：色块 + 省界（只压在陆地上）
+    if mode == 'province':
+        fill, border = _province_layers(locations, provinces)
+        img = Image.composite(Image.blend(img, fill, 0.42), img, mask)
+        # 省界只在陆地上画：先用陆地遮罩裁掉海上的部分
+        border = Image.composite(border, Image.new('L', (WIDTH, HEIGHT), 0), mask)
+        border_layer = Image.new('RGB', (WIDTH, HEIGHT), (78, 66, 52))
+        img = Image.composite(border_layer, img, border)
+
     dr = ImageDraw.Draw(img)
 
     # 3. 水体
