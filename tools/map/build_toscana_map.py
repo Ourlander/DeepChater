@@ -363,8 +363,8 @@ def write_json():
 
 SEA_COLOR = (150, 170, 180)
 LAND_COLOR = (232, 226, 207)
-HILL_COLOR = (222, 213, 188)
-MOUNT_COLOR = (206, 196, 172)
+HILL_COLOR = (222, 205, 172)
+MOUNT_COLOR = (196, 180, 150)
 RIVER_COLOR = (120, 150, 170)
 ROAD_COLOR = (139, 94, 60)
 SEA_ROUTE_COLOR = (70, 105, 135)
@@ -421,13 +421,66 @@ def _font(size):
     return ImageFont.load_default()
 
 
-def render(meta, polities, provinces, locations, roads, out_path, mode='polity'):
+def _terrain_layer(locations):
+    """按节点地形做反距离加权，得到一张平滑的地形色调层。
+
+    这不是高程数据，是**由节点地形分类外推的示意**，用于让平原/丘陵/山地有区分。
+    """
+    from PIL import Image
+
+    step = 8
+    gw, gh = WIDTH // step, HEIGHT // step
+    small = Image.new('RGB', (gw, gh), LAND_COLOR)
+    px = small.load()
+
+    score_color = {
+        1.0: LAND_COLOR,
+        2.0: HILL_COLOR,
+        3.0: MOUNT_COLOR,
+    }
+    score_of = {'plain': 1.0, 'coast': 1.0, 'marsh': 0.9, 'hill': 2.0, 'mountain': 3.0}
+
+    pts = []
+    for l in locations:
+        x, y = to_px(l['lon'], l['lat'])
+        pts.append((x, y, score_of.get(l['terrain'], 1.0)))
+
+    for gy in range(gh):
+        cy = gy * step + step / 2
+        for gx in range(gw):
+            cx = gx * step + step / 2
+            num = den = 0.0
+            for (pxx, pyy, s) in pts:
+                dx, dy = cx - pxx, cy - pyy
+                d2 = dx * dx + dy * dy
+                # 高斯核：让山地/丘陵的影响局部化，而不是整片糊成一片
+                w = math.exp(-d2 / (2.0 * 95.0 * 95.0)) + 0.15 / (d2 + 2500.0)
+                num += w * s
+                den += w
+            s = num / den if den else 1.0
+            # 拉开对比：把 1.0–2.2 映射到 1.0–3.0 的视觉区间
+            s = 1.0 + (s - 1.0) * 1.7
+            if s <= 1.0:
+                c = LAND_COLOR
+            elif s < 2.0:
+                t = s - 1.0
+                c = tuple(int(LAND_COLOR[i] + (HILL_COLOR[i] - LAND_COLOR[i]) * t) for i in range(3))
+            elif s < 3.0:
+                t = s - 2.0
+                c = tuple(int(HILL_COLOR[i] + (MOUNT_COLOR[i] - HILL_COLOR[i]) * t) for i in range(3))
+            else:
+                c = MOUNT_COLOR
+            px[gx, gy] = c
+
+    return small.resize((WIDTH, HEIGHT), Image.BILINEAR)
+
+
+def render(meta, polities, provinces, locations, roads, out_path, mode='polity', title=None):
     from PIL import Image, ImageDraw
 
-    img = Image.new('RGB', (WIDTH, HEIGHT), SEA_COLOR)
-    dr = ImageDraw.Draw(img)
-
-    # 陆地
+    # 1. 陆地遮罩
+    mask = Image.new('L', (WIDTH, HEIGHT), 0)
+    mdr = ImageDraw.Draw(mask)
     land = _load('ne_50m_land.geojson')
     for feat in land['features']:
         for ring in _rings(feat['geometry']):
@@ -435,9 +488,14 @@ def render(meta, polities, provinces, locations, roads, out_path, mode='polity')
                 continue
             pts = [to_px(p[0], p[1]) for p in ring]
             if len(pts) > 2:
-                dr.polygon(pts, fill=LAND_COLOR)
+                mdr.polygon(pts, fill=255)
 
-    # 水体
+    # 2. 地形层压到陆地上
+    img = Image.new('RGB', (WIDTH, HEIGHT), SEA_COLOR)
+    img.paste(_terrain_layer(locations), (0, 0), mask)
+    dr = ImageDraw.Draw(img)
+
+    # 3. 水体
     lakes = _load('ne_50m_lakes.geojson')
     for feat in lakes['features']:
         for ring in _rings(feat['geometry']):
@@ -445,7 +503,7 @@ def render(meta, polities, provinces, locations, roads, out_path, mode='polity')
                 continue
             pts = [to_px(p[0], p[1]) for p in ring]
             if len(pts) > 2:
-                dr.polygon(pts, fill=(170, 190, 200))
+                dr.polygon(pts, fill=(168, 188, 198))
 
     rivers = _load('ne_50m_rivers_lake_centerlines.geojson')
     for feat in rivers['features']:
@@ -456,7 +514,22 @@ def render(meta, polities, provinces, locations, roads, out_path, mode='polity')
             if len(pts) > 1:
                 dr.line(pts, fill=RIVER_COLOR, width=2)
 
-    # 道路
+    # 4. 经纬网
+    grid_font = _font(14)
+    lon = math.ceil(BOUNDS['west'] * 2) / 2
+    while lon < BOUNDS['east']:
+        x = to_px(lon, BOUNDS['south'])[0]
+        dr.line([(x, 74), (x, HEIGHT - 40)], fill=(190, 186, 172), width=1)
+        dr.text((x + 3, 78), '%.1fE' % lon, fill=(150, 145, 132), font=grid_font)
+        lon += 0.5
+    lat = math.ceil(BOUNDS['south'] * 2) / 2
+    while lat < BOUNDS['north']:
+        y = to_px(BOUNDS['west'], lat)[1]
+        dr.line([(0, y), (WIDTH, y)], fill=(190, 186, 172), width=1)
+        dr.text((4, y + 2), '%.1fN' % lat, fill=(150, 145, 132), font=grid_font)
+        lat += 0.5
+
+    # 5. 道路
     by_id = {l['id']: l for l in locations}
     for r in roads:
         a, b = by_id.get(r['from_id']), by_id.get(r['to_id'])
@@ -465,7 +538,6 @@ def render(meta, polities, provinces, locations, roads, out_path, mode='polity')
         p1 = to_px(a['lon'], a['lat'])
         p2 = to_px(b['lon'], b['lat'])
         if r['mode'] == 'sea':
-            # 虚线
             total = math.hypot(p2[0] - p1[0], p2[1] - p1[1])
             if total <= 1:
                 continue
@@ -479,32 +551,49 @@ def render(meta, polities, provinces, locations, roads, out_path, mode='polity')
             w = 4 if r['terrain'] in ('plain', 'coast') else 3
             dr.line([p1, p2], fill=ROAD_COLOR, width=w)
 
-    # 节点
-    prov_color = {}
+    # 6. 节点
     palette = [(200, 170, 140), (170, 190, 160), (180, 170, 200), (210, 180, 160),
                (160, 185, 200), (195, 190, 150), (185, 165, 185), (170, 200, 185)]
-    for i, p in enumerate(provinces):
-        prov_color[p['id']] = palette[i % len(palette)]
+    prov_color = {p['id']: palette[i % len(palette)] for i, p in enumerate(provinces)}
 
-    for l in locations:
+    labels = []
+    for l in sorted(locations, key=lambda x: 'ABCD'.index(x['tier'])):
         x, y = to_px(l['lon'], l['lat'])
         r = TIER_R.get(l['tier'], 4)
-        if mode == 'province':
-            color = prov_color.get(l['province_id'], (150, 150, 150))
-        else:
-            color = POLITY_COLOR.get(l['polity_id'], (120, 120, 120))
-        dr.ellipse([x - r - 1, y - r - 1, x + r + 1, y + r + 1], fill=(255, 255, 255))
+        color = prov_color.get(l['province_id'], (150, 150, 150)) if mode == 'province' \
+            else POLITY_COLOR.get(l['polity_id'], (120, 120, 120))
+        dr.ellipse([x - r - 1.5, y - r - 1.5, x + r + 1.5, y + r + 1.5], fill=(255, 255, 255))
         dr.ellipse([x - r, y - r, x + r, y + r], fill=color)
-        if l['tier'] in ('A', 'B'):
-            dr.text((x + r + 4, y - 8), l['name_zh'], fill=INK, font=_font(20 if l['tier'] == 'A' else 17))
 
-    # 标题与图例
+        if l['tier'] not in ('A', 'B', 'C'):
+            continue
+        fs = 21 if l['tier'] == 'A' else 17
+        tw = len(l['name_zh']) * fs
+        box = (x + r + 3, y - fs // 2 - 2, x + r + 3 + tw, y + fs // 2 + 2)
+        if any(not (box[2] < b[0] or box[0] > b[2] or box[3] < b[1] or box[1] > b[3]) for b in labels):
+            continue
+        labels.append(box)
+        dr.text((box[0], box[1]), l['name_zh'], fill=INK, font=_font(fs))
+
+    # 7. 比例尺
+    km_per_px = haversine_km(10.0, 43.4, 10.0 + 0.1, 43.4) / max(
+        1e-6, abs(to_px(10.1, 43.4)[0] - to_px(10.0, 43.4)[0]))
+    bar_km = 20
+    bar_px = bar_km / km_per_px
+    bx, by = WIDTH - 40 - bar_px, HEIGHT - 46
+    dr.line([(bx, by), (bx + bar_px, by)], fill=INK, width=4)
+    dr.line([(bx, by - 6), (bx, by + 6)], fill=INK, width=4)
+    dr.line([(bx + bar_px, by - 6), (bx + bar_px, by + 6)], fill=INK, width=4)
+    dr.text((bx, by - 26), '%d km' % bar_km, fill=INK, font=_font(16))
+
+    # 8. 标题与图例
     dr.rectangle([0, 0, WIDTH, 74], fill=(28, 32, 38))
-    dr.text((28, 20), '新纪元 · 托斯卡纳沙盘 1450', fill=(240, 232, 214), font=_font(34))
-    dr.text((WIDTH - 420, 26), '按 E 进入地点 · 旅行消耗时间', fill=(180, 180, 170), font=_font(18))
-    dr.text((28, HEIGHT - 34),
-            '资料：公开地名近似坐标；道路为战略示意。红线界外为其他政体。',
-            fill=(235, 230, 215), font=_font(16))
+    dr.text((28, 18), title or '新纪元 · 托斯卡纳沙盘 1450', fill=(240, 232, 214), font=_font(34))
+    dr.text((WIDTH - 430, 26), '按 E 进入地点 · 旅行消耗时间', fill=(180, 180, 170), font=_font(18))
+    dr.rectangle([0, HEIGHT - 38, WIDTH, HEIGHT], fill=(28, 32, 38))
+    dr.text((28, HEIGHT - 30),
+            '资料：公开地名近似坐标，非测绘；地形由节点地形外推；道路为战略示意。',
+            fill=(225, 220, 205), font=_font(15))
 
     img.save(out_path)
     print('已输出', out_path)
@@ -512,7 +601,9 @@ def render(meta, polities, provinces, locations, roads, out_path, mode='polity')
 
 if __name__ == '__main__':
     os.makedirs(ART, exist_ok=True)
-    meta, polities, provinces, locations, roads = write_json()
-    render(meta, polities, provinces, locations, roads,
-           os.path.join(ART, 'toscana_1450.png'), mode='polity')
+    data = write_json()
+    render(*data, os.path.join(ART, 'toscana_1450.png'), mode='polity')
+    render(*data, os.path.join(ART, 'toscana_1450_provinces.png'), mode='province',
+           title='新纪元 · 托斯卡纳行省 1450')
+
 
