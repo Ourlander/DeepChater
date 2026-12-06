@@ -38,6 +38,7 @@ namespace NewEra.Strategy
 
         void Awake()
         {
+            Application.runInBackground = true;
             atlas = JsonUtility.FromJson<Atlas>(Resources.Load<TextAsset>("StrategicMap/atlas").text);
             atlas.Validate();
             terrain = Resources.Load<Texture2D>("StrategicMap/terrain");
