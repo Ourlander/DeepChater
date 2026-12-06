@@ -19,13 +19,13 @@
   },
   {
    "file": "data/locations.json",
-   "bytes": 46269,
-   "sha256": "5dbc551adf8b3c34f24825ff8b30a6f992df47b7fc8915936cf1db6bb642d6ff"
+   "bytes": 48270,
+   "sha256": "b3e6d28f18fd4c385b96dd8985cf8a6dfbb4658980b20ea09edf0a85401fd8f3"
   },
   {
    "file": "data/roads.json",
-   "bytes": 23188,
-   "sha256": "e34efd4d6ee43791e8d1772dc3431391fc17a8708c4a3c125fb49f6e830b98fa"
+   "bytes": 25419,
+   "sha256": "f7a4c9f17fe2ee80246f135116b0faae5a69c20015c1130194190721c2d4510b"
   },
   {
    "file": "data/link.json",
@@ -51,6 +51,21 @@
    "file": "art/toscana_1450_terrain.png",
    "bytes": 684085,
    "sha256": "db9a1793fe0e19fe9040bcd5a1e6803162f26fe73746b254bbb410114f043bd8"
+  },
+  {
+   "file": "art/lod_0_europe.png",
+   "bytes": 756301,
+   "sha256": "c32ecb23be137e0ac24330beba20fd8a6791315731397299bf207c8a3557fd23"
+  },
+  {
+   "file": "art/lod_1_region.png",
+   "bytes": 820565,
+   "sha256": "518b4fc7774742223c853b76681b679aab7e3ceb38f58ed41d42a220c7719641"
+  },
+  {
+   "file": "art/lod_2_local.png",
+   "bytes": 802664,
+   "sha256": "2c7626b1f2b177167eb8dc74ac0a5a93890561896adac68ccf98609b46024449"
   }
  ]
 }

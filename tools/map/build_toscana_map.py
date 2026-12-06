@@ -340,6 +340,11 @@ PRODUCES = {
     'marsh': ['fowl', 'reed'],
 }
 MARKET_PERIOD_DAYS = 7
+
+# 分层显示：每个等级在什么缩放下开始出现
+# 0 = 全欧洲视图，1 = 区域视图（托斯卡纳全境），2 = 局部视图（村镇级）
+LOD_MIN_ZOOM = {'A': 0.0, 'B': 1.0, 'C': 1.5, 'D': 2.0}
+LOD_ROAD_ZOOM = {'main': 0.0, 'secondary': 1.5}
 RIVERS = [
     ('阿尔诺河', [(11.88, 43.46), (11.62, 43.60), (11.42, 43.71), (11.26, 43.77),
                 (11.05, 43.76), (10.95, 43.72), (10.75, 43.72), (10.55, 43.70),
@@ -376,6 +381,7 @@ def build():
             population_estimate=POP_OVERRIDES.get(nid, POPULATION.get(tier, 250)),
             garrison_estimate=GARRISON.get(tier, 0),
             produces=PRODUCES.get(terrain, ['grain']),
+            lod_min_zoom=LOD_MIN_ZOOM.get(tier, 2.0),
         ))
 
     roads = []
@@ -405,6 +411,7 @@ def build():
                 km=round(km, 1), days=days, terrain=terrain,
                 danger=DANGER.get(terrain, 2), seasonal=False, waypoints=[],
                 **{'class': 'main' if is_main else 'secondary'},
+                lod_min_zoom=LOD_ROAD_ZOOM.get('main' if is_main else 'secondary', 1.5),
             ))
 
     meta = dict(
@@ -612,7 +619,7 @@ def _province_colors(provinces):
     return colors
 
 
-def _province_layers(locations, provinces, prov_colors):
+def _province_layers(locations, provinces, prov_colors, group_of=None):
     """按最近地点把陆地划成行省色块，并生成省界遮罩。"""
     import numpy as np
     from PIL import Image
@@ -637,14 +644,22 @@ def _province_layers(locations, provinces, prov_colors):
     fill = Image.fromarray(cols[grid], 'RGB').resize((WIDTH, HEIGHT), Image.BILINEAR)
 
     b = np.zeros_like(grid, dtype=bool)
-    b[:-1, :] |= grid[:-1, :] != grid[1:, :]
-    b[:, :-1] |= grid[:, :-1] != grid[:, 1:]
+    # 低缩放时按政体分组算边界，政体内部的行省界线不画
+    if group_of is not None:
+        gmap = np.array([group_of.get(p['id'], p['id']) for p in provinces], dtype=object)
+        gid = gmap[grid]
+    else:
+        gid = grid
+    b[:-1, :] |= gid[:-1, :] != gid[1:, :]
+    b[:, :-1] |= gid[:, :-1] != gid[:, 1:]
     border = Image.fromarray((b * 255).astype(np.uint8), 'L').resize((WIDTH, HEIGHT), Image.BILINEAR)
     border = border.point(lambda v: 255 if v > 110 else 0)
     return fill, border
 
 
-def render(meta, polities, provinces, locations, roads, out_path, mode='polity', title=None):
+def render(meta, polities, provinces, locations, roads, out_path, mode='polity', title=None,
+           terrain_only=False, lod=3):
+    """lod: 0=全欧洲（只显示首府）、1=区域（+城市）、2=局部（+城镇）、3=全部（+村庄）"""
     from PIL import Image, ImageDraw
 
     # 1. 陆地遮罩
@@ -669,8 +684,14 @@ def render(meta, polities, provinces, locations, roads, out_path, mode='polity',
 
     # 2b. 行省图层：色块 + 省界（只压在陆地上）
     prov_colors = _province_colors(provinces)
+    if mode == 'province' and lod <= 0:
+        # 全欧洲视图只表现政体：同一政体的行省用同一色，边界只画在政体之间
+        prov_colors = [POLITY_HUE.get(p.get('polity_id'), (150, 145, 135)) for p in provinces]
+        group_of = {p['id']: p.get('polity_id') for p in provinces}
+    else:
+        group_of = None
     if mode == 'province':
-        fill, border = _province_layers(locations, provinces, prov_colors)
+        fill, border = _province_layers(locations, provinces, prov_colors, group_of)
         img = Image.composite(Image.blend(img, fill, 0.30), img, mask)
         # 省界只在陆地上画，并用斜向断点做成虚线
         border = Image.composite(border, Image.new('L', (WIDTH, HEIGHT), 0), mask)
@@ -716,27 +737,31 @@ def render(meta, polities, provinces, locations, roads, out_path, mode='polity',
     for name, raw in RIVERS:
         pts = [to_px(lon, lat) for (lon, lat) in raw]
         dr.line(pts, fill=(96, 132, 158), width=5)
-        mid = pts[len(pts) // 2]
-        dr.text((mid[0] + 6, mid[1] + 3), name, fill=(64, 96, 122), font=_font(15))
+        if not terrain_only:
+            mid = pts[len(pts) // 2]
+            dr.text((mid[0] + 6, mid[1] + 3), name, fill=(64, 96, 122), font=_font(15))
 
-    # 4. 经纬网
+    # 4. 经纬网（仅成品图）
     grid_font = _font(14)
-    lon = math.ceil(BOUNDS['west'] * 2) / 2
-    while lon < BOUNDS['east']:
-        x = to_px(lon, BOUNDS['south'])[0]
-        dr.line([(x, 74), (x, HEIGHT - 40)], fill=(190, 186, 172), width=1)
-        dr.text((x + 3, 78), '%.1fE' % lon, fill=(150, 145, 132), font=grid_font)
-        lon += 0.5
-    lat = math.ceil(BOUNDS['south'] * 2) / 2
-    while lat < BOUNDS['north']:
-        y = to_px(BOUNDS['west'], lat)[1]
-        dr.line([(0, y), (WIDTH, y)], fill=(190, 186, 172), width=1)
-        dr.text((4, y + 2), '%.1fN' % lat, fill=(150, 145, 132), font=grid_font)
-        lat += 0.5
+    if not terrain_only:
+        lon = math.ceil(BOUNDS['west'] * 2) / 2
+        while lon < BOUNDS['east']:
+            x = to_px(lon, BOUNDS['south'])[0]
+            dr.line([(x, 74), (x, HEIGHT - 40)], fill=(190, 186, 172), width=1)
+            dr.text((x + 3, 78), '%.1fE' % lon, fill=(150, 145, 132), font=grid_font)
+            lon += 0.5
+        lat = math.ceil(BOUNDS['south'] * 2) / 2
+        while lat < BOUNDS['north']:
+            y = to_px(BOUNDS['west'], lat)[1]
+            dr.line([(0, y), (WIDTH, y)], fill=(190, 186, 172), width=1)
+            dr.text((4, y + 2), '%.1fN' % lat, fill=(150, 145, 132), font=grid_font)
+            lat += 0.5
 
     # 5. 道路
     by_id = {l['id']: l for l in locations}
     for r in roads:
+        if r.get('lod_min_zoom', 0.0) > lod:
+            continue
         a, b = by_id.get(r['from_id']), by_id.get(r['to_id'])
         if not a or not b:
             continue
@@ -786,18 +811,27 @@ def render(meta, polities, provinces, locations, roads, out_path, mode='polity',
     labels = []
     placed_ab = []
     for l in sorted(locations, key=lambda x: 'ABCD'.index(x['tier'])):
+        max_zoom = l.get('lod_min_zoom', 0.0)
+        # lod 0/1/2/3 对应可见的 lod_min_zoom 上限
+        if max_zoom > lod:
+            continue
         x, y = to_px(l['lon'], l['lat'])
-        r = TIER_R.get(l['tier'], 4)
+        r = TIER_R.get(l['tier'], 4) * (1.35 if lod <= 0 else (1.15 if lod == 1 else 1.0))
         color = prov_color.get(l['province_id'], (150, 150, 150)) if mode == 'province' \
             else POLITY_COLOR.get(l['polity_id'], (120, 120, 120))
-        _marker(dr, x, y, r, l['type'], color)
+        if not terrain_only:
+            _marker(dr, x, y, r, l['type'], color)
 
-        if l['tier'] not in ('A', 'B', 'C'):
+        if terrain_only or l['tier'] not in ('A', 'B', 'C'):
             continue
         # C 级村庄如果紧贴重要城镇，就不标，避免糊成一团
         if l['tier'] == 'C' and any(math.hypot(x - px, y - py) < 30 for (px, py) in placed_ab):
             continue
         fs = 22 if l['tier'] == 'A' else (17 if l['tier'] == 'B' else 15)
+        if lod <= 0:
+            fs = int(fs * 1.25)
+        elif lod == 1:
+            fs = int(fs * 1.1)
         text = l['name_zh']
         tw = len(text) * fs * 0.98
         th = fs + 4
@@ -834,7 +868,7 @@ def render(meta, polities, provinces, locations, roads, out_path, mode='polity',
             dr.line([(x + r * 0.9, y), (lx, ly)], fill=(125, 115, 100), width=1)
 
     # 7. 政体图例（行省模式）
-    if mode == 'province':
+    if mode == 'province' and not terrain_only:
         lh = 26
         box_h = lh * len(polities) + 22
         lx, ly = 26, HEIGHT - 50 - box_h
@@ -845,25 +879,25 @@ def render(meta, polities, provinces, locations, roads, out_path, mode='polity',
                          fill=POLITY_HUE.get(p['id'], (150, 150, 150)), outline=(60, 50, 40))
             dr.text((lx + 40, yy - 2), p['name_zh'], fill=INK, font=_font(16))
 
-    # 8. 比例尺
-    km_per_px = haversine_km(10.0, 43.4, 10.0 + 0.1, 43.4) / max(
-        1e-6, abs(to_px(10.1, 43.4)[0] - to_px(10.0, 43.4)[0]))
-    bar_km = 20
-    bar_px = bar_km / km_per_px
-    bx, by = WIDTH - 40 - bar_px, HEIGHT - 46
-    dr.line([(bx, by), (bx + bar_px, by)], fill=INK, width=4)
-    dr.line([(bx, by - 6), (bx, by + 6)], fill=INK, width=4)
-    dr.line([(bx + bar_px, by - 6), (bx + bar_px, by + 6)], fill=INK, width=4)
-    dr.text((bx, by - 26), '%d km' % bar_km, fill=INK, font=_font(16))
+    # 8. 比例尺与标题（纯地形贴图模式不画这些）
+    if not terrain_only:
+        km_per_px = haversine_km(10.0, 43.4, 10.0 + 0.1, 43.4) / max(
+            1e-6, abs(to_px(10.1, 43.4)[0] - to_px(10.0, 43.4)[0]))
+        bar_km = 20
+        bar_px = bar_km / km_per_px
+        bx, by = WIDTH - 40 - bar_px, HEIGHT - 46
+        dr.line([(bx, by), (bx + bar_px, by)], fill=INK, width=4)
+        dr.line([(bx, by - 6), (bx, by + 6)], fill=INK, width=4)
+        dr.line([(bx + bar_px, by - 6), (bx + bar_px, by + 6)], fill=INK, width=4)
+        dr.text((bx, by - 26), '%d km' % bar_km, fill=INK, font=_font(16))
 
-    # 8. 标题与图例
-    dr.rectangle([0, 0, WIDTH, 74], fill=(28, 32, 38))
-    dr.text((28, 18), title or '新纪元 · 托斯卡纳沙盘 1450', fill=(240, 232, 214), font=_font(34))
-    dr.text((WIDTH - 430, 26), '按 E 进入地点 · 旅行消耗时间', fill=(180, 180, 170), font=_font(18))
-    dr.rectangle([0, HEIGHT - 38, WIDTH, HEIGHT], fill=(28, 32, 38))
-    dr.text((28, HEIGHT - 30),
-            '资料：公开地名近似坐标，非测绘；地形由节点地形外推；道路为战略示意。',
-            fill=(225, 220, 205), font=_font(15))
+        dr.rectangle([0, 0, WIDTH, 74], fill=(28, 32, 38))
+        dr.text((28, 18), title or '新纪元 · 托斯卡纳沙盘 1450', fill=(240, 232, 214), font=_font(34))
+        dr.text((WIDTH - 430, 26), '按 E 进入地点 · 旅行消耗时间', fill=(180, 180, 170), font=_font(18))
+        dr.rectangle([0, HEIGHT - 38, WIDTH, HEIGHT], fill=(28, 32, 38))
+        dr.text((28, HEIGHT - 30),
+                '资料：公开地名近似坐标，非测绘；地形由节点地形外推；道路为战略示意。',
+                fill=(225, 220, 205), font=_font(15))
 
     img.save(out_path)
     print('已输出', out_path)
@@ -880,7 +914,8 @@ def write_manifest():
         blob = open(p, 'rb').read()
         items.append(dict(file='data/%s.json' % name, bytes=len(blob),
                           sha256=hashlib.sha256(blob).hexdigest()))
-    for name in ('toscana_1450.png', 'toscana_1450_provinces.png'):
+    for name in ('toscana_1450.png', 'toscana_1450_provinces.png', 'toscana_1450_terrain.png',
+                 'lod_0_europe.png', 'lod_1_region.png', 'lod_2_local.png'):
         p = os.path.join(ART, name)
         if os.path.exists(p):
             blob = open(p, 'rb').read()
@@ -900,6 +935,16 @@ if __name__ == '__main__':
     render(*data, os.path.join(ART, 'toscana_1450.png'), mode='polity')
     render(*data, os.path.join(ART, 'toscana_1450_provinces.png'), mode='province',
            title='新纪元 · 托斯卡纳行省 1450')
+    # 纯地形贴图：给 3D 地形当材质，不含标题栏、标签、网格
+    render(*data, os.path.join(ART, 'toscana_1450_terrain.png'), mode='polity',
+           terrain_only=True)
+    # 三档分层显示示意
+    render(*data, os.path.join(ART, 'lod_0_europe.png'), mode='province',
+           title='分层 0 · 全欧洲视图（只显示政体首府）', lod=0)
+    render(*data, os.path.join(ART, 'lod_1_region.png'), mode='province',
+           title='分层 1 · 区域视图（+ 城市与省界）', lod=1)
+    render(*data, os.path.join(ART, 'lod_2_local.png'), mode='polity',
+           title='分层 2 · 局部视图（+ 城镇、城堡、村庄）', lod=3)
     write_manifest()
 
 
