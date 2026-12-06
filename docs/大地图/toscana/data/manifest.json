@@ -24,8 +24,8 @@
   },
   {
    "file": "data/roads.json",
-   "bytes": 22910,
-   "sha256": "02cdc65cfc5fdf10a03e38986cfcfff76db30dfa388312016a571d8e84e33134"
+   "bytes": 23188,
+   "sha256": "e34efd4d6ee43791e8d1772dc3431391fc17a8708c4a3c125fb49f6e830b98fa"
   },
   {
    "file": "data/link.json",

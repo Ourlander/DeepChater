@@ -291,8 +291,9 @@ SEA = [
 ]
 
 TERRAIN_KM_PER_DAY = {
-    'plain': 30, 'hill': 22, 'coast': 24, 'mountain': 15, 'marsh': 12, 'sea': 90,
+    'plain': 32, 'hill': 26, 'coast': 28, 'mountain': 18, 'marsh': 14, 'sea': 85,
 }
+MAIN_ROAD_BONUS = 1.08   # 主干道按 1.08 倍速度折算
 DANGER = {'plain': 1, 'hill': 2, 'coast': 2, 'mountain': 3, 'marsh': 2, 'sea': 2}
 
 # 主干道：这些走廊上的边标记为 class=main，渲染时更粗更深
@@ -357,13 +358,18 @@ def build():
             A, B = by_id[a], by_id[b]
             km = haversine_km(A['lon'], A['lat'], B['lon'], B['lat'])
             terrain = 'sea' if mode == 'sea' else A['terrain']
-            days = max(1, int(round(km / TERRAIN_KM_PER_DAY.get(terrain, 22))))
+            is_main = tuple(sorted((a, b))) in MAIN_PAIRS
+            speed = TERRAIN_KM_PER_DAY.get(terrain, 28)
+            if is_main and mode == 'land':
+                speed *= MAIN_ROAD_BONUS
+            # 用小数天：短途不该被"最少 1 天"反复向上取整，否则总时长会翻几倍
+            days = max(0.2, round(km / speed, 2))
             idx += 1
             roads.append(dict(
                 id='t_road_%04d' % idx, from_id=a, to_id=b, mode=mode,
                 km=round(km, 1), days=days, terrain=terrain,
                 danger=DANGER.get(terrain, 2), seasonal=False, waypoints=[],
-                **{'class': 'main' if tuple(sorted((a, b))) in MAIN_PAIRS else 'secondary'},
+                **{'class': 'main' if is_main else 'secondary'},
             ))
 
     meta = dict(
