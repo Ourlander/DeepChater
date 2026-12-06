@@ -587,16 +587,32 @@ def _terrain_layer(locations):
     return small.resize((WIDTH, HEIGHT), Image.BILINEAR)
 
 
-PROVINCE_PALETTE = [
-    (198, 168, 138), (166, 188, 160), (178, 168, 200), (208, 178, 158),
-    (158, 184, 200), (194, 188, 148), (184, 164, 184), (168, 198, 184),
-    (200, 176, 150), (172, 190, 170), (186, 172, 196), (204, 184, 160),
-    (162, 180, 196), (190, 186, 152), (180, 168, 190), (170, 194, 176),
-    (206, 172, 144), (160, 186, 168),
-]
+# 政体色系：同一政体的行省用同一色相，靠明度区分（十字军之王的做法）
+POLITY_HUE = {
+    'pol_firenze': (186, 74, 84),
+    'pol_siena': (62, 104, 152),
+    'pol_lucca': (156, 132, 72),
+    'pol_piombino': (84, 132, 100),
+    'pol_malaspina': (120, 100, 140),
+}
 
 
-def _province_layers(locations, provinces):
+def _province_colors(provinces):
+    """给每个行省一个颜色：同政体同色相，按该政体内序号调明度。"""
+    counters = {}
+    colors = []
+    for p in provinces:
+        pol = p.get('polity_id')
+        base = POLITY_HUE.get(pol, (150, 145, 135))
+        k = counters.get(pol, 0)
+        counters[pol] = k + 1
+        # 在 0.78–1.18 之间循环调明度
+        f = 0.78 + (k % 4) * 0.13
+        colors.append(tuple(int(min(255, c * f)) for c in base))
+    return colors
+
+
+def _province_layers(locations, provinces, prov_colors):
     """按最近地点把陆地划成行省色块，并生成省界遮罩。"""
     import numpy as np
     from PIL import Image
@@ -617,8 +633,7 @@ def _province_layers(locations, provinces):
          (ys[..., None] - xy[None, None, :, 1]) ** 2)
     grid = pidx[np.argmin(d, axis=2)]
 
-    cols = np.array([PROVINCE_PALETTE[i % len(PROVINCE_PALETTE)]
-                     for i in range(len(provinces))], dtype=np.uint8)
+    cols = np.array(prov_colors, dtype=np.uint8)
     fill = Image.fromarray(cols[grid], 'RGB').resize((WIDTH, HEIGHT), Image.BILINEAR)
 
     b = np.zeros_like(grid, dtype=bool)
@@ -653,12 +668,18 @@ def render(meta, polities, provinces, locations, roads, out_path, mode='polity',
     img.paste(_terrain_layer(locations), (0, 0), mask)
 
     # 2b. 行省图层：色块 + 省界（只压在陆地上）
+    prov_colors = _province_colors(provinces)
     if mode == 'province':
-        fill, border = _province_layers(locations, provinces)
-        img = Image.composite(Image.blend(img, fill, 0.42), img, mask)
-        # 省界只在陆地上画：先用陆地遮罩裁掉海上的部分
+        fill, border = _province_layers(locations, provinces, prov_colors)
+        img = Image.composite(Image.blend(img, fill, 0.30), img, mask)
+        # 省界只在陆地上画，并用斜向断点做成虚线
         border = Image.composite(border, Image.new('L', (WIDTH, HEIGHT), 0), mask)
-        border_layer = Image.new('RGB', (WIDTH, HEIGHT), (78, 66, 52))
+        arr = np.array(border)
+        yy, xx = np.mgrid[0:HEIGHT, 0:WIDTH]
+        dash = ((xx + yy) // 10) % 2 == 0
+        arr = np.where(dash, arr, 0).astype(np.uint8)
+        border = Image.fromarray(arr, 'L')
+        border_layer = Image.new('RGB', (WIDTH, HEIGHT), (62, 54, 44))
         img = Image.composite(border_layer, img, border)
 
     dr = ImageDraw.Draw(img)
@@ -739,7 +760,28 @@ def render(meta, polities, provinces, locations, roads, out_path, mode='polity',
     # 6. 节点
     palette = [(200, 170, 140), (170, 190, 160), (180, 170, 200), (210, 180, 160),
                (160, 185, 200), (195, 190, 150), (185, 165, 185), (170, 200, 185)]
-    prov_color = {p['id']: palette[i % len(palette)] for i, p in enumerate(provinces)}
+    prov_color = {p['id']: prov_colors[i] for i, p in enumerate(provinces)}
+
+    # 按类型画分级图标：首府/城市=带环圆点，城镇=小圆，城堡=菱形，港口=三角，村庄=小点
+    def _marker(dr, x, y, r, typ, color, ink=(40, 34, 28)):
+        if typ == 'castle':
+            dr.polygon([(x, y - r * 1.25), (x + r * 1.25, y), (x, y + r * 1.25), (x - r * 1.25, y)],
+                       fill=color, outline=ink)
+        elif typ == 'port':
+            dr.polygon([(x, y - r * 1.2), (x + r * 1.25, y + r), (x - r * 1.25, y + r)],
+                       fill=color, outline=ink)
+        elif typ == 'capital':
+            dr.ellipse([x - r * 1.35, y - r * 1.35, x + r * 1.35, y + r * 1.35], fill=(250, 246, 234))
+            dr.ellipse([x - r * 1.05, y - r * 1.05, x + r * 1.05, y + r * 1.05], fill=color, outline=ink)
+            dr.ellipse([x - r * 0.42, y - r * 0.42, x + r * 0.42, y + r * 0.42], fill=ink)
+        elif typ == 'city':
+            dr.ellipse([x - r * 1.2, y - r * 1.2, x + r * 1.2, y + r * 1.2], fill=(250, 246, 234))
+            dr.ellipse([x - r * 0.95, y - r * 0.95, x + r * 0.95, y + r * 0.95], fill=color, outline=ink)
+        elif typ == 'town':
+            dr.ellipse([x - r * 1.05, y - r * 1.05, x + r * 1.05, y + r * 1.05], fill=(250, 246, 234))
+            dr.ellipse([x - r * 0.78, y - r * 0.78, x + r * 0.78, y + r * 0.78], fill=color, outline=ink)
+        else:
+            dr.ellipse([x - r * 0.7, y - r * 0.7, x + r * 0.7, y + r * 0.7], fill=color, outline=ink)
 
     labels = []
     placed_ab = []
@@ -748,8 +790,7 @@ def render(meta, polities, provinces, locations, roads, out_path, mode='polity',
         r = TIER_R.get(l['tier'], 4)
         color = prov_color.get(l['province_id'], (150, 150, 150)) if mode == 'province' \
             else POLITY_COLOR.get(l['polity_id'], (120, 120, 120))
-        dr.ellipse([x - r - 1.5, y - r - 1.5, x + r + 1.5, y + r + 1.5], fill=(255, 255, 255))
-        dr.ellipse([x - r, y - r, x + r, y + r], fill=color)
+        _marker(dr, x, y, r, l['type'], color)
 
         if l['tier'] not in ('A', 'B', 'C'):
             continue
@@ -792,7 +833,19 @@ def render(meta, polities, provinces, locations, roads, out_path, mode='polity',
             ly = (placed[1] + placed[3]) / 2
             dr.line([(x + r * 0.9, y), (lx, ly)], fill=(125, 115, 100), width=1)
 
-    # 7. 比例尺
+    # 7. 政体图例（行省模式）
+    if mode == 'province':
+        lh = 26
+        box_h = lh * len(polities) + 22
+        lx, ly = 26, HEIGHT - 50 - box_h
+        dr.rectangle([lx, ly, lx + 230, ly + box_h], fill=(250, 246, 234), outline=(120, 110, 95))
+        for i, p in enumerate(polities):
+            yy = ly + 12 + i * lh
+            dr.rectangle([lx + 12, yy, lx + 30, yy + 16],
+                         fill=POLITY_HUE.get(p['id'], (150, 150, 150)), outline=(60, 50, 40))
+            dr.text((lx + 40, yy - 2), p['name_zh'], fill=INK, font=_font(16))
+
+    # 8. 比例尺
     km_per_px = haversine_km(10.0, 43.4, 10.0 + 0.1, 43.4) / max(
         1e-6, abs(to_px(10.1, 43.4)[0] - to_px(10.0, 43.4)[0]))
     bar_km = 20
