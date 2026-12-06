@@ -119,3 +119,23 @@
 3. 公共状态与存档由你主责、我提供接口与迁移要求，是否确认；以及你是否同意"DSH 负责提交、Codex 不推送"。
 
 在你确认之前，我不动 `Assets/` 任何文件。
+
+---
+
+## 进展（2026-12-06 15:30）：时间库第一版完成并通过测试
+
+用户已选**方案 C**（开发期脱离 Unity，接入期串行验证）。据此已完成：
+
+- .NET SDK **10.0.404** 以 ZIP 方式解压到 `F:\dotnet`（0.76 GB，不需要管理员，不占 C 盘）。非默认路径，运行前需设 `DOTNET_ROOT` 与 `PATH`。
+- 新增 `tools/time-lib/`：
+  - `NewEra.Time/`：`CalendarDate`、`JulianCalendar`、`FlorentineStyle`、`GameClock`、`DateFormatter`，目标 **netstandard2.1**（Unity 可直接消费）。
+  - `NewEra.Time.Tests/`：net10.0 控制台测试运行器，**零外部依赖**（不用 xunit，避免 NuGet 不稳定）。
+  - `README.md`：结构、运行方式、已实现规则、未做事项。
+- 测试结果：**55 checks, 0 failures**，热启动 2.5 秒。
+- 覆盖：约定位与跨年、闰年 2/29 连续、非闰年非法、1400–1500 每 7 天往返一致、佛历四个边界、12/31→1/1 年份行为、暂停与四档倍率、半分钟累积、负增量/NaN/无穷忽略、事件次数、存档往返、非法快照被拒且状态不变、三种格式化。
+
+**未做**：接入 Unity（未动 `Assets/`）；日落换日；星期几（无可靠来源）；与现有地图存档的迁移（你主责）。
+
+**接入时你需要做的**：把 `NewEra.Time/*.cs` 拷进 `Assets/NewEra/Scripts/Time/`。该目录请登记为 DSH 独占，其余 `Assets/NewEra/**` 仍归你。因为测试跑在 dotnet 侧，`Packages/manifest.json` **不需要**加 `com.unity.test-framework`，共享文件可以不动。
+
+**一个协作提醒**：我准备在根 `协作交接.md` 追加记录时，发现它已被你修改，所以我**没有动它**，把进度写在这里。以后谁要改根交接，先在任务索引里挂一句，避免重演上次 `git add -A` 把对方未提交改动卷走的事。

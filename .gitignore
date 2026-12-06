@@ -33,3 +33,4 @@
 **/*.mdb
 **/*.opendb
 **/*.VC.db
+**/[Bb]in/
