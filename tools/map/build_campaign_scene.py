@@ -80,7 +80,9 @@ def build_terrain(npy_path, tex_path):
         for i in range(nx):
             x = (i / (nx - 1) - 0.5) * WORLD_WIDTH
             y = (0.5 - j / (ny - 1)) * depth
-            z = max(0.0, float(data[j, i])) / 1000.0 * HEIGHT_EXAGGERATION
+            raw = float(data[j, i])
+            # 高程为 0 视为海面以下的区域，压到水面之下，避免整片海床露出来
+            z = -0.4 if raw <= 0.0 else raw / 1000.0 * HEIGHT_EXAGGERATION
             verts.append((x, y, z))
 
     faces = []
@@ -115,11 +117,11 @@ def build_terrain(npy_path, tex_path):
 
 
 def build_sea(depth):
-    bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 0, -0.25))
+    bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 0, 0.05))
     sea = bpy.context.object
     sea.name = 'Sea'
-    sea.scale = (WORLD_WIDTH * 1.4, depth * 1.4, 1)
-    mat = make_material('SeaMat', (0.14, 0.32, 0.42, 1), rough=0.15)
+    sea.scale = (WORLD_WIDTH * 3.0, depth * 3.0, 1)
+    mat = make_material('SeaMat', (0.20, 0.42, 0.52, 1), rough=0.12)
     sea.data.materials.append(mat)
     return sea
 
@@ -290,6 +292,104 @@ def make_height_sampler(data):
     return sample
 
 
+def _norm_to_world(nmx, nmy, depth):
+    return (nmx - 0.5) * WORLD_WIDTH, (0.5 - nmy) * depth
+
+
+def build_roads(locations, roads, height_at, depth):
+    """把所有陆路做成贴地的带状网格，合并成一个物体。"""
+    by = {l['id']: l for l in locations}
+    verts, faces = [], []
+    for r in roads:
+        if r.get('mode') != 'land':
+            continue
+        A, B = by.get(r['from_id']), by.get(r['to_id'])
+        if not A or not B:
+            continue
+        ax, ay = _norm_to_world(*A['map_norm'], depth)
+        bx, by2 = _norm_to_world(*B['map_norm'], depth)
+        seg_len = math.hypot(bx - ax, by2 - ay)
+        n = max(2, int(seg_len / 1.2))
+        pts = []
+        for i in range(n + 1):
+            t = i / n
+            x = ax + (bx - ax) * t
+            y = ay + (by2 - ay) * t
+            z = height_at(x / WORLD_WIDTH + 0.5, 0.5 - y / depth)
+            pts.append((x, y, z))
+        base = len(verts)
+        half_w = 0.10 if r.get('class') == 'main' else 0.06
+        for i, (x, y, z) in enumerate(pts):
+            if i < n:
+                dx, dy = pts[i + 1][0] - x, pts[i + 1][1] - y
+            else:
+                dx, dy = x - pts[i - 1][0], y - pts[i - 1][1]
+            ln = math.hypot(dx, dy) or 1.0
+            nx_, ny_ = -dy / ln * half_w, dx / ln * half_w
+            verts.append((x + nx_, y + ny_, z + 0.07))
+            verts.append((x - nx_, y - ny_, z + 0.07))
+        for i in range(n):
+            a = base + i * 2
+            faces.append((a, a + 1, a + 3, a + 2))
+
+    mesh = bpy.data.meshes.new('RoadMesh')
+    mesh.from_pydata(verts, [], faces)
+    mesh.update()
+    obj = bpy.data.objects.new('Roads', mesh)
+    bpy.context.collection.objects.link(obj)
+    obj.data.materials.append(make_material('RoadMat', (0.42, 0.30, 0.20, 1), 0.95))
+    return obj
+
+
+def _tree_mesh():
+    bpy.ops.mesh.primitive_cylinder_add(vertices=6, radius=0.05, depth=0.55,
+                                        location=(0, 0, 0.27))
+    trunk = bpy.context.object
+    trunk.data.materials.append(make_material('TrunkMat', (0.26, 0.18, 0.12, 1), 0.95))
+    bpy.ops.mesh.primitive_cone_add(vertices=7, radius1=0.34, depth=1.0,
+                                    location=(0, 0, 0.95))
+    canopy = bpy.context.object
+    canopy.data.materials.append(make_material('CanopyMat', (0.20, 0.34, 0.18, 1), 0.95))
+    bpy.ops.object.select_all(action='DESELECT')
+    trunk.select_set(True)
+    canopy.select_set(True)
+    bpy.context.view_layer.objects.active = trunk
+    bpy.ops.object.join()
+    tree = bpy.context.object
+    tree.name = 'tree_proto'
+    return tree
+
+
+def scatter_trees(height_at, depth, settlements, count=1600, seed=1450):
+    import random
+    rng = random.Random(seed)
+    proto = _tree_mesh()
+    created = []
+    guard = 0
+    while len(created) < count and guard < count * 20:
+        guard += 1
+        x = rng.uniform(-WORLD_WIDTH / 2, WORLD_WIDTH / 2)
+        y = rng.uniform(-depth / 2, depth / 2)
+        nmx, nmy = x / WORLD_WIDTH + 0.5, 0.5 - y / depth
+        if not (0.0 <= nmx <= 1.0 and 0.0 <= nmy <= 1.0):
+            continue
+        elev = height_at(nmx, nmy) * 1000.0 / HEIGHT_EXAGGERATION
+        if not (60.0 <= elev <= 950.0):
+            continue
+        if any(math.hypot(x - sx, y - sy) < 2.2 for (sx, sy) in settlements):
+            continue
+        t = proto.copy()
+        t.data = proto.data
+        t.location = (x, y, height_at(nmx, nmy))
+        s = rng.uniform(0.7, 1.5)
+        t.scale = (s, s, s)
+        t.rotation_euler[2] = rng.uniform(0, math.tau)
+        bpy.context.collection.objects.link(t)
+        created.append(t)
+    bpy.data.objects.remove(proto, do_unlink=True)
+    return created
+
+
 def place(locations, depth, height_at, protos, out_dir):
     placements = []
     created = []
@@ -338,7 +438,7 @@ def render_views(depth, out_dir):
     world = bpy.data.worlds.new('W')
     world.use_nodes = True
     bg = world.node_tree.nodes.get('Background')
-    bg.inputs[0].default_value = (0.60, 0.74, 0.86, 1)
+    bg.inputs[0].default_value = (0.20, 0.42, 0.52, 1)
     bg.inputs[1].default_value = 0.55
     scene.world = world
 
@@ -377,6 +477,8 @@ def main():
 
     with open(args['locations'], 'r', encoding='utf-8') as f:
         locations = json.load(f)
+    with open(args['roads'], 'r', encoding='utf-8') as f:
+        roads = json.load(f)
 
     out_dir = args['out']
     os.makedirs(out_dir, exist_ok=True)
@@ -386,6 +488,9 @@ def main():
 
     protos = {}
     created = place(locations, depth, make_height_sampler(data), protos, out_dir)
+
+    road_obj = build_roads(locations, roads, make_height_sampler(data), depth)
+    print('道路 1 个合并网格')
 
     # 逐等级导出聚落预制件（取每种等级的第一个）
     done = set()
