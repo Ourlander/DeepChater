@@ -1,0 +1,1615 @@
+{
+ "schema_version": "encounter-1",
+ "scope": "tosca_1450",
+ "note": "遭遇是玩法设定，不是史料；权重只表示相对频率。",
+ "total_weight_note": "同一表内按 weight 归一化抽取。",
+ "tables": [
+  {
+   "id": "enc_plain_1",
+   "terrain": "plain",
+   "danger": 1,
+   "chance_per_day": 0.08,
+   "entries": [
+    {
+     "id": "peasant_cart",
+     "name_zh": "农夫的牛车",
+     "kind": "neutral",
+     "weight": 30,
+     "party_min": 1,
+     "party_max": 2,
+     "options": [
+      "talk",
+      "help"
+     ],
+     "note": "可打听路况与集市消息，也可能搭一段车"
+    },
+    {
+     "id": "pig_driver",
+     "name_zh": "赶猪人",
+     "kind": "neutral",
+     "weight": 12,
+     "party_min": 1,
+     "party_max": 2,
+     "options": [
+      "talk",
+      "trade"
+     ],
+     "note": "秋天赶猪去城里，身上有腌肉"
+    },
+    {
+     "id": "merchant_caravan",
+     "name_zh": "商队",
+     "kind": "trade",
+     "weight": 15,
+     "party_min": 3,
+     "party_max": 8,
+     "options": [
+      "trade",
+      "talk"
+     ],
+     "note": "有布匹、盐、铁器；会雇护卫"
+    },
+    {
+     "id": "pilgrims",
+     "name_zh": "朝圣者",
+     "kind": "neutral",
+     "weight": 12,
+     "party_min": 2,
+     "party_max": 6,
+     "options": [
+      "talk",
+      "help"
+     ],
+     "note": "往罗马去，身无长物，但愿意祈祷与讲见闻"
+    },
+    {
+     "id": "mendicant_friar",
+     "name_zh": "托钵修士",
+     "kind": "clergy",
+     "weight": 10,
+     "party_min": 1,
+     "party_max": 1,
+     "options": [
+      "talk",
+      "help"
+     ],
+     "note": "化缘、听告解；对玩家名声有影响"
+    },
+    {
+     "id": "tax_collector",
+     "name_zh": "税吏",
+     "kind": "authority",
+     "weight": 8,
+     "party_min": 2,
+     "party_max": 4,
+     "options": [
+      "talk",
+      "pay"
+     ],
+     "note": "查货、收过路钱；付钱可免麻烦"
+    },
+    {
+     "id": "town_militia",
+     "name_zh": "城镇民兵",
+     "kind": "authority",
+     "weight": 8,
+     "party_min": 3,
+     "party_max": 6,
+     "options": [
+      "talk",
+      "flee"
+     ],
+     "note": "盘问身份；带着赃物或通缉令会有麻烦"
+    },
+    {
+     "id": "courier",
+     "name_zh": "信使",
+     "kind": "authority",
+     "weight": 6,
+     "party_min": 1,
+     "party_max": 1,
+     "options": [
+      "talk"
+     ],
+     "note": "骑快马，不愿多停；可能带来远处的消息"
+    },
+    {
+     "id": "miller",
+     "name_zh": "磨坊主",
+     "kind": "neutral",
+     "weight": 6,
+     "party_min": 1,
+     "party_max": 1,
+     "options": [
+      "talk",
+      "trade"
+     ],
+     "note": "知道谁家有余粮，也放贷"
+    },
+    {
+     "id": "broken_cart",
+     "name_zh": "翻倒的货车",
+     "kind": "scene",
+     "weight": 4,
+     "party_min": 0,
+     "party_max": 0,
+     "options": [
+      "help",
+      "flee"
+     ],
+     "note": "可能有人受伤，也可能是诱饵"
+    }
+   ]
+  },
+  {
+   "id": "enc_plain_2",
+   "terrain": "plain",
+   "danger": 2,
+   "chance_per_day": 0.1,
+   "entries": [
+    {
+     "id": "peasant_cart",
+     "name_zh": "农夫的牛车",
+     "kind": "neutral",
+     "weight": 30,
+     "party_min": 1,
+     "party_max": 2,
+     "options": [
+      "talk",
+      "help"
+     ],
+     "note": "可打听路况与集市消息，也可能搭一段车"
+    },
+    {
+     "id": "pig_driver",
+     "name_zh": "赶猪人",
+     "kind": "neutral",
+     "weight": 12,
+     "party_min": 1,
+     "party_max": 2,
+     "options": [
+      "talk",
+      "trade"
+     ],
+     "note": "秋天赶猪去城里，身上有腌肉"
+    },
+    {
+     "id": "merchant_caravan",
+     "name_zh": "商队",
+     "kind": "trade",
+     "weight": 15,
+     "party_min": 3,
+     "party_max": 8,
+     "options": [
+      "trade",
+      "talk"
+     ],
+     "note": "有布匹、盐、铁器；会雇护卫"
+    },
+    {
+     "id": "pilgrims",
+     "name_zh": "朝圣者",
+     "kind": "neutral",
+     "weight": 12,
+     "party_min": 2,
+     "party_max": 6,
+     "options": [
+      "talk",
+      "help"
+     ],
+     "note": "往罗马去，身无长物，但愿意祈祷与讲见闻"
+    },
+    {
+     "id": "mendicant_friar",
+     "name_zh": "托钵修士",
+     "kind": "clergy",
+     "weight": 10,
+     "party_min": 1,
+     "party_max": 1,
+     "options": [
+      "talk",
+      "help"
+     ],
+     "note": "化缘、听告解；对玩家名声有影响"
+    },
+    {
+     "id": "tax_collector",
+     "name_zh": "税吏",
+     "kind": "authority",
+     "weight": 8,
+     "party_min": 2,
+     "party_max": 4,
+     "options": [
+      "talk",
+      "pay"
+     ],
+     "note": "查货、收过路钱；付钱可免麻烦"
+    },
+    {
+     "id": "town_militia",
+     "name_zh": "城镇民兵",
+     "kind": "authority",
+     "weight": 8,
+     "party_min": 3,
+     "party_max": 6,
+     "options": [
+      "talk",
+      "flee"
+     ],
+     "note": "盘问身份；带着赃物或通缉令会有麻烦"
+    },
+    {
+     "id": "courier",
+     "name_zh": "信使",
+     "kind": "authority",
+     "weight": 6,
+     "party_min": 1,
+     "party_max": 1,
+     "options": [
+      "talk"
+     ],
+     "note": "骑快马，不愿多停；可能带来远处的消息"
+    },
+    {
+     "id": "miller",
+     "name_zh": "磨坊主",
+     "kind": "neutral",
+     "weight": 6,
+     "party_min": 1,
+     "party_max": 1,
+     "options": [
+      "talk",
+      "trade"
+     ],
+     "note": "知道谁家有余粮，也放贷"
+    },
+    {
+     "id": "broken_cart",
+     "name_zh": "翻倒的货车",
+     "kind": "scene",
+     "weight": 4,
+     "party_min": 0,
+     "party_max": 0,
+     "options": [
+      "help",
+      "flee"
+     ],
+     "note": "可能有人受伤，也可能是诱饵"
+    },
+    {
+     "id": "deserters",
+     "name_zh": "逃兵",
+     "kind": "hostile",
+     "weight": 8,
+     "party_min": 2,
+     "party_max": 5,
+     "options": [
+      "fight",
+      "flee",
+      "talk"
+     ],
+     "note": "打过仗、饿着肚子；可能只是讨吃的"
+    },
+    {
+     "id": "mercenaries",
+     "name_zh": "雇佣兵",
+     "kind": "hostile",
+     "weight": 6,
+     "party_min": 4,
+     "party_max": 10,
+     "options": [
+      "pay",
+      "flee",
+      "talk"
+     ],
+     "note": "成群结队，收钱放行；打不过"
+    }
+   ]
+  },
+  {
+   "id": "enc_plain_3",
+   "terrain": "plain",
+   "danger": 3,
+   "chance_per_day": 0.12,
+   "entries": [
+    {
+     "id": "peasant_cart",
+     "name_zh": "农夫的牛车",
+     "kind": "neutral",
+     "weight": 30,
+     "party_min": 1,
+     "party_max": 2,
+     "options": [
+      "talk",
+      "help"
+     ],
+     "note": "可打听路况与集市消息，也可能搭一段车"
+    },
+    {
+     "id": "pig_driver",
+     "name_zh": "赶猪人",
+     "kind": "neutral",
+     "weight": 12,
+     "party_min": 1,
+     "party_max": 2,
+     "options": [
+      "talk",
+      "trade"
+     ],
+     "note": "秋天赶猪去城里，身上有腌肉"
+    },
+    {
+     "id": "merchant_caravan",
+     "name_zh": "商队",
+     "kind": "trade",
+     "weight": 15,
+     "party_min": 3,
+     "party_max": 8,
+     "options": [
+      "trade",
+      "talk"
+     ],
+     "note": "有布匹、盐、铁器；会雇护卫"
+    },
+    {
+     "id": "mendicant_friar",
+     "name_zh": "托钵修士",
+     "kind": "clergy",
+     "weight": 10,
+     "party_min": 1,
+     "party_max": 1,
+     "options": [
+      "talk",
+      "help"
+     ],
+     "note": "化缘、听告解；对玩家名声有影响"
+    },
+    {
+     "id": "courier",
+     "name_zh": "信使",
+     "kind": "authority",
+     "weight": 6,
+     "party_min": 1,
+     "party_max": 1,
+     "options": [
+      "talk"
+     ],
+     "note": "骑快马，不愿多停；可能带来远处的消息"
+    },
+    {
+     "id": "broken_cart",
+     "name_zh": "翻倒的货车",
+     "kind": "scene",
+     "weight": 4,
+     "party_min": 0,
+     "party_max": 0,
+     "options": [
+      "help",
+      "flee"
+     ],
+     "note": "可能有人受伤，也可能是诱饵"
+    },
+    {
+     "id": "deserters",
+     "name_zh": "逃兵",
+     "kind": "hostile",
+     "weight": 8,
+     "party_min": 2,
+     "party_max": 5,
+     "options": [
+      "fight",
+      "flee",
+      "talk"
+     ],
+     "note": "打过仗、饿着肚子；可能只是讨吃的"
+    },
+    {
+     "id": "mercenaries",
+     "name_zh": "雇佣兵",
+     "kind": "hostile",
+     "weight": 6,
+     "party_min": 4,
+     "party_max": 10,
+     "options": [
+      "pay",
+      "flee",
+      "talk"
+     ],
+     "note": "成群结队，收钱放行；打不过"
+    }
+   ]
+  },
+  {
+   "id": "enc_hill_1",
+   "terrain": "hill",
+   "danger": 1,
+   "chance_per_day": 0.128,
+   "entries": [
+    {
+     "id": "peasant_cart",
+     "name_zh": "农夫的牛车",
+     "kind": "neutral",
+     "weight": 30,
+     "party_min": 1,
+     "party_max": 2,
+     "options": [
+      "talk",
+      "help"
+     ],
+     "note": "可打听路况与集市消息，也可能搭一段车"
+    },
+    {
+     "id": "shepherd",
+     "name_zh": "牧羊人",
+     "kind": "neutral",
+     "weight": 20,
+     "party_min": 1,
+     "party_max": 1,
+     "options": [
+      "talk",
+      "help"
+     ],
+     "note": "知道山路与水源，愿意换点盐或面包"
+    },
+    {
+     "id": "pig_driver",
+     "name_zh": "赶猪人",
+     "kind": "neutral",
+     "weight": 12,
+     "party_min": 1,
+     "party_max": 2,
+     "options": [
+      "talk",
+      "trade"
+     ],
+     "note": "秋天赶猪去城里，身上有腌肉"
+    },
+    {
+     "id": "merchant_caravan",
+     "name_zh": "商队",
+     "kind": "trade",
+     "weight": 15,
+     "party_min": 3,
+     "party_max": 8,
+     "options": [
+      "trade",
+      "talk"
+     ],
+     "note": "有布匹、盐、铁器；会雇护卫"
+    },
+    {
+     "id": "pilgrims",
+     "name_zh": "朝圣者",
+     "kind": "neutral",
+     "weight": 12,
+     "party_min": 2,
+     "party_max": 6,
+     "options": [
+      "talk",
+      "help"
+     ],
+     "note": "往罗马去，身无长物，但愿意祈祷与讲见闻"
+    },
+    {
+     "id": "mendicant_friar",
+     "name_zh": "托钵修士",
+     "kind": "clergy",
+     "weight": 10,
+     "party_min": 1,
+     "party_max": 1,
+     "options": [
+      "talk",
+      "help"
+     ],
+     "note": "化缘、听告解；对玩家名声有影响"
+    },
+    {
+     "id": "tax_collector",
+     "name_zh": "税吏",
+     "kind": "authority",
+     "weight": 8,
+     "party_min": 2,
+     "party_max": 4,
+     "options": [
+      "talk",
+      "pay"
+     ],
+     "note": "查货、收过路钱；付钱可免麻烦"
+    },
+    {
+     "id": "town_militia",
+     "name_zh": "城镇民兵",
+     "kind": "authority",
+     "weight": 8,
+     "party_min": 3,
+     "party_max": 6,
+     "options": [
+      "talk",
+      "flee"
+     ],
+     "note": "盘问身份；带着赃物或通缉令会有麻烦"
+    },
+    {
+     "id": "courier",
+     "name_zh": "信使",
+     "kind": "authority",
+     "weight": 6,
+     "party_min": 1,
+     "party_max": 1,
+     "options": [
+      "talk"
+     ],
+     "note": "骑快马，不愿多停；可能带来远处的消息"
+    },
+    {
+     "id": "hunter",
+     "name_zh": "猎人",
+     "kind": "neutral",
+     "weight": 10,
+     "party_min": 1,
+     "party_max": 2,
+     "options": [
+      "talk",
+      "trade"
+     ],
+     "note": "卖野味与皮子；熟悉林子"
+    },
+    {
+     "id": "broken_cart",
+     "name_zh": "翻倒的货车",
+     "kind": "scene",
+     "weight": 4,
+     "party_min": 0,
+     "party_max": 0,
+     "options": [
+      "help",
+      "flee"
+     ],
+     "note": "可能有人受伤，也可能是诱饵"
+    }
+   ]
+  },
+  {
+   "id": "enc_hill_2",
+   "terrain": "hill",
+   "danger": 2,
+   "chance_per_day": 0.16,
+   "entries": [
+    {
+     "id": "peasant_cart",
+     "name_zh": "农夫的牛车",
+     "kind": "neutral",
+     "weight": 30,
+     "party_min": 1,
+     "party_max": 2,
+     "options": [
+      "talk",
+      "help"
+     ],
+     "note": "可打听路况与集市消息，也可能搭一段车"
+    },
+    {
+     "id": "shepherd",
+     "name_zh": "牧羊人",
+     "kind": "neutral",
+     "weight": 20,
+     "party_min": 1,
+     "party_max": 1,
+     "options": [
+      "talk",
+      "help"
+     ],
+     "note": "知道山路与水源，愿意换点盐或面包"
+    },
+    {
+     "id": "pig_driver",
+     "name_zh": "赶猪人",
+     "kind": "neutral",
+     "weight": 12,
+     "party_min": 1,
+     "party_max": 2,
+     "options": [
+      "talk",
+      "trade"
+     ],
+     "note": "秋天赶猪去城里，身上有腌肉"
+    },
+    {
+     "id": "merchant_caravan",
+     "name_zh": "商队",
+     "kind": "trade",
+     "weight": 15,
+     "party_min": 3,
+     "party_max": 8,
+     "options": [
+      "trade",
+      "talk"
+     ],
+     "note": "有布匹、盐、铁器；会雇护卫"
+    },
+    {
+     "id": "pilgrims",
+     "name_zh": "朝圣者",
+     "kind": "neutral",
+     "weight": 12,
+     "party_min": 2,
+     "party_max": 6,
+     "options": [
+      "talk",
+      "help"
+     ],
+     "note": "往罗马去，身无长物，但愿意祈祷与讲见闻"
+    },
+    {
+     "id": "mendicant_friar",
+     "name_zh": "托钵修士",
+     "kind": "clergy",
+     "weight": 10,
+     "party_min": 1,
+     "party_max": 1,
+     "options": [
+      "talk",
+      "help"
+     ],
+     "note": "化缘、听告解；对玩家名声有影响"
+    },
+    {
+     "id": "tax_collector",
+     "name_zh": "税吏",
+     "kind": "authority",
+     "weight": 8,
+     "party_min": 2,
+     "party_max": 4,
+     "options": [
+      "talk",
+      "pay"
+     ],
+     "note": "查货、收过路钱；付钱可免麻烦"
+    },
+    {
+     "id": "town_militia",
+     "name_zh": "城镇民兵",
+     "kind": "authority",
+     "weight": 8,
+     "party_min": 3,
+     "party_max": 6,
+     "options": [
+      "talk",
+      "flee"
+     ],
+     "note": "盘问身份；带着赃物或通缉令会有麻烦"
+    },
+    {
+     "id": "courier",
+     "name_zh": "信使",
+     "kind": "authority",
+     "weight": 6,
+     "party_min": 1,
+     "party_max": 1,
+     "options": [
+      "talk"
+     ],
+     "note": "骑快马，不愿多停；可能带来远处的消息"
+    },
+    {
+     "id": "hunter",
+     "name_zh": "猎人",
+     "kind": "neutral",
+     "weight": 10,
+     "party_min": 1,
+     "party_max": 2,
+     "options": [
+      "talk",
+      "trade"
+     ],
+     "note": "卖野味与皮子；熟悉林子"
+    },
+    {
+     "id": "broken_cart",
+     "name_zh": "翻倒的货车",
+     "kind": "scene",
+     "weight": 4,
+     "party_min": 0,
+     "party_max": 0,
+     "options": [
+      "help",
+      "flee"
+     ],
+     "note": "可能有人受伤，也可能是诱饵"
+    },
+    {
+     "id": "bandits",
+     "name_zh": "劫匪",
+     "kind": "hostile",
+     "weight": 12,
+     "party_min": 2,
+     "party_max": 6,
+     "options": [
+      "fight",
+      "pay",
+      "flee"
+     ],
+     "note": "要买路钱；人少时会退"
+    },
+    {
+     "id": "deserters",
+     "name_zh": "逃兵",
+     "kind": "hostile",
+     "weight": 8,
+     "party_min": 2,
+     "party_max": 5,
+     "options": [
+      "fight",
+      "flee",
+      "talk"
+     ],
+     "note": "打过仗、饿着肚子；可能只是讨吃的"
+    },
+    {
+     "id": "mercenaries",
+     "name_zh": "雇佣兵",
+     "kind": "hostile",
+     "weight": 6,
+     "party_min": 4,
+     "party_max": 10,
+     "options": [
+      "pay",
+      "flee",
+      "talk"
+     ],
+     "note": "成群结队，收钱放行；打不过"
+    }
+   ]
+  },
+  {
+   "id": "enc_hill_3",
+   "terrain": "hill",
+   "danger": 3,
+   "chance_per_day": 0.192,
+   "entries": [
+    {
+     "id": "peasant_cart",
+     "name_zh": "农夫的牛车",
+     "kind": "neutral",
+     "weight": 30,
+     "party_min": 1,
+     "party_max": 2,
+     "options": [
+      "talk",
+      "help"
+     ],
+     "note": "可打听路况与集市消息，也可能搭一段车"
+    },
+    {
+     "id": "shepherd",
+     "name_zh": "牧羊人",
+     "kind": "neutral",
+     "weight": 20,
+     "party_min": 1,
+     "party_max": 1,
+     "options": [
+      "talk",
+      "help"
+     ],
+     "note": "知道山路与水源，愿意换点盐或面包"
+    },
+    {
+     "id": "pig_driver",
+     "name_zh": "赶猪人",
+     "kind": "neutral",
+     "weight": 12,
+     "party_min": 1,
+     "party_max": 2,
+     "options": [
+      "talk",
+      "trade"
+     ],
+     "note": "秋天赶猪去城里，身上有腌肉"
+    },
+    {
+     "id": "merchant_caravan",
+     "name_zh": "商队",
+     "kind": "trade",
+     "weight": 15,
+     "party_min": 3,
+     "party_max": 8,
+     "options": [
+      "trade",
+      "talk"
+     ],
+     "note": "有布匹、盐、铁器；会雇护卫"
+    },
+    {
+     "id": "mendicant_friar",
+     "name_zh": "托钵修士",
+     "kind": "clergy",
+     "weight": 10,
+     "party_min": 1,
+     "party_max": 1,
+     "options": [
+      "talk",
+      "help"
+     ],
+     "note": "化缘、听告解；对玩家名声有影响"
+    },
+    {
+     "id": "courier",
+     "name_zh": "信使",
+     "kind": "authority",
+     "weight": 6,
+     "party_min": 1,
+     "party_max": 1,
+     "options": [
+      "talk"
+     ],
+     "note": "骑快马，不愿多停；可能带来远处的消息"
+    },
+    {
+     "id": "hunter",
+     "name_zh": "猎人",
+     "kind": "neutral",
+     "weight": 10,
+     "party_min": 1,
+     "party_max": 2,
+     "options": [
+      "talk",
+      "trade"
+     ],
+     "note": "卖野味与皮子；熟悉林子"
+    },
+    {
+     "id": "broken_cart",
+     "name_zh": "翻倒的货车",
+     "kind": "scene",
+     "weight": 4,
+     "party_min": 0,
+     "party_max": 0,
+     "options": [
+      "help",
+      "flee"
+     ],
+     "note": "可能有人受伤，也可能是诱饵"
+    },
+    {
+     "id": "bandits",
+     "name_zh": "劫匪",
+     "kind": "hostile",
+     "weight": 12,
+     "party_min": 2,
+     "party_max": 6,
+     "options": [
+      "fight",
+      "pay",
+      "flee"
+     ],
+     "note": "要买路钱；人少时会退"
+    },
+    {
+     "id": "deserters",
+     "name_zh": "逃兵",
+     "kind": "hostile",
+     "weight": 8,
+     "party_min": 2,
+     "party_max": 5,
+     "options": [
+      "fight",
+      "flee",
+      "talk"
+     ],
+     "note": "打过仗、饿着肚子；可能只是讨吃的"
+    },
+    {
+     "id": "mercenaries",
+     "name_zh": "雇佣兵",
+     "kind": "hostile",
+     "weight": 6,
+     "party_min": 4,
+     "party_max": 10,
+     "options": [
+      "pay",
+      "flee",
+      "talk"
+     ],
+     "note": "成群结队，收钱放行；打不过"
+    }
+   ]
+  },
+  {
+   "id": "enc_mountain_1",
+   "terrain": "mountain",
+   "danger": 1,
+   "chance_per_day": 0.192,
+   "entries": [
+    {
+     "id": "shepherd",
+     "name_zh": "牧羊人",
+     "kind": "neutral",
+     "weight": 20,
+     "party_min": 1,
+     "party_max": 1,
+     "options": [
+      "talk",
+      "help"
+     ],
+     "note": "知道山路与水源，愿意换点盐或面包"
+    },
+    {
+     "id": "mendicant_friar",
+     "name_zh": "托钵修士",
+     "kind": "clergy",
+     "weight": 10,
+     "party_min": 1,
+     "party_max": 1,
+     "options": [
+      "talk",
+      "help"
+     ],
+     "note": "化缘、听告解；对玩家名声有影响"
+    },
+    {
+     "id": "courier",
+     "name_zh": "信使",
+     "kind": "authority",
+     "weight": 6,
+     "party_min": 1,
+     "party_max": 1,
+     "options": [
+      "talk"
+     ],
+     "note": "骑快马，不愿多停；可能带来远处的消息"
+    },
+    {
+     "id": "hunter",
+     "name_zh": "猎人",
+     "kind": "neutral",
+     "weight": 10,
+     "party_min": 1,
+     "party_max": 2,
+     "options": [
+      "talk",
+      "trade"
+     ],
+     "note": "卖野味与皮子；熟悉林子"
+    }
+   ]
+  },
+  {
+   "id": "enc_mountain_2",
+   "terrain": "mountain",
+   "danger": 2,
+   "chance_per_day": 0.24,
+   "entries": [
+    {
+     "id": "shepherd",
+     "name_zh": "牧羊人",
+     "kind": "neutral",
+     "weight": 20,
+     "party_min": 1,
+     "party_max": 1,
+     "options": [
+      "talk",
+      "help"
+     ],
+     "note": "知道山路与水源，愿意换点盐或面包"
+    },
+    {
+     "id": "mendicant_friar",
+     "name_zh": "托钵修士",
+     "kind": "clergy",
+     "weight": 10,
+     "party_min": 1,
+     "party_max": 1,
+     "options": [
+      "talk",
+      "help"
+     ],
+     "note": "化缘、听告解；对玩家名声有影响"
+    },
+    {
+     "id": "courier",
+     "name_zh": "信使",
+     "kind": "authority",
+     "weight": 6,
+     "party_min": 1,
+     "party_max": 1,
+     "options": [
+      "talk"
+     ],
+     "note": "骑快马，不愿多停；可能带来远处的消息"
+    },
+    {
+     "id": "hunter",
+     "name_zh": "猎人",
+     "kind": "neutral",
+     "weight": 10,
+     "party_min": 1,
+     "party_max": 2,
+     "options": [
+      "talk",
+      "trade"
+     ],
+     "note": "卖野味与皮子；熟悉林子"
+    },
+    {
+     "id": "bandits",
+     "name_zh": "劫匪",
+     "kind": "hostile",
+     "weight": 12,
+     "party_min": 2,
+     "party_max": 6,
+     "options": [
+      "fight",
+      "pay",
+      "flee"
+     ],
+     "note": "要买路钱；人少时会退"
+    },
+    {
+     "id": "deserters",
+     "name_zh": "逃兵",
+     "kind": "hostile",
+     "weight": 8,
+     "party_min": 2,
+     "party_max": 5,
+     "options": [
+      "fight",
+      "flee",
+      "talk"
+     ],
+     "note": "打过仗、饿着肚子；可能只是讨吃的"
+    },
+    {
+     "id": "wolves",
+     "name_zh": "野狗与狼",
+     "kind": "beast",
+     "weight": 6,
+     "party_min": 1,
+     "party_max": 3,
+     "options": [
+      "fight",
+      "flee"
+     ],
+     "note": "夜里更可能出现；伤羊也伤人"
+    }
+   ]
+  },
+  {
+   "id": "enc_mountain_3",
+   "terrain": "mountain",
+   "danger": 3,
+   "chance_per_day": 0.288,
+   "entries": [
+    {
+     "id": "shepherd",
+     "name_zh": "牧羊人",
+     "kind": "neutral",
+     "weight": 20,
+     "party_min": 1,
+     "party_max": 1,
+     "options": [
+      "talk",
+      "help"
+     ],
+     "note": "知道山路与水源，愿意换点盐或面包"
+    },
+    {
+     "id": "mendicant_friar",
+     "name_zh": "托钵修士",
+     "kind": "clergy",
+     "weight": 10,
+     "party_min": 1,
+     "party_max": 1,
+     "options": [
+      "talk",
+      "help"
+     ],
+     "note": "化缘、听告解；对玩家名声有影响"
+    },
+    {
+     "id": "courier",
+     "name_zh": "信使",
+     "kind": "authority",
+     "weight": 6,
+     "party_min": 1,
+     "party_max": 1,
+     "options": [
+      "talk"
+     ],
+     "note": "骑快马，不愿多停；可能带来远处的消息"
+    },
+    {
+     "id": "hunter",
+     "name_zh": "猎人",
+     "kind": "neutral",
+     "weight": 10,
+     "party_min": 1,
+     "party_max": 2,
+     "options": [
+      "talk",
+      "trade"
+     ],
+     "note": "卖野味与皮子；熟悉林子"
+    },
+    {
+     "id": "bandits",
+     "name_zh": "劫匪",
+     "kind": "hostile",
+     "weight": 12,
+     "party_min": 2,
+     "party_max": 6,
+     "options": [
+      "fight",
+      "pay",
+      "flee"
+     ],
+     "note": "要买路钱；人少时会退"
+    },
+    {
+     "id": "deserters",
+     "name_zh": "逃兵",
+     "kind": "hostile",
+     "weight": 8,
+     "party_min": 2,
+     "party_max": 5,
+     "options": [
+      "fight",
+      "flee",
+      "talk"
+     ],
+     "note": "打过仗、饿着肚子；可能只是讨吃的"
+    },
+    {
+     "id": "wolves",
+     "name_zh": "野狗与狼",
+     "kind": "beast",
+     "weight": 6,
+     "party_min": 1,
+     "party_max": 3,
+     "options": [
+      "fight",
+      "flee"
+     ],
+     "note": "夜里更可能出现；伤羊也伤人"
+    }
+   ]
+  },
+  {
+   "id": "enc_coast_1",
+   "terrain": "coast",
+   "danger": 1,
+   "chance_per_day": 0.096,
+   "entries": [
+    {
+     "id": "merchant_caravan",
+     "name_zh": "商队",
+     "kind": "trade",
+     "weight": 15,
+     "party_min": 3,
+     "party_max": 8,
+     "options": [
+      "trade",
+      "talk"
+     ],
+     "note": "有布匹、盐、铁器；会雇护卫"
+    },
+    {
+     "id": "pilgrims",
+     "name_zh": "朝圣者",
+     "kind": "neutral",
+     "weight": 12,
+     "party_min": 2,
+     "party_max": 6,
+     "options": [
+      "talk",
+      "help"
+     ],
+     "note": "往罗马去，身无长物，但愿意祈祷与讲见闻"
+    },
+    {
+     "id": "mendicant_friar",
+     "name_zh": "托钵修士",
+     "kind": "clergy",
+     "weight": 10,
+     "party_min": 1,
+     "party_max": 1,
+     "options": [
+      "talk",
+      "help"
+     ],
+     "note": "化缘、听告解；对玩家名声有影响"
+    },
+    {
+     "id": "courier",
+     "name_zh": "信使",
+     "kind": "authority",
+     "weight": 6,
+     "party_min": 1,
+     "party_max": 1,
+     "options": [
+      "talk"
+     ],
+     "note": "骑快马，不愿多停；可能带来远处的消息"
+    },
+    {
+     "id": "ferryman",
+     "name_zh": "摆渡人",
+     "kind": "neutral",
+     "weight": 5,
+     "party_min": 1,
+     "party_max": 1,
+     "options": [
+      "talk",
+      "pay"
+     ],
+     "note": "渡河要钱；水大时会停摆"
+    },
+    {
+     "id": "fishermen",
+     "name_zh": "渔夫",
+     "kind": "neutral",
+     "weight": 10,
+     "party_min": 2,
+     "party_max": 4,
+     "options": [
+      "talk",
+      "trade"
+     ],
+     "note": "卖鲜鱼与盐；清晨最可能遇到"
+    }
+   ]
+  },
+  {
+   "id": "enc_coast_2",
+   "terrain": "coast",
+   "danger": 2,
+   "chance_per_day": 0.12,
+   "entries": [
+    {
+     "id": "merchant_caravan",
+     "name_zh": "商队",
+     "kind": "trade",
+     "weight": 15,
+     "party_min": 3,
+     "party_max": 8,
+     "options": [
+      "trade",
+      "talk"
+     ],
+     "note": "有布匹、盐、铁器；会雇护卫"
+    },
+    {
+     "id": "pilgrims",
+     "name_zh": "朝圣者",
+     "kind": "neutral",
+     "weight": 12,
+     "party_min": 2,
+     "party_max": 6,
+     "options": [
+      "talk",
+      "help"
+     ],
+     "note": "往罗马去，身无长物，但愿意祈祷与讲见闻"
+    },
+    {
+     "id": "mendicant_friar",
+     "name_zh": "托钵修士",
+     "kind": "clergy",
+     "weight": 10,
+     "party_min": 1,
+     "party_max": 1,
+     "options": [
+      "talk",
+      "help"
+     ],
+     "note": "化缘、听告解；对玩家名声有影响"
+    },
+    {
+     "id": "courier",
+     "name_zh": "信使",
+     "kind": "authority",
+     "weight": 6,
+     "party_min": 1,
+     "party_max": 1,
+     "options": [
+      "talk"
+     ],
+     "note": "骑快马，不愿多停；可能带来远处的消息"
+    },
+    {
+     "id": "ferryman",
+     "name_zh": "摆渡人",
+     "kind": "neutral",
+     "weight": 5,
+     "party_min": 1,
+     "party_max": 1,
+     "options": [
+      "talk",
+      "pay"
+     ],
+     "note": "渡河要钱；水大时会停摆"
+    },
+    {
+     "id": "fishermen",
+     "name_zh": "渔夫",
+     "kind": "neutral",
+     "weight": 10,
+     "party_min": 2,
+     "party_max": 4,
+     "options": [
+      "talk",
+      "trade"
+     ],
+     "note": "卖鲜鱼与盐；清晨最可能遇到"
+    }
+   ]
+  },
+  {
+   "id": "enc_coast_3",
+   "terrain": "coast",
+   "danger": 3,
+   "chance_per_day": 0.144,
+   "entries": [
+    {
+     "id": "merchant_caravan",
+     "name_zh": "商队",
+     "kind": "trade",
+     "weight": 15,
+     "party_min": 3,
+     "party_max": 8,
+     "options": [
+      "trade",
+      "talk"
+     ],
+     "note": "有布匹、盐、铁器；会雇护卫"
+    },
+    {
+     "id": "mendicant_friar",
+     "name_zh": "托钵修士",
+     "kind": "clergy",
+     "weight": 10,
+     "party_min": 1,
+     "party_max": 1,
+     "options": [
+      "talk",
+      "help"
+     ],
+     "note": "化缘、听告解；对玩家名声有影响"
+    },
+    {
+     "id": "courier",
+     "name_zh": "信使",
+     "kind": "authority",
+     "weight": 6,
+     "party_min": 1,
+     "party_max": 1,
+     "options": [
+      "talk"
+     ],
+     "note": "骑快马，不愿多停；可能带来远处的消息"
+    },
+    {
+     "id": "ferryman",
+     "name_zh": "摆渡人",
+     "kind": "neutral",
+     "weight": 5,
+     "party_min": 1,
+     "party_max": 1,
+     "options": [
+      "talk",
+      "pay"
+     ],
+     "note": "渡河要钱；水大时会停摆"
+    },
+    {
+     "id": "fishermen",
+     "name_zh": "渔夫",
+     "kind": "neutral",
+     "weight": 10,
+     "party_min": 2,
+     "party_max": 4,
+     "options": [
+      "talk",
+      "trade"
+     ],
+     "note": "卖鲜鱼与盐；清晨最可能遇到"
+    }
+   ]
+  },
+  {
+   "id": "enc_marsh_1",
+   "terrain": "marsh",
+   "danger": 1,
+   "chance_per_day": 0.144,
+   "entries": [
+    {
+     "id": "mendicant_friar",
+     "name_zh": "托钵修士",
+     "kind": "clergy",
+     "weight": 10,
+     "party_min": 1,
+     "party_max": 1,
+     "options": [
+      "talk",
+      "help"
+     ],
+     "note": "化缘、听告解；对玩家名声有影响"
+    },
+    {
+     "id": "ferryman",
+     "name_zh": "摆渡人",
+     "kind": "neutral",
+     "weight": 5,
+     "party_min": 1,
+     "party_max": 1,
+     "options": [
+      "talk",
+      "pay"
+     ],
+     "note": "渡河要钱；水大时会停摆"
+    }
+   ]
+  },
+  {
+   "id": "enc_marsh_2",
+   "terrain": "marsh",
+   "danger": 2,
+   "chance_per_day": 0.18,
+   "entries": [
+    {
+     "id": "mendicant_friar",
+     "name_zh": "托钵修士",
+     "kind": "clergy",
+     "weight": 10,
+     "party_min": 1,
+     "party_max": 1,
+     "options": [
+      "talk",
+      "help"
+     ],
+     "note": "化缘、听告解；对玩家名声有影响"
+    },
+    {
+     "id": "ferryman",
+     "name_zh": "摆渡人",
+     "kind": "neutral",
+     "weight": 5,
+     "party_min": 1,
+     "party_max": 1,
+     "options": [
+      "talk",
+      "pay"
+     ],
+     "note": "渡河要钱；水大时会停摆"
+    }
+   ]
+  },
+  {
+   "id": "enc_marsh_3",
+   "terrain": "marsh",
+   "danger": 3,
+   "chance_per_day": 0.216,
+   "entries": [
+    {
+     "id": "mendicant_friar",
+     "name_zh": "托钵修士",
+     "kind": "clergy",
+     "weight": 10,
+     "party_min": 1,
+     "party_max": 1,
+     "options": [
+      "talk",
+      "help"
+     ],
+     "note": "化缘、听告解；对玩家名声有影响"
+    },
+    {
+     "id": "ferryman",
+     "name_zh": "摆渡人",
+     "kind": "neutral",
+     "weight": 5,
+     "party_min": 1,
+     "party_max": 1,
+     "options": [
+      "talk",
+      "pay"
+     ],
+     "note": "渡河要钱；水大时会停摆"
+    }
+   ]
+  },
+  {
+   "id": "enc_sea_1",
+   "terrain": "sea",
+   "danger": 1,
+   "chance_per_day": 0.112,
+   "entries": [
+    {
+     "id": "sea_patrol",
+     "name_zh": "沿海巡逻船",
+     "kind": "authority",
+     "weight": 8,
+     "party_min": 1,
+     "party_max": 1,
+     "options": [
+      "talk",
+      "pay",
+      "flee"
+     ],
+     "note": "查船与货；也可当护航"
+    }
+   ]
+  },
+  {
+   "id": "enc_sea_2",
+   "terrain": "sea",
+   "danger": 2,
+   "chance_per_day": 0.14,
+   "entries": [
+    {
+     "id": "sea_patrol",
+     "name_zh": "沿海巡逻船",
+     "kind": "authority",
+     "weight": 8,
+     "party_min": 1,
+     "party_max": 1,
+     "options": [
+      "talk",
+      "pay",
+      "flee"
+     ],
+     "note": "查船与货；也可当护航"
+    },
+    {
+     "id": "pirates",
+     "name_zh": "海盗",
+     "kind": "hostile",
+     "weight": 6,
+     "party_min": 1,
+     "party_max": 1,
+     "options": [
+      "fight",
+      "flee",
+      "pay"
+     ],
+     "note": "地中海的日常风险"
+    }
+   ]
+  },
+  {
+   "id": "enc_sea_3",
+   "terrain": "sea",
+   "danger": 3,
+   "chance_per_day": 0.168,
+   "entries": [
+    {
+     "id": "sea_patrol",
+     "name_zh": "沿海巡逻船",
+     "kind": "authority",
+     "weight": 8,
+     "party_min": 1,
+     "party_max": 1,
+     "options": [
+      "talk",
+      "pay",
+      "flee"
+     ],
+     "note": "查船与货；也可当护航"
+    },
+    {
+     "id": "pirates",
+     "name_zh": "海盗",
+     "kind": "hostile",
+     "weight": 6,
+     "party_min": 1,
+     "party_max": 1,
+     "options": [
+      "fight",
+      "flee",
+      "pay"
+     ],
+     "note": "地中海的日常风险"
+    }
+   ]
+  }
+ ]
+}

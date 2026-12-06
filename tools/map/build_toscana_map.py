@@ -736,8 +736,10 @@ def write_manifest():
     """生成导入清单：文件大小与 sha256，便于 Codex 确认拷进 Unity 的是同一批。"""
     import hashlib
     items = []
-    for name in ('meta', 'polities', 'provinces', 'locations', 'roads', 'link'):
+    for name in ('meta', 'polities', 'provinces', 'locations', 'roads', 'link', 'encounters'):
         p = os.path.join(DATA, name + '.json')
+        if not os.path.exists(p):
+            continue
         blob = open(p, 'rb').read()
         items.append(dict(file='data/%s.json' % name, bytes=len(blob),
                           sha256=hashlib.sha256(blob).hexdigest()))

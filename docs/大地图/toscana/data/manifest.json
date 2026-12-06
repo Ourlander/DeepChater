@@ -33,6 +33,11 @@
    "sha256": "b8181db54057bcccc1fef72160904c78dfb025a26189bb9985244ca729e79247"
   },
   {
+   "file": "data/encounters.json",
+   "bytes": 32067,
+   "sha256": "e727c839bf0d345697aa4242ab29d96ed1148d3d498389b2f5ee36a9bbfe1edc"
+  },
+  {
    "file": "art/toscana_1450.png",
    "bytes": 264230,
    "sha256": "fb617927a5a1b2075d596a13a7564496fdecdc14ece69d48e6b9442b051a0246"
