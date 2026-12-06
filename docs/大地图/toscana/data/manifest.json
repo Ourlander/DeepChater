@@ -19,8 +19,8 @@
   },
   {
    "file": "data/locations.json",
-   "bytes": 29509,
-   "sha256": "862544f2a866195986a51482d5e4ddc589509da0c774df80f221707c49ea14b9"
+   "bytes": 46269,
+   "sha256": "5dbc551adf8b3c34f24825ff8b30a6f992df47b7fc8915936cf1db6bb642d6ff"
   },
   {
    "file": "data/roads.json",

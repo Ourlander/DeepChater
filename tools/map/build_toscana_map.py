@@ -310,7 +310,36 @@ for _c in MAIN_CORRIDORS:
     for _i in range(len(_c) - 1):
         MAIN_PAIRS.add(tuple(sorted((_c[_i], _c[_i + 1]))))
 
-# 主要河流（手工勾勒，近似走向；不是精确河网）
+# 地点提供的服务，按类型给默认集合；这是**玩法设定**，不是史料记载
+SERVICES_BY_TYPE = {
+    'capital': ['market', 'tavern', 'smith', 'church', 'bank', 'garrison', 'court'],
+    'city': ['market', 'tavern', 'smith', 'church', 'bank', 'garrison'],
+    'town': ['market', 'tavern', 'smith', 'church'],
+    'castle': ['garrison', 'smith', 'church'],
+    'village': ['church', 'well'],
+    'port': ['market', 'tavern', 'smith', 'church', 'harbor', 'warehouse'],
+}
+
+# 人口是量级估算，不是精确统计；A 级按城市给不同数
+POPULATION = {'A': 20000, 'B': 5000, 'C': 1200, 'D': 250}
+POP_OVERRIDES = {
+    'loc_fi_florence': 40000,
+    'loc_si_siena': 15000,
+    'loc_pi_pisa': 10000,
+    'loc_lu_lucca': 10000,
+    'loc_ar_arezzo': 7000,
+}
+GARRISON = {'A': 400, 'B': 150, 'C': 40, 'D': 0}
+
+# 按地形推断的主要出产（玩法用，非史料）
+PRODUCES = {
+    'plain': ['grain', 'wine'],
+    'hill': ['wine', 'olive'],
+    'mountain': ['timber', 'chestnut', 'wool'],
+    'coast': ['fish', 'salt'],
+    'marsh': ['fowl', 'reed'],
+}
+MARKET_PERIOD_DAYS = 7
 RIVERS = [
     ('阿尔诺河', [(11.88, 43.46), (11.62, 43.60), (11.42, 43.71), (11.26, 43.77),
                 (11.05, 43.76), (10.95, 43.72), (10.75, 43.72), (10.55, 43.70),
@@ -336,11 +365,17 @@ def build():
     locations = []
     for (nid, name_zh, name_local, lon, lat, typ, tier, polity, province, terrain) in NODES:
         by_id[nid] = dict(lon=lon, lat=lat, terrain=terrain)
+        services = list(SERVICES_BY_TYPE.get(typ, SERVICES_BY_TYPE['village']))
         locations.append(dict(
             id=nid, name_zh=name_zh, name_local=name_local, lon=lon, lat=lat,
             type=typ, tier=tier, polity_id=polity, province_id=province,
             region_id='reg_tuscany', terrain=terrain,
             map_norm=to_norm(lon, lat), confidence='B',
+            services=services,
+            market_period_days=MARKET_PERIOD_DAYS if 'market' in services else 0,
+            population_estimate=POP_OVERRIDES.get(nid, POPULATION.get(tier, 250)),
+            garrison_estimate=GARRISON.get(tier, 0),
+            produces=PRODUCES.get(terrain, ['grain']),
         ))
 
     roads = []

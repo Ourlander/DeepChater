@@ -15,7 +15,23 @@
    0.54628,
    0.35944
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "market",
+   "tavern",
+   "smith",
+   "church",
+   "bank",
+   "garrison",
+   "court"
+  ],
+  "market_period_days": 7,
+  "population_estimate": 40000,
+  "garrison_estimate": 400,
+  "produces": [
+   "grain",
+   "wine"
+  ]
  },
  {
   "id": "loc_fi_fiesole",
@@ -33,7 +49,20 @@
    0.55411,
    0.34515
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "market",
+   "tavern",
+   "smith",
+   "church"
+  ],
+  "market_period_days": 7,
+  "population_estimate": 1200,
+  "garrison_estimate": 40,
+  "produces": [
+   "wine",
+   "olive"
+  ]
  },
  {
   "id": "loc_fi_sesto",
@@ -51,7 +80,18 @@
    0.53641,
    0.33465
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "church",
+   "well"
+  ],
+  "market_period_days": 0,
+  "population_estimate": 250,
+  "garrison_estimate": 0,
+  "produces": [
+   "grain",
+   "wine"
+  ]
  },
  {
   "id": "loc_fi_calenzano",
@@ -69,7 +109,18 @@
    0.5293,
    0.31818
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "church",
+   "well"
+  ],
+  "market_period_days": 0,
+  "population_estimate": 250,
+  "garrison_estimate": 0,
+  "produces": [
+   "wine",
+   "olive"
+  ]
  },
  {
   "id": "loc_fi_impruneta",
@@ -87,7 +138,18 @@
    0.54397,
    0.39493
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "church",
+   "well"
+  ],
+  "market_period_days": 0,
+  "population_estimate": 250,
+  "garrison_estimate": 0,
+  "produces": [
+   "wine",
+   "olive"
+  ]
  },
  {
   "id": "loc_fi_pontassieve",
@@ -105,7 +167,20 @@
    0.58161,
    0.3619
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "market",
+   "tavern",
+   "smith",
+   "church"
+  ],
+  "market_period_days": 7,
+  "population_estimate": 1200,
+  "garrison_estimate": 40,
+  "produces": [
+   "wine",
+   "olive"
+  ]
  },
  {
   "id": "loc_fi_incisa",
@@ -123,7 +198,18 @@
    0.58213,
    0.40572
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "church",
+   "well"
+  ],
+  "market_period_days": 0,
+  "population_estimate": 250,
+  "garrison_estimate": 0,
+  "produces": [
+   "wine",
+   "olive"
+  ]
  },
  {
   "id": "loc_mu_borgo",
@@ -141,7 +227,20 @@
    0.57448,
    0.2858
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "market",
+   "tavern",
+   "smith",
+   "church"
+  ],
+  "market_period_days": 7,
+  "population_estimate": 1200,
+  "garrison_estimate": 40,
+  "produces": [
+   "wine",
+   "olive"
+  ]
  },
  {
   "id": "loc_mu_scarperia",
@@ -159,7 +258,20 @@
    0.56736,
    0.26936
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "market",
+   "tavern",
+   "smith",
+   "church"
+  ],
+  "market_period_days": 7,
+  "population_estimate": 1200,
+  "garrison_estimate": 40,
+  "produces": [
+   "wine",
+   "olive"
+  ]
  },
  {
   "id": "loc_mu_firenzuola",
@@ -177,7 +289,20 @@
    0.57465,
    0.22217
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "garrison",
+   "smith",
+   "church"
+  ],
+  "market_period_days": 0,
+  "population_estimate": 1200,
+  "garrison_estimate": 40,
+  "produces": [
+   "timber",
+   "chestnut",
+   "wool"
+  ]
  },
  {
   "id": "loc_mu_barberino",
@@ -195,7 +320,18 @@
    0.54636,
    0.26778
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "church",
+   "well"
+  ],
+  "market_period_days": 0,
+  "population_estimate": 250,
+  "garrison_estimate": 0,
+  "produces": [
+   "wine",
+   "olive"
+  ]
  },
  {
   "id": "loc_mu_marradi",
@@ -213,7 +349,19 @@
    0.61799,
    0.24116
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "church",
+   "well"
+  ],
+  "market_period_days": 0,
+  "population_estimate": 250,
+  "garrison_estimate": 0,
+  "produces": [
+   "timber",
+   "chestnut",
+   "wool"
+  ]
  },
  {
   "id": "loc_va_figline",
@@ -231,7 +379,20 @@
    0.58547,
    0.42188
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "market",
+   "tavern",
+   "smith",
+   "church"
+  ],
+  "market_period_days": 7,
+  "population_estimate": 1200,
+  "garrison_estimate": 40,
+  "produces": [
+   "grain",
+   "wine"
+  ]
  },
  {
   "id": "loc_va_sangiovanni",
@@ -249,7 +410,20 @@
    0.59639,
    0.44255
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "market",
+   "tavern",
+   "smith",
+   "church"
+  ],
+  "market_period_days": 7,
+  "population_estimate": 1200,
+  "garrison_estimate": 40,
+  "produces": [
+   "grain",
+   "wine"
+  ]
  },
  {
   "id": "loc_va_montevarchi",
@@ -267,7 +441,20 @@
    0.6036,
    0.45898
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "market",
+   "tavern",
+   "smith",
+   "church"
+  ],
+  "market_period_days": 7,
+  "population_estimate": 1200,
+  "garrison_estimate": 40,
+  "produces": [
+   "grain",
+   "wine"
+  ]
  },
  {
   "id": "loc_va_laterina",
@@ -285,7 +472,19 @@
    0.63226,
    0.46889
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "garrison",
+   "smith",
+   "church"
+  ],
+  "market_period_days": 0,
+  "population_estimate": 1200,
+  "garrison_estimate": 40,
+  "produces": [
+   "wine",
+   "olive"
+  ]
  },
  {
   "id": "loc_ch_greve",
@@ -303,7 +502,18 @@
    0.55417,
    0.4355
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "church",
+   "well"
+  ],
+  "market_period_days": 0,
+  "population_estimate": 250,
+  "garrison_estimate": 0,
+  "produces": [
+   "wine",
+   "olive"
+  ]
  },
  {
   "id": "loc_ch_panzano",
@@ -321,7 +531,18 @@
    0.55557,
    0.45153
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "church",
+   "well"
+  ],
+  "market_period_days": 0,
+  "population_estimate": 250,
+  "garrison_estimate": 0,
+  "produces": [
+   "wine",
+   "olive"
+  ]
  },
  {
   "id": "loc_ch_castellina",
@@ -339,7 +560,19 @@
    0.54886,
    0.4789
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "garrison",
+   "smith",
+   "church"
+  ],
+  "market_period_days": 0,
+  "population_estimate": 1200,
+  "garrison_estimate": 40,
+  "produces": [
+   "wine",
+   "olive"
+  ]
  },
  {
   "id": "loc_ch_rada",
@@ -357,7 +590,18 @@
    0.56069,
    0.47182
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "church",
+   "well"
+  ],
+  "market_period_days": 0,
+  "population_estimate": 250,
+  "garrison_estimate": 0,
+  "produces": [
+   "wine",
+   "olive"
+  ]
  },
  {
   "id": "loc_el_certaldo",
@@ -375,7 +619,20 @@
    0.50179,
    0.44337
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "market",
+   "tavern",
+   "smith",
+   "church"
+  ],
+  "market_period_days": 7,
+  "population_estimate": 1200,
+  "garrison_estimate": 40,
+  "produces": [
+   "wine",
+   "olive"
+  ]
  },
  {
   "id": "loc_el_castelfiorentino",
@@ -393,7 +650,20 @@
    0.48918,
    0.41846
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "market",
+   "tavern",
+   "smith",
+   "church"
+  ],
+  "market_period_days": 7,
+  "population_estimate": 1200,
+  "garrison_estimate": 40,
+  "produces": [
+   "wine",
+   "olive"
+  ]
  },
  {
   "id": "loc_el_sangimignano",
@@ -411,7 +681,20 @@
    0.5012,
    0.47598
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "market",
+   "tavern",
+   "smith",
+   "church"
+  ],
+  "market_period_days": 7,
+  "population_estimate": 5000,
+  "garrison_estimate": 150,
+  "produces": [
+   "wine",
+   "olive"
+  ]
  },
  {
   "id": "loc_el_poggibonsi",
@@ -429,7 +712,20 @@
    0.52186,
    0.47682
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "market",
+   "tavern",
+   "smith",
+   "church"
+  ],
+  "market_period_days": 7,
+  "population_estimate": 1200,
+  "garrison_estimate": 40,
+  "produces": [
+   "grain",
+   "wine"
+  ]
  },
  {
   "id": "loc_el_colle",
@@ -447,7 +743,20 @@
    0.51662,
    0.51624
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "market",
+   "tavern",
+   "smith",
+   "church"
+  ],
+  "market_period_days": 7,
+  "population_estimate": 1200,
+  "garrison_estimate": 40,
+  "produces": [
+   "wine",
+   "olive"
+  ]
  },
  {
   "id": "loc_el_monteriggioni",
@@ -465,7 +774,19 @@
    0.53428,
    0.50964
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "garrison",
+   "smith",
+   "church"
+  ],
+  "market_period_days": 0,
+  "population_estimate": 5000,
+  "garrison_estimate": 150,
+  "produces": [
+   "wine",
+   "olive"
+  ]
  },
  {
   "id": "loc_pi_pisa",
@@ -483,7 +804,22 @@
    0.38141,
    0.36521
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "market",
+   "tavern",
+   "smith",
+   "church",
+   "bank",
+   "garrison"
+  ],
+  "market_period_days": 7,
+  "population_estimate": 10000,
+  "garrison_estimate": 400,
+  "produces": [
+   "grain",
+   "wine"
+  ]
  },
  {
   "id": "loc_pi_livorno",
@@ -501,7 +837,22 @@
    0.36129,
    0.43103
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "market",
+   "tavern",
+   "smith",
+   "church",
+   "harbor",
+   "warehouse"
+  ],
+  "market_period_days": 7,
+  "population_estimate": 1200,
+  "garrison_estimate": 40,
+  "produces": [
+   "fish",
+   "salt"
+  ]
  },
  {
   "id": "loc_pi_pontedera",
@@ -519,7 +870,20 @@
    0.42459,
    0.39304
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "market",
+   "tavern",
+   "smith",
+   "church"
+  ],
+  "market_period_days": 7,
+  "population_estimate": 1200,
+  "garrison_estimate": 40,
+  "produces": [
+   "grain",
+   "wine"
+  ]
  },
  {
   "id": "loc_pi_cascina",
@@ -537,7 +901,20 @@
    0.39995,
    0.38285
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "market",
+   "tavern",
+   "smith",
+   "church"
+  ],
+  "market_period_days": 7,
+  "population_estimate": 1200,
+  "garrison_estimate": 40,
+  "produces": [
+   "grain",
+   "wine"
+  ]
  },
  {
   "id": "loc_pi_vicopisano",
@@ -555,7 +932,18 @@
    0.41562,
    0.37631
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "church",
+   "well"
+  ],
+  "market_period_days": 0,
+  "population_estimate": 250,
+  "garrison_estimate": 0,
+  "produces": [
+   "wine",
+   "olive"
+  ]
  },
  {
   "id": "loc_pi_sanminiat",
@@ -573,7 +961,20 @@
    0.46715,
    0.38876
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "market",
+   "tavern",
+   "smith",
+   "church"
+  ],
+  "market_period_days": 7,
+  "population_estimate": 1200,
+  "garrison_estimate": 40,
+  "produces": [
+   "wine",
+   "olive"
+  ]
  },
  {
   "id": "loc_pi_fucecchio",
@@ -591,7 +992,20 @@
    0.4583,
    0.3681
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "market",
+   "tavern",
+   "smith",
+   "church"
+  ],
+  "market_period_days": 7,
+  "population_estimate": 1200,
+  "garrison_estimate": 40,
+  "produces": [
+   "grain",
+   "wine"
+  ]
  },
  {
   "id": "loc_pi_empoli",
@@ -609,7 +1023,20 @@
    0.48693,
    0.37448
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "market",
+   "tavern",
+   "smith",
+   "church"
+  ],
+  "market_period_days": 7,
+  "population_estimate": 5000,
+  "garrison_estimate": 150,
+  "produces": [
+   "grain",
+   "wine"
+  ]
  },
  {
   "id": "loc_pi_vinci",
@@ -627,7 +1054,18 @@
    0.48972,
    0.35083
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "church",
+   "well"
+  ],
+  "market_period_days": 0,
+  "population_estimate": 250,
+  "garrison_estimate": 0,
+  "produces": [
+   "wine",
+   "olive"
+  ]
  },
  {
   "id": "loc_pt_pistoia",
@@ -645,7 +1083,22 @@
    0.48371,
    0.28944
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "market",
+   "tavern",
+   "smith",
+   "church",
+   "bank",
+   "garrison"
+  ],
+  "market_period_days": 7,
+  "population_estimate": 5000,
+  "garrison_estimate": 150,
+  "produces": [
+   "grain",
+   "wine"
+  ]
  },
  {
   "id": "loc_pt_prato",
@@ -663,7 +1116,22 @@
    0.51719,
    0.31325
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "market",
+   "tavern",
+   "smith",
+   "church",
+   "bank",
+   "garrison"
+  ],
+  "market_period_days": 7,
+  "population_estimate": 5000,
+  "garrison_estimate": 150,
+  "produces": [
+   "grain",
+   "wine"
+  ]
  },
  {
   "id": "loc_pt_sanmarcello",
@@ -681,7 +1149,19 @@
    0.46121,
    0.24099
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "church",
+   "well"
+  ],
+  "market_period_days": 0,
+  "population_estimate": 250,
+  "garrison_estimate": 0,
+  "produces": [
+   "timber",
+   "chestnut",
+   "wool"
+  ]
  },
  {
   "id": "loc_pt_cutigliano",
@@ -699,7 +1179,19 @@
    0.45434,
    0.22051
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "church",
+   "well"
+  ],
+  "market_period_days": 0,
+  "population_estimate": 250,
+  "garrison_estimate": 0,
+  "produces": [
+   "timber",
+   "chestnut",
+   "wool"
+  ]
  },
  {
   "id": "loc_ar_arezzo",
@@ -717,7 +1209,22 @@
    0.66254,
    0.49076
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "market",
+   "tavern",
+   "smith",
+   "church",
+   "bank",
+   "garrison"
+  ],
+  "market_period_days": 7,
+  "population_estimate": 7000,
+  "garrison_estimate": 400,
+  "produces": [
+   "wine",
+   "olive"
+  ]
  },
  {
   "id": "loc_ar_castiglion",
@@ -735,7 +1242,20 @@
    0.66894,
    0.53893
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "market",
+   "tavern",
+   "smith",
+   "church"
+  ],
+  "market_period_days": 7,
+  "population_estimate": 1200,
+  "garrison_estimate": 40,
+  "produces": [
+   "wine",
+   "olive"
+  ]
  },
  {
   "id": "loc_ar_cortona",
@@ -753,7 +1273,20 @@
    0.68182,
    0.56362
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "market",
+   "tavern",
+   "smith",
+   "church"
+  ],
+  "market_period_days": 7,
+  "population_estimate": 5000,
+  "garrison_estimate": 150,
+  "produces": [
+   "wine",
+   "olive"
+  ]
  },
  {
   "id": "loc_ar_lucignano",
@@ -771,7 +1304,18 @@
    0.63525,
    0.56464
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "church",
+   "well"
+  ],
+  "market_period_days": 0,
+  "population_estimate": 250,
+  "garrison_estimate": 0,
+  "produces": [
+   "wine",
+   "olive"
+  ]
  },
  {
   "id": "loc_ar_foiano",
@@ -789,7 +1333,18 @@
    0.64869,
    0.5695
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "church",
+   "well"
+  ],
+  "market_period_days": 0,
+  "population_estimate": 250,
+  "garrison_estimate": 0,
+  "produces": [
+   "grain",
+   "wine"
+  ]
  },
  {
   "id": "loc_ar_montepulciano",
@@ -807,7 +1362,20 @@
    0.64103,
    0.63273
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "market",
+   "tavern",
+   "smith",
+   "church"
+  ],
+  "market_period_days": 7,
+  "population_estimate": 5000,
+  "garrison_estimate": 150,
+  "produces": [
+   "wine",
+   "olive"
+  ]
  },
  {
   "id": "loc_ar_chiusi",
@@ -825,7 +1393,20 @@
    0.67123,
    0.66651
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "market",
+   "tavern",
+   "smith",
+   "church"
+  ],
+  "market_period_days": 7,
+  "population_estimate": 1200,
+  "garrison_estimate": 40,
+  "produces": [
+   "wine",
+   "olive"
+  ]
  },
  {
   "id": "loc_ar_chianciano",
@@ -843,7 +1424,18 @@
    0.64835,
    0.64913
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "church",
+   "well"
+  ],
+  "market_period_days": 0,
+  "population_estimate": 250,
+  "garrison_estimate": 0,
+  "produces": [
+   "wine",
+   "olive"
+  ]
  },
  {
   "id": "loc_ar_sinalunga",
@@ -861,7 +1453,18 @@
    0.63455,
    0.58849
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "church",
+   "well"
+  ],
+  "market_period_days": 0,
+  "population_estimate": 250,
+  "garrison_estimate": 0,
+  "produces": [
+   "wine",
+   "olive"
+  ]
  },
  {
   "id": "loc_vo_volterra",
@@ -879,7 +1482,22 @@
    0.46491,
    0.50008
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "market",
+   "tavern",
+   "smith",
+   "church",
+   "bank",
+   "garrison"
+  ],
+  "market_period_days": 7,
+  "population_estimate": 5000,
+  "garrison_estimate": 150,
+  "produces": [
+   "wine",
+   "olive"
+  ]
  },
  {
   "id": "loc_vo_pomarance",
@@ -897,7 +1515,18 @@
    0.46536,
    0.53996
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "church",
+   "well"
+  ],
+  "market_period_days": 0,
+  "population_estimate": 250,
+  "garrison_estimate": 0,
+  "produces": [
+   "wine",
+   "olive"
+  ]
  },
  {
   "id": "loc_vo_montecatini",
@@ -915,7 +1544,18 @@
    0.44353,
    0.50224
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "church",
+   "well"
+  ],
+  "market_period_days": 0,
+  "population_estimate": 250,
+  "garrison_estimate": 0,
+  "produces": [
+   "wine",
+   "olive"
+  ]
  },
  {
   "id": "loc_vo_lari",
@@ -933,7 +1573,19 @@
    0.43665,
    0.42994
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "garrison",
+   "smith",
+   "church"
+  ],
+  "market_period_days": 0,
+  "population_estimate": 1200,
+  "garrison_estimate": 40,
+  "produces": [
+   "wine",
+   "olive"
+  ]
  },
  {
   "id": "loc_vo_peccioli",
@@ -951,7 +1603,18 @@
    0.44019,
    0.43822
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "church",
+   "well"
+  ],
+  "market_period_days": 0,
+  "population_estimate": 250,
+  "garrison_estimate": 0,
+  "produces": [
+   "wine",
+   "olive"
+  ]
  },
  {
   "id": "loc_si_siena",
@@ -969,7 +1632,23 @@
    0.5546,
    0.53906
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "market",
+   "tavern",
+   "smith",
+   "church",
+   "bank",
+   "garrison",
+   "court"
+  ],
+  "market_period_days": 7,
+  "population_estimate": 15000,
+  "garrison_estimate": 400,
+  "produces": [
+   "wine",
+   "olive"
+  ]
  },
  {
   "id": "loc_si_sovicille",
@@ -987,7 +1666,18 @@
    0.53472,
    0.55349
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "church",
+   "well"
+  ],
+  "market_period_days": 0,
+  "population_estimate": 250,
+  "garrison_estimate": 0,
+  "produces": [
+   "wine",
+   "olive"
+  ]
  },
  {
   "id": "loc_si_monteroni",
@@ -1005,7 +1695,18 @@
    0.57085,
    0.5761
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "church",
+   "well"
+  ],
+  "market_period_days": 0,
+  "population_estimate": 250,
+  "garrison_estimate": 0,
+  "produces": [
+   "grain",
+   "wine"
+  ]
  },
  {
   "id": "loc_si_asciano",
@@ -1023,7 +1724,20 @@
    0.59991,
    0.57817
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "market",
+   "tavern",
+   "smith",
+   "church"
+  ],
+  "market_period_days": 7,
+  "population_estimate": 1200,
+  "garrison_estimate": 40,
+  "produces": [
+   "wine",
+   "olive"
+  ]
  },
  {
   "id": "loc_si_buonconvento",
@@ -1041,7 +1755,18 @@
    0.58121,
    0.61669
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "church",
+   "well"
+  ],
+  "market_period_days": 0,
+  "population_estimate": 250,
+  "garrison_estimate": 0,
+  "produces": [
+   "grain",
+   "wine"
+  ]
  },
  {
   "id": "loc_si_montalcino",
@@ -1059,7 +1784,20 @@
    0.58227,
    0.64465
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "market",
+   "tavern",
+   "smith",
+   "church"
+  ],
+  "market_period_days": 7,
+  "population_estimate": 5000,
+  "garrison_estimate": 150,
+  "produces": [
+   "wine",
+   "olive"
+  ]
  },
  {
   "id": "loc_si_sanquirico",
@@ -1077,7 +1815,18 @@
    0.60559,
    0.64628
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "church",
+   "well"
+  ],
+  "market_period_days": 0,
+  "population_estimate": 250,
+  "garrison_estimate": 0,
+  "produces": [
+   "wine",
+   "olive"
+  ]
  },
  {
   "id": "loc_si_pienza",
@@ -1095,7 +1844,18 @@
    0.61943,
    0.63926
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "church",
+   "well"
+  ],
+  "market_period_days": 0,
+  "population_estimate": 250,
+  "garrison_estimate": 0,
+  "produces": [
+   "wine",
+   "olive"
+  ]
  },
  {
   "id": "loc_si_radicofani",
@@ -1113,7 +1873,20 @@
    0.63483,
    0.712
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "garrison",
+   "smith",
+   "church"
+  ],
+  "market_period_days": 0,
+  "population_estimate": 1200,
+  "garrison_estimate": 40,
+  "produces": [
+   "timber",
+   "chestnut",
+   "wool"
+  ]
  },
  {
   "id": "loc_si_sancasciano",
@@ -1131,7 +1904,18 @@
    0.65399,
    0.7252
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "church",
+   "well"
+  ],
+  "market_period_days": 0,
+  "population_estimate": 250,
+  "garrison_estimate": 0,
+  "produces": [
+   "wine",
+   "olive"
+  ]
  },
  {
   "id": "loc_si_massamarittima",
@@ -1149,7 +1933,20 @@
    0.46554,
    0.6396
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "market",
+   "tavern",
+   "smith",
+   "church"
+  ],
+  "market_period_days": 7,
+  "population_estimate": 5000,
+  "garrison_estimate": 150,
+  "produces": [
+   "wine",
+   "olive"
+  ]
  },
  {
   "id": "loc_si_grosseto",
@@ -1167,7 +1964,20 @@
    0.50424,
    0.75837
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "market",
+   "tavern",
+   "smith",
+   "church"
+  ],
+  "market_period_days": 7,
+  "population_estimate": 5000,
+  "garrison_estimate": 150,
+  "produces": [
+   "grain",
+   "wine"
+  ]
  },
  {
   "id": "loc_si_roccastrada",
@@ -1185,7 +1995,18 @@
    0.51967,
    0.65194
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "church",
+   "well"
+  ],
+  "market_period_days": 0,
+  "population_estimate": 250,
+  "garrison_estimate": 0,
+  "produces": [
+   "wine",
+   "olive"
+  ]
  },
  {
   "id": "loc_si_castiglione",
@@ -1203,7 +2024,22 @@
    0.45931,
    0.75471
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "market",
+   "tavern",
+   "smith",
+   "church",
+   "harbor",
+   "warehouse"
+  ],
+  "market_period_days": 7,
+  "population_estimate": 1200,
+  "garrison_estimate": 40,
+  "produces": [
+   "fish",
+   "salt"
+  ]
  },
  {
   "id": "loc_si_montieri",
@@ -1221,7 +2057,18 @@
    0.49194,
    0.60988
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "church",
+   "well"
+  ],
+  "market_period_days": 0,
+  "population_estimate": 250,
+  "garrison_estimate": 0,
+  "produces": [
+   "wine",
+   "olive"
+  ]
  },
  {
   "id": "loc_si_chiusdino",
@@ -1239,7 +2086,18 @@
    0.50594,
    0.59905
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "church",
+   "well"
+  ],
+  "market_period_days": 0,
+  "population_estimate": 250,
+  "garrison_estimate": 0,
+  "produces": [
+   "wine",
+   "olive"
+  ]
  },
  {
   "id": "loc_lu_lucca",
@@ -1257,7 +2115,23 @@
    0.40257,
    0.31819
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "market",
+   "tavern",
+   "smith",
+   "church",
+   "bank",
+   "garrison",
+   "court"
+  ],
+  "market_period_days": 7,
+  "population_estimate": 10000,
+  "garrison_estimate": 400,
+  "produces": [
+   "grain",
+   "wine"
+  ]
  },
  {
   "id": "loc_lu_bagnidilucca",
@@ -1275,7 +2149,19 @@
    0.42435,
    0.25368
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "church",
+   "well"
+  ],
+  "market_period_days": 0,
+  "population_estimate": 250,
+  "garrison_estimate": 0,
+  "produces": [
+   "timber",
+   "chestnut",
+   "wool"
+  ]
  },
  {
   "id": "loc_lu_barga",
@@ -1293,7 +2179,21 @@
    0.40242,
    0.22782
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "market",
+   "tavern",
+   "smith",
+   "church"
+  ],
+  "market_period_days": 7,
+  "population_estimate": 1200,
+  "garrison_estimate": 40,
+  "produces": [
+   "timber",
+   "chestnut",
+   "wool"
+  ]
  },
  {
   "id": "loc_lu_castelnuovo",
@@ -1311,7 +2211,21 @@
    0.38974,
    0.21073
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "market",
+   "tavern",
+   "smith",
+   "church"
+  ],
+  "market_period_days": 7,
+  "population_estimate": 1200,
+  "garrison_estimate": 40,
+  "produces": [
+   "timber",
+   "chestnut",
+   "wool"
+  ]
  },
  {
   "id": "loc_lu_piazza",
@@ -1329,7 +2243,19 @@
    0.36807,
    0.18082
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "church",
+   "well"
+  ],
+  "market_period_days": 0,
+  "population_estimate": 250,
+  "garrison_estimate": 0,
+  "produces": [
+   "timber",
+   "chestnut",
+   "wool"
+  ]
  },
  {
   "id": "loc_lu_viareggio",
@@ -1347,7 +2273,22 @@
    0.35519,
    0.30298
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "market",
+   "tavern",
+   "smith",
+   "church",
+   "harbor",
+   "warehouse"
+  ],
+  "market_period_days": 7,
+  "population_estimate": 1200,
+  "garrison_estimate": 40,
+  "produces": [
+   "fish",
+   "salt"
+  ]
  },
  {
   "id": "loc_lu_pietrasanta",
@@ -1365,7 +2306,20 @@
    0.35273,
    0.27089
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "market",
+   "tavern",
+   "smith",
+   "church"
+  ],
+  "market_period_days": 7,
+  "population_estimate": 1200,
+  "garrison_estimate": 40,
+  "produces": [
+   "grain",
+   "wine"
+  ]
  },
  {
   "id": "loc_lu_camaiore",
@@ -1383,7 +2337,18 @@
    0.36593,
    0.27615
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "church",
+   "well"
+  ],
+  "market_period_days": 0,
+  "population_estimate": 250,
+  "garrison_estimate": 0,
+  "produces": [
+   "wine",
+   "olive"
+  ]
  },
  {
   "id": "loc_ma_massa",
@@ -1401,7 +2366,20 @@
    0.33694,
    0.2375
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "market",
+   "tavern",
+   "smith",
+   "church"
+  ],
+  "market_period_days": 7,
+  "population_estimate": 5000,
+  "garrison_estimate": 150,
+  "produces": [
+   "fish",
+   "salt"
+  ]
  },
  {
   "id": "loc_ma_carrara",
@@ -1419,7 +2397,21 @@
    0.32257,
    0.21616
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "market",
+   "tavern",
+   "smith",
+   "church"
+  ],
+  "market_period_days": 7,
+  "population_estimate": 1200,
+  "garrison_estimate": 40,
+  "produces": [
+   "timber",
+   "chestnut",
+   "wool"
+  ]
  },
  {
   "id": "loc_ma_fivizzano",
@@ -1437,7 +2429,20 @@
    0.3387,
    0.15408
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "garrison",
+   "smith",
+   "church"
+  ],
+  "market_period_days": 0,
+  "population_estimate": 1200,
+  "garrison_estimate": 40,
+  "produces": [
+   "timber",
+   "chestnut",
+   "wool"
+  ]
  },
  {
   "id": "loc_ma_pontremoli",
@@ -1455,7 +2460,21 @@
    0.29361,
    0.09777
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "market",
+   "tavern",
+   "smith",
+   "church"
+  ],
+  "market_period_days": 7,
+  "population_estimate": 1200,
+  "garrison_estimate": 40,
+  "produces": [
+   "timber",
+   "chestnut",
+   "wool"
+  ]
  },
  {
   "id": "loc_ma_aulla",
@@ -1473,7 +2492,18 @@
    0.30777,
    0.16291
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "church",
+   "well"
+  ],
+  "market_period_days": 0,
+  "population_estimate": 250,
+  "garrison_estimate": 0,
+  "produces": [
+   "wine",
+   "olive"
+  ]
  },
  {
   "id": "loc_ma_sarzana",
@@ -1491,7 +2521,20 @@
    0.30407,
    0.20234
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "market",
+   "tavern",
+   "smith",
+   "church"
+  ],
+  "market_period_days": 7,
+  "population_estimate": 1200,
+  "garrison_estimate": 40,
+  "produces": [
+   "grain",
+   "wine"
+  ]
  },
  {
   "id": "loc_pb_piombino",
@@ -1509,7 +2552,22 @@
    0.39173,
    0.681
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "market",
+   "tavern",
+   "smith",
+   "church",
+   "harbor",
+   "warehouse"
+  ],
+  "market_period_days": 7,
+  "population_estimate": 5000,
+  "garrison_estimate": 150,
+  "produces": [
+   "fish",
+   "salt"
+  ]
  },
  {
   "id": "loc_pb_suvereto",
@@ -1527,7 +2585,18 @@
    0.42521,
    0.62419
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "church",
+   "well"
+  ],
+  "market_period_days": 0,
+  "population_estimate": 250,
+  "garrison_estimate": 0,
+  "produces": [
+   "wine",
+   "olive"
+  ]
  },
  {
   "id": "loc_pb_campiglia",
@@ -1545,7 +2614,18 @@
    0.41277,
    0.64302
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "church",
+   "well"
+  ],
+  "market_period_days": 0,
+  "population_estimate": 250,
+  "garrison_estimate": 0,
+  "produces": [
+   "wine",
+   "olive"
+  ]
  },
  {
   "id": "loc_pb_follonica",
@@ -1563,6 +2643,17 @@
    0.43831,
    0.68912
   ],
-  "confidence": "B"
+  "confidence": "B",
+  "services": [
+   "church",
+   "well"
+  ],
+  "market_period_days": 0,
+  "population_estimate": 250,
+  "garrison_estimate": 0,
+  "produces": [
+   "fish",
+   "salt"
+  ]
  }
 ]
