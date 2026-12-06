@@ -104,3 +104,55 @@ F:\NewEra\
 - 不安装 UE5（已下载的 215 MB 安装包可删除，引擎没下过）。
 - 不买付费资产。
 - 不删除 `LivingVillage/`。
+
+---
+
+## 附：本机安装实测记录（2026-12-06，DSH 执行）
+
+这一节是踩坑记录，重装或换机器时照做可以少走弯路。
+
+### 不需要管理员的安装
+
+Unity Hub 与 Unity CLI 都以 **MSIX** 分发，可用 `Add-AppxPackage` 按用户安装，**不弹 UAC**：
+
+| 组件 | 版本 | 包地址 |
+| --- | --- | --- |
+| Unity Hub | 4.0.2 | `https://public-cdn.cloud.unity3d.com/hub/prod/4.0.2/UnityHubSetup-4.0.2-x64.msix` |
+| Unity CLI | 1.3.0 | `https://public-cdn.cloud.unity3d.com/hub/prod/cli/1.3.0/unity-windows-x64.msix` |
+
+安装后 `unity` 命令可用（Windows 应用执行别名）。
+
+### 编辑器下载的地域重定向（重要）
+
+**未开 VPN 时，编辑器下载会失败**：
+
+```
+download.unity3d.com  →  302  →  download.unitychina.cn  →  404
+```
+
+Unity 按出口 IP 把请求重定向到中国镜像，而该镜像没有 Unity 6 系列（实测 `6000.3.30f1`、`6000.3.29f1`、`6000.3.28f1`、`6000.0.85f2` 全部 404）。Unity 中国站提供的是 2022.3.x 的 `t` 版本线，不是 Unity 6。
+
+**解决办法：开启 VPN 后重试**。验证方法：
+
+```powershell
+curl.exe -sL -o NUL -r 0-1023 -w "%{http_code} %{url_effective}" `
+  https://download.unity3d.com/download_unity/<changeset>/Windows64EditorInstaller/UnitySetup64-<version>.exe
+```
+
+返回 `206` 且 `url_effective` 仍是 `download.unity3d.com`，说明线路通了。
+
+### Unity CLI 的两个坑
+
+1. **不能在无终端的后台进程里跑**：后台调用会静默退出、退出码 0、什么也不下载。必须在真实控制台（终端会话）里执行。
+2. **`--resume` 在缓存没有中断记录时会直接退出**，只打印一句「缓存中未找到中断的下载记录」。首次安装不要加 `--resume`。
+
+### 实际参数
+
+```powershell
+unity install-path -s 'F:\Unity'
+& '<UnityCLI 安装目录>\app\unity.exe' install 6000.3.29f1 -c 96d2fe17529c --yes --accept-eula --verbose
+```
+
+- 版本与 changeset 可从 `https://services.api.unity.com/unity/editor/release/v1/releases?stream=LTS&platform=WINDOWS&architecture=X86_64` 查得。
+- 下载体积 3.9–4.2 GB，安装后约 8.4 GB。
+- 实测速率约 660 KB/s（VPN 开启状态），预计 1.5–2 小时。
