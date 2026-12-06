@@ -455,10 +455,18 @@ def write_json():
     return meta, polities, provinces, locations, roads
 
 
-SEA_COLOR = (150, 170, 180)
-LAND_COLOR = (232, 226, 207)
-HILL_COLOR = (222, 205, 172)
-MOUNT_COLOR = (196, 180, 150)
+SEA_TOP = (140, 172, 188)
+SEA_BOTTOM = (92, 124, 146)
+SEA_COLOR = (116, 150, 168)
+COAST_STROKE = (78, 104, 122)
+# 生物群系配色：让平原/丘陵/山地/海岸/沼泽在图上分得开
+BIOME = {
+    'plain': (188, 196, 136),
+    'coast': (212, 198, 154),
+    'hill': (158, 156, 102),
+    'mountain': (138, 120, 98),
+    'marsh': (126, 144, 102),
+}
 RIVER_COLOR = (120, 150, 170)
 ROAD_COLOR = (139, 94, 60)
 ROAD_MAIN = (108, 68, 42)
@@ -517,56 +525,65 @@ def _font(size):
 
 
 def _terrain_layer(locations):
-    """按节点地形做高斯核反距离加权，得到地形色调层，并叠加山体阴影。
+    """按节点地形做高斯核加权，得到生物群系色层 + 山体阴影 + 细微噪声。
 
-    这不是高程数据，是**由节点地形分类外推的示意**；山体阴影让起伏可读。
+    这不是高程或植被数据，是由 87 个地点的地形分类外推的示意。
     """
     import numpy as np
     from PIL import Image
 
     step = 8
     gw, gh = WIDTH // step, HEIGHT // step
+    score_of = {'plain': 1.0, 'coast': 1.0, 'marsh': 1.1, 'hill': 2.0, 'mountain': 3.0}
 
-    score_of = {'plain': 1.0, 'coast': 1.0, 'marsh': 0.9, 'hill': 2.0, 'mountain': 3.0}
     pts = []
     for l in locations:
         x, y = to_px(l['lon'], l['lat'])
-        pts.append((x, y, score_of.get(l['terrain'], 1.0)))
+        pts.append((x, y, np.array(BIOME.get(l['terrain'], BIOME['plain']), dtype=np.float64),
+                    score_of.get(l['terrain'], 1.0)))
 
-    scores = np.zeros((gh, gw), dtype=np.float64)
-    for gy in range(gh):
-        cy = gy * step + step / 2
-        for gx in range(gw):
-            cx = gx * step + step / 2
-            num = den = 0.0
-            for (pxx, pyy, s) in pts:
-                dx, dy = cx - pxx, cy - pyy
-                d2 = dx * dx + dy * dy
-                w = math.exp(-d2 / (2.0 * 95.0 * 95.0)) + 0.15 / (d2 + 2500.0)
-                num += w * s
-                den += w
-            scores[gy, gx] = num / den if den else 1.0
+    xs = (np.arange(gw) * step + step / 2)[None, :, None]
+    ys = (np.arange(gh) * step + step / 2)[:, None, None]
+    px = np.array([[p[0], p[1]] for p in pts])[None, None, :, :]
+    d2 = (xs - px[..., 0]) ** 2 + (ys - px[..., 1]) ** 2
+    w = np.exp(-d2 / (2.0 * 95.0 ** 2)) + 0.15 / (d2 + 2500.0)
+    wsum = w.sum(axis=2, keepdims=True)
 
-    s = 1.0 + (scores - 1.0) * 1.7
+    colors = np.array([p[2] for p in pts]).reshape(1, 1, len(pts), 3)
+    rgb = (w[..., None] * colors).sum(axis=2) / wsum
 
-    # 颜色插值：平原 -> 丘陵 -> 山地
-    c_plain = np.array(LAND_COLOR, dtype=np.float64)
-    c_hill = np.array(HILL_COLOR, dtype=np.float64)
-    c_mount = np.array(MOUNT_COLOR, dtype=np.float64)
-    t = np.clip(s - 1.0, 0.0, 2.0)
-    t1 = np.clip(t, 0.0, 1.0)[..., None]
-    t2 = np.clip(t - 1.0, 0.0, 1.0)[..., None]
-    rgb = c_plain + (c_hill - c_plain) * t1 + (c_mount - c_hill) * t2
+    scores = np.array([p[3] for p in pts]).reshape(1, 1, len(pts))
+    score = (w * scores).sum(axis=2) / wsum.squeeze(-1)
+    s = 1.0 + (score - 1.0) * 1.7
+
+    # 细微噪声，避免大片死平
+    rng = np.random.default_rng(1450)
+    noise = rng.normal(0.0, 1.0, (gh, gw))
+    for _ in range(2):
+        noise = (noise + np.roll(noise, 1, 0) + np.roll(noise, 1, 1) +
+                 np.roll(noise, -1, 0) + np.roll(noise, -1, 1)) / 5.0
+    rgb = rgb * (1.0 + 0.022 * noise[..., None])
+
+    # 伪森林：在丘陵/山地上按另一层噪声生成深绿斑块（示意，不是植被数据）
+    rng2 = np.random.default_rng(88)
+    fn = rng2.normal(0.0, 1.0, (gh, gw))
+    for _ in range(3):
+        fn = (fn + np.roll(fn, 1, 0) + np.roll(fn, 1, 1) +
+              np.roll(fn, -1, 0) + np.roll(fn, -1, 1)) / 5.0
+    fn = (fn - fn.min()) / (fn.max() - fn.min() + 1e-9)
+    hills = np.clip((score - 1.45) / 0.6, 0.0, 1.0)
+    forest_alpha = np.clip((fn - 0.52) * 3.2, 0.0, 1.0) * hills * 0.45
+    forest_rgb = np.array((82, 102, 66), dtype=np.float64)
+    rgb = rgb * (1 - forest_alpha[..., None]) + forest_rgb * forest_alpha[..., None]
 
     # 山体阴影：光源在西北，坡面朝光则亮、背光则暗
     gy_grad, gx_grad = np.gradient(s)
     relief = -(gx_grad * 0.75 + gy_grad * 0.75)
     scale = np.percentile(np.abs(relief), 98) or 1.0
     relief = np.clip(relief / scale, -1.0, 1.0)
-    shade = 1.0 + 0.20 * relief
-    rgb = np.clip(rgb * shade[..., None], 0, 255)
+    rgb = rgb * (1.0 + 0.26 * relief)[..., None]
 
-    small = Image.fromarray(rgb.astype(np.uint8), 'RGB')
+    small = Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8), 'RGB')
     return small.resize((WIDTH, HEIGHT), Image.BILINEAR)
 
 
@@ -627,8 +644,12 @@ def render(meta, polities, provinces, locations, roads, out_path, mode='polity',
             if len(pts) > 2:
                 mdr.polygon(pts, fill=255)
 
-    # 2. 地形层压到陆地上
-    img = Image.new('RGB', (WIDTH, HEIGHT), SEA_COLOR)
+    # 2. 地形层压到陆地上（海面用上下渐变的底色）
+    import numpy as np
+    grad = np.linspace(0.0, 1.0, HEIGHT)[:, None, None]
+    sea = (np.array(SEA_TOP, dtype=np.float64) * (1 - grad) +
+           np.array(SEA_BOTTOM, dtype=np.float64) * grad) * np.ones((1, WIDTH, 1))
+    img = Image.fromarray(np.clip(sea, 0, 255).astype(np.uint8), 'RGB')
     img.paste(_terrain_layer(locations), (0, 0), mask)
 
     # 2b. 行省图层：色块 + 省界（只压在陆地上）
@@ -641,6 +662,15 @@ def render(meta, polities, provinces, locations, roads, out_path, mode='polity',
         img = Image.composite(border_layer, img, border)
 
     dr = ImageDraw.Draw(img)
+
+    # 2c. 海岸线描边
+    for feat in land['features']:
+        for ring in _rings(feat['geometry']):
+            if not _in_bounds(ring):
+                continue
+            pts = [to_px(p[0], p[1]) for p in ring]
+            if len(pts) > 2:
+                dr.line(pts + [pts[0]], fill=COAST_STROKE, width=2)
 
     # 3. 水体
     lakes = _load('ne_50m_lakes.geojson')
@@ -704,7 +734,7 @@ def render(meta, polities, provinces, locations, roads, out_path, mode='polity',
         else:
             is_main = r.get('class') == 'main'
             dr.line([p1, p2], fill=ROAD_MAIN if is_main else ROAD_COLOR,
-                    width=6 if is_main else 3)
+                    width=4 if is_main else 2)
 
     # 6. 节点
     palette = [(200, 170, 140), (170, 190, 160), (180, 170, 200), (210, 180, 160),
@@ -751,6 +781,8 @@ def render(meta, polities, provinces, locations, roads, out_path, mode='polity',
         if not placed:
             continue
         labels.append(placed)
+        # 先画深色描边再画文字，浅色地形上也读得清
+        dr.text((placed[0] + 1, placed[1] + 1), text, fill=(250, 246, 234), font=_font(fs))
         dr.text((placed[0], placed[1]), text, fill=INK, font=_font(fs))
         if l['tier'] in ('A', 'B'):
             placed_ab.append((x, y))
