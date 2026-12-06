@@ -1,0 +1,110 @@
+[
+ {
+  "id": "prov_firenze",
+  "name_zh": "佛罗伦萨城郊",
+  "polity_id": "pol_firenze",
+  "region_id": "reg_tuscany"
+ },
+ {
+  "id": "prov_mugello",
+  "name_zh": "穆杰罗",
+  "polity_id": "pol_firenze",
+  "region_id": "reg_tuscany"
+ },
+ {
+  "id": "prov_valdarno",
+  "name_zh": "瓦尔达尔诺上游",
+  "polity_id": "pol_firenze",
+  "region_id": "reg_tuscany"
+ },
+ {
+  "id": "prov_chianti",
+  "name_zh": "基安蒂",
+  "polity_id": "pol_firenze",
+  "region_id": "reg_tuscany"
+ },
+ {
+  "id": "prov_valdelsa",
+  "name_zh": "埃尔萨谷",
+  "polity_id": "pol_firenze",
+  "region_id": "reg_tuscany"
+ },
+ {
+  "id": "prov_pisa",
+  "name_zh": "比萨平原",
+  "polity_id": "pol_firenze",
+  "region_id": "reg_tuscany"
+ },
+ {
+  "id": "prov_arezzo",
+  "name_zh": "阿雷佐",
+  "polity_id": "pol_firenze",
+  "region_id": "reg_tuscany"
+ },
+ {
+  "id": "prov_valdichiana",
+  "name_zh": "瓦尔迪基亚纳",
+  "polity_id": "pol_firenze",
+  "region_id": "reg_tuscany"
+ },
+ {
+  "id": "prov_pistoia",
+  "name_zh": "皮斯托亚山地",
+  "polity_id": "pol_firenze",
+  "region_id": "reg_tuscany"
+ },
+ {
+  "id": "prov_volterra",
+  "name_zh": "沃尔泰拉",
+  "polity_id": "pol_firenze",
+  "region_id": "reg_tuscany"
+ },
+ {
+  "id": "prov_siena",
+  "name_zh": "锡耶纳城郊",
+  "polity_id": "pol_siena",
+  "region_id": "reg_tuscany"
+ },
+ {
+  "id": "prov_crete",
+  "name_zh": "克里特荒原",
+  "polity_id": "pol_siena",
+  "region_id": "reg_tuscany"
+ },
+ {
+  "id": "prov_valdorcia",
+  "name_zh": "奥尔恰谷",
+  "polity_id": "pol_siena",
+  "region_id": "reg_tuscany"
+ },
+ {
+  "id": "prov_maremma",
+  "name_zh": "马雷马",
+  "polity_id": "pol_siena",
+  "region_id": "reg_tuscany"
+ },
+ {
+  "id": "prov_lucca",
+  "name_zh": "卢卡平原",
+  "polity_id": "pol_lucca",
+  "region_id": "reg_tuscany"
+ },
+ {
+  "id": "prov_garfagnana",
+  "name_zh": "加尔法尼亚纳",
+  "polity_id": "pol_lucca",
+  "region_id": "reg_tuscany"
+ },
+ {
+  "id": "prov_piombino",
+  "name_zh": "皮翁比奥沿海",
+  "polity_id": "pol_piombino",
+  "region_id": "reg_tuscany"
+ },
+ {
+  "id": "prov_malaspina",
+  "name_zh": "马萨-卡拉拉",
+  "polity_id": "pol_malaspina",
+  "region_id": "reg_tuscany"
+ }
+]

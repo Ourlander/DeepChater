@@ -1,0 +1,37 @@
+[
+ {
+  "id": "pol_firenze",
+  "name_zh": "佛罗伦萨共和国",
+  "name_local": "Repubblica di Firenze",
+  "type": "republic",
+  "capital_id": "loc_ar_arezzo"
+ },
+ {
+  "id": "pol_siena",
+  "name_zh": "锡耶纳共和国",
+  "name_local": "Repubblica di Siena",
+  "type": "republic",
+  "capital_id": "loc_si_siena"
+ },
+ {
+  "id": "pol_lucca",
+  "name_zh": "卢卡共和国",
+  "name_local": "Repubblica di Lucca",
+  "type": "republic",
+  "capital_id": "loc_lu_lucca"
+ },
+ {
+  "id": "pol_piombino",
+  "name_zh": "皮翁比奥领主国",
+  "name_local": "Signoria di Piombino",
+  "type": "signoria",
+  "capital_id": null
+ },
+ {
+  "id": "pol_malaspina",
+  "name_zh": "马拉斯皮纳领地",
+  "name_local": "Marchesato Malaspina",
+  "type": "feudal",
+  "capital_id": null
+ }
+]

@@ -1,0 +1,1568 @@
+[
+ {
+  "id": "loc_fi_florence",
+  "name_zh": "佛罗伦萨",
+  "name_local": "Firenze",
+  "lon": 11.2558,
+  "lat": 43.7696,
+  "type": "capital",
+  "tier": "A",
+  "polity_id": "pol_firenze",
+  "province_id": "prov_firenze",
+  "region_id": "reg_tuscany",
+  "terrain": "plain",
+  "map_norm": [
+   0.54628,
+   0.35944
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_fi_fiesole",
+  "name_zh": "菲耶索莱",
+  "name_local": "Fiesole",
+  "lon": 11.294,
+  "lat": 43.807,
+  "type": "town",
+  "tier": "C",
+  "polity_id": "pol_firenze",
+  "province_id": "prov_firenze",
+  "region_id": "reg_tuscany",
+  "terrain": "hill",
+  "map_norm": [
+   0.55411,
+   0.34515
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_fi_sesto",
+  "name_zh": "塞斯托",
+  "name_local": "Sesto Fiorentino",
+  "lon": 11.2,
+  "lat": 43.83,
+  "type": "village",
+  "tier": "D",
+  "polity_id": "pol_firenze",
+  "province_id": "prov_firenze",
+  "region_id": "reg_tuscany",
+  "terrain": "plain",
+  "map_norm": [
+   0.53641,
+   0.33465
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_fi_calenzano",
+  "name_zh": "卡伦扎诺",
+  "name_local": "Calenzano",
+  "lon": 11.16,
+  "lat": 43.87,
+  "type": "village",
+  "tier": "D",
+  "polity_id": "pol_firenze",
+  "province_id": "prov_firenze",
+  "region_id": "reg_tuscany",
+  "terrain": "hill",
+  "map_norm": [
+   0.5293,
+   0.31818
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_fi_impruneta",
+  "name_zh": "因普鲁内塔",
+  "name_local": "Impruneta",
+  "lon": 11.25,
+  "lat": 43.68,
+  "type": "village",
+  "tier": "D",
+  "polity_id": "pol_firenze",
+  "province_id": "prov_firenze",
+  "region_id": "reg_tuscany",
+  "terrain": "hill",
+  "map_norm": [
+   0.54397,
+   0.39493
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_fi_pontassieve",
+  "name_zh": "蓬塔谢韦",
+  "name_local": "Pontassieve",
+  "lon": 11.44,
+  "lat": 43.77,
+  "type": "town",
+  "tier": "C",
+  "polity_id": "pol_firenze",
+  "province_id": "prov_firenze",
+  "region_id": "reg_tuscany",
+  "terrain": "hill",
+  "map_norm": [
+   0.58161,
+   0.3619
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_fi_incisa",
+  "name_zh": "因奇萨",
+  "name_local": "Incisa",
+  "lon": 11.45,
+  "lat": 43.66,
+  "type": "village",
+  "tier": "D",
+  "polity_id": "pol_firenze",
+  "province_id": "prov_valdarno",
+  "region_id": "reg_tuscany",
+  "terrain": "hill",
+  "map_norm": [
+   0.58213,
+   0.40572
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_mu_borgo",
+  "name_zh": "博尔戈圣洛伦佐",
+  "name_local": "Borgo San Lorenzo",
+  "lon": 11.39,
+  "lat": 43.96,
+  "type": "town",
+  "tier": "C",
+  "polity_id": "pol_firenze",
+  "province_id": "prov_mugello",
+  "region_id": "reg_tuscany",
+  "terrain": "hill",
+  "map_norm": [
+   0.57448,
+   0.2858
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_mu_scarperia",
+  "name_zh": "斯卡尔佩里亚",
+  "name_local": "Scarperia",
+  "lon": 11.35,
+  "lat": 44.0,
+  "type": "town",
+  "tier": "C",
+  "polity_id": "pol_firenze",
+  "province_id": "prov_mugello",
+  "region_id": "reg_tuscany",
+  "terrain": "hill",
+  "map_norm": [
+   0.56736,
+   0.26936
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_mu_firenzuola",
+  "name_zh": "菲伦佐拉",
+  "name_local": "Firenzuola",
+  "lon": 11.38,
+  "lat": 44.12,
+  "type": "castle",
+  "tier": "C",
+  "polity_id": "pol_firenze",
+  "province_id": "prov_mugello",
+  "region_id": "reg_tuscany",
+  "terrain": "mountain",
+  "map_norm": [
+   0.57465,
+   0.22217
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_mu_barberino",
+  "name_zh": "巴尔贝里诺",
+  "name_local": "Barberino di Mugello",
+  "lon": 11.24,
+  "lat": 44.0,
+  "type": "village",
+  "tier": "D",
+  "polity_id": "pol_firenze",
+  "province_id": "prov_mugello",
+  "region_id": "reg_tuscany",
+  "terrain": "hill",
+  "map_norm": [
+   0.54636,
+   0.26778
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_mu_marradi",
+  "name_zh": "马拉迪",
+  "name_local": "Marradi",
+  "lon": 11.61,
+  "lat": 44.08,
+  "type": "village",
+  "tier": "D",
+  "polity_id": "pol_firenze",
+  "province_id": "prov_mugello",
+  "region_id": "reg_tuscany",
+  "terrain": "mountain",
+  "map_norm": [
+   0.61799,
+   0.24116
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_va_figline",
+  "name_zh": "菲利内",
+  "name_local": "Figline Valdarno",
+  "lon": 11.47,
+  "lat": 43.62,
+  "type": "town",
+  "tier": "C",
+  "polity_id": "pol_firenze",
+  "province_id": "prov_valdarno",
+  "region_id": "reg_tuscany",
+  "terrain": "plain",
+  "map_norm": [
+   0.58547,
+   0.42188
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_va_sangiovanni",
+  "name_zh": "圣乔瓦尼",
+  "name_local": "San Giovanni Valdarno",
+  "lon": 11.53,
+  "lat": 43.57,
+  "type": "town",
+  "tier": "C",
+  "polity_id": "pol_firenze",
+  "province_id": "prov_valdarno",
+  "region_id": "reg_tuscany",
+  "terrain": "plain",
+  "map_norm": [
+   0.59639,
+   0.44255
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_va_montevarchi",
+  "name_zh": "蒙特瓦尔基",
+  "name_local": "Montevarchi",
+  "lon": 11.57,
+  "lat": 43.53,
+  "type": "town",
+  "tier": "C",
+  "polity_id": "pol_firenze",
+  "province_id": "prov_valdarno",
+  "region_id": "reg_tuscany",
+  "terrain": "plain",
+  "map_norm": [
+   0.6036,
+   0.45898
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_va_laterina",
+  "name_zh": "拉泰里纳",
+  "name_local": "Laterina",
+  "lon": 11.72,
+  "lat": 43.51,
+  "type": "castle",
+  "tier": "C",
+  "polity_id": "pol_firenze",
+  "province_id": "prov_valdarno",
+  "region_id": "reg_tuscany",
+  "terrain": "hill",
+  "map_norm": [
+   0.63226,
+   0.46889
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_ch_greve",
+  "name_zh": "格雷韦",
+  "name_local": "Greve in Chianti",
+  "lon": 11.31,
+  "lat": 43.58,
+  "type": "village",
+  "tier": "D",
+  "polity_id": "pol_firenze",
+  "province_id": "prov_chianti",
+  "region_id": "reg_tuscany",
+  "terrain": "hill",
+  "map_norm": [
+   0.55417,
+   0.4355
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_ch_panzano",
+  "name_zh": "潘扎诺",
+  "name_local": "Panzano",
+  "lon": 11.32,
+  "lat": 43.54,
+  "type": "village",
+  "tier": "D",
+  "polity_id": "pol_firenze",
+  "province_id": "prov_chianti",
+  "region_id": "reg_tuscany",
+  "terrain": "hill",
+  "map_norm": [
+   0.55557,
+   0.45153
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_ch_castellina",
+  "name_zh": "卡斯泰利纳",
+  "name_local": "Castellina in Chianti",
+  "lon": 11.29,
+  "lat": 43.47,
+  "type": "castle",
+  "tier": "C",
+  "polity_id": "pol_firenze",
+  "province_id": "prov_chianti",
+  "region_id": "reg_tuscany",
+  "terrain": "hill",
+  "map_norm": [
+   0.54886,
+   0.4789
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_ch_rada",
+  "name_zh": "拉达",
+  "name_local": "Radda in Chianti",
+  "lon": 11.35,
+  "lat": 43.49,
+  "type": "village",
+  "tier": "D",
+  "polity_id": "pol_firenze",
+  "province_id": "prov_chianti",
+  "region_id": "reg_tuscany",
+  "terrain": "hill",
+  "map_norm": [
+   0.56069,
+   0.47182
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_el_certaldo",
+  "name_zh": "切尔塔尔",
+  "name_local": "Certaldo",
+  "lon": 11.04,
+  "lat": 43.55,
+  "type": "town",
+  "tier": "C",
+  "polity_id": "pol_firenze",
+  "province_id": "prov_valdelsa",
+  "region_id": "reg_tuscany",
+  "terrain": "hill",
+  "map_norm": [
+   0.50179,
+   0.44337
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_el_castelfiorentino",
+  "name_zh": "蒙特卢波",
+  "name_local": "Castelfiorentino",
+  "lon": 10.97,
+  "lat": 43.61,
+  "type": "town",
+  "tier": "C",
+  "polity_id": "pol_firenze",
+  "province_id": "prov_valdelsa",
+  "region_id": "reg_tuscany",
+  "terrain": "hill",
+  "map_norm": [
+   0.48918,
+   0.41846
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_el_sangimignano",
+  "name_zh": "圣吉米尼亚诺",
+  "name_local": "San Gimignano",
+  "lon": 11.043,
+  "lat": 43.468,
+  "type": "town",
+  "tier": "B",
+  "polity_id": "pol_firenze",
+  "province_id": "prov_valdelsa",
+  "region_id": "reg_tuscany",
+  "terrain": "hill",
+  "map_norm": [
+   0.5012,
+   0.47598
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_el_poggibonsi",
+  "name_zh": "波吉邦西",
+  "name_local": "Poggibonsi",
+  "lon": 11.15,
+  "lat": 43.47,
+  "type": "town",
+  "tier": "C",
+  "polity_id": "pol_firenze",
+  "province_id": "prov_valdelsa",
+  "region_id": "reg_tuscany",
+  "terrain": "plain",
+  "map_norm": [
+   0.52186,
+   0.47682
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_el_colle",
+  "name_zh": "科莱",
+  "name_local": "Colle di Val d Elsa",
+  "lon": 11.13,
+  "lat": 43.37,
+  "type": "town",
+  "tier": "C",
+  "polity_id": "pol_firenze",
+  "province_id": "prov_valdelsa",
+  "region_id": "reg_tuscany",
+  "terrain": "hill",
+  "map_norm": [
+   0.51662,
+   0.51624
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_el_monteriggioni",
+  "name_zh": "蒙特里焦尼",
+  "name_local": "Monteriggioni",
+  "lon": 11.22,
+  "lat": 43.39,
+  "type": "castle",
+  "tier": "B",
+  "polity_id": "pol_firenze",
+  "province_id": "prov_valdelsa",
+  "region_id": "reg_tuscany",
+  "terrain": "hill",
+  "map_norm": [
+   0.53428,
+   0.50964
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_pi_pisa",
+  "name_zh": "比萨",
+  "name_local": "Pisa",
+  "lon": 10.4,
+  "lat": 43.72,
+  "type": "city",
+  "tier": "A",
+  "polity_id": "pol_firenze",
+  "province_id": "prov_pisa",
+  "region_id": "reg_tuscany",
+  "terrain": "plain",
+  "map_norm": [
+   0.38141,
+   0.36521
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_pi_livorno",
+  "name_zh": "里窝那",
+  "name_local": "Livorno",
+  "lon": 10.31,
+  "lat": 43.55,
+  "type": "port",
+  "tier": "C",
+  "polity_id": "pol_firenze",
+  "province_id": "prov_pisa",
+  "region_id": "reg_tuscany",
+  "terrain": "coast",
+  "map_norm": [
+   0.36129,
+   0.43103
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_pi_pontedera",
+  "name_zh": "蓬泰代拉",
+  "name_local": "Pontedera",
+  "lon": 10.63,
+  "lat": 43.66,
+  "type": "town",
+  "tier": "C",
+  "polity_id": "pol_firenze",
+  "province_id": "prov_pisa",
+  "region_id": "reg_tuscany",
+  "terrain": "plain",
+  "map_norm": [
+   0.42459,
+   0.39304
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_pi_cascina",
+  "name_zh": "卡希纳",
+  "name_local": "Cascina",
+  "lon": 10.5,
+  "lat": 43.68,
+  "type": "town",
+  "tier": "C",
+  "polity_id": "pol_firenze",
+  "province_id": "prov_pisa",
+  "region_id": "reg_tuscany",
+  "terrain": "plain",
+  "map_norm": [
+   0.39995,
+   0.38285
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_pi_vicopisano",
+  "name_zh": "维科皮萨诺",
+  "name_local": "Vicopisano",
+  "lon": 10.58,
+  "lat": 43.7,
+  "type": "village",
+  "tier": "D",
+  "polity_id": "pol_firenze",
+  "province_id": "prov_pisa",
+  "region_id": "reg_tuscany",
+  "terrain": "hill",
+  "map_norm": [
+   0.41562,
+   0.37631
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_pi_sanminiat",
+  "name_zh": "圣米尼亚托",
+  "name_local": "San Miniato",
+  "lon": 10.85,
+  "lat": 43.68,
+  "type": "town",
+  "tier": "C",
+  "polity_id": "pol_firenze",
+  "province_id": "prov_pisa",
+  "region_id": "reg_tuscany",
+  "terrain": "hill",
+  "map_norm": [
+   0.46715,
+   0.38876
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_pi_fucecchio",
+  "name_zh": "富切基奥",
+  "name_local": "Fucecchio",
+  "lon": 10.8,
+  "lat": 43.73,
+  "type": "town",
+  "tier": "C",
+  "polity_id": "pol_firenze",
+  "province_id": "prov_pisa",
+  "region_id": "reg_tuscany",
+  "terrain": "plain",
+  "map_norm": [
+   0.4583,
+   0.3681
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_pi_empoli",
+  "name_zh": "恩波利",
+  "name_local": "Empoli",
+  "lon": 10.95,
+  "lat": 43.72,
+  "type": "town",
+  "tier": "B",
+  "polity_id": "pol_firenze",
+  "province_id": "prov_pisa",
+  "region_id": "reg_tuscany",
+  "terrain": "plain",
+  "map_norm": [
+   0.48693,
+   0.37448
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_pi_vinci",
+  "name_zh": "芬奇",
+  "name_local": "Vinci",
+  "lon": 10.96,
+  "lat": 43.78,
+  "type": "village",
+  "tier": "D",
+  "polity_id": "pol_firenze",
+  "province_id": "prov_pisa",
+  "region_id": "reg_tuscany",
+  "terrain": "hill",
+  "map_norm": [
+   0.48972,
+   0.35083
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_pt_pistoia",
+  "name_zh": "皮斯托亚",
+  "name_local": "Pistoia",
+  "lon": 10.917,
+  "lat": 43.933,
+  "type": "city",
+  "tier": "B",
+  "polity_id": "pol_firenze",
+  "province_id": "prov_pistoia",
+  "region_id": "reg_tuscany",
+  "terrain": "plain",
+  "map_norm": [
+   0.48371,
+   0.28944
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_pt_prato",
+  "name_zh": "普拉托",
+  "name_local": "Prato",
+  "lon": 11.096,
+  "lat": 43.88,
+  "type": "city",
+  "tier": "B",
+  "polity_id": "pol_firenze",
+  "province_id": "prov_pistoia",
+  "region_id": "reg_tuscany",
+  "terrain": "plain",
+  "map_norm": [
+   0.51719,
+   0.31325
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_pt_sanmarcello",
+  "name_zh": "圣马尔切洛",
+  "name_local": "San Marcello",
+  "lon": 10.79,
+  "lat": 44.05,
+  "type": "village",
+  "tier": "D",
+  "polity_id": "pol_firenze",
+  "province_id": "prov_pistoia",
+  "region_id": "reg_tuscany",
+  "terrain": "mountain",
+  "map_norm": [
+   0.46121,
+   0.24099
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_pt_cutigliano",
+  "name_zh": "库蒂利亚诺",
+  "name_local": "Cutigliano",
+  "lon": 10.75,
+  "lat": 44.1,
+  "type": "village",
+  "tier": "D",
+  "polity_id": "pol_firenze",
+  "province_id": "prov_pistoia",
+  "region_id": "reg_tuscany",
+  "terrain": "mountain",
+  "map_norm": [
+   0.45434,
+   0.22051
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_ar_arezzo",
+  "name_zh": "阿雷佐",
+  "name_local": "Arezzo",
+  "lon": 11.88,
+  "lat": 43.46,
+  "type": "city",
+  "tier": "A",
+  "polity_id": "pol_firenze",
+  "province_id": "prov_arezzo",
+  "region_id": "reg_tuscany",
+  "terrain": "hill",
+  "map_norm": [
+   0.66254,
+   0.49076
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_ar_castiglion",
+  "name_zh": "卡斯蒂利翁",
+  "name_local": "Castiglion Fiorentino",
+  "lon": 11.92,
+  "lat": 43.34,
+  "type": "town",
+  "tier": "C",
+  "polity_id": "pol_firenze",
+  "province_id": "prov_arezzo",
+  "region_id": "reg_tuscany",
+  "terrain": "hill",
+  "map_norm": [
+   0.66894,
+   0.53893
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_ar_cortona",
+  "name_zh": "科尔托纳",
+  "name_local": "Cortona",
+  "lon": 11.99,
+  "lat": 43.28,
+  "type": "town",
+  "tier": "B",
+  "polity_id": "pol_firenze",
+  "province_id": "prov_arezzo",
+  "region_id": "reg_tuscany",
+  "terrain": "hill",
+  "map_norm": [
+   0.68182,
+   0.56362
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_ar_lucignano",
+  "name_zh": "卢奇尼亚诺",
+  "name_local": "Lucignano",
+  "lon": 11.75,
+  "lat": 43.27,
+  "type": "village",
+  "tier": "D",
+  "polity_id": "pol_firenze",
+  "province_id": "prov_valdichiana",
+  "region_id": "reg_tuscany",
+  "terrain": "hill",
+  "map_norm": [
+   0.63525,
+   0.56464
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_ar_foiano",
+  "name_zh": "福亚诺",
+  "name_local": "Foiano della Chiana",
+  "lon": 11.82,
+  "lat": 43.26,
+  "type": "village",
+  "tier": "D",
+  "polity_id": "pol_firenze",
+  "province_id": "prov_valdichiana",
+  "region_id": "reg_tuscany",
+  "terrain": "plain",
+  "map_norm": [
+   0.64869,
+   0.5695
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_ar_montepulciano",
+  "name_zh": "蒙特普尔恰诺",
+  "name_local": "Montepulciano",
+  "lon": 11.79,
+  "lat": 43.1,
+  "type": "town",
+  "tier": "B",
+  "polity_id": "pol_firenze",
+  "province_id": "prov_valdichiana",
+  "region_id": "reg_tuscany",
+  "terrain": "hill",
+  "map_norm": [
+   0.64103,
+   0.63273
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_ar_chiusi",
+  "name_zh": "基乌西",
+  "name_local": "Chiusi",
+  "lon": 11.95,
+  "lat": 43.02,
+  "type": "town",
+  "tier": "C",
+  "polity_id": "pol_firenze",
+  "province_id": "prov_valdichiana",
+  "region_id": "reg_tuscany",
+  "terrain": "hill",
+  "map_norm": [
+   0.67123,
+   0.66651
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_ar_chianciano",
+  "name_zh": "基安恰诺",
+  "name_local": "Chianciano",
+  "lon": 11.83,
+  "lat": 43.06,
+  "type": "village",
+  "tier": "D",
+  "polity_id": "pol_firenze",
+  "province_id": "prov_valdichiana",
+  "region_id": "reg_tuscany",
+  "terrain": "hill",
+  "map_norm": [
+   0.64835,
+   0.64913
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_ar_sinalunga",
+  "name_zh": "锡纳伦加",
+  "name_local": "Sinalunga",
+  "lon": 11.75,
+  "lat": 43.21,
+  "type": "village",
+  "tier": "D",
+  "polity_id": "pol_firenze",
+  "province_id": "prov_valdichiana",
+  "region_id": "reg_tuscany",
+  "terrain": "hill",
+  "map_norm": [
+   0.63455,
+   0.58849
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_vo_volterra",
+  "name_zh": "沃尔泰拉",
+  "name_local": "Volterra",
+  "lon": 10.86,
+  "lat": 43.4,
+  "type": "city",
+  "tier": "B",
+  "polity_id": "pol_firenze",
+  "province_id": "prov_volterra",
+  "region_id": "reg_tuscany",
+  "terrain": "hill",
+  "map_norm": [
+   0.46491,
+   0.50008
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_vo_pomarance",
+  "name_zh": "波马兰切",
+  "name_local": "Pomarance",
+  "lon": 10.87,
+  "lat": 43.3,
+  "type": "village",
+  "tier": "D",
+  "polity_id": "pol_firenze",
+  "province_id": "prov_volterra",
+  "region_id": "reg_tuscany",
+  "terrain": "hill",
+  "map_norm": [
+   0.46536,
+   0.53996
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_vo_montecatini",
+  "name_zh": "蒙特卡蒂尼",
+  "name_local": "Montecatini Val di Cecina",
+  "lon": 10.75,
+  "lat": 43.39,
+  "type": "village",
+  "tier": "D",
+  "polity_id": "pol_firenze",
+  "province_id": "prov_volterra",
+  "region_id": "reg_tuscany",
+  "terrain": "hill",
+  "map_norm": [
+   0.44353,
+   0.50224
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_vo_lari",
+  "name_zh": "拉里",
+  "name_local": "Lari",
+  "lon": 10.7,
+  "lat": 43.57,
+  "type": "castle",
+  "tier": "C",
+  "polity_id": "pol_firenze",
+  "province_id": "prov_pisa",
+  "region_id": "reg_tuscany",
+  "terrain": "hill",
+  "map_norm": [
+   0.43665,
+   0.42994
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_vo_peccioli",
+  "name_zh": "佩乔利",
+  "name_local": "Peccioli",
+  "lon": 10.72,
+  "lat": 43.55,
+  "type": "village",
+  "tier": "D",
+  "polity_id": "pol_firenze",
+  "province_id": "prov_pisa",
+  "region_id": "reg_tuscany",
+  "terrain": "hill",
+  "map_norm": [
+   0.44019,
+   0.43822
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_si_siena",
+  "name_zh": "锡耶纳",
+  "name_local": "Siena",
+  "lon": 11.33,
+  "lat": 43.32,
+  "type": "capital",
+  "tier": "A",
+  "polity_id": "pol_siena",
+  "province_id": "prov_siena",
+  "region_id": "reg_tuscany",
+  "terrain": "hill",
+  "map_norm": [
+   0.5546,
+   0.53906
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_si_sovicille",
+  "name_zh": "索维奇莱",
+  "name_local": "Sovicille",
+  "lon": 11.23,
+  "lat": 43.28,
+  "type": "village",
+  "tier": "D",
+  "polity_id": "pol_siena",
+  "province_id": "prov_siena",
+  "region_id": "reg_tuscany",
+  "terrain": "hill",
+  "map_norm": [
+   0.53472,
+   0.55349
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_si_monteroni",
+  "name_zh": "蒙特罗尼",
+  "name_local": "Monteroni d Arbia",
+  "lon": 11.42,
+  "lat": 43.23,
+  "type": "village",
+  "tier": "D",
+  "polity_id": "pol_siena",
+  "province_id": "prov_crete",
+  "region_id": "reg_tuscany",
+  "terrain": "plain",
+  "map_norm": [
+   0.57085,
+   0.5761
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_si_asciano",
+  "name_zh": "阿夏诺",
+  "name_local": "Asciano",
+  "lon": 11.57,
+  "lat": 43.23,
+  "type": "town",
+  "tier": "C",
+  "polity_id": "pol_siena",
+  "province_id": "prov_crete",
+  "region_id": "reg_tuscany",
+  "terrain": "hill",
+  "map_norm": [
+   0.59991,
+   0.57817
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_si_buonconvento",
+  "name_zh": "博恩孔文托",
+  "name_local": "Buonconvento",
+  "lon": 11.48,
+  "lat": 43.13,
+  "type": "village",
+  "tier": "D",
+  "polity_id": "pol_siena",
+  "province_id": "prov_crete",
+  "region_id": "reg_tuscany",
+  "terrain": "plain",
+  "map_norm": [
+   0.58121,
+   0.61669
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_si_montalcino",
+  "name_zh": "蒙塔尔奇诺",
+  "name_local": "Montalcino",
+  "lon": 11.49,
+  "lat": 43.06,
+  "type": "town",
+  "tier": "B",
+  "polity_id": "pol_siena",
+  "province_id": "prov_valdorcia",
+  "region_id": "reg_tuscany",
+  "terrain": "hill",
+  "map_norm": [
+   0.58227,
+   0.64465
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_si_sanquirico",
+  "name_zh": "圣奎里科",
+  "name_local": "San Quirico",
+  "lon": 11.61,
+  "lat": 43.06,
+  "type": "village",
+  "tier": "D",
+  "polity_id": "pol_siena",
+  "province_id": "prov_valdorcia",
+  "region_id": "reg_tuscany",
+  "terrain": "hill",
+  "map_norm": [
+   0.60559,
+   0.64628
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_si_pienza",
+  "name_zh": "皮恩扎",
+  "name_local": "Pienza",
+  "lon": 11.68,
+  "lat": 43.08,
+  "type": "village",
+  "tier": "D",
+  "polity_id": "pol_siena",
+  "province_id": "prov_valdorcia",
+  "region_id": "reg_tuscany",
+  "terrain": "hill",
+  "map_norm": [
+   0.61943,
+   0.63926
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_si_radicofani",
+  "name_zh": "拉迪科法尼",
+  "name_local": "Radicofani",
+  "lon": 11.77,
+  "lat": 42.9,
+  "type": "castle",
+  "tier": "C",
+  "polity_id": "pol_siena",
+  "province_id": "prov_valdorcia",
+  "region_id": "reg_tuscany",
+  "terrain": "mountain",
+  "map_norm": [
+   0.63483,
+   0.712
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_si_sancasciano",
+  "name_zh": "圣卡夏诺",
+  "name_local": "San Casciano dei Bagni",
+  "lon": 11.87,
+  "lat": 42.87,
+  "type": "village",
+  "tier": "D",
+  "polity_id": "pol_siena",
+  "province_id": "prov_valdorcia",
+  "region_id": "reg_tuscany",
+  "terrain": "hill",
+  "map_norm": [
+   0.65399,
+   0.7252
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_si_massamarittima",
+  "name_zh": "马萨马里蒂马",
+  "name_local": "Massa Marittima",
+  "lon": 10.89,
+  "lat": 43.05,
+  "type": "town",
+  "tier": "B",
+  "polity_id": "pol_siena",
+  "province_id": "prov_maremma",
+  "region_id": "reg_tuscany",
+  "terrain": "hill",
+  "map_norm": [
+   0.46554,
+   0.6396
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_si_grosseto",
+  "name_zh": "格罗塞托",
+  "name_local": "Grosseto",
+  "lon": 11.11,
+  "lat": 42.76,
+  "type": "town",
+  "tier": "B",
+  "polity_id": "pol_siena",
+  "province_id": "prov_maremma",
+  "region_id": "reg_tuscany",
+  "terrain": "plain",
+  "map_norm": [
+   0.50424,
+   0.75837
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_si_roccastrada",
+  "name_zh": "罗卡斯特拉达",
+  "name_local": "Roccastrada",
+  "lon": 11.17,
+  "lat": 43.03,
+  "type": "village",
+  "tier": "D",
+  "polity_id": "pol_siena",
+  "province_id": "prov_maremma",
+  "region_id": "reg_tuscany",
+  "terrain": "hill",
+  "map_norm": [
+   0.51967,
+   0.65194
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_si_castiglione",
+  "name_zh": "卡斯蒂利奥内",
+  "name_local": "Castiglione della Pescaia",
+  "lon": 10.88,
+  "lat": 42.76,
+  "type": "port",
+  "tier": "C",
+  "polity_id": "pol_siena",
+  "province_id": "prov_maremma",
+  "region_id": "reg_tuscany",
+  "terrain": "coast",
+  "map_norm": [
+   0.45931,
+   0.75471
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_si_montieri",
+  "name_zh": "蒙蒂耶里",
+  "name_local": "Montieri",
+  "lon": 11.02,
+  "lat": 43.13,
+  "type": "village",
+  "tier": "D",
+  "polity_id": "pol_siena",
+  "province_id": "prov_maremma",
+  "region_id": "reg_tuscany",
+  "terrain": "hill",
+  "map_norm": [
+   0.49194,
+   0.60988
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_si_chiusdino",
+  "name_zh": "基乌斯迪诺",
+  "name_local": "Chiusdino",
+  "lon": 11.09,
+  "lat": 43.16,
+  "type": "village",
+  "tier": "D",
+  "polity_id": "pol_siena",
+  "province_id": "prov_maremma",
+  "region_id": "reg_tuscany",
+  "terrain": "hill",
+  "map_norm": [
+   0.50594,
+   0.59905
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_lu_lucca",
+  "name_zh": "卢卡",
+  "name_local": "Lucca",
+  "lon": 10.5,
+  "lat": 43.843,
+  "type": "capital",
+  "tier": "A",
+  "polity_id": "pol_lucca",
+  "province_id": "prov_lucca",
+  "region_id": "reg_tuscany",
+  "terrain": "plain",
+  "map_norm": [
+   0.40257,
+   0.31819
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_lu_bagnidilucca",
+  "name_zh": "卢卡温泉",
+  "name_local": "Bagni di Lucca",
+  "lon": 10.6,
+  "lat": 44.01,
+  "type": "village",
+  "tier": "D",
+  "polity_id": "pol_lucca",
+  "province_id": "prov_garfagnana",
+  "region_id": "reg_tuscany",
+  "terrain": "mountain",
+  "map_norm": [
+   0.42435,
+   0.25368
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_lu_barga",
+  "name_zh": "巴尔加",
+  "name_local": "Barga",
+  "lon": 10.48,
+  "lat": 44.07,
+  "type": "town",
+  "tier": "C",
+  "polity_id": "pol_lucca",
+  "province_id": "prov_garfagnana",
+  "region_id": "reg_tuscany",
+  "terrain": "mountain",
+  "map_norm": [
+   0.40242,
+   0.22782
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_lu_castelnuovo",
+  "name_zh": "卡斯泰尔诺沃",
+  "name_local": "Castelnuovo di Garfagnana",
+  "lon": 10.41,
+  "lat": 44.11,
+  "type": "town",
+  "tier": "C",
+  "polity_id": "pol_lucca",
+  "province_id": "prov_garfagnana",
+  "region_id": "reg_tuscany",
+  "terrain": "mountain",
+  "map_norm": [
+   0.38974,
+   0.21073
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_lu_piazza",
+  "name_zh": "皮亚扎",
+  "name_local": "Piazza al Serchio",
+  "lon": 10.29,
+  "lat": 44.18,
+  "type": "village",
+  "tier": "D",
+  "polity_id": "pol_lucca",
+  "province_id": "prov_garfagnana",
+  "region_id": "reg_tuscany",
+  "terrain": "mountain",
+  "map_norm": [
+   0.36807,
+   0.18082
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_lu_viareggio",
+  "name_zh": "维亚雷焦",
+  "name_local": "Viareggio",
+  "lon": 10.25,
+  "lat": 43.87,
+  "type": "port",
+  "tier": "C",
+  "polity_id": "pol_lucca",
+  "province_id": "prov_lucca",
+  "region_id": "reg_tuscany",
+  "terrain": "coast",
+  "map_norm": [
+   0.35519,
+   0.30298
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_lu_pietrasanta",
+  "name_zh": "彼得拉桑塔",
+  "name_local": "Pietrasanta",
+  "lon": 10.23,
+  "lat": 43.95,
+  "type": "town",
+  "tier": "C",
+  "polity_id": "pol_lucca",
+  "province_id": "prov_lucca",
+  "region_id": "reg_tuscany",
+  "terrain": "plain",
+  "map_norm": [
+   0.35273,
+   0.27089
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_lu_camaiore",
+  "name_zh": "卡迈奥雷",
+  "name_local": "Camaiore",
+  "lon": 10.3,
+  "lat": 43.94,
+  "type": "village",
+  "tier": "D",
+  "polity_id": "pol_lucca",
+  "province_id": "prov_lucca",
+  "region_id": "reg_tuscany",
+  "terrain": "hill",
+  "map_norm": [
+   0.36593,
+   0.27615
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_ma_massa",
+  "name_zh": "马萨",
+  "name_local": "Massa",
+  "lon": 10.14,
+  "lat": 44.03,
+  "type": "town",
+  "tier": "B",
+  "polity_id": "pol_malaspina",
+  "province_id": "prov_malaspina",
+  "region_id": "reg_tuscany",
+  "terrain": "coast",
+  "map_norm": [
+   0.33694,
+   0.2375
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_ma_carrara",
+  "name_zh": "卡拉拉",
+  "name_local": "Carrara",
+  "lon": 10.06,
+  "lat": 44.08,
+  "type": "town",
+  "tier": "C",
+  "polity_id": "pol_malaspina",
+  "province_id": "prov_malaspina",
+  "region_id": "reg_tuscany",
+  "terrain": "mountain",
+  "map_norm": [
+   0.32257,
+   0.21616
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_ma_fivizzano",
+  "name_zh": "菲维扎诺",
+  "name_local": "Fivizzano",
+  "lon": 10.13,
+  "lat": 44.24,
+  "type": "castle",
+  "tier": "C",
+  "polity_id": "pol_malaspina",
+  "province_id": "prov_malaspina",
+  "region_id": "reg_tuscany",
+  "terrain": "mountain",
+  "map_norm": [
+   0.3387,
+   0.15408
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_ma_pontremoli",
+  "name_zh": "蓬特雷莫利",
+  "name_local": "Pontremoli",
+  "lon": 9.88,
+  "lat": 44.37,
+  "type": "town",
+  "tier": "C",
+  "polity_id": "pol_malaspina",
+  "province_id": "prov_malaspina",
+  "region_id": "reg_tuscany",
+  "terrain": "mountain",
+  "map_norm": [
+   0.29361,
+   0.09777
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_ma_aulla",
+  "name_zh": "奥拉",
+  "name_local": "Aulla",
+  "lon": 9.97,
+  "lat": 44.21,
+  "type": "village",
+  "tier": "D",
+  "polity_id": "pol_malaspina",
+  "province_id": "prov_malaspina",
+  "region_id": "reg_tuscany",
+  "terrain": "hill",
+  "map_norm": [
+   0.30777,
+   0.16291
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_ma_sarzana",
+  "name_zh": "萨尔扎纳",
+  "name_local": "Sarzana",
+  "lon": 9.96,
+  "lat": 44.11,
+  "type": "town",
+  "tier": "C",
+  "polity_id": "pol_malaspina",
+  "province_id": "prov_malaspina",
+  "region_id": "reg_tuscany",
+  "terrain": "plain",
+  "map_norm": [
+   0.30407,
+   0.20234
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_pb_piombino",
+  "name_zh": "皮翁比奥",
+  "name_local": "Piombino",
+  "lon": 10.52,
+  "lat": 42.93,
+  "type": "port",
+  "tier": "B",
+  "polity_id": "pol_piombino",
+  "province_id": "prov_piombino",
+  "region_id": "reg_tuscany",
+  "terrain": "coast",
+  "map_norm": [
+   0.39173,
+   0.681
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_pb_suvereto",
+  "name_zh": "苏韦雷托",
+  "name_local": "Suvereto",
+  "lon": 10.68,
+  "lat": 43.08,
+  "type": "village",
+  "tier": "D",
+  "polity_id": "pol_piombino",
+  "province_id": "prov_piombino",
+  "region_id": "reg_tuscany",
+  "terrain": "hill",
+  "map_norm": [
+   0.42521,
+   0.62419
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_pb_campiglia",
+  "name_zh": "坎皮利亚",
+  "name_local": "Campiglia Marittima",
+  "lon": 10.62,
+  "lat": 43.03,
+  "type": "village",
+  "tier": "D",
+  "polity_id": "pol_piombino",
+  "province_id": "prov_piombino",
+  "region_id": "reg_tuscany",
+  "terrain": "hill",
+  "map_norm": [
+   0.41277,
+   0.64302
+  ],
+  "confidence": "B"
+ },
+ {
+  "id": "loc_pb_follonica",
+  "name_zh": "福洛尼卡",
+  "name_local": "Follonica",
+  "lon": 10.76,
+  "lat": 42.92,
+  "type": "village",
+  "tier": "D",
+  "polity_id": "pol_piombino",
+  "province_id": "prov_piombino",
+  "region_id": "reg_tuscany",
+  "terrain": "coast",
+  "map_norm": [
+   0.43831,
+   0.68912
+  ],
+  "confidence": "B"
+ }
+]

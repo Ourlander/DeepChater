@@ -1,0 +1,37 @@
+{
+ "schema_version": "toscana-1",
+ "title": "新纪元 · 托斯卡纳沙盘 1450",
+ "era": 1450,
+ "source": "公开地名的近似经纬度，非测绘成果",
+ "crs": {
+  "source": "EPSG:4326",
+  "projection": "lambert_conformal_conic",
+  "params": {
+   "lat1": 35.0,
+   "lat2": 65.0,
+   "lat0": 50.0,
+   "lon0": 15.0
+  }
+ },
+ "bounds": {
+  "west": 9.55,
+  "east": 12.6,
+  "south": 42.2,
+  "north": 44.6
+ },
+ "texture": {
+  "width": 2400,
+  "height": 1600,
+  "file": "art/toscana_1450.png"
+ },
+ "units": {
+  "distance": "km",
+  "time": "day"
+ },
+ "counts": {
+  "locations": 87,
+  "roads": 97,
+  "polities": 5,
+  "provinces": 18
+ }
+}
