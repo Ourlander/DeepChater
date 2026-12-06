@@ -1,0 +1,106 @@
+# Unity 迁移方案
+
+- 决策：2026-12-06 用户第三次、也是**最终**锁定 **Unity**。引擎决策历史与理由见 `docs/新纪元-基准对照.md` 8.1 / 8.5 / 8.6。
+- 现状：`LivingVillage/`（Godot）冻结只读；UE5 **没有安装**（只下载了 215 MB 的启动器安装包，引擎一个字节都没下），所以这次改判没有沉没成本。
+- 16 GB 内存对 Unity 够用，加内存不再是开工前提（加了对编辑器流畅度仍有帮助，但不阻塞）。
+
+## 为什么是 Unity
+
+| 你们的条件 | Unity 的对应 |
+| --- | --- |
+| 16 GB 内存 | 编辑器 + VS 可跑，不像 UE5 那样吃紧 |
+| 三人零基础 | C# 比 C++ 平缓；AI 对 C# 的生成质量也更稳 |
+| 需要大量中世纪资产 | Asset Store 生态最大，房屋/角色/动画/地形都能补 |
+| 设计已缩减为"战略地图 + 局部 3D" | 不需要 UE5 的大世界流式加载能力 |
+| PC 优先、未来可能主机 | 原生支持 |
+
+放弃 UE5 的代价说清楚：**放弃了更高的画面上限和更现成的动画系统**，换来的是能更快跑起来、更少被工具链拖住。
+
+## 环境准备
+
+| 内容 | 建议路径 | 说明 |
+| --- | --- | --- |
+| Unity Hub | `F:\Unity\Hub` | 管理版本与工程 |
+| Unity 6 LTS | `F:\Unity\6.x` | **选 LTS，不选 Tech Stream** |
+| Visual Studio 2022 社区版 | `F:\VS2022` | 只需「.NET 桌面开发」+「使用 Unity 的游戏开发」工作负载，比 UE 的 C++ 负载小得多 |
+| Unity 工程 | `F:\NewEra` | 保持纯英文路径 |
+
+**路径仍然用英文。** Unity 对中文路径比 UE 宽容，但 Git、构建脚本和部分插件仍会出问题，没必要赌。
+
+## 工程结构
+
+```
+F:\NewEra\
+├── Assets\
+│   ├── Scenes\          # StrategicMap.unity、Village.unity、Encounter_ForestRoad.unity
+│   ├── Scripts\
+│   │   ├── Core\        # WorldState、GameClock、EventBus
+│   │   ├── Map\         # 战略地图、路线计算
+│   │   ├── Travel\      # 旅行推进、速度档位、事件触发
+│   │   ├── Scenario\    # 3D 场景加载与结果回写（唯一入口）
+│   │   ├── Building\    # 定义/配方/实例
+│   │   └── Save\        # 版本化存档、校验、迁移
+│   ├── Data\            # ScriptableObject：地点、道路、事件、建筑、配方
+│   ├── Art\
+│   └── UI\
+├── Packages\
+└── ProjectSettings\
+```
+
+## 从已有两份方案继承什么
+
+不是迁代码，是迁结论：
+
+| 已有资产 | Unity 里的落点 |
+| --- | --- |
+| 世界状态分层（clock / world / map / travel / player / buildings / scenario） | `Core/WorldState` 单例 |
+| 版本化存档：先完整校验再恢复、临时文件替换、未知版本拒绝 | `Save/` 模块，沿用同一套规则 |
+| 数据外置 + 启动校验 | ScriptableObject + 启动时校验校验器 |
+| 守恒不变量（金额、材料、经验对得上） | EditMode / PlayMode 测试用例 |
+| 首切片 S0–S4 的拆分与验收 | `ROADMAP.md` |
+| `docs/资料库/` | 直接可用，与引擎无关 |
+
+**明确作废**：`*.gd`、`*.tscn`、Godot 资源结构；UE5 方案里的 UMG / Data Asset / World Partition 术语。
+
+## 关键系统映射
+
+| 需求 | Unity 做法 |
+| --- | --- |
+| 战略地图 | UGUI（或 UI Toolkit）+ 道路图 ScriptableObject；路线用 A\* 或 Dijkstra |
+| 旅行推进 | `TravelService` + `GameClock`，按分钟 tick，跨检查点 roll 事件 |
+| 3D 场景切换 | `SceneManager.LoadSceneAsync`，进出统一走 `ScenarioManager` |
+| 场景结果回写 | 场景只读 `WorldState`，结束时由 `ScenarioManager` 写回，**场景不得自己存盘** |
+| 建筑 | `BuildingDefinition` / `BuildingRecipe`（SO）+ 实例进存档 |
+| 施工进度 | 数据，不是动画状态：`progress` 与 `stage` 存档，加载时按数据还原外观 |
+
+## `.gitignore` 与 LFS
+
+- `.gitignore` 已加入 Unity 生成物：`Library/`、`Temp/`、`obj/`、`Build/`、`Logs/`、`UserSettings/`、`*.csproj`、`*.sln`。
+- LFS 已覆盖 `.fbx`、`.png`、`.jpg`、`.glb`、`.wav` 等二进制。
+- **`.asset` / `.prefab` / `.unity` 是 YAML 文本，不要走 LFS**，否则无法 diff 和合并。
+
+## 验证清单（一周内完成）
+
+| # | 项目 | 记录 |
+| --- | --- | --- |
+| 1 | Unity Hub 装好并能登录 | 版本号 |
+| 2 | 新建 3D (URP) 工程到 `F:\NewEra` | 工程路径 |
+| 3 | 编辑器冷启动时间 | 秒表，三次取中位 |
+| 4 | 第三人称控制器能走能跳 | 用免费 Starter Assets 或自写 |
+| 5 | 1080p 稳定 60 FPS | Profiler / 帧计数 |
+| 6 | 打一次 Windows 包 | 耗时 + 体积 |
+| 7 | 提交并推送到 DeepChater | 提交哈希 |
+
+## 风险
+
+1. **资产商店依赖陷阱**：买插件不等于有游戏，插件之间还会打架。原则：先用免费资源搭通闭环，再考虑付费。
+2. **授权政策**：Unity 的收费条款这几年变动过，用之前核验当前版本，并记录在 `Decisions.md`。
+3. **版本升级**：锁定 LTS，不跟 Tech Stream；升级前先备份工程。
+4. **仍在 16 GB**：Unity 能跑，但同时开编辑器 + 浏览器 + 其他工具会吃力。加内存不是前提，仍然是性价比最高的一次硬件投入。
+
+## 明确不做
+
+- 不迁移任何 Godot 代码。
+- 不安装 UE5（已下载的 215 MB 安装包可删除，引擎没下过）。
+- 不买付费资产。
+- 不删除 `LivingVillage/`。

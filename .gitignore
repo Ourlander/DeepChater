@@ -8,3 +8,28 @@
 **/*.blend1
 **/*.blend2
 **/.import/
+
+# 下载中的临时文件与安装包（曾误提交过一个 6.7 MB 的半截下载）
+**/*.crdownload
+**/*.part
+*.exe
+*.msi
+
+# Unity 工程生成物（若以后建 Unity 工程）
+**/[Ll]ibrary/
+**/[Tt]emp/
+**/[Oo]bj/
+**/[Bb]uild/
+**/[Bb]uilds/
+**/[Ll]ogs/
+**/[Uu]ser[Ss]ettings/
+**/*.csproj
+**/*.sln
+**/*.unityproj
+**/*.pidb
+**/*.booproj
+**/*.svd
+**/*.pdb
+**/*.mdb
+**/*.opendb
+**/*.VC.db
