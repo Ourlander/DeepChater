@@ -77,6 +77,9 @@
 | `days` | 按地形折算的行程天数 |
 | `terrain` | `plains` / `hills` / `forest` / `mountains` / `coast` / `sea` |
 | `danger` | 1–3，危险度 |
+| `waypoints` | **仅海路**：可选航点 `[[lon, lat], ...]`，经度在前；缺省 `[]`。已按 `from_id → to_id` 方向排序，`km` 与 `days` 沿折线计算 |
+
+海路航点由 `tools/map/build_europe_map.py` 的 `SEA_WAYPOINTS` 定义，只给「直线会穿过陆地」的航段补点；`tools/map/check_sea_clipping.py` 负责验证，5% 采样容差内视为通过。当前 26 条海路中 10 条带航点，残留 1 条（爱琴海岛屿，1.6%）。
 
 **重要**：`km`、`days`、`danger` 是**玩法参数**，不是史料数据。地形是按经纬度粗判的，只为给道路一个合理标签。
 

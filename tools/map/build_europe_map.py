@@ -525,6 +525,58 @@ SEA_ROUTES = [
     ['loc_lisbon', 'loc_ceuta'],
 ]
 
+# 海路航点：只给「直线会穿过陆地」的航段补点。
+# 键是无序的地点对；值是 (lon, lat) 序列，按从 A 到 B 或从 B 到 A 都可以，
+# 生成时会按实际朝向自动取正序或反序。空表示不需要。
+# 坐标是战略示意，不追求真实航线；补点后用 tools/map/check_sea_clipping.py 验证不再穿陆。
+SEA_WAYPOINTS = {
+    # 汉堡在易北河内，哥本哈根要绕过日德兰半岛（走外海，避开北弗里西亚海岸）
+    ('loc_copenhagen', 'loc_hamburg'): [
+        (8.60, 53.90), (8.20, 54.60), (8.20, 55.40), (9.80, 56.30), (11.60, 56.00),
+    ],
+    # 巴勒莫到突尼斯湾
+    ('loc_palermo', 'loc_tunis'): [
+        (12.40, 38.30), (11.50, 37.90), (10.80, 37.50), (10.45, 37.10), (10.35, 36.95),
+    ],
+    # 伦敦在泰晤士河内，先出河口再横渡（河道段由检测脚本按内河港豁免）
+    ('loc_bruges', 'loc_london'): [
+        (3.05, 51.35), (2.60, 51.45), (1.80, 51.40), (1.20, 51.45),
+    ],
+    # 罗德岛到法马古斯塔，从塞浦路斯南侧绕行
+    ('loc_famagusta', 'loc_rhodes'): [
+        (33.60, 34.30), (32.20, 34.40), (30.60, 35.20), (29.60, 36.10),
+    ],
+    # 威尼斯到拉古萨，沿亚得里亚海东岸南下（绕开斯普利特与赫瓦尔一带）
+    ('loc_ragusa', 'loc_venice'): [
+        (13.40, 45.00), (14.80, 44.20), (15.60, 43.30), (16.80, 42.75),
+    ],
+    # 干地亚到亚历山大：从克里特岛东端绕出，再南下
+    ('loc_alexandria', 'loc_candia'): [
+        (29.85, 31.70), (29.60, 32.10), (29.00, 32.40), (27.80, 33.20),
+        (26.80, 34.00), (26.50, 35.40), (25.80, 35.65),
+    ],
+    # 布里斯托出布里斯托湾后南下
+    ('loc_bristol', 'loc_lisbon'): [
+        (-3.90, 51.30), (-4.90, 51.10), (-6.20, 50.30), (-7.80, 48.20),
+        (-9.00, 45.50), (-9.30, 42.00), (-9.30, 39.60),
+    ],
+    # 威尼斯到君士坦丁堡，走爱奥尼亚海—爱琴海（避开扎达尔与埃维亚一带）
+    ('loc_constantinople', 'loc_venice'): [
+        (13.30, 44.80), (14.40, 44.20), (15.60, 43.20), (17.50, 42.30),
+        (18.50, 40.50), (19.30, 39.10), (20.80, 37.40), (23.20, 36.80),
+        (25.20, 38.10), (26.30, 39.90), (27.70, 40.50),
+    ],
+    # 威尼斯到干地亚
+    ('loc_candia', 'loc_venice'): [
+        (24.30, 35.90), (22.80, 36.60), (20.80, 37.40), (19.30, 39.10),
+        (17.50, 41.00), (15.00, 43.20), (13.20, 44.70),
+    ],
+    # 法马古斯塔到贝鲁特，沿黎凡特海岸
+    ('loc_beirut', 'loc_famagusta'): [
+        (35.35, 34.10), (35.20, 34.50), (34.60, 34.95),
+    ],
+}
+
 # 地形系数与每日行程（公里）。数值是玩法参数，不是史料数据。
 TERRAIN = {
     'plains': dict(km_per_day=32, danger=1),
@@ -590,7 +642,24 @@ def build():
             return
         seen.add(key)
         A, B = loc_by_id[a], loc_by_id[b]
-        km = haversine_km(A['lon'], A['lat'], B['lon'], B['lat'])
+
+        points = [(A['lon'], A['lat']), (B['lon'], B['lat'])]
+        waypoints = []
+        if mode == 'sea':
+            extra = SEA_WAYPOINTS.get(tuple(sorted((a, b))), [])
+            if extra:
+                # 航点按 A→B 的朝向排：先比较到 A 的距离，近者在前
+                ordered = list(extra)
+                if haversine_km(ordered[0][0], ordered[0][1], B['lon'], B['lat']) < \
+                        haversine_km(ordered[0][0], ordered[0][1], A['lon'], A['lat']):
+                    ordered.reverse()
+                waypoints = [list(p) for p in ordered]
+                points = [(A['lon'], A['lat'])] + ordered + [(B['lon'], B['lat'])]
+
+        km = 0.0
+        for i in range(len(points) - 1):
+            km += haversine_km(points[i][0], points[i][1], points[i + 1][0], points[i + 1][1])
+
         terrain = guess_terrain(A['lon'], A['lat'], B['lon'], B['lat'], mode)
         prof = TERRAIN[terrain]
         days = max(1, int(round(km / prof['km_per_day'])))
@@ -603,6 +672,7 @@ def build():
             terrain=terrain,
             danger=prof['danger'],
             seasonal=False,
+            waypoints=waypoints,
         ))
 
     for corridor in LAND_CORRIDORS:
@@ -802,7 +872,12 @@ def render_view(proj, width, height, path, *, routes=False,
             p1 = proj.px(A['lon'], A['lat'])
             p2 = proj.px(B['lon'], B['lat'])
             if r['mode'] == 'sea':
-                _dashed(dr, p1, p2, c['sea_route'], max(2, lw + 1))
+                pts = [p1]
+                for wp in r.get('waypoints', []):
+                    pts.append(proj.px(wp[0], wp[1]))
+                pts.append(p2)
+                for i in range(len(pts) - 1):
+                    _dashed(dr, pts[i], pts[i + 1], c['sea_route'], max(2, lw + 1))
             else:
                 dr.line([p1, p2], fill=c['route'], width=max(2, lw))
 
