@@ -1,0 +1,18 @@
+{
+ "source": "Mapzen/AWS Terrarium elevation tiles",
+ "license": "公开数据，见 AWS Open Data / Mapzen terrain tiles 说明",
+ "zoom": 10,
+ "bounds": {
+  "west": 9.55,
+  "east": 12.6,
+  "south": 42.2,
+  "north": 44.6
+ },
+ "width": 2221,
+ "height": 2406,
+ "min_m": -1126.09765625,
+ "max_m": 2128.78515625,
+ "encoding": "16-bit PNG，单位米",
+ "px_per_deg_lon": 728.1967213114757,
+ "px_per_deg_lat": 1002.5000000000006
+}
