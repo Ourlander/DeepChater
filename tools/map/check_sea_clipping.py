@@ -10,8 +10,7 @@ import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 LAND = os.path.join(ROOT, 'tools', 'map', 'source', 'ne_50m_land.geojson')
-ROADS = os.path.join(ROOT, 'docs', '大地图', 'data', 'roads.json')
-LOCS = os.path.join(ROOT, 'docs', '大地图', 'data', 'locations.json')
+DATA_DEFAULT = os.path.join(ROOT, 'docs', '大地图', 'data')
 
 EXEMPT_KM = 35.0           # 普通海港：两端各豁免 35 km
 FAIL_THRESHOLD_PCT = 5.0   # 单条航段陆地采样超过此比例判为回归失败
@@ -81,9 +80,10 @@ def haversine_km(lon1, lat1, lon2, lat2):
     return 2 * r * math.asin(math.sqrt(a))
 
 
-def main():
-    locs = {l['id']: l for l in json.load(open(LOCS, encoding='utf-8'))}
-    roads = json.load(open(ROADS, encoding='utf-8'))
+def main(data_dir=None):
+    data_dir = data_dir or DATA_DEFAULT
+    locs = {l['id']: l for l in json.load(open(os.path.join(data_dir, 'locations.json'), encoding='utf-8'))}
+    roads = json.load(open(os.path.join(data_dir, 'roads.json'), encoding='utf-8'))
     rings = load_rings()
     print('land rings:', len(rings))
 
@@ -145,4 +145,5 @@ def main():
 
 if __name__ == '__main__':
     import sys
-    sys.exit(main())
+    target = sys.argv[1] if len(sys.argv) > 1 else None
+    sys.exit(main(target))

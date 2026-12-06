@@ -32,11 +32,18 @@ def load(name):
 
 
 def main():
-    meta = load('map_meta')
-    regions = load('regions')
-    polities = load('polities')
+    try:
+        meta = load('map_meta')
+    except FileNotFoundError:
+        meta = load('meta')
     locations = load('locations')
+    polities = load('polities')
     roads = load('roads')
+    try:
+        regions = load('regions')
+    except FileNotFoundError:
+        # 区域级地图（如托斯卡纳）可能没有 regions.json，用地点上的 region_id 推断
+        regions = [dict(id=r) for r in sorted({l.get('region_id') for l in locations if l.get('region_id')})]
 
     bounds = meta.get('bounds') or {}
     west, east = bounds.get('west'), bounds.get('east')
@@ -197,4 +204,7 @@ def main():
 
 
 if __name__ == '__main__':
+    import sys
+    if len(sys.argv) > 1:
+        DATA = os.path.abspath(sys.argv[1])
     sys.exit(main())

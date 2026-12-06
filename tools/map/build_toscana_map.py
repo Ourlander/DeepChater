@@ -567,13 +567,37 @@ def render(meta, polities, provinces, locations, roads, out_path, mode='polity',
 
         if l['tier'] not in ('A', 'B', 'C'):
             continue
-        fs = 21 if l['tier'] == 'A' else 17
-        tw = len(l['name_zh']) * fs
-        box = (x + r + 3, y - fs // 2 - 2, x + r + 3 + tw, y + fs // 2 + 2)
-        if any(not (box[2] < b[0] or box[0] > b[2] or box[3] < b[1] or box[1] > b[3]) for b in labels):
+        fs = 22 if l['tier'] == 'A' else 17
+        text = l['name_zh']
+        tw = len(text) * fs * 0.98
+        th = fs + 4
+        # 依次尝试右、左、上、下、右上、左上，取第一个不压别人的位置
+        cands = [
+            (x + r + 4, y - th / 2),
+            (x - r - 4 - tw, y - th / 2),
+            (x - tw / 2, y - r - th - 2),
+            (x - tw / 2, y + r + 4),
+            (x + r + 4, y - r - th - 2),
+            (x - r - 4 - tw, y - r - th - 2),
+        ]
+        placed = None
+        for (bx, by) in cands:
+            box = (bx, by, bx + tw, by + th)
+            if box[0] < 4 or box[2] > WIDTH - 4 or box[1] < 78 or box[3] > HEIGHT - 42:
+                continue
+            if any(not (box[2] < b[0] or box[0] > b[2] or box[3] < b[1] or box[1] > b[3]) for b in labels):
+                continue
+            placed = box
+            break
+        if not placed:
             continue
-        labels.append(box)
-        dr.text((box[0], box[1]), l['name_zh'], fill=INK, font=_font(fs))
+        labels.append(placed)
+        dr.text((placed[0], placed[1]), text, fill=INK, font=_font(fs))
+        # 引线：位置明显偏离默认右侧时，画一条细线指回节点
+        if abs(placed[1] - (y - th / 2)) > 3 or abs(placed[0] - (x + r + 4)) > 3:
+            lx = placed[0] if placed[0] > x else placed[2]
+            ly = (placed[1] + placed[3]) / 2
+            dr.line([(x + r * 0.9, y), (lx, ly)], fill=(125, 115, 100), width=1)
 
     # 7. 比例尺
     km_per_px = haversine_km(10.0, 43.4, 10.0 + 0.1, 43.4) / max(
