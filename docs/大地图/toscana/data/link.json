@@ -1,0 +1,43 @@
+{
+ "schema_version": "link-1",
+ "europe_region_id": "reg_tuscany",
+ "europe_data": "docs/大地图/data",
+ "toscana_data": "docs/大地图/toscana/data",
+ "default_entry": "loc_fi_florence",
+ "default_exit": "loc_florence",
+ "entries": [
+  {
+   "europe_location_id": "loc_florence",
+   "toscana_location_id": "loc_fi_florence"
+  },
+  {
+   "europe_location_id": "loc_pisa",
+   "toscana_location_id": "loc_pi_pisa"
+  },
+  {
+   "europe_location_id": "loc_siena",
+   "toscana_location_id": "loc_si_siena"
+  },
+  {
+   "europe_location_id": "loc_lucca",
+   "toscana_location_id": "loc_lu_lucca"
+  },
+  {
+   "europe_location_id": "loc_arezzo",
+   "toscana_location_id": "loc_ar_arezzo"
+  },
+  {
+   "europe_location_id": "loc_sangimignano",
+   "toscana_location_id": "loc_el_sangimignano"
+  },
+  {
+   "europe_location_id": "loc_poggibonsi",
+   "toscana_location_id": "loc_el_poggibonsi"
+  }
+ ],
+ "rules": {
+  "enter": "在欧洲图选中 reg_tuscany 的地点后，按地点 id 查 entries；命中则切到本图对应节点。",
+  "exit": "在本图到达某个有欧洲对应节点的地点时，可退出到欧洲图；无对应则回 default_exit。",
+  "unknown": "查不到对应时应停留在原图并提示，不得静默传送到 default。"
+ }
+}

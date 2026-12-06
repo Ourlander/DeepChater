@@ -112,6 +112,18 @@ PROVINCES = [
     ('prov_malaspina', '马萨-卡拉拉', 'pol_malaspina'),
 ]
 
+# 与欧洲图的衔接：欧洲图节点 id -> 本图节点 id。
+# 欧洲图里属于 reg_tuscany 的 7 个节点，各自对应本图的一个地点。
+LINKS = [
+    ('loc_florence', 'loc_fi_florence'),
+    ('loc_pisa', 'loc_pi_pisa'),
+    ('loc_siena', 'loc_si_siena'),
+    ('loc_lucca', 'loc_lu_lucca'),
+    ('loc_arezzo', 'loc_ar_arezzo'),
+    ('loc_sangimignano', 'loc_el_sangimignano'),
+    ('loc_poggibonsi', 'loc_el_poggibonsi'),
+]
+
 # (id, 中文, 当地名, lon, lat, 类型, 等级, 政体, 行省, 地形)
 NODES = [
     # 佛罗伦萨与城郊
@@ -352,12 +364,26 @@ def build():
 def write_json():
     os.makedirs(DATA, exist_ok=True)
     meta, polities, provinces, locations, roads = build()
+    link = dict(
+        schema_version='link-1',
+        europe_region_id='reg_tuscany',
+        europe_data='docs/大地图/data',
+        toscana_data='docs/大地图/toscana/data',
+        default_entry='loc_fi_florence',
+        default_exit='loc_florence',
+        entries=[dict(europe_location_id=e, toscana_location_id=t) for (e, t) in LINKS],
+        rules=dict(
+            enter='在欧洲图选中 reg_tuscany 的地点后，按地点 id 查 entries；命中则切到本图对应节点。',
+            exit='在本图到达某个有欧洲对应节点的地点时，可退出到欧洲图；无对应则回 default_exit。',
+            unknown='查不到对应时应停留在原图并提示，不得静默传送到 default。',
+        ),
+    )
     for name, obj in (('meta', meta), ('polities', polities), ('provinces', provinces),
-                      ('locations', locations), ('roads', roads)):
+                      ('locations', locations), ('roads', roads), ('link', link)):
         with io.open(os.path.join(DATA, name + '.json'), 'w', encoding='utf-8', newline='\n') as f:
             json.dump(obj, f, ensure_ascii=False, indent=1)
-    print('地点 %d / 道路 %d / 政体 %d / 行省 %d' %
-          (len(locations), len(roads), len(polities), len(provinces)))
+    print('地点 %d / 道路 %d / 政体 %d / 行省 %d / 衔接 %d' %
+          (len(locations), len(roads), len(polities), len(provinces), len(LINKS)))
     return meta, polities, provinces, locations, roads
 
 
