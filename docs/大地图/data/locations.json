@@ -13,7 +13,8 @@
       "x": 0.2678,
       "y": 0.564971
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_porto",
@@ -29,7 +30,8 @@
       "x": 0.260896,
       "y": 0.595726
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.0
   },
   {
     "id": "loc_lisbon",
@@ -45,7 +47,8 @@
       "x": 0.247164,
       "y": 0.637039
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.0
   },
   {
     "id": "loc_evora",
@@ -61,7 +64,8 @@
       "x": 0.257479,
       "y": 0.645489
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_seville",
@@ -77,7 +81,8 @@
       "x": 0.270732,
       "y": 0.675563
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.0
   },
   {
     "id": "loc_cordoba",
@@ -93,7 +98,8 @@
       "x": 0.283265,
       "y": 0.671492
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_granada",
@@ -109,7 +115,8 @@
       "x": 0.291936,
       "y": 0.689044
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.0
   },
   {
     "id": "loc_malaga",
@@ -125,7 +132,8 @@
       "x": 0.282933,
       "y": 0.69438
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_valencia",
@@ -141,7 +149,8 @@
       "x": 0.327508,
       "y": 0.657473
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.0
   },
   {
     "id": "loc_barcelona",
@@ -157,7 +166,8 @@
       "x": 0.354411,
       "y": 0.628711
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.0
   },
   {
     "id": "loc_zaragoza",
@@ -173,7 +183,8 @@
       "x": 0.328529,
       "y": 0.615555
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_toledo",
@@ -189,7 +200,8 @@
       "x": 0.296102,
       "y": 0.637942
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.0
   },
   {
     "id": "loc_burgos",
@@ -205,7 +217,8 @@
       "x": 0.306357,
       "y": 0.593709
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_valladolid",
@@ -221,7 +234,8 @@
       "x": 0.295618,
       "y": 0.602621
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_pamplona",
@@ -237,7 +251,8 @@
       "x": 0.325038,
       "y": 0.591873
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_calais",
@@ -253,7 +268,8 @@
       "x": 0.371521,
       "y": 0.451501
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_rouen",
@@ -269,7 +285,8 @@
       "x": 0.362732,
       "y": 0.477574
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.0
   },
   {
     "id": "loc_caen",
@@ -285,7 +302,8 @@
       "x": 0.351165,
       "y": 0.478813
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_rennes",
@@ -301,7 +319,8 @@
       "x": 0.338606,
       "y": 0.494858
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_nantes",
@@ -317,7 +336,8 @@
       "x": 0.337284,
       "y": 0.511447
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_bordeaux",
@@ -333,7 +353,8 @@
       "x": 0.338974,
       "y": 0.557711
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.0
   },
   {
     "id": "loc_toulouse",
@@ -349,7 +370,8 @@
       "x": 0.352794,
       "y": 0.585887
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.0
   },
   {
     "id": "loc_montpellier",
@@ -365,7 +387,8 @@
       "x": 0.3733,
       "y": 0.591226
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_marseille",
@@ -381,7 +404,8 @@
       "x": 0.385386,
       "y": 0.599851
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.0
   },
   {
     "id": "loc_avignon",
@@ -397,7 +421,8 @@
       "x": 0.381685,
       "y": 0.586713
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_lyon",
@@ -413,7 +438,8 @@
       "x": 0.384846,
       "y": 0.553114
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.0
   },
   {
     "id": "loc_dijon",
@@ -429,7 +455,8 @@
       "x": 0.388918,
       "y": 0.524526
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_troyes",
@@ -445,7 +472,8 @@
       "x": 0.382995,
       "y": 0.50467
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_paris",
@@ -461,7 +489,8 @@
       "x": 0.370913,
       "y": 0.490962
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.0
   },
   {
     "id": "loc_orleans",
@@ -477,7 +506,8 @@
       "x": 0.365532,
       "y": 0.507663
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_poitiers",
@@ -493,7 +523,8 @@
       "x": 0.350484,
       "y": 0.528223
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_london",
@@ -509,7 +540,8 @@
       "x": 0.358486,
       "y": 0.436813
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.0
   },
   {
     "id": "loc_canterbury",
@@ -525,7 +557,8 @@
       "x": 0.366603,
       "y": 0.443778
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_dover",
@@ -541,7 +574,8 @@
       "x": 0.367931,
       "y": 0.44703
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_southampton",
@@ -557,7 +591,8 @@
       "x": 0.34793,
       "y": 0.444617
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_bristol",
@@ -573,7 +608,8 @@
       "x": 0.34089,
       "y": 0.431625
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.0
   },
   {
     "id": "loc_norwich",
@@ -589,7 +625,8 @@
       "x": 0.371086,
       "y": 0.419475
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_york",
@@ -605,7 +642,8 @@
       "x": 0.357915,
       "y": 0.389804
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_edinburgh",
@@ -621,7 +659,8 @@
       "x": 0.349469,
       "y": 0.348334
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_dublin",
@@ -637,7 +676,8 @@
       "x": 0.321411,
       "y": 0.386497
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_bruges",
@@ -653,7 +693,8 @@
       "x": 0.381859,
       "y": 0.449392
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.0
   },
   {
     "id": "loc_ghent",
@@ -669,7 +710,8 @@
       "x": 0.385186,
       "y": 0.453254
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_antwerp",
@@ -685,7 +727,8 @@
       "x": 0.390404,
       "y": 0.451289
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_cologne",
@@ -701,7 +744,8 @@
       "x": 0.408612,
       "y": 0.460252
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.0
   },
   {
     "id": "loc_mainz",
@@ -717,7 +761,8 @@
       "x": 0.417199,
       "y": 0.479269
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_frankfurt",
@@ -733,7 +778,8 @@
       "x": 0.420372,
       "y": 0.477656
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_nuremberg",
@@ -749,7 +795,8 @@
       "x": 0.437883,
       "y": 0.491954
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.0
   },
   {
     "id": "loc_augsburg",
@@ -765,7 +812,8 @@
       "x": 0.43582,
       "y": 0.511981
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.0
   },
   {
     "id": "loc_munich",
@@ -781,7 +829,8 @@
       "x": 0.440965,
       "y": 0.516704
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_vienna",
@@ -797,7 +846,8 @@
       "x": 0.478282,
       "y": 0.516225
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.0
   },
   {
     "id": "loc_salzburg",
@@ -813,7 +863,8 @@
       "x": 0.452316,
       "y": 0.523537
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_innsbruck",
@@ -829,7 +880,8 @@
       "x": 0.439068,
       "y": 0.532847
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_zurich",
@@ -845,7 +897,8 @@
       "x": 0.416535,
       "y": 0.528514
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_basel",
@@ -861,7 +914,8 @@
       "x": 0.409269,
       "y": 0.523851
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_geneva",
@@ -877,7 +931,8 @@
       "x": 0.395999,
       "y": 0.547111
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_strasbourg",
@@ -893,7 +948,8 @@
       "x": 0.411692,
       "y": 0.505076
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_hamburg",
@@ -909,7 +965,8 @@
       "x": 0.432868,
       "y": 0.414755
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_bremen",
@@ -925,7 +982,8 @@
       "x": 0.424172,
       "y": 0.422507
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_turin",
@@ -941,7 +999,8 @@
       "x": 0.407175,
       "y": 0.570385
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_milan",
@@ -957,7 +1016,8 @@
       "x": 0.419908,
       "y": 0.564854
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.0
   },
   {
     "id": "loc_pavia",
@@ -973,7 +1033,8 @@
       "x": 0.419403,
       "y": 0.570058
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_genoa",
@@ -989,7 +1050,8 @@
       "x": 0.416767,
       "y": 0.584219
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.0
   },
   {
     "id": "loc_nice",
@@ -1005,7 +1067,8 @@
       "x": 0.402035,
       "y": 0.595415
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_parma",
@@ -1021,7 +1084,8 @@
       "x": 0.428766,
       "y": 0.578274
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_modena",
@@ -1037,7 +1101,8 @@
       "x": 0.433656,
       "y": 0.581558
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_bologna",
@@ -1053,7 +1118,8 @@
       "x": 0.436981,
       "y": 0.584845
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.0
   },
   {
     "id": "loc_ferrara",
@@ -1069,7 +1135,8 @@
       "x": 0.439511,
       "y": 0.578459
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_mantua",
@@ -1085,7 +1152,8 @@
       "x": 0.432829,
       "y": 0.571897
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_verona",
@@ -1101,7 +1169,8 @@
       "x": 0.434658,
       "y": 0.5668
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_padua",
@@ -1117,7 +1186,8 @@
       "x": 0.441954,
       "y": 0.567927
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_venice",
@@ -1133,7 +1203,8 @@
       "x": 0.445666,
       "y": 0.567597
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.0
   },
   {
     "id": "loc_udine",
@@ -1149,7 +1220,8 @@
       "x": 0.45324,
       "y": 0.556148
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_trento",
@@ -1165,7 +1237,8 @@
       "x": 0.436113,
       "y": 0.5551
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_brescia",
@@ -1181,7 +1254,8 @@
       "x": 0.428413,
       "y": 0.564327
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_piacenza",
@@ -1197,7 +1271,8 @@
       "x": 0.423661,
       "y": 0.573019
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_rimini",
@@ -1213,7 +1288,8 @@
       "x": 0.447106,
       "y": 0.593599
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_florence",
@@ -1229,7 +1305,8 @@
       "x": 0.435884,
       "y": 0.598306
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 0.0
   },
   {
     "id": "loc_pisa",
@@ -1245,7 +1322,8 @@
       "x": 0.428559,
       "y": 0.598586
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 0.0
   },
   {
     "id": "loc_lucca",
@@ -1261,7 +1339,8 @@
       "x": 0.429493,
       "y": 0.596417
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 0.0
   },
   {
     "id": "loc_siena",
@@ -1277,7 +1356,8 @@
       "x": 0.436215,
       "y": 0.606811
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 0.0
   },
   {
     "id": "loc_arezzo",
@@ -1293,7 +1373,8 @@
       "x": 0.440987,
       "y": 0.604524
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 0.0
   },
   {
     "id": "loc_sangimignano",
@@ -1309,7 +1390,8 @@
       "x": 0.43383,
       "y": 0.603787
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 0.0
   },
   {
     "id": "loc_poggibonsi",
@@ -1325,7 +1407,8 @@
       "x": 0.434768,
       "y": 0.603866
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 0.0
   },
   {
     "id": "loc_perugia",
@@ -1341,7 +1424,8 @@
       "x": 0.445193,
       "y": 0.611379
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.0
   },
   {
     "id": "loc_assisi",
@@ -1357,7 +1441,8 @@
       "x": 0.447153,
       "y": 0.612239
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_urbino",
@@ -1373,7 +1458,8 @@
       "x": 0.447573,
       "y": 0.599832
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_ancona",
@@ -1389,7 +1475,8 @@
       "x": 0.45502,
       "y": 0.602211
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_rome",
@@ -1405,7 +1492,8 @@
       "x": 0.445655,
       "y": 0.63424
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.0
   },
   {
     "id": "loc_viterbo",
@@ -1421,7 +1509,8 @@
       "x": 0.442384,
       "y": 0.624226
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_naples",
@@ -1437,7 +1526,8 @@
       "x": 0.461081,
       "y": 0.654642
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.0
   },
   {
     "id": "loc_capua",
@@ -1453,7 +1543,8 @@
       "x": 0.460573,
       "y": 0.650278
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_bari",
@@ -1469,7 +1560,8 @@
       "x": 0.48428,
       "y": 0.649244
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_taranto",
@@ -1485,7 +1577,8 @@
       "x": 0.487719,
       "y": 0.661409
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_brindisi",
@@ -1501,7 +1594,8 @@
       "x": 0.49404,
       "y": 0.658021
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_palermo",
@@ -1517,7 +1611,8 @@
       "x": 0.452213,
       "y": 0.706342
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.0
   },
   {
     "id": "loc_messina",
@@ -1533,7 +1628,8 @@
       "x": 0.472778,
       "y": 0.705248
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.0
   },
   {
     "id": "loc_syracuse",
@@ -1549,7 +1645,8 @@
       "x": 0.470391,
       "y": 0.726705
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_cagliari",
@@ -1565,7 +1662,8 @@
       "x": 0.413483,
       "y": 0.682193
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_sassari",
@@ -1581,7 +1679,8 @@
       "x": 0.4099,
       "y": 0.65294
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_bastia",
@@ -1597,7 +1696,8 @@
       "x": 0.419606,
       "y": 0.616853
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_ajaccio",
@@ -1613,7 +1713,8 @@
       "x": 0.4127,
       "y": 0.630732
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_malta",
@@ -1629,7 +1730,8 @@
       "x": 0.462838,
       "y": 0.749176
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_candia",
@@ -1645,7 +1747,8 @@
       "x": 0.567036,
       "y": 0.749084
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.0
   },
   {
     "id": "loc_rhodes",
@@ -1661,7 +1764,8 @@
       "x": 0.594719,
       "y": 0.720572
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_nicosia",
@@ -1677,7 +1781,8 @@
       "x": 0.647024,
       "y": 0.727446
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_famagusta",
@@ -1693,7 +1798,8 @@
       "x": 0.652722,
       "y": 0.726093
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.0
   },
   {
     "id": "loc_ragusa",
@@ -1709,7 +1815,8 @@
       "x": 0.49439,
       "y": 0.619785
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.0
   },
   {
     "id": "loc_spalato",
@@ -1725,7 +1832,8 @@
       "x": 0.479899,
       "y": 0.604291
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_zara",
@@ -1741,7 +1849,8 @@
       "x": 0.469557,
       "y": 0.593006
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_zagreb",
@@ -1757,7 +1866,8 @@
       "x": 0.475618,
       "y": 0.56121
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_jajce",
@@ -1773,7 +1883,8 @@
       "x": 0.486677,
       "y": 0.588409
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_sarajevo",
@@ -1789,7 +1900,8 @@
       "x": 0.496504,
       "y": 0.596832
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_scutari",
@@ -1805,7 +1917,8 @@
       "x": 0.507097,
       "y": 0.629696
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_durazzo",
@@ -1821,7 +1934,8 @@
       "x": 0.507106,
       "y": 0.643894
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_buda",
@@ -1837,7 +1951,8 @@
       "x": 0.499505,
       "y": 0.528263
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.0
   },
   {
     "id": "loc_pressburg",
@@ -1853,7 +1968,8 @@
       "x": 0.484061,
       "y": 0.517129
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_belgrade",
@@ -1869,7 +1985,8 @@
       "x": 0.513012,
       "y": 0.577179
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_smederevo",
@@ -1885,7 +2002,8 @@
       "x": 0.517062,
       "y": 0.579691
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_targoviste",
@@ -1901,7 +2019,8 @@
       "x": 0.554189,
       "y": 0.56798
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_suceava",
@@ -1917,7 +2036,8 @@
       "x": 0.555928,
       "y": 0.516067
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_prague",
@@ -1933,7 +2053,8 @@
       "x": 0.463274,
       "y": 0.481423
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.0
   },
   {
     "id": "loc_brno",
@@ -1949,7 +2070,8 @@
       "x": 0.479898,
       "y": 0.497671
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_krakow",
@@ -1965,7 +2087,8 @@
       "x": 0.504603,
       "y": 0.479846
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.0
   },
   {
     "id": "loc_wroclaw",
@@ -1981,7 +2104,8 @@
       "x": 0.482489,
       "y": 0.461892
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_gdansk",
@@ -1997,7 +2121,8 @@
       "x": 0.492481,
       "y": 0.400698
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.0
   },
   {
     "id": "loc_torun",
@@ -2013,7 +2138,8 @@
       "x": 0.492903,
       "y": 0.425747
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_warsaw",
@@ -2029,7 +2155,8 @@
       "x": 0.51054,
       "y": 0.43851
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_vilnius",
@@ -2045,7 +2172,8 @@
       "x": 0.536895,
       "y": 0.387597
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_riga",
@@ -2061,7 +2189,8 @@
       "x": 0.525797,
       "y": 0.347206
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.0
   },
   {
     "id": "loc_tallinn",
@@ -2077,7 +2206,8 @@
       "x": 0.526005,
       "y": 0.299872
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_novgorod",
@@ -2093,7 +2223,8 @@
       "x": 0.566916,
       "y": 0.305849
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_pskov",
@@ -2109,7 +2240,8 @@
       "x": 0.550668,
       "y": 0.324577
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_moscow",
@@ -2125,7 +2257,8 @@
       "x": 0.614433,
       "y": 0.339233
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.0
   },
   {
     "id": "loc_kiev",
@@ -2141,7 +2274,8 @@
       "x": 0.582099,
       "y": 0.455237
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_lviv",
@@ -2157,7 +2291,8 @@
       "x": 0.535419,
       "y": 0.479296
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_kaffa",
@@ -2173,7 +2308,8 @@
       "x": 0.6344,
       "y": 0.538892
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_bakhchisaray",
@@ -2189,7 +2325,8 @@
       "x": 0.624201,
       "y": 0.548793
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_copenhagen",
@@ -2205,7 +2342,8 @@
       "x": 0.451572,
       "y": 0.376356
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_stockholm",
@@ -2221,7 +2359,8 @@
       "x": 0.486104,
       "y": 0.307508
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_bergen",
@@ -2237,7 +2376,8 @@
       "x": 0.411114,
       "y": 0.282133
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_oslo",
@@ -2253,7 +2393,8 @@
       "x": 0.442426,
       "y": 0.295995
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_trondheim",
@@ -2269,7 +2410,8 @@
       "x": 0.44296,
       "y": 0.228878
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_constantinople",
@@ -2285,7 +2427,8 @@
       "x": 0.591699,
       "y": 0.632829
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.0
   },
   {
     "id": "loc_adrianople",
@@ -2301,7 +2444,8 @@
       "x": 0.56918,
       "y": 0.626255
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.0
   },
   {
     "id": "loc_gallipoli",
@@ -2317,7 +2461,8 @@
       "x": 0.572502,
       "y": 0.649755
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_bursa",
@@ -2333,7 +2478,8 @@
       "x": 0.594238,
       "y": 0.647876
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.0
   },
   {
     "id": "loc_izmit",
@@ -2349,7 +2495,8 @@
       "x": 0.600502,
       "y": 0.634673
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_ankara",
@@ -2365,7 +2512,8 @@
       "x": 0.628602,
       "y": 0.640865
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_konya",
@@ -2381,7 +2529,8 @@
       "x": 0.631082,
       "y": 0.6803
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_sivas",
@@ -2397,7 +2546,8 @@
       "x": 0.665719,
       "y": 0.627988
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_trebizond",
@@ -2413,7 +2563,8 @@
       "x": 0.684284,
       "y": 0.593327
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_sinope",
@@ -2429,7 +2580,8 @@
       "x": 0.642067,
       "y": 0.59409
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_smyrna",
@@ -2445,7 +2597,8 @@
       "x": 0.580558,
       "y": 0.686012
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_aleppo",
@@ -2461,7 +2614,8 @@
       "x": 0.679469,
       "y": 0.692222
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_damascus",
@@ -2477,7 +2631,8 @@
       "x": 0.680632,
       "y": 0.746048
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.0
   },
   {
     "id": "loc_jerusalem",
@@ -2493,7 +2648,8 @@
       "x": 0.675846,
       "y": 0.783658
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_acre",
@@ -2509,7 +2665,8 @@
       "x": 0.670632,
       "y": 0.76241
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_beirut",
@@ -2525,7 +2682,8 @@
       "x": 0.67167,
       "y": 0.742516
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_alexandria",
@@ -2541,7 +2699,8 @@
       "x": 0.623624,
       "y": 0.815425
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.0
   },
   {
     "id": "loc_cairo",
@@ -2557,7 +2716,8 @@
       "x": 0.640335,
       "y": 0.833135
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.0
   },
   {
     "id": "loc_damietta",
@@ -2573,7 +2733,8 @@
       "x": 0.642454,
       "y": 0.804425
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_tunis",
@@ -2589,7 +2750,8 @@
       "x": 0.421343,
       "y": 0.729479
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.0
   },
   {
     "id": "loc_algiers",
@@ -2605,7 +2767,8 @@
       "x": 0.353307,
       "y": 0.718047
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_oran",
@@ -2621,7 +2784,8 @@
       "x": 0.315699,
       "y": 0.72724
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_tlemcen",
@@ -2637,7 +2801,8 @@
       "x": 0.307128,
       "y": 0.740443
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_fez",
@@ -2653,7 +2818,8 @@
       "x": 0.268872,
       "y": 0.742078
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_marrakesh",
@@ -2669,7 +2835,8 @@
       "x": 0.231091,
       "y": 0.772906
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_ceuta",
@@ -2685,7 +2852,8 @@
       "x": 0.271877,
       "y": 0.706065
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_tangier",
@@ -2701,7 +2869,8 @@
       "x": 0.266973,
       "y": 0.706229
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   },
   {
     "id": "loc_tripoli_libya",
@@ -2717,6 +2886,7 @@
       "x": 0.449074,
       "y": 0.807012
     },
-    "confidence": "史料"
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
   }
 ]

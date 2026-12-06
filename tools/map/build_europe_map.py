@@ -650,6 +650,10 @@ def guess_terrain(lon1, lat1, lon2, lat2, mode):
 
 # ---------------------------------------------------------------- 生成数据
 
+# 分层显示阈值：与托斯卡纳图同一套语义（当前缩放 ≥ 该值则可见）
+LOD_MIN_ZOOM = {'A': 0.0, 'B': 1.0, 'C': 1.5, 'D': 2.0}
+
+
 def build():
     os.makedirs(DATA, exist_ok=True)
     os.makedirs(ART, exist_ok=True)
@@ -663,6 +667,7 @@ def build():
             type=typ, polity_id=polity, region_id=region, tier=tier,
             map_norm=dict(x=round(nx, 6), y=round(ny, 6)),
             confidence='史料',
+            lod_min_zoom=LOD_MIN_ZOOM.get(tier, 2.0),
         )
 
     # 道路：展开走廊并去重
@@ -710,6 +715,7 @@ def build():
             danger=prof['danger'],
             seasonal=False,
             waypoints=waypoints,
+            lod_min_zoom=0.0,
         ))
 
     for corridor in LAND_CORRIDORS:

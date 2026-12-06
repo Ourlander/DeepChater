@@ -158,7 +158,26 @@ def _gable_roof(w, d, h, loc, mat, rot=0.0):
 def _house(x, y, w, d, hgt, mats, rot=0.0):
     body = _box((w, d, hgt), (x, y, hgt / 2), mats['stone'], rot)
     roof = _gable_roof(w * 1.12, d * 1.12, hgt * 0.62, (x, y, hgt), mats['roof'], rot)
-    return [body, roof]
+    parts = [body, roof]
+
+    def local(dx, dy, dz):
+        return (x + dx * math.cos(rot) - dy * math.sin(rot),
+                y + dx * math.sin(rot) + dy * math.cos(rot),
+                dz)
+
+    # 门：正面（局部 +Y）居中
+    parts.append(_box((w * 0.24, 0.07, hgt * 0.58), local(0, d / 2 + 0.02, hgt * 0.29),
+                      mats['wood'], rot))
+    # 两扇窗
+    for sx in (-1, 1):
+        parts.append(_box((w * 0.17, 0.06, hgt * 0.20),
+                          local(sx * w * 0.29, d / 2 + 0.02, hgt * 0.66),
+                          mats['window'], rot))
+    # 烟囱
+    parts.append(_box((w * 0.13, w * 0.13, hgt * 0.45),
+                      local(w * 0.30, -d * 0.12, hgt + hgt * 0.42),
+                      mats['stone'], rot))
+    return parts
 
 
 def _tower(x, y, r, hgt, mats):
@@ -267,6 +286,7 @@ def polity_materials(polity_id):
         'stone': make_material('stone_%s' % polity_id, stone, 0.9),
         'roof': make_material('roof_%s' % polity_id, roof, 0.75),
         'wood': make_material('wood_%s' % polity_id, (0.30, 0.22, 0.14, 1), 0.9),
+        'window': make_material('win_%s' % polity_id, (0.07, 0.07, 0.09, 1), 0.4),
     }
 
 
