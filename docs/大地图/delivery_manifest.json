@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-07 21:52",
- "file_count": 227,
- "total_bytes": 245456288,
+ "generated": "2026-12-08 00:31",
+ "file_count": 269,
+ "total_bytes": 277817864,
  "files": [
   {
    "path": "docs/大地图/data/locations.json",
@@ -79,6 +79,12 @@
    "path": "docs/大地图/art/flanders_terrain.png",
    "bytes": 3032280,
    "sha256": "69d54795a0de4a5d3e83618aab0891d13646a804d89ae371e45aa2407d39e5a2",
+   "group": "一级图稿"
+  },
+  {
+   "path": "docs/大地图/art/forest_1450.png",
+   "bytes": 1417456,
+   "sha256": "bee19b1dbc4bdbc612f38a3c9149247d62a407a119bb864770b030f9ce66d3c5",
    "group": "一级图稿"
   },
   {
@@ -647,8 +653,8 @@
   },
   {
    "path": "docs/大地图/审查器/index.html",
-   "bytes": 83799,
-   "sha256": "0d58a6e9b71800fcb9e64e3fe8c7620907b9ed9b75034381f37a55de29bf6a22",
+   "bytes": 86027,
+   "sha256": "e98732a88afb7075b43c0407eba028135bdb98d3e1b92d46a7953a00df27a534",
    "group": "三级缩放审查器"
   },
   {
@@ -667,6 +673,12 @@
    "path": "docs/大地图/审查器/l1_hamlets.js",
    "bytes": 59772,
    "sha256": "05c5793c1e02473deab178eafc3bd173041d240330cc0fbef4f5fecb7c722ebe",
+   "group": "三级缩放审查器"
+  },
+  {
+   "path": "docs/大地图/审查器/l1_lakes_10m.js",
+   "bytes": 475334,
+   "sha256": "406a9800cdbd0347f9834f4afb2c57522817050f208afa987817c35500aa7769",
    "group": "三级缩放审查器"
   },
   {
@@ -709,6 +721,12 @@
    "path": "docs/大地图/审查器/l1_provinces_lod3.js",
    "bytes": 1946231,
    "sha256": "8dc6f64d5a7ce826f1da4ac6475e47e98cd25ddb336b8662e4f161ebdfbde9a6",
+   "group": "三级缩放审查器"
+  },
+  {
+   "path": "docs/大地图/审查器/l1_provinces_lod4.js",
+   "bytes": 3834023,
+   "sha256": "a8eb5f84ff13d555cb2bfbd75220062d6c4adf200d24ae76984422c84831a21b",
    "group": "三级缩放审查器"
   },
   {
@@ -832,6 +850,156 @@
    "group": "三级缩放审查器"
   },
   {
+   "path": "docs/大地图/审查器/codex-map3d/campaign.js",
+   "bytes": 7277,
+   "sha256": "ddf1089e63b88ca23e8dfa2c27362229694ad102d0d84b4f59216c41858e10a5",
+   "group": "三级缩放审查器"
+  },
+  {
+   "path": "docs/大地图/审查器/codex-map3d/cartography-validation.json",
+   "bytes": 8844,
+   "sha256": "a5dffdf8ddeb319553b38761051242f02b074741549d7a2466eac23ef95a48d4",
+   "group": "三级缩放审查器"
+  },
+  {
+   "path": "docs/大地图/审查器/codex-map3d/cartography.js",
+   "bytes": 735051,
+   "sha256": "42304f4c778611f286f1b8c1a6f2833570c9ef2abd2c103170b44e1624b489d9",
+   "group": "三级缩放审查器"
+  },
+  {
+   "path": "docs/大地图/审查器/codex-map3d/city-tiers.js",
+   "bytes": 2823,
+   "sha256": "c944c26152aa6956343f129be2789cfee80fcc6e14da06fab553edce8646e733",
+   "group": "三级缩放审查器"
+  },
+  {
+   "path": "docs/大地图/审查器/codex-map3d/index.html",
+   "bytes": 18223,
+   "sha256": "a132cefc1e54273ae513512db27ddac7888b6767362068c5bef73ebf8c2051a2",
+   "group": "三级缩放审查器"
+  },
+  {
+   "path": "docs/大地图/审查器/codex-map3d/layers.js",
+   "bytes": 16172,
+   "sha256": "7a76c72b85054e3e267653c82ba77979c3b31f4377146297f84c649f2a9be032",
+   "group": "三级缩放审查器"
+  },
+  {
+   "path": "docs/大地图/审查器/codex-map3d/math.js",
+   "bytes": 775,
+   "sha256": "463052b0697cfcaafe7fd4a58199360304f9f7ba2f7a9b401f02cc6de4a651ec",
+   "group": "三级缩放审查器"
+  },
+  {
+   "path": "docs/大地图/审查器/codex-map3d/settlements.js",
+   "bytes": 3985,
+   "sha256": "2dab0d371866a9952c30e2cf50e4621407ecb6fcfd5824b64cc9742328229b77",
+   "group": "三级缩放审查器"
+  },
+  {
+   "path": "docs/大地图/审查器/codex-map3d/terrain.js",
+   "bytes": 6184324,
+   "sha256": "265d44c9df6c6899a9307609bd9e23ec5982157f464908f5de04d486349db60d",
+   "group": "三级缩放审查器"
+  },
+  {
+   "path": "docs/大地图/审查器/codex-map3d/validation.json",
+   "bytes": 1590,
+   "sha256": "5a01384fd90ea4c6b84c9d58fddb1f54670129ff4995e1f926ba1c2637eaf4d1",
+   "group": "三级缩放审查器"
+  },
+  {
+   "path": "docs/大地图/审查器/codex-map3d/world-state.js",
+   "bytes": 7961,
+   "sha256": "4e561e8435db300f3628065f9f2755e5362846abcac0d2b8dd6b53af0e134956",
+   "group": "三级缩放审查器"
+  },
+  {
+   "path": "docs/大地图/审查器/codex-map3d/开发记录.md",
+   "bytes": 3008,
+   "sha256": "90d6f4ed12c945432ecd728ee74bc613394a1bd467502fcc260948e9fae446b9",
+   "group": "三级缩放审查器"
+  },
+  {
+   "path": "docs/大地图/审查器/codex-map3d/evidence/browser-results.json",
+   "bytes": 7105,
+   "sha256": "7f40909648062c4a2181047baf694639710c8205aad0edae3e3fbfc64b350368",
+   "group": "三级缩放审查器"
+  },
+  {
+   "path": "docs/大地图/审查器/codex-map3d/evidence/campaign-exploration.png",
+   "bytes": 459371,
+   "sha256": "936c9c34459ec1039d307d129741d3c8a176a343b0ceaf4829c71d26a8443863",
+   "group": "三级缩放审查器"
+  },
+  {
+   "path": "docs/大地图/审查器/codex-map3d/evidence/campaign-start.png",
+   "bytes": 52595,
+   "sha256": "111e6285433225fe10b453db3fad5201b36ff84d8de48777800ac83b9f13849c",
+   "group": "三级缩放审查器"
+  },
+  {
+   "path": "docs/大地图/审查器/codex-map3d/evidence/europe.png",
+   "bytes": 275326,
+   "sha256": "3a5879c3167ab3bf78f968da639621e415533623609d9d385e254bfc6bea677f",
+   "group": "三级缩放审查器"
+  },
+  {
+   "path": "docs/大地图/审查器/codex-map3d/evidence/flanders.png",
+   "bytes": 257260,
+   "sha256": "17b5e52db2763edcec3165cce2494b5851fdb93c9aa9214f7c01fff109223c38",
+   "group": "三级缩放审查器"
+  },
+  {
+   "path": "docs/大地图/审查器/codex-map3d/evidence/florence-close.png",
+   "bytes": 381034,
+   "sha256": "ca5bd37af5e0a9d1d2d8c10554b522d28e7fc19d61d2ffa8ee6c31c3d0ed5565",
+   "group": "三级缩放审查器"
+  },
+  {
+   "path": "docs/大地图/审查器/codex-map3d/evidence/italy.png",
+   "bytes": 718194,
+   "sha256": "ba47ae4e6565685e8390ecfe619c70a12d9883dadff569ade816016f3919cc5c",
+   "group": "三级缩放审查器"
+  },
+  {
+   "path": "docs/大地图/审查器/codex-map3d/evidence/mobile-florence.png",
+   "bytes": 112660,
+   "sha256": "eb8a818fc1140d614f3aadec17ec4766c48042461057f4aed43cf2d0af99045f",
+   "group": "三级缩放审查器"
+  },
+  {
+   "path": "docs/大地图/审查器/codex-map3d/evidence/mobile-selection.png",
+   "bytes": 106592,
+   "sha256": "5a774add1bcf48ae4efad3dfe2370b9f8abf59a0acf643628f06b0ac413c6559",
+   "group": "三级缩放审查器"
+  },
+  {
+   "path": "docs/大地图/审查器/codex-map3d/evidence/mobile.png",
+   "bytes": 173836,
+   "sha256": "ca206b7e20fc1d835e435c788a5ceb1fa381209cb6363491b8acdcde06358ae4",
+   "group": "三级缩放审查器"
+  },
+  {
+   "path": "docs/大地图/审查器/codex-map3d/evidence/rome.png",
+   "bytes": 586300,
+   "sha256": "75f1bfd5763381f616204106d9e1747473896c4183b4f1d656f897eb6a7089b6",
+   "group": "三级缩放审查器"
+  },
+  {
+   "path": "docs/大地图/审查器/codex-map3d/evidence/tuscany-natural.png",
+   "bytes": 728272,
+   "sha256": "58570de431cf1a4dc2ef9161e58d09d1c1f61fa0648be4a4d40ab384c17ffc6a",
+   "group": "三级缩放审查器"
+  },
+  {
+   "path": "docs/大地图/审查器/codex-map3d/evidence/tuscany-political.png",
+   "bytes": 700175,
+   "sha256": "b8ccb0eb247425b218c4b36f4c9173302c2c2a976ce1f1b48b39926d17df6b72",
+   "group": "三级缩放审查器"
+  },
+  {
    "path": "tools/map/bench_pathfind.py",
    "bytes": 2287,
    "sha256": "8607fa7b7eae8169a0b17f93f25b7cd1b7aaffc22d94bca6bbcd5dd854262441",
@@ -847,6 +1015,12 @@
    "path": "tools/map/border_jitter.py",
    "bytes": 1354,
    "sha256": "9b574b9ff732f0ba058420f7156fe4a84eb24db4d8537fd8e68a72316a77e9f6",
+   "group": "生成器与校验器"
+  },
+  {
+   "path": "tools/map/build_3d_map_dossier.py",
+   "bytes": 2840,
+   "sha256": "db85bf6920c5b35b71ef1856ad9be999fe93d89a23edf2b131ac15cf833a469a",
    "group": "生成器与校验器"
   },
   {
@@ -979,6 +1153,12 @@
    "path": "tools/map/build_l1_provinces_lod3.py",
    "bytes": 4930,
    "sha256": "22860903cf610d0c25c180ccacf8e79a178acf39799384b90f3a77378f0e0a8b",
+   "group": "生成器与校验器"
+  },
+  {
+   "path": "tools/map/build_l1_provinces_lod4.py",
+   "bytes": 2613,
+   "sha256": "79327ca8b7631b5af4a56b210426d4e5579afb49a52a5abe8fff6d672ddbb193",
    "group": "生成器与校验器"
   },
   {
@@ -1144,6 +1324,12 @@
    "group": "生成器与校验器"
   },
   {
+   "path": "tools/map/build_wild_detail.py",
+   "bytes": 7581,
+   "sha256": "52ee61537e5ec2563fc7e661cfcdb948504504dc78e7ceb2ec839e9e2ca77c39",
+   "group": "生成器与校验器"
+  },
+  {
    "path": "tools/map/check_base_contact.py",
    "bytes": 4163,
    "sha256": "a906d1afc9229453145ab963bdd3aa2fca2aa31db0b182c712f167368c2257d7",
@@ -1258,6 +1444,12 @@
    "group": "生成器与校验器"
   },
   {
+   "path": "tools/map/patch_codex_map3d.py",
+   "bytes": 3665,
+   "sha256": "4e002e68d02c50eb3703c94b99483254402dd14593b5f9bd4b68e37b36281cdf",
+   "group": "生成器与校验器"
+  },
+  {
    "path": "tools/map/pathfind.py",
    "bytes": 7762,
    "sha256": "169862935ecfefb82fd4cc659fb299c11bb8d8a2b9658ebf15456cdfaaba60f1",
@@ -1297,6 +1489,42 @@
    "path": "tools/map/verify_all.py",
    "bytes": 5950,
    "sha256": "67efc81bde285c2c9cb791a70278ab4637a31ca982afa7612751d8a3f7b612f4",
+   "group": "生成器与校验器"
+  },
+  {
+   "path": "tools/map/codex_map3d_review/browser_test.py",
+   "bytes": 11227,
+   "sha256": "5df3a01ec01072cf4177ce21ea3f6bd83e61c5ee5c8b0882b63f6ebaf51e00e2",
+   "group": "生成器与校验器"
+  },
+  {
+   "path": "tools/map/codex_map3d_review/build.py",
+   "bytes": 6201,
+   "sha256": "96bd1d624384d58cfdde4a1b6b14baaf1c0775af47ce1ccfe620f24761dd6f97",
+   "group": "生成器与校验器"
+  },
+  {
+   "path": "tools/map/codex_map3d_review/build_cartography.py",
+   "bytes": 9528,
+   "sha256": "4c01687a55ea3b1f7b8895924850b94325be165da7be4844dd9d3b10c505c492",
+   "group": "生成器与校验器"
+  },
+  {
+   "path": "tools/map/codex_map3d_review/math.js",
+   "bytes": 775,
+   "sha256": "463052b0697cfcaafe7fd4a58199360304f9f7ba2f7a9b401f02cc6de4a651ec",
+   "group": "生成器与校验器"
+  },
+  {
+   "path": "tools/map/codex_map3d_review/test_math.js",
+   "bytes": 725,
+   "sha256": "6fb2fcd1634b057e1b87cf1abc4eddb98dbea353881ef2d485f6f688aed84b4b",
+   "group": "生成器与校验器"
+  },
+  {
+   "path": "tools/map/codex_map3d_review/test_world.js",
+   "bytes": 2306,
+   "sha256": "e4231a5488a77217d6cfb1caacce37e0bbb256353cedb8205e575fa0852b4f90",
    "group": "生成器与校验器"
   },
   {
@@ -1345,6 +1573,30 @@
    "path": "tools/map/source/historical/world_1492.geojson",
    "bytes": 3468360,
    "sha256": "b0e6b0f299fc7b191fd427547c83dec9808087d390304a37a32bc0357e97c1b8",
+   "group": "生成器与校验器"
+  },
+  {
+   "path": "tools/map/source/ne/ne_10m_lakes.dbf",
+   "bytes": 9993116,
+   "sha256": "0edaa87f76c2221c986f0796ce0b54b1c418e9032afba46f8e302edc41193495",
+   "group": "生成器与校验器"
+  },
+  {
+   "path": "tools/map/source/ne/ne_10m_lakes.shp",
+   "bytes": 2682580,
+   "sha256": "11064fa55ed91b56a0d86733643c1a5bfcc137fdf044e83f471978a5b86617e1",
+   "group": "生成器与校验器"
+  },
+  {
+   "path": "tools/map/source/ne/ne_10m_lakes.shx",
+   "bytes": 10940,
+   "sha256": "a11ffb02e862b6c4ec8c015e6e0c70502f21bc71dcd79312b8dbc676f7e4c557",
+   "group": "生成器与校验器"
+  },
+  {
+   "path": "tools/map/source/ne/ne_10m_lakes.zip",
+   "bytes": 2349685,
+   "sha256": "0803a06f9c3cb4671d89b68c48b142aad9366ba40f665245e12a913fbc61722a",
    "group": "生成器与校验器"
   },
   {

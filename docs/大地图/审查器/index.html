@@ -111,11 +111,13 @@
 <script src="l1_land.js"></script>
 <script src="l1_cities.js"></script>
 <script src="l1_water.js"></script>
+<script src="l1_lakes_10m.js"></script>
 <script src="l1_roads.js"></script>
 <script src="l1_provinces.js"></script>
 <script src="l1_provinces_fine.js"></script>
 <script src="l1_provinces_lod2.js"></script>
 <script src="l1_provinces_lod3.js"></script>
+<script src="l1_provinces_lod4.js"></script>
 <script src="l1_hamlets.js"></script>
 <script src="l1_places.js"></script>
 <script src="l1_province_names.js"></script>
@@ -460,6 +462,11 @@ function regionImg(src) {
   REGION_IMG[src] = rec;
   return rec;
 }
+
+const l1forest = new Image();
+l1forest.src = '../art/forest_1450.png';
+let l1forestReady = false;
+l1forest.onload = () => { l1forestReady = true; renderVector(); };
 
 const l1ce = new Image();
 l1ce.src = '../art/centraleurope_terrain.png';
@@ -1154,6 +1161,40 @@ function renderVector() {
   }
   if (LAND) ctx.restore();
 
+  // 更多湖泊：Natural Earth 10m（现代湖岸），1500 km 内画
+  const LK = window.L1_LAKES10;
+  if (LK && km < 1500) {
+    const la = Math.max(0, Math.min(1, (1500 - km) / 500));
+    ctx.save();
+    ctx.globalAlpha = la;
+    ctx.beginPath();
+    for (const l of LK.lakes) {
+      for (const ring of l.rings) {
+        for (let i = 0; i < ring.length; i++) {
+          const q = toS(ring[i][0], ring[i][1]);
+          if (i === 0) ctx.moveTo(q[0], q[1]); else ctx.lineTo(q[0], q[1]);
+        }
+        ctx.closePath();
+      }
+    }
+    ctx.fillStyle = 'rgba(58,96,128,0.85)';
+    ctx.fill('evenodd');
+    ctx.lineWidth = 0.5;
+    ctx.strokeStyle = 'rgba(30,60,84,0.7)';
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // 野地森林（示意林区，非实测）：地形之后、填色之前，避免抢色
+  if (l1forestReady && mapMode !== 'infra' && km < 1300) {
+    const af = Math.max(0, Math.min(1, (1300 - km) / 700));
+    const fa = (mapMode === 'political' ? 0.30 : 0.62) * af;
+    ctx.save();
+    ctx.globalAlpha = fa;
+    ctx.drawImage(l1forest, tx, ty, baseW * scale, baseH * scale);
+    ctx.restore();
+  }
+
   // 省级结构（AoC2/HOI4 做法）：省内交替微明暗 + 细省界，远处不画免得糊
   const PR = window.L1_PROVINCES;
   const forceProv = new URLSearchParams(location.search).get('provinces') === '1';
@@ -1391,6 +1432,32 @@ function renderVector() {
     }
     ctx.lineWidth = 0.6;
     ctx.strokeStyle = `rgba(28,22,14,${(0.34 * a3).toFixed(2)})`;
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // 四级领地：180 km 内画出更细的格（约 2.7 万格），近景领地数量翻倍
+  const P4 = window.L1_PROVINCES_LOD4;
+  if (P4 && km < 180) {
+    const a4p = Math.max(0, Math.min(1, (180 - km) / 60));
+    ctx.save();
+    ctx.beginPath();
+    for (let i = 0; i < P4.provinces.length; i++) {
+      const pv = P4.provinces[i];
+      const bb = pv.bb;
+      const p0 = toS(bb[0], bb[3]);
+      const p1 = toS(bb[2], bb[1]);
+      if (p1[0] < -20 || p1[1] < -20 || p0[0] > W + 20 || p0[1] > H + 20) continue;
+      const c = pv.cell;
+      for (let k = 0; k < c.length; k++) {
+        const q = toS(c[k][0], c[k][1]);
+        if (k === 0) ctx.moveTo(q[0], q[1]); else ctx.lineTo(q[0], q[1]);
+      }
+      ctx.closePath();
+    }
+    ctx.lineWidth = 0.45;
+    ctx.strokeStyle = 
+gba(28,22,14,);
     ctx.stroke();
     ctx.restore();
   }
