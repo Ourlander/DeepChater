@@ -40,6 +40,7 @@ $py = 'C:\Users\21487\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\
 & $py tools/map/check_travel.py                              # 旅行时间合理性
 & $py tools/map/check_encounters.py                          # 遭遇表完整性与频率
 & $py tools/map/check_campaign.py                            # 3D 产物：网格/预制件/摆放/高程
+& $py tools/map/check_provenance.py                          # 一级地图边界来源与可信度
 ```
 
 当前全部通过：数据 0 错误、衔接 7/7、海路 0 穿陆、旅行 7 条主要路线在区间内、遭遇 18/18 覆盖。

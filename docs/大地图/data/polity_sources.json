@@ -32,7 +32,7 @@
    "boundary": "historical",
    "dataset": "historical-basemaps",
    "year": 1492,
-   "feature": "Castile",
+   "feature": "Castille",
    "confidence": "史料"
   },
   "pol_aragon": {
@@ -58,7 +58,7 @@
   "pol_granada": {
    "boundary": "historical",
    "dataset": "historical-basemaps",
-   "year": 1492,
+   "year": 1400,
    "feature": "Granada",
    "confidence": "史料"
   },
