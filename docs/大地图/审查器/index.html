@@ -1317,8 +1317,13 @@ function renderVector() {
     // 再画名字：越近显示越多
     const limit = km < 200 ? 120 : km < 400 ? 48 : 14;
     let shown = 0;
+    const cityNameSet = new Set();
+    if (window.L1_CITIES) {
+      for (const c of window.L1_CITIES.cities) cityNameSet.add(c.n);
+    }
     for (const p of PL.places) {
       if (shown >= limit) break;
+      if (cityNameSet.has(p.n)) continue;
       const q = toS(p.lon, p.lat);
       if (q[0] < -20 || q[1] < -20 || q[0] > W + 20 || q[1] > H + 20) continue;
       const fs2 = p.pop > 200000 ? 12 : 11;

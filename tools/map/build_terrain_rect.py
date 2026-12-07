@@ -132,7 +132,7 @@ def main():
                      np.cos(math.radians(315) - np.arctan2(-gx, gy)), 0, 1)
     sh = bilinear(np.ascontiguousarray(sh_src.astype(np.float32)))
 
-    land = (z > 2) & inside
+    land = (z > -5) & inside   # 低地（围海造田）在 0–2 m，不能当成海
     r = np.full_like(z, 0.42); g = np.full_like(z, 0.50); bl = np.full_like(z, 0.30)
     t1 = np.clip(z / 600.0, 0, 1)
     r = r * (1 - t1) + 0.55 * t1; g = g * (1 - t1) + 0.46 * t1; bl = bl * (1 - t1) + 0.32 * t1
@@ -163,7 +163,16 @@ def main():
             round(f1[0] / BASE_W, 5), round(f1[1] / BASE_H, 5)]
 
     if a.json:
-        doc = dict(note='区域高清地形：坐标为一级底图 0..1 的矩形', regions=[
+        jpath = os.path.join(ROOT, a.json)
+        old_regions = []
+        if os.path.exists(jpath):
+            txt = io.open(jpath, encoding='utf-8').read()
+            try:
+                old_doc = json.loads(txt[txt.index('{'):].rstrip().rstrip(';'))
+                old_regions = [r for r in old_doc.get('regions', []) if r.get('name') != a.name]
+            except Exception:
+                old_regions = []
+        doc = dict(note='区域高清地形：坐标为一级底图 0..1 的矩形', regions=old_regions + [
             dict(src='../art/' + os.path.basename(a.out), rect=rect, km=a.km, name=a.name)
         ])
         with io.open(os.path.join(ROOT, a.json), 'w', encoding='utf-8', newline='\n') as f:

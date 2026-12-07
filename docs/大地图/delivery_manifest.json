@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-07 19:38",
- "file_count": 218,
- "total_bytes": 227334188,
+ "generated": "2026-12-07 19:42",
+ "file_count": 219,
+ "total_bytes": 230333732,
  "files": [
   {
    "path": "docs/大地图/data/locations.json",
@@ -73,6 +73,12 @@
    "path": "docs/大地图/art/europe_terrain.png",
    "bytes": 5794724,
    "sha256": "817a421f5d1d5b544978e2051279a0808c04a6326eb0d996967f076913f132c6",
+   "group": "一级图稿"
+  },
+  {
+   "path": "docs/大地图/art/flanders_terrain.png",
+   "bytes": 2998451,
+   "sha256": "3ed039d8d3de07e6822b1914c38e611dcfa0622e841be4fa9f680968aeca2d07",
    "group": "一级图稿"
   },
   {
@@ -641,8 +647,8 @@
   },
   {
    "path": "docs/大地图/审查器/index.html",
-   "bytes": 82134,
-   "sha256": "f5fa190ccd8ea7c9a1064c8ca551aa625183c70ecddd5f1bf69b5d96b6deaf36",
+   "bytes": 82314,
+   "sha256": "592146cbecf20a25032f08531f78f9f2f15546a5770d414b3949837f6844ac84",
    "group": "三级缩放审查器"
   },
   {
@@ -707,8 +713,8 @@
   },
   {
    "path": "docs/大地图/审查器/l1_regions.js",
-   "bytes": 262,
-   "sha256": "c3a5174ac9835f8a5ee66bb9684de6b0a0f0c60bcbb185252034f60e6b83945d",
+   "bytes": 369,
+   "sha256": "2dcb1f58a889d2ee94e56dbcfeecf184f8787b48d782c825b3522583e54dac03",
    "group": "三级缩放审查器"
   },
   {
@@ -1007,8 +1013,8 @@
   },
   {
    "path": "tools/map/build_terrain_rect.py",
-   "bytes": 7257,
-   "sha256": "6de154d0aa9ec4ab9cdf8f67974589ab37619c889d7627128971455b8403b6d4",
+   "bytes": 7747,
+   "sha256": "b167c966d9c768b5be9b4e48790e13ffb0c7298e00977f8e6bd9bf2a30e542c4",
    "group": "生成器与校验器"
   },
   {
@@ -1211,8 +1217,8 @@
   },
   {
    "path": "tools/map/rebuild_all.py",
-   "bytes": 5955,
-   "sha256": "a970435821b6f9bc5a47611e97e72eba290807e8f90caf6beb39c3c4e29ee16a",
+   "bytes": 6271,
+   "sha256": "d469bf99a5b587de1dde5c01cf589d0a12d26f68ce13a65a1e54152cf967bef9",
    "group": "生成器与校验器"
   },
   {
