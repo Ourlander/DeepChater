@@ -373,6 +373,52 @@ def main():
         txt = p['name_zh']
         dr.text((cx - len(txt) * fs / 2, cy), txt, fill=INK, font=_font(fs))
 
+    # 经纬网（每 5°），淡到不抢边界
+    grid_col = (78, 84, 92)
+    for lon in range(-10, 50, 5):
+        pts3 = [px(lon, lat) for lat in [BOUNDS['south'] + i for i in range(0, 49, 2)]]
+        dr.line(pts3, fill=grid_col, width=1)
+    for lat in range(25, 75, 5):
+        pts3 = [px(lon, lat) for lon in [BOUNDS['west'] + i for i in range(0, 61, 2)]]
+        dr.line(pts3, fill=grid_col, width=1)
+
+    # 比例尺：取 45°N 上 1° 经度的地面距离做基准
+    lat_bar = 45.0
+    d_deg = 1.0
+    ground_km = 111.32 * math.cos(math.radians(lat_bar)) * d_deg
+    x_a, y_a = px(10.0, lat_bar)
+    x_b, y_b = px(10.0 + d_deg, lat_bar)
+    px_per_km = abs(x_b - x_a) / ground_km
+    bar_km = 500
+    bar_px = bar_km * px_per_km
+    bx0, by0 = 70, H - 110
+    dr.rectangle([bx0 - 10, by0 - 30, bx0 + bar_px + 30, by0 + 34], fill=(10, 12, 16))
+    dr.line([(bx0, by0), (bx0 + bar_px, by0)], fill=INK, width=4)
+    for k in range(0, bar_km + 1, 100):
+        xx = bx0 + k * px_per_km
+        dr.line([(xx, by0 - 8), (xx, by0 + 8)], fill=INK, width=2)
+    dr.text((bx0, by0 + 10), '0', fill=INK, font=_font(14))
+    dr.text((bx0 + bar_px - 20, by0 + 10), '%d km' % bar_km, fill=INK, font=_font(14))
+
+    # 图例：真实边界 / 近似区域 / 未建模
+    ly = 92
+    dr.rectangle([22, ly, 540, ly + 118], fill=(10, 12, 16))
+    dr.text((38, ly + 8), '实线边界 = 来自历史数据集（1400/1492 拼接）', fill=INK, font=_font(16))
+    for k in range(0, 3):
+        dr.line([(38, ly + 44 + k * 8), (38 + 14, ly + 38 + k * 8)], fill=INK, width=2)
+    dr.text((60, ly + 38), '斜纹区域 = 近似（数据集无此政体）', fill=INK, font=_font(16))
+    dr.rectangle([38, ly + 74, 52, ly + 86], fill=NONE_FILL)
+    dr.text((60, ly + 72), '灰色 = 未建模（距已知地点过远）', fill=INK, font=_font(16))
+
+    # 经纬度标注
+    for lon in range(-10, 50, 10):
+        x, _ = px(lon, BOUNDS['south'] + 0.6)
+        dr.text((x + 3, H - 40), '%d°E' % lon if lon >= 0 else '%d°W' % -lon,
+                fill=(150, 150, 140), font=_font(14))
+    for lat in range(30, 75, 10):
+        _, y = px(BOUNDS['west'] + 0.6, lat)
+        dr.text((26, y - 8), '%d°N' % lat, fill=(150, 150, 140), font=_font(14))
+
     dr.rectangle([0, 0, W, 62], fill=(10, 12, 16))
     dr.text((22, 12), '一级地图 · 欧洲政治版图 1450（大国真实边界）', fill=INK, font=_font(28))
     dr.text((W - 520, 20), '数据：historical-basemaps world_1400/1492', fill=(160, 160, 150), font=_font(16))
