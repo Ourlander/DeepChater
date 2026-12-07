@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-07 18:56",
- "file_count": 207,
- "total_bytes": 218904290,
+ "generated": "2026-12-07 19:08",
+ "file_count": 209,
+ "total_bytes": 219017646,
  "files": [
   {
    "path": "docs/大地图/data/locations.json",
@@ -623,14 +623,14 @@
   },
   {
    "path": "docs/大地图/审查器/README.md",
-   "bytes": 5250,
-   "sha256": "36447ff69e357fb4833bc9e6622f9b7728ecdbb2ace8fbebdbb922a50640b7b3",
+   "bytes": 5861,
+   "sha256": "d072ae507bc17c23d64f8622342535e2901b50b4ee198892bcba914752a185b1",
    "group": "三级缩放审查器"
   },
   {
    "path": "docs/大地图/审查器/index.html",
-   "bytes": 65338,
-   "sha256": "97cc124e034f6ec703433896da6d39dc2dfccb6c3bdfbbee23e3786c5a81d9b7",
+   "bytes": 69416,
+   "sha256": "34532d6fa85e0345098461c81ca6b934f91a71063c08f784b24f41f27c2ffc3d",
    "group": "三级缩放审查器"
   },
   {
@@ -655,6 +655,12 @@
    "path": "docs/大地图/审查器/l1_places.js",
    "bytes": 134741,
    "sha256": "c607d5365455eaaf89504637aa734c4e095985881e65d7125118179043621a4a",
+   "group": "三级缩放审查器"
+  },
+  {
+   "path": "docs/大地图/审查器/l1_province_names.js",
+   "bytes": 105961,
+   "sha256": "80fbb04c47792ec82abc6420437d37399fdbee76fd729d54f0b7eabc95f427b8",
    "group": "三级缩放审查器"
   },
   {
@@ -725,8 +731,8 @@
   },
   {
    "path": "docs/大地图/审查器/units_render.js",
-   "bytes": 4315,
-   "sha256": "2daf9e5fdf483cffff8b23b3dd2d0797b9dbfb6f67ca98a168854c5bb333e8c6",
+   "bytes": 4873,
+   "sha256": "ce34275c1f647ca098a73c24790113c4fede95400d1956aadc4ef9e51aaece9f",
    "group": "三级缩放审查器"
   },
   {
@@ -859,6 +865,12 @@
    "path": "tools/map/build_l1_places.py",
    "bytes": 2753,
    "sha256": "2994643af6eda195594e5822403f62491a1dcfbbbee4537253109d1f0ee4fa6e",
+   "group": "生成器与校验器"
+  },
+  {
+   "path": "tools/map/build_l1_province_names.py",
+   "bytes": 2148,
+   "sha256": "c869af9ca194a5bc83df220f8a454bb26abf1002d903ed46aad99dc62a40b33f",
    "group": "生成器与校验器"
   },
   {

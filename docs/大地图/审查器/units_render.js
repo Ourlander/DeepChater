@@ -71,35 +71,54 @@
 
         const col = SIDE_COLOR[u.side] || SIDE_COLOR.default;
         const arrived = pt.arrived;
+        const kind = u.kind || 'infantry';
+        const wBox = 30, hBox = 18;
         ctx.save();
         ctx.translate(x, y);
-        if (!arrived) ctx.rotate((pt.h || 0) * Math.PI / 180);
+
+        // 外框
+        const r = 3;
         ctx.beginPath();
-        if (arrived) {
-          ctx.arc(0, 0, 6, 0, Math.PI * 2);       // 驻守：圆点
-        } else {
-          ctx.moveTo(0, -11); ctx.lineTo(7, 8);   // 行军：箭头
-          ctx.lineTo(0, 4); ctx.lineTo(-7, 8); ctx.closePath();
-        }
+        ctx.moveTo(-wBox / 2 + r, -hBox / 2);
+        ctx.arcTo(wBox / 2, -hBox / 2, wBox / 2, hBox / 2, r);
+        ctx.arcTo(wBox / 2, hBox / 2, -wBox / 2, hBox / 2, r);
+        ctx.arcTo(-wBox / 2, hBox / 2, -wBox / 2, -hBox / 2, r);
+        ctx.arcTo(-wBox / 2, -hBox / 2, wBox / 2, -hBox / 2, r);
+        ctx.closePath();
         ctx.fillStyle = col;
         ctx.fill();
-        ctx.lineWidth = 1.4;
-        ctx.strokeStyle = 'rgba(8,10,14,0.95)';
+        ctx.lineWidth = 1.6;
+        ctx.strokeStyle = arrived ? 'rgba(240,220,150,0.95)' : 'rgba(8,10,14,0.95)';
         ctx.stroke();
-        if (pt.road) {                            // 在路上：加一圈浅色环
-          ctx.beginPath(); ctx.arc(0, 0, 10, 0, Math.PI * 2);
-          ctx.strokeStyle = 'rgba(240,220,150,0.85)'; ctx.lineWidth = 1.2; ctx.stroke();
+
+        // 兵种符号（简化 NATO）
+        ctx.beginPath();
+        ctx.strokeStyle = 'rgba(250,245,230,0.95)';
+        ctx.lineWidth = 1.6;
+        if (kind === 'infantry') {
+          ctx.moveTo(-6, -5); ctx.lineTo(6, 5);
+          ctx.moveTo(-6, 5); ctx.lineTo(6, -5);
+        } else if (kind === 'cavalry') {
+          ctx.moveTo(7, -5); ctx.lineTo(-7, 5);
+        } else if (kind === 'ranged') {
+          ctx.moveTo(0, -5); ctx.lineTo(0, 5);
+          ctx.moveTo(-5, -5); ctx.lineTo(5, -5);
+        } else {
+          ctx.moveTo(-6, 0); ctx.lineTo(6, 0);
         }
+        ctx.stroke();
         ctx.restore();
 
+        // 兵力数字
         ctx.font = '600 11px "Microsoft YaHei", sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'top';
         ctx.lineWidth = 3;
         ctx.strokeStyle = 'rgba(8,10,14,0.9)';
-        ctx.strokeText(strength, x, y + 9);
+        ctx.strokeText(strength, x, y + 11);
         ctx.fillStyle = '#f2ede0';
-        ctx.fillText(strength, x, y + 9);
+        ctx.fillText(strength, x, y + 11);
+        
       });
 
       // 左上角显示模拟时钟
