@@ -29,8 +29,22 @@ def main():
     base = doc['rules']['base_km_day']
     bonus = doc['rules']['road_bonus']
 
+    def km(a, b):
+        dy = (b[1] - a[1]) * 111.32
+        dx = (b[0] - a[0]) * 111.32 * math.cos(math.radians((a[1] + b[1]) / 2))
+        return math.hypot(dx, dy)
+
     errors = []
     for u in doc['units']:
+        # 路线自洽：route_km 与折线长度一致，且不超过直线距离的 2.5 倍
+        if u.get('route'):
+            rk = sum(km(a, b) for a, b in zip(u['route'], u['route'][1:]))
+            if abs(rk - u.get('route_km', 0)) > max(0.5, rk * 0.02):
+                errors.append('%s 的 route_km(%.1f) 与折线长度(%.1f) 不符'
+                              % (u['id'], u.get('route_km', 0), rk))
+            straight = km(u['route'][0], u['route'][-1])
+            if straight > 0 and rk / straight > 2.5:
+                errors.append('%s 绕行过多：%.1f km 对直线 %.1f km' % (u['id'], rk, straight))
         s = u['samples']
         if len(s) < 2:
             errors.append('%s 采样点不足' % u['id'])

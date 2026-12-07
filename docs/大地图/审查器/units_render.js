@@ -34,6 +34,26 @@
       if (!on) return;
       const list = SIM ? SIM.units : DEMO.units;
       if (!list) return;
+
+      // 先画行进路线（细虚线），便于看出是绕行而不是直线
+      if (SIM) {
+        ctx.save();
+        ctx.setLineDash([5, 5]);
+        ctx.lineWidth = 1.2;
+        ctx.strokeStyle = 'rgba(240,225,180,0.45)';
+        list.forEach(u => {
+          if (!u.route) return;
+          ctx.beginPath();
+          u.route.forEach((p, i) => {
+            const ip = window.LCC.imageXY(p[0], p[1], baseW, baseH, bounds);
+            const x = tx + ip[0] * scale, y = ty + ip[1] * scale;
+            if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          });
+          ctx.stroke();
+        });
+        ctx.setLineDash([]);
+        ctx.restore();
+      }
       list.forEach(u => {
         let pt, strength = u.strength;
         if (u.samples) {

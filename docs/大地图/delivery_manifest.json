@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-07 12:28",
- "file_count": 147,
- "total_bytes": 116332230,
+ "generated": "2026-12-07 12:43",
+ "file_count": 148,
+ "total_bytes": 116341060,
  "files": [
   {
    "path": "docs/大地图/data/locations.json",
@@ -587,14 +587,14 @@
   },
   {
    "path": "docs/大地图/审查器/units_render.js",
-   "bytes": 3637,
-   "sha256": "a431ebed4071cb70f510a87fc6920367bb63309bb493b87aa8f9cc2fa0a3e349",
+   "bytes": 4315,
+   "sha256": "2daf9e5fdf483cffff8b23b3dd2d0797b9dbfb6f67ca98a168854c5bb333e8c6",
    "group": "三级缩放审查器"
   },
   {
    "path": "docs/大地图/审查器/units_sim.js",
-   "bytes": 13695,
-   "sha256": "d94a1bc6ece54b2ab3f3f67a89cdcf8c1a90d94bf1845fc03e8f517955c34365",
+   "bytes": 16662,
+   "sha256": "c283d6dc6ac124ff4bab4f29086f658d4e0a4933fcbb2d301a3f7cef4a6f9d0e",
    "group": "三级缩放审查器"
   },
   {
@@ -725,8 +725,8 @@
   },
   {
    "path": "tools/map/build_units_sim.py",
-   "bytes": 6427,
-   "sha256": "a96c31f7d56f1ce563a225a951bdbb1374de4a8d1f5fffbe40015c5f46fb312b",
+   "bytes": 6702,
+   "sha256": "7bd609734d8164ff6b3c4d9e9c87e4b5c653b3a335faf6fefd3d1379174185d3",
    "group": "生成器与校验器"
   },
   {
@@ -815,8 +815,14 @@
   },
   {
    "path": "tools/map/check_units.py",
-   "bytes": 2632,
-   "sha256": "aed7b0bc61f087ea29c6670a319f4cfe02642f36b0a6dec52643a94646fedb5d",
+   "bytes": 3431,
+   "sha256": "e950d51f5f1ba73bb65867122303101e51cbb4d48c63ff660524eac3685d1921",
+   "group": "生成器与校验器"
+  },
+  {
+   "path": "tools/map/pathfind.py",
+   "bytes": 4111,
+   "sha256": "3367981f4812329d53ca41031406b9243298edc562ca022f1059e32371fa6ea6",
    "group": "生成器与校验器"
   },
   {
