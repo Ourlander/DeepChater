@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-07 18:22",
- "file_count": 203,
- "total_bytes": 216689742,
+ "generated": "2026-12-07 18:27",
+ "file_count": 206,
+ "total_bytes": 218896590,
  "files": [
   {
    "path": "docs/大地图/data/locations.json",
@@ -67,6 +67,12 @@
    "path": "docs/大地图/art/europe_terrain.png",
    "bytes": 5794724,
    "sha256": "817a421f5d1d5b544978e2051279a0808c04a6326eb0d996967f076913f132c6",
+   "group": "一级图稿"
+  },
+  {
+   "path": "docs/大地图/art/italy_terrain.png",
+   "bytes": 2197446,
+   "sha256": "966481890c1ccfd08d57f531c254b1972a015c2aabf5ebccc14b944dd7a5992e",
    "group": "一级图稿"
   },
   {
@@ -623,8 +629,8 @@
   },
   {
    "path": "docs/大地图/审查器/index.html",
-   "bytes": 60815,
-   "sha256": "514c8dab2ffb60617065ae40c4e2f0d190ce2884ecee63224222275402cf5396",
+   "bytes": 61405,
+   "sha256": "4af5ffd435d1071bf0938819632a8e23a375a339372e70d787ebdff38f88bdfa",
    "group": "三级缩放审查器"
   },
   {
@@ -796,6 +802,12 @@
    "group": "生成器与校验器"
   },
   {
+   "path": "tools/map/build_dem_italy.py",
+   "bytes": 3538,
+   "sha256": "1aa2c827f674f2e8757061e54e7321fa571cc7d036678d1508d2b4655ce9b7b3",
+   "group": "生成器与校验器"
+  },
+  {
    "path": "tools/map/build_dem_wide.py",
    "bytes": 4861,
    "sha256": "24fa97ae814b06615fcc8ae657d76f44f795e971d3e1c416739d972d97932028",
@@ -931,6 +943,12 @@
    "path": "tools/map/build_terrain_lcc.py",
    "bytes": 5341,
    "sha256": "eee8e292fe1342eb1e51283e08413836e64c127358603ca236b235a0c7d42a3a",
+   "group": "生成器与校验器"
+  },
+  {
+   "path": "tools/map/build_terrain_region.py",
+   "bytes": 5105,
+   "sha256": "ec86e7437d6b80f55cc5fccc631f70b1605ac8aea7e871bab4f0cca1c50d6614",
    "group": "生成器与校验器"
   },
   {
@@ -1121,8 +1139,8 @@
   },
   {
    "path": "tools/map/rebuild_all.py",
-   "bytes": 5233,
-   "sha256": "74bc0fbd1f3fa39ae529c9be79a866491f893c93c422ba0617f0c16db7e7fdbe",
+   "bytes": 5402,
+   "sha256": "d52b8270ad0ca5cfae88513375bea567072e0d4a10d6e859a3a342e01b93e21b",
    "group": "生成器与校验器"
   },
   {

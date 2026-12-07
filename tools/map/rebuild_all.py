@@ -39,6 +39,7 @@ STEPS_COMMON = [
     ('托斯卡纳细省格', ['tools/map/build_l1_provinces_fine.py']),
     ('二级省格 LOD2', ['tools/map/build_l1_provinces_lod2.py']),
     ('全欧地形', ['tools/map/build_terrain_europe.py']),
+    ('意大利 z9 地形', ['tools/map/build_terrain_region.py', '--dem', 'italy_z9.npy', '--meta', 'italy_z9.json', '--out', 'docs/大地图/art/italy_terrain.png']),
     ('无名小聚落', ['tools/map/build_l1_hamlets.py']),
     ('有名聚落', ['tools/map/build_l1_places.py']),
     ('二级细节', ['tools/map/build_l2_detail.py']),
