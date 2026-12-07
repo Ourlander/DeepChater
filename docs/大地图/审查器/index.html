@@ -62,8 +62,8 @@
   <div class="sub">滚轮缩放（往返回跨级）· 拖拽平移 · 双击放大</div>
 
   <div class="tabs">
-    <button data-scene="0" class="on">一级 欧洲</button>
-    <button data-scene="1">二级 托斯卡纳</button>
+    <button data-scene="0" class="on">一级 全欧</button>
+    <button data-scene="1">二级 区域（×8）</button>
     <button data-scene="2">三级 局部</button>
     <button data-scene="3">三级 转盘</button>
   </div>
@@ -125,20 +125,21 @@ const SCENES = [
     info: [['政体', '46'], ['地点', '172'], ['道路', '203'], ['真实边界', '43 / 46']]
   },
   {
-    name: '二级 · 托斯卡纳 1450',
-    groundKm: 260,
-    bounds: [9.55, 42.2, 12.6, 44.6],
+    name: '二级 · 区域视图（同一张连续地图）',
+    groundKm: 4700,
+    bounds: [-12, 24, 48, 72],
+    zoomPreset: 8,
     layers: [
-      { src: '../toscana/art/toscana_1450_terrain.png', label: '地形底图 + 矢量边界/道路/聚落（缩放不糊）', vectors: true },
-      { src: '../toscana/art/toscana_1450_provinces.png', label: '行省上色与划界（地形加权）' },
-      { src: '../toscana/art/toscana_1450_terrain.png', label: '纯地形底图（无标注）' }
+      { src: '../art/europe_1450_political.png', label: '与一级同一套数据，放大查看区域细节' },
+      { src: '../art/europe_1450_base.png', label: '地形与河流底图' }
     ],
     legend: [
-      ['#6f8f4e', '绿地 / 丘陵 / 山地按高度与坡度上色'],
-      ['#8b7a5e', '行省界为地形加权近似，不是史料'],
-      ['#b9a06a', '道路按地形 A* 走向']
+      ['#a88454', '棕线 = 陆路，蓝虚线 = 海路；王冠 = 首府'],
+      ['#342618', '小点 = 聚落（Natural Earth 现代地名，非 1450 实况）'],
+      ['#5c86a6', '蓝线 / 蓝块 = 水系（Natural Earth 现代底图）'],
+      ['#c8a06a', '实线 = 历史边界（43/46 政体）']
     ],
-    info: [['地点', '87'], ['道路', '97'], ['行省', '18'], ['政体', '5']]
+    info: [['说明', '与一级同一画布'], ['缩放', '×8'], ['场景', '0（连续）']]
   },
   {
     name: '三级 · 局部 3D 沙盘',
@@ -259,7 +260,7 @@ function startUnitsLoop() {
 startUnitsLoop();
 
 function vectorActive() {
-  return scene === 0 && window.VEC && !!window.L1_LAND;   // 一级始终矢量，不再依赖缩放阈值
+  return (scene === 0 || scene === 1) && window.VEC && !!window.L1_LAND;
 }
 
 // ---- 兵人层：单独画布，每帧只重画这一层 ----
@@ -661,10 +662,6 @@ function renderVector() {
   if (l2layer && l2layer.vectors && !noVec) {
     layers[front].querySelector('img').style.opacity = '1';
     drawL2Vectors(ctx, W, H);
-    return;
-  }
-  if (scene === 1) {
-    layers[front].querySelector('img').style.opacity = '1';
     return;
   }
   if (!active) {
@@ -1131,7 +1128,7 @@ function renderVector() {
   }
 
   // 悬停高亮：描金边 + 提亮填充，一眼看出选中了谁
-  if (hoverPol && scene === 0) {
+  if (hoverPol && (scene === 0 || scene === 1)) {
     ctx.beginPath();
     for (const ring of hoverPol.rings) {
       for (let i = 0; i < ring.length; i++) {
@@ -1472,6 +1469,18 @@ function applyLayer(keepView) {
     fit();
     setTimeout(() => { applyUrlView(); if (typeof render === 'function') render(); renderVector(); }, 60);   // 等布局完成再定位
 
+// ?lvl=2：等价于点二级标签（同一张地图放大 8 倍）
+setTimeout(function () {
+  if (new URLSearchParams(location.search).get('lvl') !== '2') return;
+  const cx = stage.clientWidth / 2, cy = stage.clientHeight / 2;
+  const before = { x: (cx - tx) / scale, y: (cy - ty) / scale };
+  scale = Math.min(80, scale * 8);
+  tx = cx - before.x * scale;
+  ty = cy - before.y * scale;
+  scene = 1;
+  render();
+}, 200);
+
 // ?sweep=1：程序化扫缩放，验证"全程同一场景、视野连续"
 (function () {
   if (new URLSearchParams(location.search).get('sweep') !== '1') return;
@@ -1604,7 +1613,32 @@ stage.addEventListener('dblclick', e => {
 });
 
 document.querySelectorAll('.tabs button').forEach(b =>
-  b.addEventListener('click', () => switchScene(Number(b.dataset.scene))));
+  b.addEventListener('click', () => {
+    const idx = Number(b.dataset.scene);
+    const target = SCENES[idx];
+    if (idx === 0) {
+      // 一级 = 回到全欧视野
+      scene = 0;
+      layerIdx = 0;
+      fit();
+      render();
+      return;
+    }
+    if (target && target.zoomPreset && (scene === 0 || scene === 1)) {
+      // 二级 = 在同一张连续地图上放大到区域尺度，不换图
+      const cx = stage.clientWidth / 2, cy = stage.clientHeight / 2;
+      const before = { x: (cx - tx) / scale, y: (cy - ty) / scale };
+      if (screenKm() > 1000) {
+        scale = Math.min(80, Math.max(0.05, scale * target.zoomPreset));
+        tx = cx - before.x * scale;
+        ty = cy - before.y * scale;
+      }
+      scene = 1;
+      render();
+      return;
+    }
+    switchScene(idx);
+  }));
 document.getElementById('fit').onclick = () => { fit(); render(); };
 document.getElementById('reset').onclick = () => { scene = 0; layerIdx = 0; applyLayer(false); };
 document.getElementById('mode').onclick = () => { layerIdx++; applyLayer(true); };
