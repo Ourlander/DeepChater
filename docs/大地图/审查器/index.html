@@ -52,6 +52,7 @@
   <div class="layer" id="layerB"><img id="imgB" alt="" style="opacity:0"></div>
   <canvas id="vec" style="position:absolute;inset:0;pointer-events:none"></canvas>
   <canvas id="units" style="position:absolute;inset:0;pointer-events:none"></canvas>
+  <div id="perf" style="position:absolute;left:12px;bottom:44px;display:none;background:rgba(10,12,16,0.85);color:#d8e0c8;border-radius:4px;padding:4px 8px;font:12px/1.4 monospace;z-index:30"></div>
   <div id="tip" style="position:absolute;pointer-events:none;display:none;background:rgba(12,14,18,0.92);color:#f2ecdc;border:1px solid rgba(200,180,140,0.45);border-radius:6px;padding:8px 12px;font:13px/1.5 'Microsoft YaHei',sans-serif;max-width:260px;z-index:20;box-shadow:0 4px 18px rgba(0,0,0,0.45)"></div>
   <div id="labels"></div>
 </div>
@@ -764,6 +765,28 @@ function renderVector() {
 
   // LOD2：1600 km 以内换成 3410 个二级省格（全欧）
   const P2 = window.L1_PROVINCES_LOD2;
+  if (P2 && !P2.__bb) {
+    // 预计算每个格子的图像像素包围盒（只算一次），用于视口裁剪
+    const toImg = (lon, lat) => window.VEC.imageXY(lon, lat, baseW, baseH);
+    P2.__bb = P2.provinces.map(function (pv) {
+      let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+      const c = pv.cell || [];
+      for (let i = 0; i < c.length; i++) {
+        const p = toImg(c[i][0], c[i][1]);
+        if (p[0] < x0) x0 = p[0];
+        if (p[0] > x1) x1 = p[0];
+        if (p[1] < y0) y0 = p[1];
+        if (p[1] > y1) y1 = p[1];
+      }
+      return [x0, y0, x1, y1];
+    });
+    P2.__bseg = P2.borders.map(function (seg) {
+      const a = toImg(seg[0][0], seg[0][1]);
+      const b = toImg(seg[1][0], seg[1][1]);
+      return [Math.min(a[0], b[0]), Math.min(a[1], b[1]),
+              Math.max(a[0], b[0]), Math.max(a[1], b[1])];
+    });
+  }
   const lod2Alpha = Math.max(0, Math.min(1, (1800 - km) / 300));
   if (P2 && (lod2Alpha > 0 || forceProv)) {
     ctx.save();
@@ -780,7 +803,12 @@ function renderVector() {
       ctx.clip('evenodd');
     }
     if (km > 420) {
+      // 可见的图像像素范围
+      const vx0 = -tx / scale, vy0 = -ty / scale;
+      const vx1 = (W - tx) / scale, vy1 = (H - ty) / scale;
       for (let i = 0; i < P2.provinces.length; i++) {
+        const bb = P2.__bb[i];
+        if (bb[2] < vx0 || bb[0] > vx1 || bb[3] < vy0 || bb[1] > vy1) continue;
         const pv = P2.provinces[i];
         const c = pv.cell;
         if (!c || c.length < 3) continue;
@@ -798,7 +826,11 @@ function renderVector() {
       }
     }
     ctx.beginPath();
-    for (const seg of P2.borders) {
+    for (let i = 0; i < P2.borders.length; i++) {
+      const bb = P2.__bseg[i];
+      if (bb[2] < -tx / scale || bb[0] > (W - tx) / scale ||
+          bb[3] < -ty / scale || bb[1] > (H - ty) / scale) continue;
+      const seg = P2.borders[i];
       const a = toS(seg[0][0], seg[0][1]);
       const b = toS(seg[1][0], seg[1][1]);
       ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]);
@@ -930,9 +962,10 @@ function renderVector() {
   const RD = window.L1_ROADS;
   if (RD && RD.roads && km < 2400) {
     ctx.lineCap = 'round';
+    // 主干
     ctx.beginPath();
     for (const r of RD.roads) {
-      if (r.m !== 'land') continue;
+      if (r.m !== 'land' || r.cls === 'sec') continue;
       for (let i = 0; i < r.pts.length; i++) {
         const p = toS(r.pts[i][0], r.pts[i][1]);
         if (i === 0) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]);
@@ -941,6 +974,21 @@ function renderVector() {
     ctx.lineWidth = Math.max(0.9, Math.min(1.8, 900 / km));
     ctx.strokeStyle = 'rgba(150,112,66,0.9)';
     ctx.stroke();
+
+    // 次级路网（程序化补全）：只有放大到 1600 km 以内才出现
+    if (km < 1600) {
+      ctx.beginPath();
+      for (const r of RD.roads) {
+        if (r.m !== 'land' || r.cls !== 'sec') continue;
+        for (let i = 0; i < r.pts.length; i++) {
+          const p = toS(r.pts[i][0], r.pts[i][1]);
+          if (i === 0) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]);
+        }
+      }
+      ctx.lineWidth = Math.max(0.6, Math.min(1.1, 520 / km));
+      ctx.strokeStyle = 'rgba(158,124,84,0.55)';
+      ctx.stroke();
+    }
 
     ctx.beginPath();
     for (const r of RD.roads) {
@@ -1313,6 +1361,38 @@ function applyLayer(keepView) {
     baseW = img.naturalWidth; baseH = img.naturalHeight;
     fit();
     setTimeout(() => { applyUrlView(); if (typeof render === 'function') render(); renderVector(); }, 60);   // 等布局完成再定位
+
+// ?perf=1：把 renderVector 包一层，直接显示每次绘制耗时
+(function () {
+  const el = document.getElementById('perf');
+  const on = new URLSearchParams(location.search).get('perf') === '1';
+  if (!on || !el) return;
+  el.style.display = 'block';
+  const orig = renderVector;
+  const samples = [];
+  // 无头环境没有交互，1 秒后自测 5 次，给一个稳定读数
+  setTimeout(function () {
+    for (let i = 0; i < 5; i++) {
+      const t0 = performance.now();
+      orig();
+      samples.push(performance.now() - t0);
+    }
+    const avg = samples.reduce((a, b) => a + b, 0) / samples.length;
+    el.textContent = '渲染 ' + avg.toFixed(1) + ' ms（' + samples.length + ' 次）';
+  }, 900);
+  renderVector = function () {
+    const t0 = performance.now();
+    orig();
+    const dt = performance.now() - t0;
+    if (dt > 0) {
+      samples.push(dt);
+      if (samples.length > 20) samples.shift();
+      const avg = samples.reduce((a, b) => a + b, 0) / samples.length;
+      el.textContent = '渲染 ' + avg.toFixed(1) + ' ms（近 ' + samples.length + ' 次平均）';
+    }
+  };
+})();
+
     render();
   };
   img.src = l.src;
