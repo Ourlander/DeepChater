@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-07 13:15",
- "file_count": 159,
- "total_bytes": 153404734,
+ "generated": "2026-12-07 13:19",
+ "file_count": 161,
+ "total_bytes": 153413063,
  "files": [
   {
    "path": "docs/大地图/data/locations.json",
@@ -652,6 +652,12 @@
    "group": "三级缩放审查器"
   },
   {
+   "path": "tools/map/bench_state_redraw.py",
+   "bytes": 2865,
+   "sha256": "7c17a90b820c81fb4bedadf7373c720923d1cefa32d8f360b554d7d904c528ac",
+   "group": "生成器与校验器"
+  },
+  {
    "path": "tools/map/build_borders.py",
    "bytes": 3794,
    "sha256": "43eed889778c5c1d1dd5a0068176ca32d48945c4506e36580ac55f8b6f362192",
@@ -904,9 +910,15 @@
    "group": "生成器与校验器"
   },
   {
+   "path": "tools/map/state_renderer.py",
+   "bytes": 5396,
+   "sha256": "5701c08bfc7e3107e7ed7fa115f8debe73675072551d23a8f8e1d0eda92a0b0b",
+   "group": "生成器与校验器"
+  },
+  {
    "path": "tools/map/verify_all.py",
-   "bytes": 5589,
-   "sha256": "7d1216c8ad30a19cf6850c9f1bde7b131381da3443fbaa993348a2ad397f2eb8",
+   "bytes": 5657,
+   "sha256": "1ba5777a1b998422b245309729b6adebfb4a160696c60de2b615fd85f0bae838",
    "group": "生成器与校验器"
   },
   {
