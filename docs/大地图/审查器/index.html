@@ -631,29 +631,40 @@ function renderVector() {
     ctx.stroke();
   }
 
-  // 政体名：按地点数排序，重叠就跳过
+  // 政体名：用真实字宽，并允许上下左右挪位置，减少地中海一带的重叠
   const fs = Math.max(11, Math.min(26, 12 * Math.pow(1400 / km, 0.45)));
-  ctx.font = `600 ${fs}px "Microsoft YaHei", sans-serif`;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   const placed = [];
+  const hit = (x, y, w, h) => placed.some(b =>
+    Math.abs(x - b.x) < (w + b.w) / 2 + 6 && Math.abs(y - b.y) < (h + b.h) / 2 + 4);
   const sorted = [...D.polities].sort((a, b) => b.n - a.n);
   for (const p of sorted) {
     if (!p.label || p.n < 2) continue;
     const s = toS(p.label[0], p.label[1]);
     if (s[0] < -60 || s[1] < -30 || s[0] > W + 60 || s[1] > H + 30) continue;
-    const w = p.name.length * fs, h = fs + 4;
-    let clash = false;
-    for (const b of placed) {
-      if (Math.abs(s[0] - b.x) < (w + b.w) / 2 + 6 && Math.abs(s[1] - b.y) < (h + b.h) / 2 + 4) { clash = true; break; }
+    // 大国用大字号，小国用小字号，避免小国名字挤占
+    const pfs = Math.max(10, fs * (p.n >= 8 ? 1.0 : p.n >= 4 ? 0.86 : 0.74));
+    ctx.font = `600 ${pfs}px "Microsoft YaHei", sans-serif`;
+    const w = ctx.measureText(p.name).width;
+    const h = pfs + 4;
+    const cand = [
+      [0, 0], [0, -h * 1.5], [0, h * 1.5],
+      [-w * 0.65, 0], [w * 0.65, 0],
+      [-w * 0.5, -h * 1.4], [w * 0.5, -h * 1.4],
+    ];
+    let dx = null, dy = 0;
+    for (const c of cand) {
+      if (!hit(s[0] + c[0], s[1] + c[1], w, h)) { dx = c[0]; dy = c[1]; break; }
     }
-    if (clash) continue;
-    placed.push({ x: s[0], y: s[1], w, h });
+    if (dx === null) continue;
+    const x = s[0] + dx, y = s[1] + dy;
+    placed.push({ x, y, w, h });
     ctx.lineWidth = 3;
     ctx.strokeStyle = 'rgba(10,12,16,0.9)';
-    ctx.strokeText(p.name, s[0], s[1]);
+    ctx.strokeText(p.name, x, y);
     ctx.fillStyle = '#f4efe2';
-    ctx.fillText(p.name, s[0], s[1]);
+    ctx.fillText(p.name, x, y);
   }
 
   // 城市名：首府按政体规模限量，其余按视野逐级显示
