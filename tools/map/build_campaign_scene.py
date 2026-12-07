@@ -52,6 +52,27 @@ def parse_args():
     return args
 
 
+def check_faces_up(mesh, name, tol=0.0):
+    """导出自检：面积加权的法线 z 必须为正（朝上）。
+
+    Codex 在 Unity 里实测地形三角面全部朝下——这种错误在 Blender 里看不出来，
+    必须在生成阶段拦住。返回 (平均法线z, 面积)。
+    """
+    total_area = 0.0
+    total_nz = 0.0
+    for poly in mesh.polygons:
+        a = poly.area
+        total_area += a
+        total_nz += poly.normal.z * a
+    if total_area <= 0:
+        print('  ! %s 面积为 0' % name)
+        return 0.0, 0.0
+    avg = total_nz / total_area
+    flag = 'OK' if avg > tol else '!! 朝下'
+    print('  %-18s 平均法线 z=%+.3f  %s' % (name, avg, flag))
+    return avg, total_area
+
+
 def clear_scene():
     bpy.ops.wm.read_factory_settings(use_empty=True)
 
@@ -89,7 +110,9 @@ def build_terrain(npy_path, tex_path):
     for j in range(ny - 1):
         for i in range(nx - 1):
             a = j * nx + i
-            faces.append((a, a + 1, a + nx + 1, a + nx))
+            # 绕序必须让法线朝上：j 增大时 Blender 的 y 减小，
+            # 所以按 (a, a+nx, a+nx+1, a+1) 的顺序，叉积才是 +Z。
+            faces.append((a, a + nx, a + nx + 1, a + 1))
 
     mesh = bpy.data.meshes.new('TerrainMesh')
     mesh.from_pydata(verts, [], faces)
@@ -869,6 +892,7 @@ def main():
     os.makedirs(out_dir, exist_ok=True)
 
     # 先导出地形（高模 + 低模两档，供远近两级 LOD）
+    check_faces_up(terrain.data, 'terrain')
     export_fbx(os.path.join(out_dir, 'terrain.fbx'), [terrain])
 
     low = terrain.copy()
@@ -896,12 +920,16 @@ def main():
             road_paths = json.load(f)
         print('使用地形路径：%d 条' % len(road_paths.get('roads', {})))
     road_obj = build_roads(locations, roads, make_height_sampler(data), depth, bounds, gates, road_paths)
+    check_faces_up(road_obj.data, 'roads')
     print('道路 1 个合并网格')
 
     if args.get('borders') and os.path.exists(args['borders']):
         with open(args['borders'], 'r', encoding='utf-8') as f:
             borders = json.load(f)
         bobj = build_borders(borders, make_height_sampler(data), depth, bounds)
+    if bobj is not None:
+        for o in (bobj if isinstance(bobj, (list, tuple)) else [bobj]):
+            check_faces_up(o.data, 'border')
         print('边界色带 %d 个物体' % len(bobj))
 
     # 逐等级 x 变体导出预制件（只用佛罗伦萨的配色，其余按需在场景里替换材质）

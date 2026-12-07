@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-07 13:19",
+ "generated": "2026-12-07 13:25",
  "file_count": 161,
- "total_bytes": 153413063,
+ "total_bytes": 153343544,
  "files": [
   {
    "path": "docs/大地图/data/locations.json",
@@ -371,8 +371,8 @@
   },
   {
    "path": "docs/大地图/toscana/campaign/campaign_tuscany.fbx",
-   "bytes": 3351724,
-   "sha256": "cd1fa562607917d226e96595dfce600c6e2b18e3c78d0c68df5b8f0ae966425e",
+   "bytes": 3317388,
+   "sha256": "ecfbd23667e28fa39dc4c26ac8ca3d79d4caaf19323b7823f2ff5a2e0b3006c5",
    "group": "三维网格与预制件"
   },
   {
@@ -383,20 +383,20 @@
   },
   {
    "path": "docs/大地图/toscana/campaign/preview_close.png",
-   "bytes": 2195046,
-   "sha256": "23c50fd10f51e4e9172dc712bf4fc4562647512e269e3c4c3bc5306eec0fd7ab",
+   "bytes": 2195141,
+   "sha256": "3d1bc686ff22c100c98af9f63509daf77caba0efd2084c206a0a9e7182f331ba",
    "group": "三维网格与预制件"
   },
   {
    "path": "docs/大地图/toscana/campaign/preview_oblique.png",
-   "bytes": 2068551,
-   "sha256": "6d637c1d7fb5272cb6faebab3e597388fc154a453f7dab207aa4b60db1a355b8",
+   "bytes": 2068655,
+   "sha256": "28f7db425cf655194b04dfda6dbbee4b9cced79afcd1641befb9c8039345cf31",
    "group": "三维网格与预制件"
   },
   {
    "path": "docs/大地图/toscana/campaign/preview_overview.png",
-   "bytes": 2041625,
-   "sha256": "a1100c56fe9d5a18c22994266235fabe22bb443852d6682186381332fe84eabc",
+   "bytes": 2041607,
+   "sha256": "b95d156928975224173964a059513b9c2e5123fec250e7b51758a5c1d962e943",
    "group": "三维网格与预制件"
   },
   {
@@ -414,43 +414,43 @@
   {
    "path": "docs/大地图/toscana/campaign/settle_capital_v2.fbx",
    "bytes": 49484,
-   "sha256": "0838adb245914fcdc13174d51584a34a38026c285e56e2f3f00c856064b1256d",
+   "sha256": "8ddda0a595ca9d4c8cbcd353ae34f936680cf348ee229eceea9a580db096aa25",
    "group": "三维网格与预制件"
   },
   {
    "path": "docs/大地图/toscana/campaign/settle_castle_v0.fbx",
    "bytes": 31628,
-   "sha256": "8b82907ec7d7a0c0a3ef33a98a73a3d26ef1394ea7224e143807f1333a288043",
+   "sha256": "23ef770c1958c436a1187ec07bc742e4ea9dee8442ff4b1d166a27f4482f6ea1",
    "group": "三维网格与预制件"
   },
   {
    "path": "docs/大地图/toscana/campaign/settle_castle_v1.fbx",
    "bytes": 32876,
-   "sha256": "c5c9dc40fcc1b5e7b6ba621ee9c511ce58e687b767858625890c59c9bb031083",
+   "sha256": "83345371c5c80c1c358a894e56af15d8b543170b4c47588d1973af802e969457",
    "group": "三维网格与预制件"
   },
   {
    "path": "docs/大地图/toscana/campaign/settle_castle_v2.fbx",
    "bytes": 32748,
-   "sha256": "0b5659b7fb66751969ae1c7546a0529e995b69e6e97918e465fd5d4972d1b7bf",
+   "sha256": "4ed524b9c706cb4919693a39182d9568714373a5443da4452032f584be032f23",
    "group": "三维网格与预制件"
   },
   {
    "path": "docs/大地图/toscana/campaign/settle_city_v0.fbx",
    "bytes": 41900,
-   "sha256": "58aa4d281542058e17f66ad142ba17946468ab21366826a39bbad846d8332f52",
+   "sha256": "dfa86f4741bdab13a7a2caaa03cebbc0443dd1bac9504e9c7eec05b5507a8277",
    "group": "三维网格与预制件"
   },
   {
    "path": "docs/大地图/toscana/campaign/settle_city_v1.fbx",
    "bytes": 44508,
-   "sha256": "39925104265bf8a62345368ab77a0b0546f2089beaaa8084a552b523ab81d2bf",
+   "sha256": "f000bc040cee146c7f5511d292a2f5138adbe2d8223c46cb6281e4c2a652d558",
    "group": "三维网格与预制件"
   },
   {
    "path": "docs/大地图/toscana/campaign/settle_city_v2.fbx",
    "bytes": 46220,
-   "sha256": "4e4af7484a800be150586b26afe6ace9f771d1d87256ee62f981ae0182ca7c0d",
+   "sha256": "61003619f589436b29e9163d283ac790e827736c0f76fd097dce0a5423e8ce57",
    "group": "三维网格与预制件"
   },
   {
@@ -468,55 +468,55 @@
   {
    "path": "docs/大地图/toscana/campaign/settle_port_v2.fbx",
    "bytes": 32876,
-   "sha256": "751320f7a4f23222a6b50a122888aec878054e48b45738c9b626edb6be17acc6",
+   "sha256": "4abf863969f3249f58628190833efb5a3581803a39df37916270a4dd0049775e",
    "group": "三维网格与预制件"
   },
   {
    "path": "docs/大地图/toscana/campaign/settle_town_v0.fbx",
    "bytes": 35228,
-   "sha256": "720d6ecc96e255694d91857827e78cee631374ef472a621ed422ab50ed543b80",
+   "sha256": "a8f0e07b86adf79657102a92c96b0798d5bd788114b213622cec1ad6e2c449c0",
    "group": "三维网格与预制件"
   },
   {
    "path": "docs/大地图/toscana/campaign/settle_town_v1.fbx",
    "bytes": 37324,
-   "sha256": "3b42ab8590554fc6c99f01da9d808460f0ba92d46efe688c25ea4c5713114731",
+   "sha256": "7e017e6596e8dc8354fe5bbaef68a6084eefb0622c3e1d68532f53a0a860c54a",
    "group": "三维网格与预制件"
   },
   {
    "path": "docs/大地图/toscana/campaign/settle_town_v2.fbx",
    "bytes": 38172,
-   "sha256": "fa95eb9aa958cc435e6f249d45ab7576feab020f4c3028d2617d4f36aea001ce",
+   "sha256": "26a451c261351a88936343963e70dc9e3a7b128dabf2bc12fed4cbcbbe313a69",
    "group": "三维网格与预制件"
   },
   {
    "path": "docs/大地图/toscana/campaign/settle_village_v0.fbx",
    "bytes": 29004,
-   "sha256": "fd530a3b2b4e3603e073e7c2be201c1a0ab9d4ff5b0ab53de6bc9433c87b21a3",
+   "sha256": "4b6c32ce5818e647179939d97a5bc6c75e1809d2ac3169db85f0e73f22c23fa3",
    "group": "三维网格与预制件"
   },
   {
    "path": "docs/大地图/toscana/campaign/settle_village_v1.fbx",
    "bytes": 30268,
-   "sha256": "61960161b013319462750b1d45ae7b4e3ce9501a51d1bce6aa8b9e083fbf612c",
+   "sha256": "95277d6e2ac0bb09e0c4233238bc3f92192b7ad618d1f4d13ab7e3aad52dfdf7",
    "group": "三维网格与预制件"
   },
   {
    "path": "docs/大地图/toscana/campaign/settle_village_v2.fbx",
    "bytes": 31484,
-   "sha256": "12347990df34e07148185ea9e47c26c11e898570450e36f9e42a56bb5b9fbe67",
+   "sha256": "b602af3a515df52fa62715de501cc2e462068c92b91b605a0b5d51f70e6bb68e",
    "group": "三维网格与预制件"
   },
   {
    "path": "docs/大地图/toscana/campaign/terrain.fbx",
-   "bytes": 2235420,
-   "sha256": "4815bd87b27d2671fbf36ee49d76ac26b84cb5ce4da4ba3c514b5743ab6ffcaf",
+   "bytes": 2201084,
+   "sha256": "98eda22e848abc8150265a27796437bde6176dff11d9d5d5ccb0e70127671404",
    "group": "三维网格与预制件"
   },
   {
    "path": "docs/大地图/toscana/campaign/terrain_low.fbx",
-   "bytes": 845612,
-   "sha256": "141309247964c192c5f0a11ec7df023778684f6f6e0a302ae4e6ef202a54c4ec",
+   "bytes": 843612,
+   "sha256": "6bcf6ca045c676cf66b774659af033e3159e3040d322d9a8118eeb6a6a98d83a",
    "group": "三维网格与预制件"
   },
   {
@@ -528,73 +528,73 @@
   {
    "path": "docs/大地图/toscana/campaign/turntable/turn_00.png",
    "bytes": 660840,
-   "sha256": "ced3f4eb8f247a634e1a5465df4c726438f11680e95eb1ee911413c3801ffc26",
+   "sha256": "69b05b068f53744120c9f552d1c05e771c613fd74b66c89680cce4a2d3cbdb41",
    "group": "三维网格与预制件"
   },
   {
    "path": "docs/大地图/toscana/campaign/turntable/turn_01.png",
-   "bytes": 688725,
-   "sha256": "0e0d5fda6e0ef5015fd05ac420cdb47a22776f81b0b830550056b098a3c55976",
+   "bytes": 688729,
+   "sha256": "e964ddbd07a54429b876d5914efb3552eeb345b2ef118d75c80e3b158302d800",
    "group": "三维网格与预制件"
   },
   {
    "path": "docs/大地图/toscana/campaign/turntable/turn_02.png",
-   "bytes": 704113,
-   "sha256": "d49478e35ba907f6da64d2309c0dff595de418271f2592152acdd1b189543869",
+   "bytes": 704100,
+   "sha256": "35438743b936f30c96f3ebd46c0287b83d766008b36c2b03d0648809c90cf752",
    "group": "三维网格与预制件"
   },
   {
    "path": "docs/大地图/toscana/campaign/turntable/turn_03.png",
-   "bytes": 705452,
-   "sha256": "8e78b1e4ba36a950e051f33c116c3e20e6e5f279d27d16040fd13ef6944747d6",
+   "bytes": 705410,
+   "sha256": "61a9e40bfbc1e8595ac964af71ac70a3ab41119b6e5033b88ace70cdb0e557e0",
    "group": "三维网格与预制件"
   },
   {
    "path": "docs/大地图/toscana/campaign/turntable/turn_04.png",
-   "bytes": 697078,
-   "sha256": "abd3765b74efe94b932902fd74dee6b3111889c39498c912cc3f88ef3fd4fb77",
+   "bytes": 697024,
+   "sha256": "c850c2a445d3fc343486a9dff276e9bcaa3432f08a451999745c7b849e119752",
    "group": "三维网格与预制件"
   },
   {
    "path": "docs/大地图/toscana/campaign/turntable/turn_05.png",
    "bytes": 705605,
-   "sha256": "a12176d2d4e5851fcccbdc01ff6892ff36cdb5e2476d91f4e0671be527bc4e98",
+   "sha256": "a17dc77b8b9a20b95fda10f68b63957d4da41ad4051da8025033efea282542f9",
    "group": "三维网格与预制件"
   },
   {
    "path": "docs/大地图/toscana/campaign/turntable/turn_06.png",
-   "bytes": 714082,
-   "sha256": "2208d984f7af4f9a5f4946fc3f75dfeb2f9a99fbd1280f218f7a915b4c1030fe",
+   "bytes": 714054,
+   "sha256": "86b42910f93923339a9e7427b8dd40e602c8a6636aefb2728ac01acbeb020ecd",
    "group": "三维网格与预制件"
   },
   {
    "path": "docs/大地图/toscana/campaign/turntable/turn_07.png",
-   "bytes": 699170,
-   "sha256": "8ab92e93c5c9b856413628eab9b526d47a44de7dcfc5aefba0181e88acd271b5",
+   "bytes": 699171,
+   "sha256": "ced770c765adb3432fe4567fe9748d9b0bed4d2a8335d51bfd2842415cf3442b",
    "group": "三维网格与预制件"
   },
   {
    "path": "docs/大地图/toscana/campaign/turntable/turn_08.png",
    "bytes": 683884,
-   "sha256": "c01e1442ae1772c9d5a78cd435ec9c08052f75964e18f4c8a73f03f67f86ff2e",
+   "sha256": "c38e4af8c5f9058e2af1f023285e79a1b05aceb62dd925a471ab33d78c5872ae",
    "group": "三维网格与预制件"
   },
   {
    "path": "docs/大地图/toscana/campaign/turntable/turn_09.png",
    "bytes": 647121,
-   "sha256": "c26a4ca5e82a8d5ec2ef5f28c7ac34dc586656a778223cd36c4c49578d401694",
+   "sha256": "8290dc630aa16d260deeff6a1a10cc6319c477132fe0d5d8cefc34fb19c9887b",
    "group": "三维网格与预制件"
   },
   {
    "path": "docs/大地图/toscana/campaign/turntable/turn_10.png",
-   "bytes": 619254,
-   "sha256": "263c2258cfa790fbaf92719ca3f181b6c6183182af6a092b8e5373e3e07e1a27",
+   "bytes": 619256,
+   "sha256": "9a5f60f48aa1a79d10a601c9dd61540f97997cc486f2776f93d55868d5812a6b",
    "group": "三维网格与预制件"
   },
   {
    "path": "docs/大地图/toscana/campaign/turntable/turn_11.png",
-   "bytes": 629204,
-   "sha256": "ecd5c83417807af4f0ed6616322078ff5a9c0bdd99d6e125be381ec8a4a6e0e5",
+   "bytes": 629203,
+   "sha256": "6d7625888a237acf57624095d4691b3cd9cbe7812daa99c01d974b103d646fa3",
    "group": "三维网格与预制件"
   },
   {
@@ -665,8 +665,8 @@
   },
   {
    "path": "tools/map/build_campaign_scene.py",
-   "bytes": 36989,
-   "sha256": "85504ca6e36fb6cc388a66b25df1cd14b0e0a1053fb9c99a40ecdd7f7a2094b7",
+   "bytes": 38092,
+   "sha256": "7688438241f052eb5dcaa04d99f55a1a80aefddce1ab0ab1dc29eee63530c6cf",
    "group": "生成器与校验器"
   },
   {
