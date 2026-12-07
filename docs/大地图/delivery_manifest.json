@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-07 16:59",
- "file_count": 182,
- "total_bytes": 157692897,
+ "generated": "2026-12-07 17:05",
+ "file_count": 184,
+ "total_bytes": 157713917,
  "files": [
   {
    "path": "docs/大地图/data/locations.json",
@@ -617,8 +617,8 @@
   },
   {
    "path": "docs/大地图/审查器/index.html",
-   "bytes": 35374,
-   "sha256": "9dd846537722e1117a39648ea7eaf1b2489ff0094c088de6bedde54b3582a709",
+   "bytes": 38411,
+   "sha256": "d17958818490054158d61bb2e2a160f608da204bc2d30236d1ce5d312a4ae9b1",
    "group": "三级缩放审查器"
   },
   {
@@ -631,6 +631,12 @@
    "path": "docs/大地图/审查器/l1_land.js",
    "bytes": 123273,
    "sha256": "d9f2417cd26241bfda57890a7609e3e33b123ec10d3bafcd5c2109472d49b912",
+   "group": "三级缩放审查器"
+  },
+  {
+   "path": "docs/大地图/审查器/l1_roads.js",
+   "bytes": 16291,
+   "sha256": "be8ad1d1374d8835df14fd02c71173f1d9b85507f01de2bd6e643dfd0cc3be23",
    "group": "三级缩放审查器"
   },
   {
@@ -775,6 +781,12 @@
    "path": "tools/map/build_l1_cities.py",
    "bytes": 2325,
    "sha256": "05ca66825cdaeb90820ac5df3160437fca218eb74bba2112c18ab12a13225054",
+   "group": "生成器与校验器"
+  },
+  {
+   "path": "tools/map/build_l1_roads.py",
+   "bytes": 1637,
+   "sha256": "3d41c894b5d9efb93f89b960d61280e23031fe1cd67d1b1f2e9dbf829064e60c",
    "group": "生成器与校验器"
   },
   {
@@ -1013,8 +1025,8 @@
   },
   {
    "path": "tools/map/rebuild_all.py",
-   "bytes": 4744,
-   "sha256": "2d2bba013108ec5e3e5eaa4dd2620944ce127188ee9999afc0ff454df6e32304",
+   "bytes": 4799,
+   "sha256": "d9a7114e2d9d83b51093338a0d0b5719a93b7002ebb653b24ce04e8df374f7ca",
    "group": "生成器与校验器"
   },
   {
