@@ -23,6 +23,7 @@ CHECKS = [
     ('旅行时间合理性', ['tools/map/check_travel.py']),
     ('遭遇表', ['tools/map/check_encounters.py']),
     ('三维产物', ['tools/map/check_campaign.py']),
+    ('FBX 结构', ['tools/map/check_fbx.py']),
     ('边界来源与可信度', ['tools/map/check_provenance.py']),
 ]
 
