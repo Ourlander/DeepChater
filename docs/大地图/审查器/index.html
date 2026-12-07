@@ -8,44 +8,48 @@
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; background: #14171c; color: #e8e4d8;
                font-family: "Microsoft YaHei", "Segoe UI", system-ui, sans-serif; overflow: hidden; }
-  #stage { position: absolute; inset: 0; overflow: hidden; cursor: grab; }
+  #stage { position: absolute; inset: 0; overflow: hidden; cursor: grab; background: #0d1014; }
   #stage.dragging { cursor: grabbing; }
-  #world { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
-  #world img { display: block; user-select: none; -webkit-user-drag: none; }
-  #hud { position: absolute; left: 16px; top: 16px; z-index: 10; background: rgba(12,14,18,.88);
-         border: 1px solid #2c313a; border-radius: 10px; padding: 12px 14px; min-width: 290px; }
-  #hud h1 { margin: 0 0 6px; font-size: 15px; font-weight: 600; letter-spacing: .5px; }
-  #hud .sub { font-size: 12px; color: #9aa3ae; line-height: 1.5; }
-  .tabs { display: flex; gap: 6px; margin: 10px 0 8px; }
-  .tabs button { flex: 1; padding: 7px 2px; font-size: 12px; white-space: nowrap; border-radius: 7px; cursor: pointer;
-                 border: 1px solid #333a45; background: #1b1f26; color: #cfd6df; }
+  .layer { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform;
+           transition: opacity .28s ease; }
+  .layer img { display: block; user-select: none; -webkit-user-drag: none; }
+  #hud { position: absolute; left: 16px; top: 16px; z-index: 10; background: rgba(12,14,18,.9);
+         border: 1px solid #2c313a; border-radius: 10px; padding: 12px 14px; width: 300px; }
+  #hud h1 { margin: 0 0 4px; font-size: 14px; font-weight: 600; letter-spacing: .4px; }
+  #hud .sub { font-size: 11.5px; color: #9aa3ae; line-height: 1.5; }
+  .tabs { display: flex; gap: 5px; margin: 10px 0 8px; }
+  .tabs button { flex: 1; padding: 7px 0; font-size: 12px; white-space: nowrap; border-radius: 7px;
+                 cursor: pointer; border: 1px solid #333a45; background: #1b1f26; color: #cfd6df; }
   .tabs button.on { background: #3c5a8a; border-color: #5b83c4; color: #fff; }
   .row { display: flex; gap: 6px; margin-top: 6px; }
   .row button { flex: 1; padding: 6px 0; font-size: 12px; border-radius: 7px; cursor: pointer;
                 border: 1px solid #333a45; background: #1b1f26; color: #cfd6df; }
   .row button:hover { background: #242a34; }
-  #info { position: absolute; right: 16px; top: 16px; z-index: 10; background: rgba(12,14,18,.88);
+  .meter { margin-top: 10px; font-size: 11.5px; color: #8d96a3; }
+  .meter b { color: #e8e4d8; font-weight: 600; }
+  #info { position: absolute; right: 16px; top: 16px; z-index: 10; background: rgba(12,14,18,.9);
           border: 1px solid #2c313a; border-radius: 10px; padding: 12px 14px; font-size: 12px;
-          line-height: 1.7; min-width: 250px; }
-  #info b { color: #f0ead9; font-weight: 600; }
+          line-height: 1.7; width: 250px; }
+  #info b { color: #f0ead9; }
   #info .k { color: #8d96a3; }
-  #foot { position: absolute; left: 16px; bottom: 14px; z-index: 10; font-size: 11.5px; color: #8d96a3;
-          background: rgba(12,14,18,.8); padding: 7px 12px; border-radius: 8px; border: 1px solid #262b33; }
-  .legend { margin-top: 8px; font-size: 11.5px; color: #9aa3ae; line-height: 1.7; }
+  #foot { position: absolute; left: 16px; bottom: 14px; z-index: 10; font-size: 11px; color: #8d96a3;
+          background: rgba(12,14,18,.8); padding: 6px 11px; border-radius: 8px; border: 1px solid #262b33; }
+  .legend { margin-top: 8px; font-size: 11px; color: #9aa3ae; line-height: 1.65; }
   .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px;
         vertical-align: -1px; }
-  label.chk { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #9aa3ae; margin-top: 8px; }
+  label.chk { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: #9aa3ae; margin-top: 8px; }
 </style>
 </head>
 <body>
 
 <div id="stage">
-  <div id="world"><img id="map" alt=""></div>
+  <div class="layer" id="layerA"><img id="imgA" alt=""></div>
+  <div class="layer" id="layerB"><img id="imgB" alt="" style="opacity:0"></div>
 </div>
 
 <div id="hud">
   <h1>新纪元 · 三级地图审查器</h1>
-  <div class="sub">滚轮缩放，拖拽平移，双击放大</div>
+  <div class="sub">滚轮缩放（往返回跨级）· 拖拽平移 · 双击放大</div>
 
   <div class="tabs">
     <button data-scene="0" class="on">一级 欧洲</button>
@@ -55,27 +59,29 @@
 
   <div class="row">
     <button id="fit">适应窗口</button>
-    <button id="one">1:1</button>
+    <button id="reset">重置</button>
   </div>
   <div class="row">
     <button id="mode">切换图层</button>
-    <button id="reset">重置</button>
   </div>
 
-  <label class="chk"><input type="checkbox" id="auto" checked> 放大自动进入下一级</label>
+  <label class="chk"><input type="checkbox" id="auto" checked> 缩放到阈值自动跨级（可返回）</label>
+
+  <div class="meter">当前视野约 <b id="kmv">—</b> km 宽 · 缩放 <b id="zv">—</b>×</div>
 
   <div class="legend" id="legend"></div>
 </div>
 
 <div id="info"></div>
-<div id="foot">数据与生成脚本：docs/大地图 ? 校验：tools/map/verify_all.py</div>
+<div id="foot">数据与生成脚本：docs/大地图 · 校验：tools/map/verify_all.py</div>
 
 <script>
-// 每一级可有多个图层，按顺序切换
+// groundKm = 该级整张图覆盖的地面宽度（公里），用于跨级换算
 const SCENES = [
   {
     name: '一级 · 欧洲政治图 1450',
-    ratio: 3200 / 2000,
+    groundKm: 4700,
+    bounds: [-12, 24, 48, 72],          // west, south, east, north
     layers: [
       { src: '../art/europe_1450_political.png', label: '政体与国界（真实历史边界 + 近似斜纹）' },
       { src: '../art/europe_1450_base.png', label: '地形与河流底图' }
@@ -89,22 +95,24 @@ const SCENES = [
   },
   {
     name: '二级 · 托斯卡纳 1450',
-    ratio: 2400 / 1600,
+    groundKm: 260,
+    bounds: [9.55, 42.2, 12.6, 44.6],
     layers: [
-      { src: '../toscana/art/toscana_1450.png', label: '政体配色 + 聚落 + 道路' },
+      { src: '../toscana/art/toscana_1450.png', label: '政体配色 + 聚落 + 道路（含晕渲地形）' },
       { src: '../toscana/art/toscana_1450_provinces.png', label: '行省上色与划界（地形加权）' },
-      { src: '../toscana/art/lod_2_local.png', label: '局部：城镇与城堡可见' }
+      { src: '../toscana/art/toscana_1450_terrain.png', label: '纯地形底图（无标注）' }
     ],
     legend: [
-      ['#7a5238', '政体界 / 行省界为地形加权划分'],
-      ['#3f7d3a', '绿色 = 佛罗伦萨、锡耶纳等政体'],
-      ['#8d96a3', '不是史料边界，按地形近似']
+      ['#6f8f4e', '绿地 / 丘陵 / 山地按高度与坡度上色'],
+      ['#8b7a5e', '行省界为地形加权近似，不是史料'],
+      ['#b9a06a', '道路按地形 A* 走向']
     ],
     info: [['地点', '87'], ['道路', '97'], ['行省', '18'], ['政体', '5']]
   },
   {
     name: '三级 · 局部 3D 沙盘',
-    ratio: 1600 / 1000,
+    groundKm: 260,
+    bounds: [9.55, 42.2, 12.6, 44.6],
     layers: [
       { src: '../toscana/campaign/preview_overview.png', label: '全景（87 个聚落、地形、边界）' },
       { src: '../toscana/campaign/preview_oblique.png', label: '斜视（方塔、城池、道路）' },
@@ -119,42 +127,103 @@ const SCENES = [
   }
 ];
 
-const AUTO_ZOOM = [2.4, 4.0];   // 超过该缩放进入下一级
+// 跨级阈值（屏幕宽度对应的地面公里数），带滞回，避免来回跳
+const T_IN =  [420, 95];    // 一级→二级、二级→三级
+const T_OUT = [900, 160];   // 二级→一级、三级→二级
 
 const stage = document.getElementById('stage');
-const world = document.getElementById('world');
-const img = document.getElementById('map');
+const layers = [document.getElementById('layerA'), document.getElementById('layerB')];
+const imgs = [document.getElementById('imgA'), document.getElementById('imgB')];
 const info = document.getElementById('info');
 const legendEl = document.getElementById('legend');
 const autoBox = document.getElementById('auto');
 
-let scene = 0, layer = 0, scale = 1, tx = 0, ty = 0, baseW = 3200, baseH = 2000;
+let scene = 0, layerIdx = 0, scale = 1, tx = 0, ty = 0;
+let baseW = 3200, baseH = 2000, front = 0, switching = false;
 let dragging = false, lastX = 0, lastY = 0;
 
-function sceneData() { return SCENES[scene]; }
+const cur = () => SCENES[scene];
+const screenKm = () => cur().groundKm * (stage.clientWidth / (baseW * scale));
 
-let pendingFocus = null;
-
-function loadScene(i, keepView, focus) {
-  scene = Math.max(0, Math.min(SCENES.length - 1, i));
-  layer = 0;
-  pendingFocus = focus || null;
-  applyLayer(keepView);
+function render() {
+  layers[front].style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
+  const s = cur();
+  info.innerHTML =
+    `<div><b>${s.name}</b></div>` +
+    `<div class="k">图层：</div><div>${s.layers[layerIdx % s.layers.length].label}</div>` +
+    `<div class="k" style="margin-top:6px">数据：</div>` +
+    s.info.map(([k, v]) => `<div>${k}：<b>${v}</b></div>`).join('');
+  legendEl.innerHTML = s.legend.map(([c, t]) =>
+    `<div><span class="sw" style="background:${c}"></span>${t}</div>`).join('');
+  document.getElementById('kmv').textContent = Math.round(screenKm());
+  document.getElementById('zv').textContent = scale.toFixed(2);
   document.querySelectorAll('.tabs button').forEach(b =>
     b.classList.toggle('on', Number(b.dataset.scene) === scene));
+  document.getElementById('mode').textContent =
+    '图层：' + (layerIdx % s.layers.length + 1) + '/' + s.layers.length;
+}
+
+// 地理中心换算：图片相对坐标 <-> 经纬度
+function fracToLonLat(fx, fy) {
+  const [w, s, e, n] = cur().bounds;
+  return [w + (e - w) * fx, n - (n - s) * fy];
+}
+function lonLatToFrac(lon, lat) {
+  const [w, s, e, n] = SCENES[scene].bounds;
+  return [(lon - w) / (e - w), (n - lat) / (n - s)];
+}
+function viewCenterFrac() {
+  return [((stage.clientWidth / 2) - tx) / (baseW * scale),
+          ((stage.clientHeight / 2) - ty) / (baseH * scale)];
+}
+
+// 换级：保持地理中心与地面尺度，交叉淡入
+function switchScene(idx) {
+  if (switching || idx < 0 || idx >= SCENES.length || idx === scene) return;
+  switching = true;
+  const [fx, fy] = viewCenterFrac();
+  const [lon, lat] = fracToLonLat(fx, fy);
+  const km = Math.min(cur().groundKm, SCENES[idx].groundKm * 4);
+
+  scene = idx;
+  layerIdx = 0;
+  const back = 1 - front;
+  const img = imgs[back];
+  img.onload = () => {
+    baseW = img.naturalWidth; baseH = img.naturalHeight;
+
+    // 让新图的地面宽度 = 当前屏幕视野，保持"看的范围"不变
+    const fov = Math.min(1, Math.max(0.02, km / cur().groundKm));
+    scale = Math.min(12, Math.max(0.05, stage.clientWidth / (baseW * fov)));
+    const [nfx, nfy] = lonLatToFrac(lon, lat);
+    tx = stage.clientWidth / 2 - nfx * baseW * scale;
+    ty = stage.clientHeight / 2 - nfy * baseH * scale;
+
+    layers[back].style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
+    layers[back].style.opacity = '1';
+    layers[front].style.opacity = '0';
+    front = back;
+    switching = false;
+    render();
+  };
+  img.src = SCENES[idx].layers[0].src;
 }
 
 function applyLayer(keepView) {
-  const s = sceneData();
-  const l = s.layers[layer % s.layers.length];
+  const s = cur();
+  const l = s.layers[layerIdx % s.layers.length];
+  const img = imgs[front];
+  if (keepView) {
+    img.src = l.src;   // 同尺寸替换，不必动视图
+    render();
+    return;
+  }
   img.onload = () => {
     baseW = img.naturalWidth; baseH = img.naturalHeight;
-    if (pendingFocus) { centerOn(pendingFocus.fx, pendingFocus.fy, pendingFocus.scale); pendingFocus = null; }
-    else if (!keepView) fit();
+    fit();
     render();
   };
   img.src = l.src;
-  document.getElementById('mode').textContent = '图层：' + (layer % s.layers.length + 1) + '/' + s.layers.length;
 }
 
 function fit() {
@@ -165,57 +234,25 @@ function fit() {
   ty = (r.height - baseH * s) / 2;
 }
 
-function clampScale(v) { return Math.min(12, Math.max(0.05, v)); }
-
-// 把画面中心对准图片的某个相对位置（0–1），用于跨级时保持视野
-function centerOn(fx, fy, s) {
-  scale = clampScale(s);
-  const r = stage.getBoundingClientRect();
-  tx = r.width / 2 - fx * baseW * scale;
-  ty = r.height / 2 - fy * baseH * scale;
-}
-
-function render() {
-  world.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
-  const s = sceneData();
-  info.innerHTML =
-    `<div><b>${s.name}</b></div>` +
-    `<div class="k">图层：</div><div>${s.layers[layer % s.layers.length].label}</div>` +
-    `<div class="k" style="margin-top:6px">缩放：</div><div>${scale.toFixed(2)}×</div>` +
-    `<div class="k" style="margin-top:6px">数据：</div>` +
-    s.info.map(([k, v]) => `<div>${k}：<b>${v}</b></div>`).join('');
-  legendEl.innerHTML = s.legend.map(([c, t]) =>
-    `<div><span class="sw" style="background:${c}"></span>${t}</div>`).join('');
-}
-
-function screenToImage(cx, cy) {
-  return { x: (cx - tx) / scale, y: (cy - ty) / scale };
-}
-
 function zoomAt(cx, cy, factor) {
-  const before = screenToImage(cx, cy);
-  scale = clampScale(scale * factor);
+  const before = { x: (cx - tx) / scale, y: (cy - ty) / scale };
+  scale = Math.min(12, Math.max(0.05, scale * factor));
   tx = cx - before.x * scale;
   ty = cy - before.y * scale;
   render();
-  maybeAutoAdvance();
+  if (autoBox.checked) autoCross();
 }
 
-function maybeAutoAdvance() {
-  if (!autoBox.checked) return;
-  if (scene < SCENES.length - 1 && scale >= AUTO_ZOOM[scene]) {
-    const r = stage.getBoundingClientRect();
-    const p = screenToImage(r.width / 2, r.height / 2);
-    const fx = Math.min(1, Math.max(0, p.x / baseW));
-    const fy = Math.min(1, Math.max(0, p.y / baseH));
-    loadScene(scene + 1, false, { fx, fy, scale: 1.15 });
-  }
+function autoCross() {
+  const km = screenKm();
+  if (scene < 2 && km <= T_IN[scene]) switchScene(scene + 1);
+  else if (scene > 0 && km >= T_OUT[scene - 1]) switchScene(scene - 1);
 }
 
 stage.addEventListener('wheel', e => {
   e.preventDefault();
   const r = stage.getBoundingClientRect();
-  zoomAt(e.clientX - r.left, e.clientY - r.top, e.deltaY < 0 ? 1.15 : 1 / 1.15);
+  zoomAt(e.clientX - r.left, e.clientY - r.top, e.deltaY < 0 ? 1.18 : 1 / 1.18);
 }, { passive: false });
 
 stage.addEventListener('pointerdown', e => {
@@ -225,8 +262,7 @@ stage.addEventListener('pointerdown', e => {
 stage.addEventListener('pointermove', e => {
   if (!dragging) return;
   tx += e.clientX - lastX; ty += e.clientY - lastY;
-  lastX = e.clientX; lastY = e.clientY;
-  render();
+  lastX = e.clientX; lastY = e.clientY; render();
 });
 stage.addEventListener('pointerup', e => {
   dragging = false; stage.classList.remove('dragging');
@@ -238,29 +274,21 @@ stage.addEventListener('dblclick', e => {
 });
 
 document.querySelectorAll('.tabs button').forEach(b =>
-  b.addEventListener('click', () => loadScene(Number(b.dataset.scene), false)));
-
+  b.addEventListener('click', () => switchScene(Number(b.dataset.scene))));
 document.getElementById('fit').onclick = () => { fit(); render(); };
-document.getElementById('one').onclick = () => { scale = 1; tx = 40; ty = 40; render(); };
-document.getElementById('reset').onclick = () => { autoBox.checked = true; loadScene(0, false); };
-document.getElementById('mode').onclick = () => { layer++; applyLayer(true); render(); };
+document.getElementById('reset').onclick = () => { scene = 0; layerIdx = 0; applyLayer(false); };
+document.getElementById('mode').onclick = () => { layerIdx++; applyLayer(true); };
 
 window.addEventListener('keydown', e => {
   if (e.key === '+' || e.key === '=') zoomAt(stage.clientWidth / 2, stage.clientHeight / 2, 1.2);
   if (e.key === '-') zoomAt(stage.clientWidth / 2, stage.clientHeight / 2, 1 / 1.2);
   if (e.key === '0') { fit(); render(); }
-  if (e.key >= '1' && e.key <= '3') loadScene(Number(e.key) - 1, false);
+  if (e.key >= '1' && e.key <= '3') switchScene(Number(e.key) - 1);
 });
 
-window.addEventListener('resize', () => { render(); });
-
-// 支持 #1/#2/#3 直接跳到某一级，方便截图与审查
-const hashScene = parseInt((location.hash || '').replace('#', ''), 10);
-loadScene(Number.isFinite(hashScene) && hashScene >= 1 && hashScene <= 3 ? hashScene - 1 : 0, false);
-window.addEventListener('hashchange', () => {
-  const n = parseInt(location.hash.replace('#', ''), 10);
-  if (n >= 1 && n <= 3) loadScene(n - 1, false);
-});
+const h = parseInt((location.hash || '').replace('#', ''), 10);
+if (h >= 1 && h <= 3) scene = h - 1;
+applyLayer(false);
 </script>
 </body>
 </html>

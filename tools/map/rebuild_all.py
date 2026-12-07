@@ -20,6 +20,8 @@ BLENDER = os.path.join(ROOT, 'LivingVillage', 'tools', 'local',
 STEPS_COMMON = [
     ('地形分层材质', ['tools/map/build_terrain_splat.py']),
     ('建筑贴图与法线', ['tools/map/build_material_textures.py']),
+    ('山体阴影', ['tools/map/build_hillshade.py']),
+    ('2D 地表合成', ['tools/map/build_terrain_lcc.py']),
     ('托斯卡纳数据与 2D 图稿', ['tools/map/build_toscana_map.py']),
     ('遭遇表', ['tools/map/build_encounters.py']),
     ('地形加权行省', ['tools/map/build_province_terrain.py']),
@@ -84,6 +86,7 @@ def main():
 
     if '--with-dem' in args:
         ok &= run('高程下载', ['tools/map/build_dem.py'])
+        ok &= run('宽幅高程', ['tools/map/build_dem_wide.py'])
 
     for name, argv in STEPS_COMMON:
         if not ok:

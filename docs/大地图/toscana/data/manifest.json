@@ -39,33 +39,33 @@
   },
   {
    "file": "art/toscana_1450.png",
-   "bytes": 801071,
-   "sha256": "e1ae1eb269594193a7c0b48ca489e9d6ba59d81ca1bc36f4fce0330926f18e27"
+   "bytes": 3522459,
+   "sha256": "2219e497dc9e9620b64789e3097bebafe741d9d30415a84da2cf14e2b3538b78"
   },
   {
    "file": "art/toscana_1450_provinces.png",
-   "bytes": 914589,
-   "sha256": "0f6df5091c09f2a98ab9f785ec51992951724bfbcf651d48d8c42fb748ae7c24"
+   "bytes": 3283317,
+   "sha256": "0fa8264127de9cd2563c169031b27bd0570cf7158c1438d77d7ede087af5198a"
   },
   {
    "file": "art/toscana_1450_terrain.png",
-   "bytes": 684085,
-   "sha256": "db9a1793fe0e19fe9040bcd5a1e6803162f26fe73746b254bbb410114f043bd8"
+   "bytes": 3670846,
+   "sha256": "942fa125e99dd933397ac9b27f51d6bb46561195a188e9fcee1b4e43fb12844d"
   },
   {
    "file": "art/lod_0_europe.png",
-   "bytes": 747844,
-   "sha256": "66b96a3fa52a4193f66735ea44910e342fe0c6049b22286c14a7141792c22c88"
+   "bytes": 3193230,
+   "sha256": "9379c8b30a9b70d1843a455aecec157eeaf2ed3f51324613c08ca9ee3f486dd3"
   },
   {
    "file": "art/lod_1_region.png",
-   "bytes": 815383,
-   "sha256": "ddb76ee065b2d1da7196e2e4b44d8ba98f50b49cdb26d059cc419be89f1050b9"
+   "bytes": 3224226,
+   "sha256": "105bf0591f8ce3ca3389f011205a7c6c7a3796cb2b7b78b9e842fddef7461eb9"
   },
   {
    "file": "art/lod_2_local.png",
-   "bytes": 802664,
-   "sha256": "2c7626b1f2b177167eb8dc74ac0a5a93890561896adac68ccf98609b46024449"
+   "bytes": 3524283,
+   "sha256": "39e5ea9b2b02d474299a4d2ce4f67bc3b24a1ae5d012070bb56186181ceb08f8"
   }
  ]
 }

@@ -704,7 +704,25 @@ def render(meta, polities, provinces, locations, roads, out_path, mode='polity',
     sea = (np.array(SEA_TOP, dtype=np.float64) * (1 - grad) +
            np.array(SEA_BOTTOM, dtype=np.float64) * grad) * np.ones((1, WIDTH, 1))
     img = Image.fromarray(np.clip(sea, 0, 255).astype(np.uint8), 'RGB')
-    img.paste(_terrain_layer(locations), (0, 0), mask)
+    # 地形底图：优先用由 DEM 派生的 splat + hillshade 合成（2D 与 3D 同一套地表）
+    tl_path = os.path.join(OUT, 'terrain', 'terrain_lcc.png')
+    if os.path.exists(tl_path):
+        tl = Image.open(tl_path).convert('RGB').resize((WIDTH, HEIGHT), Image.LANCZOS)
+        img.paste(tl, (0, 0), mask)
+    else:
+        img.paste(_terrain_layer(locations), (0, 0), mask)
+
+    # 2a. 用真实 DEM 的山体阴影压出起伏（只在陆地上），替代原来纯插值的平地形
+    hs_path = os.path.join(OUT, 'terrain', 'hillshade_lcc.png')
+    if os.path.exists(hs_path):
+        hs = Image.open(hs_path).convert('L').resize((WIDTH, HEIGHT), Image.BILINEAR)
+        hsa = np.asarray(hs, dtype=np.float32) / 255.0
+        fac = 0.58 + 0.62 * hsa
+        base_arr = np.asarray(img, dtype=np.float32)
+        land_arr = np.asarray(mask, dtype=np.float32) / 255.0
+        shaded = base_arr * fac[..., None]
+        img = Image.fromarray(np.clip(base_arr * (1 - land_arr[..., None]) +
+                                      shaded * land_arr[..., None], 0, 255).astype(np.uint8), 'RGB')
 
     # 2b. 行省图层：色块 + 省界（只压在陆地上）
     prov_colors = _province_colors(provinces)
@@ -716,7 +734,7 @@ def render(meta, polities, provinces, locations, roads, out_path, mode='polity',
         group_of = None
     if mode == 'province':
         fill, border = _province_layers(locations, provinces, prov_colors, group_of)
-        img = Image.composite(Image.blend(img, fill, 0.30), img, mask)
+        img = Image.composite(Image.blend(img, fill, 0.22), img, mask)
         # 省界只在陆地上画。边界来自低分辨率网格，放大后会变成 8 像素宽的带子，
         # 先用腐蚀收细，再做斜向断点虚线，避免看起来像一堵墙。
         border = Image.composite(border, Image.new('L', (WIDTH, HEIGHT), 0), mask)

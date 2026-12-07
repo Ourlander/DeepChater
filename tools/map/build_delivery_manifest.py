@@ -47,6 +47,8 @@ def main():
         if not os.path.isdir(base):
             continue
         for dirpath, _, files in os.walk(base):
+            if 'dem_cache' in dirpath.replace('\\', '/'):
+                continue
             for name in sorted(files):
                 if os.path.splitext(name)[1] in SKIP_EXT:
                     continue
