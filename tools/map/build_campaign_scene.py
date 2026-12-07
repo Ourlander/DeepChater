@@ -180,7 +180,7 @@ def _house(x, y, w, d, hgt, mats, rot=0.0):
     return parts
 
 
-def _tower(x, y, r, hgt, mats):
+def _tower(x, y, r, hgt, mats, flag=False):
     bpy.ops.mesh.primitive_cylinder_add(vertices=10, radius=r, depth=hgt,
                                         location=(x, y, hgt / 2))
     t = bpy.context.object
@@ -189,7 +189,18 @@ def _tower(x, y, r, hgt, mats):
                                     location=(x, y, hgt + hgt * 0.2))
     cap = bpy.context.object
     cap.data.materials.append(mats['roof'])
-    return [t, cap]
+    parts = [t, cap]
+    if flag:
+        # 旗杆 + 旗帜：战略地图上最直观的归属标记
+        bpy.ops.mesh.primitive_cylinder_add(vertices=6, radius=r * 0.05, depth=hgt * 0.55,
+                                            location=(x, y, hgt + hgt * 0.55))
+        pole = bpy.context.object
+        pole.data.materials.append(mats['wood'])
+        parts.append(pole)
+        fh = hgt * 0.30
+        parts.append(_box((r * 1.5, 0.04, fh), (x + r * 0.78, y, hgt + hgt * 0.68),
+                          mats['roof']))
+    return parts
 
 
 def _wall_segment(x, y, length, hgt, mats, rot=0.0, merlons=True):
@@ -266,7 +277,7 @@ def build_kind(kind, mats, variant=0):
                 p += _gate(px, py, a + math.pi / 2, mats)
                 continue
             p += _wall_segment(px, py, rad * 2 * math.pi / n * 0.92, 1.2, mats, a + math.pi / 2)
-        p += _tower(0, 0, jit(0.85), jit(4.2), mats)
+        p += _tower(0, 0, jit(0.85), jit(4.2), mats, flag=True)
         p += _church(jit(1.4, 1.1, 1.3), -jit(0.6), mats, math.radians(90 + variant * 18))
         for (hx, hy, a) in ring(6 + variant, jit(1.9, 0.9, 1.1)):
             p += _house(hx, hy, jit(1.0), jit(1.0), jit(1.2), mats, a)
@@ -280,7 +291,7 @@ def build_kind(kind, mats, variant=0):
                 p += _gate(px, py, a + math.pi / 2, mats)
                 continue
             p += _wall_segment(px, py, rad * 2 * math.pi / n * 0.92, 1.0, mats, a + math.pi / 2)
-        p += _tower(0.2, 0.3, jit(0.7), jit(3.4), mats)
+        p += _tower(0.2, 0.3, jit(0.7), jit(3.4), mats, flag=True)
         p += _church(-jit(1.2), jit(0.5), mats, math.radians(variant * 30))
         for (hx, hy, a) in ring(4 + variant, jit(1.7, 0.9, 1.1)):
             p += _house(hx, hy, jit(0.95), jit(0.95), jit(1.1), mats, a)
@@ -291,7 +302,7 @@ def build_kind(kind, mats, variant=0):
             p += _house(hx, hy, jit(1.0), jit(1.0), jit(1.1), mats, a)
     elif kind == 'castle':
         p.append(_terrace(2.1, mats))
-        p += _tower(0, 0, jit(0.95), jit(3.8), mats)
+        p += _tower(0, 0, jit(0.95), jit(3.8), mats, flag=True)
         for i in range(4):
             a = i * math.pi / 2 + math.pi / 4 + variant * 0.12
             p += _wall_segment(math.cos(a) * jit(1.5), math.sin(a) * jit(1.5),
@@ -623,8 +634,21 @@ def main():
     out_dir = args['out']
     os.makedirs(out_dir, exist_ok=True)
 
-    # 先导出地形
+    # 先导出地形（高模 + 低模两档，供远近两级 LOD）
     export_fbx(os.path.join(out_dir, 'terrain.fbx'), [terrain])
+
+    low = terrain.copy()
+    low.data = terrain.data.copy()
+    bpy.context.collection.objects.link(low)
+    bpy.context.view_layer.objects.active = low
+    bpy.ops.object.select_all(action='DESELECT')
+    low.select_set(True)
+    dec = low.modifiers.new('dec', 'DECIMATE')
+    dec.ratio = 0.22
+    bpy.ops.object.modifier_apply(modifier='dec')
+    low.name = 'TerrainLow'
+    export_fbx(os.path.join(out_dir, 'terrain_low.fbx'), [low])
+    bpy.data.objects.remove(low, do_unlink=True)
 
     protos = {}
     created = place(locations, depth, make_height_sampler(data), protos, out_dir, bounds)
