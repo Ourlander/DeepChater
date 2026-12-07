@@ -288,6 +288,11 @@ function drawUnitsLayer() {
 }
 
 // ---- 二级矢量叠加：行政区划优先 ----
+const l1terrain = new Image();
+l1terrain.src = '../art/europe_terrain.png';
+let l1terrainReady = false;
+l1terrain.onload = () => { l1terrainReady = true; renderVector(); };
+
 const l2tint = new Image();
 l2tint.src = '../toscana/art/toscana_1450_fill.png';
 const l2terrain = new Image();
@@ -841,6 +846,16 @@ function renderVector() {
     ctx.lineWidth = 0.9;
     ctx.strokeStyle = 'rgba(30,24,16,0.42)';
     ctx.stroke();
+    ctx.restore();
+  }
+
+  // 全欧地形：2400 km 内渐显，multiply 只叠起伏不盖政体色
+  if (l1terrainReady && km < 2400 && scene === 0) {
+    const a1 = Math.max(0, Math.min(0.88, (2400 - km) / 1200));
+    ctx.save();
+    ctx.globalAlpha = a1;
+    ctx.globalCompositeOperation = 'multiply';
+    ctx.drawImage(l1terrain, tx, ty, baseW * scale, baseH * scale);
     ctx.restore();
   }
 
