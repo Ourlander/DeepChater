@@ -100,6 +100,7 @@
 <script src="l1_provinces_fine.js"></script>
 <script src="l1_provinces_lod2.js"></script>
 <script src="l1_hamlets.js"></script>
+<script src="l1_places.js"></script>
 <script src="l2_rivers.js"></script>
 <script src="units_render.js"></script>
 <script>
@@ -118,7 +119,8 @@ const SCENES = [
       ['#8d96a3', '斜纹 = 近似区域（阿尔巴尼亚、拉古萨、罗德岛）'],
       ['#4a4f57', '灰 = 未建模（距已知地点过远）'],
   ['#5c86a6', '蓝线 / 蓝块 = 水系（Natural Earth 现代底图，非 1450 实况）'],
-  ['#a88454', '棕线 = 陆路，蓝虚线 = 海路；王冠 = 首府']
+  ['#a88454', '棕线 = 陆路，蓝虚线 = 海路；王冠 = 首府'],
+  ['#342618', '小点 = 聚落（Natural Earth 现代地名，非 1450 实况）']
     ],
     info: [['政体', '46'], ['地点', '172'], ['道路', '203'], ['真实边界', '43 / 46']]
   },
@@ -909,6 +911,47 @@ function renderVector() {
     }
     ctx.fillStyle = 'rgba(44,32,20,0.5)';
     ctx.fill();
+  }
+
+  // 全欧有名聚落（Natural Earth 现代地名，仅作密度与名称层）
+  const PL = window.L1_PLACES;
+  if (PL && km < 900) {
+    const boxes = [];
+    const fitsP = (x, y, w, h) => !boxes.some(b =>
+      Math.abs(x - b.x) < (w + b.w) / 2 + 3 && Math.abs(y - b.y) < (h + b.h) / 2 + 2);
+    // 先画点
+    for (const p of PL.places) {
+      const q = toS(p.lon, p.lat);
+      if (q[0] < -10 || q[1] < -10 || q[0] > W + 10 || q[1] > H + 10) continue;
+      const r = p.pop > 200000 ? 2.4 : p.pop > 50000 ? 1.9 : 1.4;
+      ctx.beginPath();
+      ctx.arc(q[0], q[1], r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(52,38,24,0.75)';
+      ctx.fill();
+    }
+    // 再画名字：越近显示越多
+    const limit = km < 200 ? 120 : km < 400 ? 48 : 14;
+    let shown = 0;
+    for (const p of PL.places) {
+      if (shown >= limit) break;
+      const q = toS(p.lon, p.lat);
+      if (q[0] < -20 || q[1] < -20 || q[0] > W + 20 || q[1] > H + 20) continue;
+      const fs2 = p.pop > 200000 ? 12 : 11;
+      ctx.font = `${p.pop > 200000 ? 600 : 500} ${fs2}px "Microsoft YaHei", sans-serif`;
+      const w2 = ctx.measureText(p.n).width, h2 = fs2 + 2;
+      const lx = q[0] + w2 / 2 + 4;
+      if (!fitsP(lx, q[1], w2, h2)) continue;
+      boxes.push({ x: lx, y: q[1], w: w2, h: h2 });
+      shown++;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.lineWidth = 2.2;
+      ctx.strokeStyle = 'rgba(10,12,16,0.8)';
+      ctx.strokeText(p.n, q[0] + 4, q[1]);
+      ctx.fillStyle = '#e8dfc8';
+      ctx.fillText(p.n, q[0] + 4, q[1]);
+      ctx.textAlign = 'center';
+    }
   }
 
   // 细省格：400 km 以内换成托斯卡纳的 435 个细格，缩放才"越来越细"

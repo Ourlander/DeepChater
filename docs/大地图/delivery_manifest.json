@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-07 18:11",
- "file_count": 198,
- "total_bytes": 165255161,
+ "generated": "2026-12-07 18:20",
+ "file_count": 203,
+ "total_bytes": 216689377,
  "files": [
   {
    "path": "docs/大地图/data/locations.json",
@@ -623,8 +623,8 @@
   },
   {
    "path": "docs/大地图/审查器/index.html",
-   "bytes": 58727,
-   "sha256": "3312f316b9684c5ab2751179c29c4ff8b8178ea473d10d8b8b91ed15e0add18c",
+   "bytes": 60450,
+   "sha256": "8c5a73c003fa525662069fd454552061115216f7c1f6b810eeca3f35b9f34468",
    "group": "三级缩放审查器"
   },
   {
@@ -643,6 +643,12 @@
    "path": "docs/大地图/审查器/l1_land.js",
    "bytes": 123273,
    "sha256": "d9f2417cd26241bfda57890a7609e3e33b123ec10d3bafcd5c2109472d49b912",
+   "group": "三级缩放审查器"
+  },
+  {
+   "path": "docs/大地图/审查器/l1_places.js",
+   "bytes": 134741,
+   "sha256": "c607d5365455eaaf89504637aa734c4e095985881e65d7125118179043621a4a",
    "group": "三级缩放审查器"
   },
   {
@@ -835,6 +841,12 @@
    "path": "tools/map/build_l1_hamlets.py",
    "bytes": 1957,
    "sha256": "2a9e43625fc32886903c767e81a7031d2acf931239ea637c19fa9eaf5ee155cc",
+   "group": "生成器与校验器"
+  },
+  {
+   "path": "tools/map/build_l1_places.py",
+   "bytes": 2753,
+   "sha256": "2994643af6eda195594e5822403f62491a1dcfbbbee4537253109d1f0ee4fa6e",
    "group": "生成器与校验器"
   },
   {
@@ -1109,8 +1121,8 @@
   },
   {
    "path": "tools/map/rebuild_all.py",
-   "bytes": 5177,
-   "sha256": "e30fd2bb745f2baf5d315f4ad369dea7472d56fc7e98309914660e3d267ded34",
+   "bytes": 5233,
+   "sha256": "74bc0fbd1f3fa39ae529c9be79a866491f893c93c422ba0617f0c16db7e7fdbe",
    "group": "生成器与校验器"
   },
   {
@@ -1189,6 +1201,24 @@
    "path": "tools/map/source/historical/world_1492.geojson",
    "bytes": 3468360,
    "sha256": "b0e6b0f299fc7b191fd427547c83dec9808087d390304a37a32bc0357e97c1b8",
+   "group": "生成器与校验器"
+  },
+  {
+   "path": "tools/map/source/ne/ne_10m_populated_places.dbf",
+   "bytes": 48278068,
+   "sha256": "eff834a8727e06f28fc52b04393c462d074aecf9a7acd1b870e766240a995b6c",
+   "group": "生成器与校验器"
+  },
+  {
+   "path": "tools/map/source/ne/ne_10m_populated_places.shp",
+   "bytes": 205676,
+   "sha256": "f4073365d248dfe35a44cca6715bf5b4812fa723294ed6a37043d7a3e09cc998",
+   "group": "生成器与校验器"
+  },
+  {
+   "path": "tools/map/source/ne/ne_10m_populated_places.zip",
+   "bytes": 2811199,
+   "sha256": "cd149186f03d2603e0410da399b980a4357d0ac32d3a2305a49ed3dffcc41d7b",
    "group": "生成器与校验器"
   }
  ]

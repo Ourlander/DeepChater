@@ -40,6 +40,7 @@ STEPS_COMMON = [
     ('二级省格 LOD2', ['tools/map/build_l1_provinces_lod2.py']),
     ('全欧地形', ['tools/map/build_terrain_europe.py']),
     ('无名小聚落', ['tools/map/build_l1_hamlets.py']),
+    ('有名聚落', ['tools/map/build_l1_places.py']),
     ('二级细节', ['tools/map/build_l2_detail.py']),
     ('二级矢量叠加', ['tools/map/build_viewer_l2.py']),
     ('一级城市标签', ['tools/map/build_l1_cities.py']),
