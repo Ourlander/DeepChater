@@ -95,6 +95,7 @@
 <script src="l1_cities.js"></script>
 <script src="l1_water.js"></script>
 <script src="l1_roads.js"></script>
+<script src="l1_provinces.js"></script>
 <script src="l2_rivers.js"></script>
 <script src="units_render.js"></script>
 <script>
@@ -538,6 +539,15 @@ function polityAt(lon, lat) {
   return null;
 }
 
+function provinceAt(lon, lat) {
+  const PR = window.L1_PROVINCES;
+  if (!PR) return null;
+  for (const pv of PR.provinces) {
+    if (pv.cell && pv.cell.length > 2 && pointInRing(lon, lat, pv.cell)) return pv;
+  }
+  return null;
+}
+
 function showTip(p, sx, sy) {
   if (!tipEl) return;
   if (!p) { tipEl.style.display = 'none'; return; }
@@ -550,7 +560,9 @@ function showTip(p, sx, sy) {
     }
     if (best < 0.35) cap = name;
   }
+  const pv = window.__hoverProv;
   tipEl.innerHTML =
+    (pv ? '<div style="color:#d8c9a6;font-size:12px;margin-bottom:2px">' + pv.n + '</div>' : '') +
     '<b style="font-size:15px">' + p.name + '</b>' +
     (p.approx ? ' <span style="color:#e0b46a">（近似边界）</span>' : '') +
     '<br>辖地 ' + p.n + ' 处' +
@@ -567,6 +579,7 @@ function onStageMove(ev) {
   const ll = invertLCC(sx, sy, baseW, baseH);
   if (!ll) return;
   const p = polityAt(ll[0], ll[1]);
+  window.__hoverProv = p ? provinceAt(ll[0], ll[1]) : null;
   const changed = (p ? p.id : null) !== (hoverPol ? hoverPol.id : null);
   hoverPol = p;
   showTip(p, sx, sy);
@@ -688,6 +701,53 @@ function renderVector() {
     ctx.fill('evenodd');
   }
   if (LAND) ctx.restore();
+
+  // 省级结构（AoC2/HOI4 做法）：省内交替微明暗 + 细省界，远处不画免得糊
+  const PR = window.L1_PROVINCES;
+  const forceProv = new URLSearchParams(location.search).get('provinces') === '1';
+  if (PR && (km < 2500 || forceProv)) {
+    ctx.save();
+    // Voronoi 单元会被图幅矩形截断，沿海的省会在海上拉出扇形——
+    // 所以先裁到陆地轮廓内再画。这里直接用全局数据建路径，
+    // 不要依赖局部变量（之前用了 typeof 守卫，结果静默跳过了裁剪）。
+    const LD = window.L1_LAND;
+    if (LD && LD.rings) {
+      ctx.beginPath();
+      for (const ring of LD.rings) {
+        for (let k = 0; k < ring.length; k++) {
+          const q = toS(ring[k][0], ring[k][1]);
+          if (k === 0) ctx.moveTo(q[0], q[1]); else ctx.lineTo(q[0], q[1]);
+        }
+        ctx.closePath();
+      }
+      ctx.clip('evenodd');
+    }
+    // 交替斑块：同色系内做极淡的明暗差，看得出省界但不像拼图
+    for (let i = 0; i < PR.provinces.length; i++) {
+      const pv = PR.provinces[i];
+      if (!pv.cell || pv.cell.length < 3) continue;
+      ctx.beginPath();
+      for (let k = 0; k < pv.cell.length; k++) {
+        const q = toS(pv.cell[k][0], pv.cell[k][1]);
+        if (k === 0) ctx.moveTo(q[0], q[1]); else ctx.lineTo(q[0], q[1]);
+      }
+      ctx.closePath();
+      ctx.fillStyle = (i % 2 === 0) ? 'rgba(255,255,255,0.055)' : 'rgba(0,0,0,0.045)';
+      ctx.fill();
+    }
+    // 省内细线
+    ctx.beginPath();
+    for (const seg of PR.borders) {
+      const a = toS(seg[0][0], seg[0][1]);
+      const c = toS(seg[1][0], seg[1][1]);
+      ctx.moveTo(a[0], a[1]);
+      ctx.lineTo(c[0], c[1]);
+    }
+    ctx.lineWidth = 0.8;
+    ctx.strokeStyle = 'rgba(28,22,14,0.38)';
+    ctx.stroke();
+    ctx.restore();
+  }
 
   // 水系：湖泊与河流（Natural Earth 现代底图，非 1450 年实况）
   const WA = window.L1_WATER;
@@ -865,7 +925,7 @@ function renderVector() {
       }
     }
     if (clash) { if ('letterSpacing' in ctx) ctx.letterSpacing = '0px'; continue; }
-    ctx.fillStyle = 'rgba(26,20,12,0.16)';
+    ctx.fillStyle = 'rgba(26,20,12,0.22)';
     ctx.fillText(p.name, anchor[0], anchor[1]);
     if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
     placedArea.push({ x: anchor[0], y: anchor[1], w: target, h: afs });
@@ -1041,7 +1101,7 @@ function applyLayer(keepView) {
   img.onload = () => {
     baseW = img.naturalWidth; baseH = img.naturalHeight;
     fit();
-    setTimeout(applyUrlView, 60);   // 等布局完成再定位，否则拿到的是 0 尺寸
+    setTimeout(() => { applyUrlView(); if (typeof render === 'function') render(); renderVector(); }, 60);   // 等布局完成再定位
     render();
   };
   img.src = l.src;
