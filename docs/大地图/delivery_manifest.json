@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-07 11:00",
- "file_count": 106,
- "total_bytes": 67852559,
+ "generated": "2026-12-07 11:06",
+ "file_count": 108,
+ "total_bytes": 67879002,
  "files": [
   {
    "path": "docs/大地图/data/locations.json",
@@ -23,8 +23,8 @@
   },
   {
    "path": "docs/大地图/data/polity_sources.json",
-   "bytes": 6889,
-   "sha256": "cd531c74e2ff40cb5ea878b2cd1e46d9e7ed38ff0ae536d2f582b00c9d9a9531",
+   "bytes": 7019,
+   "sha256": "ea1617be0eee8c3a7b49d37eeb501f2fde2d6af0bc4f3dbc3e58b256fd9a76d3",
    "group": "一级（欧洲）数据"
   },
   {
@@ -47,8 +47,8 @@
   },
   {
    "path": "docs/大地图/art/europe_1450_political.png",
-   "bytes": 344247,
-   "sha256": "b10993199db02ce8710143a1e0a43868cf59ae2204ef422bf45ef4f54fdd7f1b",
+   "bytes": 344919,
+   "sha256": "6fa2ef267b05cb90402f2ebf83d97028ec28c6e4392231dcad8bc01ab006ef7b",
    "group": "一级图稿"
   },
   {
@@ -299,32 +299,32 @@
   },
   {
    "path": "docs/大地图/toscana/campaign/campaign_tuscany.fbx",
-   "bytes": 3224732,
-   "sha256": "d2c013ebf5171f3a5a5269c2a4049e29fe99d51ec776cc421557ccafd298fb35",
+   "bytes": 3222556,
+   "sha256": "20eb5c6b7abcbc6a8bfba41d4b687137bef320d08625a7699ce280bf74cdccd3",
    "group": "三维网格与预制件"
   },
   {
    "path": "docs/大地图/toscana/campaign/placement.json",
-   "bytes": 20108,
-   "sha256": "69e19e09bdcddaa8ea8101a0708ac9d73e29100cae9e5672aa26bad0a2b82d55",
+   "bytes": 20088,
+   "sha256": "27abfc2f7b24ec6f5472a014238de4c2c841c45f9f5ce1d998a04b9e03bc0b0e",
    "group": "三维网格与预制件"
   },
   {
    "path": "docs/大地图/toscana/campaign/preview_close.png",
-   "bytes": 2343969,
-   "sha256": "0b824b1398c2b43731e609e8c2a6993a53697163d47c2d08125359b716bf76a2",
+   "bytes": 2351539,
+   "sha256": "2316b93b496bc79428a1f98a86bf7610df8873560921f5fdd03b4957fcb4fa0d",
    "group": "三维网格与预制件"
   },
   {
    "path": "docs/大地图/toscana/campaign/preview_oblique.png",
-   "bytes": 2244661,
-   "sha256": "2ba3719ceb8225b8553e881852c4002fa5a025bc8bedb15806720eba02ce0d43",
+   "bytes": 2246798,
+   "sha256": "af832145a7d5a9c4e5a48b0da1c2d0822a520824d76f9666c8aaca6f312c2b45",
    "group": "三维网格与预制件"
   },
   {
    "path": "docs/大地图/toscana/campaign/preview_overview.png",
-   "bytes": 2206300,
-   "sha256": "24fe4956462362db437fd585b73f991a438bbfb915ce304914b3e2efac5b9c9c",
+   "bytes": 2213844,
+   "sha256": "ea0fad012aba232d5568d5f109974494ab4d5eaf09ccc68adc24bcc1610de918",
    "group": "三维网格与预制件"
   },
   {
@@ -336,7 +336,7 @@
   {
    "path": "docs/大地图/toscana/campaign/settle_capital_v1.fbx",
    "bytes": 46540,
-   "sha256": "da53099b97af4bf2ba1f181c524a9138f658fdf6f74ca94f5522e5841ff46167",
+   "sha256": "afe03b77ca589078f0f16044344f706d02cec8dd12dd9147dd63ac65f2478d0e",
    "group": "三维网格与预制件"
   },
   {
@@ -347,14 +347,14 @@
   },
   {
    "path": "docs/大地图/toscana/campaign/settle_castle_v0.fbx",
-   "bytes": 30300,
-   "sha256": "3588da63acf99bef3f66fdf944ee88bd45ca2ab4933a9c9db498c205e44e9776",
+   "bytes": 30332,
+   "sha256": "4edbdaa70d322b3c90bcdc0c889d39fc69db1d8635d085079454e5feccc20611",
    "group": "三维网格与预制件"
   },
   {
    "path": "docs/大地图/toscana/campaign/settle_castle_v1.fbx",
-   "bytes": 30540,
-   "sha256": "899aca6c2172f84600edb81189506cf0138aadfb1f4ca05745b9861d4acd0380",
+   "bytes": 30604,
+   "sha256": "5017b6e75a03c6c25cf53c97aa671be52acf5c4a91923f729e27e43d365d8082",
    "group": "三维网格与预制件"
   },
   {
@@ -365,8 +365,8 @@
   },
   {
    "path": "docs/大地图/toscana/campaign/settle_city_v0.fbx",
-   "bytes": 40828,
-   "sha256": "fe9ecb65e89ed5750be7ad5e8a7d26c9ffccbdb43bddd782f85e0ee61e42714d",
+   "bytes": 40860,
+   "sha256": "65d9fee088967c228ea2b4fb7d21ee59f7f15e8532a548eba688e72e757ca88b",
    "group": "三维网格与预制件"
   },
   {
@@ -377,14 +377,14 @@
   },
   {
    "path": "docs/大地图/toscana/campaign/settle_city_v2.fbx",
-   "bytes": 44716,
-   "sha256": "553e3766b224e467acfb7de5b0cc92dc3324ee0415adcc2ce652c7e229234057",
+   "bytes": 44636,
+   "sha256": "d52e5ad6892e6aa1419475c96f626246ce72be417057d0f5d765cea7f86c1158",
    "group": "三维网格与预制件"
   },
   {
    "path": "docs/大地图/toscana/campaign/settle_port_v0.fbx",
-   "bytes": 30364,
-   "sha256": "fa1984563dd2d1dadf269a2453327c5b991200dc06de8a02ecd79bda001693a2",
+   "bytes": 30380,
+   "sha256": "6f5c34f430e15643684d39a3377013e5223f234117ac6b13bbf714e51b3a44af",
    "group": "三维网格与预制件"
   },
   {
@@ -401,50 +401,50 @@
   },
   {
    "path": "docs/大地图/toscana/campaign/settle_town_v0.fbx",
-   "bytes": 33740,
-   "sha256": "da05aa4cfe062ecf71316540e62fc053f26f88883273bbab83afad874dbb0c8e",
+   "bytes": 33676,
+   "sha256": "916413ca3269de4b90bab6dca761b08a7f6ac9d349d7296ac87c4ada3b2cf0ff",
    "group": "三维网格与预制件"
   },
   {
    "path": "docs/大地图/toscana/campaign/settle_town_v1.fbx",
-   "bytes": 34924,
-   "sha256": "a5bc9299e59da76b4328aab3ed2d5bdae83048535a2cd1c25dfa4b83d1e2c532",
+   "bytes": 34972,
+   "sha256": "a2f4d91933e5e456b454d9293780fc7d784f13b699f749bd9d332c025afecb51",
    "group": "三维网格与预制件"
   },
   {
    "path": "docs/大地图/toscana/campaign/settle_town_v2.fbx",
-   "bytes": 36028,
-   "sha256": "f0f0aa00a72ef6107fc970dba31eec16e2924e9b7961dec8f40dda145b6d2709",
+   "bytes": 36124,
+   "sha256": "7cfcf3624e367b84416c8da2701d342c2f2b90159dc577553a4c8f7bc92042d4",
    "group": "三维网格与预制件"
   },
   {
    "path": "docs/大地图/toscana/campaign/settle_village_v0.fbx",
-   "bytes": 29004,
-   "sha256": "903b33810764db8fae4ce5f54f90e62c7bd12ffb36dab21aa6953697a7d65168",
+   "bytes": 29020,
+   "sha256": "b2cdb13c78dac6d79374201b4ded08fbe07de1c8fd765f0571229519a50ee0dd",
    "group": "三维网格与预制件"
   },
   {
    "path": "docs/大地图/toscana/campaign/settle_village_v1.fbx",
-   "bytes": 30300,
-   "sha256": "4aa5730f7ec622d280de17dd15b310390af293252e4ed734fe20d4dacfb9574b",
+   "bytes": 30268,
+   "sha256": "0df9f27c0272b98b5c5561ce800ba1b0b96df3a7aa58dd2b775c8089a70607d0",
    "group": "三维网格与预制件"
   },
   {
    "path": "docs/大地图/toscana/campaign/settle_village_v2.fbx",
-   "bytes": 31452,
-   "sha256": "824d17eef5927acb044c21c31c8fac408f4a8775eb6e87ceb575e4ab613dcb4b",
+   "bytes": 31500,
+   "sha256": "5d6df0c4e811335ecfeac03baec8f4f4bc2774b35c5e2a2f32d76b59391182a7",
    "group": "三维网格与预制件"
   },
   {
    "path": "docs/大地图/toscana/campaign/terrain.fbx",
    "bytes": 2235420,
-   "sha256": "805a91e5b0d3450daa92c274f84349a1756ef2771f99192364fdc0404619cdd0",
+   "sha256": "38d888fcacf24cd58ec32ac7ed00bdd25e89f1eec6749542ead4da9e5e6861cf",
    "group": "三维网格与预制件"
   },
   {
    "path": "docs/大地图/toscana/campaign/terrain_low.fbx",
    "bytes": 845612,
-   "sha256": "2788eddc09e2c1dff4502ec240b6508d0e9c9247e75c1c3c6388f6775be10efd",
+   "sha256": "c006d9007c6027a55ccdb063263ef4071e2d7c3c357cbd330dea3544253a6d26",
    "group": "三维网格与预制件"
   },
   {
@@ -455,8 +455,8 @@
   },
   {
    "path": "tools/map/build_campaign_scene.py",
-   "bytes": 30474,
-   "sha256": "dd30903a33506ab3f84c374cd53df87cc9dcaf83b22a330a1a078eb95db39167",
+   "bytes": 30810,
+   "sha256": "46bd148c8c2c0b92aeb7022fdd49bec23ba9ad80c9b12fd050d3bd2a9e6f4746",
    "group": "生成器与校验器"
   },
   {
@@ -491,8 +491,8 @@
   },
   {
    "path": "tools/map/build_historical_political.py",
-   "bytes": 20707,
-   "sha256": "51578bd6847fb2d0cdca57ead5dab6327d122fd7378dbdbc35fcb371a43627d8",
+   "bytes": 21674,
+   "sha256": "24e0014dcaccda034d692f100c89eb373ad15033404ece5f8940a22e48495fdb",
    "group": "生成器与校验器"
   },
   {
@@ -538,6 +538,12 @@
    "group": "生成器与校验器"
   },
   {
+   "path": "tools/map/check_determinism.py",
+   "bytes": 4423,
+   "sha256": "b477ad6efd1a45d1311e2eb51ce29b035652504fea4a7a4b5c8d41b247049d52",
+   "group": "生成器与校验器"
+  },
+  {
    "path": "tools/map/check_encounters.py",
    "bytes": 4024,
    "sha256": "ec5fafcee37df54c3e0293f3a37f40e60e2641ba243a56addcea5c8e03bbe338",
@@ -574,6 +580,12 @@
    "group": "生成器与校验器"
   },
   {
+   "path": "tools/map/check_province_sync.py",
+   "bytes": 4554,
+   "sha256": "93d10ec7e175b48cc15c9e3132394c0a9bec505807577e15af93d3120ce8e516",
+   "group": "生成器与校验器"
+  },
+  {
    "path": "tools/map/check_sea_clipping.py",
    "bytes": 5695,
    "sha256": "30f2126c056b6c061ab8aa27e128dc071cc4de29b73144902506ce3446ae5e8f",
@@ -599,8 +611,8 @@
   },
   {
    "path": "tools/map/verify_all.py",
-   "bytes": 5204,
-   "sha256": "d86e1c694f723f4d9dd6a39f2987956490b937996875502b012df756d95889f9",
+   "bytes": 5334,
+   "sha256": "0822a8512e1c0e52da69997880332ebfc7705723c1a54a9b05bb83b7043bb5a7",
    "group": "生成器与校验器"
   },
   {

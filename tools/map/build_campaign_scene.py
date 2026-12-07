@@ -265,13 +265,25 @@ def _gate(x, y, angle, mats):
     return parts
 
 
+def stable_hash(text):
+    """跨进程稳定的哈希。
+
+    Python 内置 hash() 对字符串每次启动都随机化，用它决定变体/朝向/缩放
+    会导致同一份数据每次重建产出不同的场景。这里用固定算法。
+    """
+    h = 0
+    for ch in str(text):
+        h = (h * 131 + ord(ch)) & 0xFFFFFFFF
+    return h
+
+
 def build_kind(kind, mats, variant=0):
     """按等级造聚落；variant 让同等级的聚落不完全一样。
 
     返回 (部件列表, 城门局部坐标或 None)。道路会吸附到城门，而不是聚落中心。
     """
     import random
-    rng = random.Random(hash((kind, variant)) & 0xFFFFFFFF)
+    rng = random.Random(stable_hash((kind, variant)))
     gate = None
 
     def jit(base, lo=0.82, hi=1.18):
@@ -630,7 +642,7 @@ def place(locations, depth, height_at, protos, out_dir, bounds):
     gates = {}
     for loc in locations:
         kind, pol = loc['type'], loc['polity_id']
-        h = hash(loc['id']) & 0xFFFFFFFF
+        h = stable_hash(loc['id'])
         variant = h % 3
         proto = protos.get((kind, pol, variant))
         if proto is None:

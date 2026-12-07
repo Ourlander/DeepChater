@@ -23,6 +23,14 @@ CASES = [
       'docs/大地图/toscana/art/toscana_1450.png']),
 ]
 
+# Blender 一步要跑 20 秒，太慢，不进默认检查；用 --with-blender 单独验
+BLENDER_CASE = (
+    '三维场景与预制件',
+    ['docs/大地图/toscana/campaign/terrain.fbx',
+     'docs/大地图/toscana/campaign/settle_capital_v0.fbx',
+     'docs/大地图/toscana/campaign/placement.json'],
+)
+
 
 def sha(path):
     h = hashlib.sha256()
@@ -58,6 +66,38 @@ def main():
             errors.append('%s 两次产出不同：%s' % (name, o))
 
     print()
+    if '--with-blender' in sys.argv:
+        import subprocess as sp
+        blender = os.path.join(ROOT, 'LivingVillage', 'tools', 'local',
+                               'blender-4.5.3-windows-x64', 'blender.exe')
+        if not os.path.exists(blender):
+            print('SKIP 找不到 Blender')
+        else:
+            args = [
+                '--npy', 'docs/大地图/toscana/terrain/heightmap.npy',
+                '--tex', 'docs/大地图/toscana/terrain/terrain_color.png',
+                '--locations', 'docs/大地图/toscana/data/locations.json',
+                '--roads', 'docs/大地图/toscana/data/roads.json',
+                '--meta', 'docs/大地图/toscana/terrain/heightmap_meta.json',
+                '--borders', 'docs/大地图/toscana/terrain/borders.json',
+                '--out', 'docs/大地图/toscana/campaign',
+            ]
+            cmd = [blender, '--background', '--factory-startup',
+                   '--python-exit-code', '1', '--python',
+                   'tools/map/build_campaign_scene.py', '--'] + args
+            first = None
+            for run_i in range(2):
+                sp.run(cmd, cwd=ROOT, capture_output=True)
+                cur = {o: sha(os.path.join(ROOT, o)) for o in BLENDER_CASE[1]}
+                if run_i == 0:
+                    first = cur
+                else:
+                    diff = [o for o in cur if cur[o] != first.get(o)]
+                    print('%-20s 一致 %d / 不同 %d'
+                          % (BLENDER_CASE[0], len(cur) - len(diff), len(diff)))
+                    for o in diff:
+                        errors.append('三维产物两次不同：%s' % o)
+
     if errors:
         print('错误 %d 条：' % len(errors))
         for e in errors:
