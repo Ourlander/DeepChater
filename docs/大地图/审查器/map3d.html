@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>新纪元 · 3D 战略地图（原型）</title>
+<style>
+  html,body{margin:0;height:100%;background:#0a0d12;overflow:hidden;
+    font:13px/1.6 'Microsoft YaHei',sans-serif;color:#e8dfc8}
+  #hud{position:absolute;left:14px;top:12px;background:rgba(12,14,18,.82);
+    border:1px solid rgba(200,180,140,.35);border-radius:8px;padding:10px 14px;z-index:5}
+  #hud b{font-size:15px}
+  #hud .k{color:#9aa0a8;font-size:12px;margin-top:4px}
+  #tip{position:absolute;right:14px;bottom:12px;color:#8f8straight;font-size:12px}
+</style>
+</head>
+<body>
+<div id="hud">
+  <b>新纪元 · 3D 战略地图（原型）</b>
+  <div class="k">拖拽：转视角 · 滚轮：缩放（越近越倾斜，像 HOI4）</div>
+  <div class="k" id="zoomline">距离 ——</div>
+</div>
+<script>
+window.onerror = function (m, src, line) {
+  const d = document.createElement('div');
+  d.style.cssText = 'position:absolute;left:14px;bottom:60px;color:#ff9a9a;font:13px monospace;z-index:9';
+  d.textContent = 'ERR: ' + m + ' @' + line;
+  document.body.appendChild(d);
+};
+</script>
+<script src="three.min.js"></script>
+<script src="map3d_height.js"></script>
+<script>
+// 原型：一张 3D 地形，缩放从俯视到斜视，验证"缩放到 3D"是否可行
+const W = 1400, H = 1050;          // 地图在世界里的尺寸
+const SEG_X = 512, SEG_Y = 384;    // 网格细分
+const EXAG = 110;                  // 高度夸张系数（地图可读性）
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x141a22);
+scene.fog = new THREE.Fog(0x141a22, 1800, 4200);
+
+const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 1, 8000);
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+renderer.setSize(innerWidth, innerHeight);
+document.body.appendChild(renderer.domElement);
+try {
+  const gl = renderer.getContext();
+  const info = gl.getParameter(gl.VERSION) + ' / ' + gl.getParameter(gl.RENDERER);
+  const d = document.createElement('div');
+  d.style.cssText = 'position:absolute;left:14px;bottom:20px;color:#9fe0a0;font:12px monospace;z-index:9';
+  d.textContent = 'WebGL: ' + info;
+  document.body.appendChild(d);
+} catch (e) {
+  const d = document.createElement('div');
+  d.style.cssText = 'position:absolute;left:14px;bottom:20px;color:#ff9a9a;font:12px monospace;z-index:9';
+  d.textContent = 'WebGL 不可用: ' + e.message;
+  document.body.appendChild(d);
+}
+
+const light = new THREE.DirectionalLight(0xfff2dc, 1.6);
+light.position.set(-700, 900, 500);
+scene.add(light);
+scene.add(new THREE.AmbientLight(0x9aa8b8, 1.1));
+
+const loader = new THREE.TextureLoader();
+let mesh = null;
+
+function build() {
+  const M = window.MAP3D;
+  const bin = atob(M.data);
+  const data = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) data[i] = bin.charCodeAt(i);
+  const gw = M.w, gh = M.h;
+
+  const geo = new THREE.PlaneGeometry(W, H, SEG_X, SEG_Y);
+  const pos = geo.attributes.position;
+  const colors = [];
+  const SEA = new THREE.Color(0x27435c);
+  const LOW = new THREE.Color(0x6f8a4e);
+  const MID = new THREE.Color(0x8a7c55);
+  const HIGH = new THREE.Color(0x9d9a92);
+  const SNOW = new THREE.Color(0xdedcd4);
+  for (let i = 0; i < pos.count; i++) {
+    const u = (pos.getX(i) + W / 2) / W;
+    const v = (pos.getY(i) + H / 2) / H;
+    const px = Math.min(gw - 1, Math.max(0, Math.round(u * (gw - 1))));
+    const py = Math.min(gh - 1, Math.max(0, Math.round((1 - v) * (gh - 1))));
+    const hh = data[py * gw + px] / 255;
+    const z = hh <= 0.07 ? 0 : (hh - 0.07) * EXAG;
+    pos.setZ(i, -z);
+    const t = hh <= 0.07 ? 0 : (hh - 0.07) / 0.93;
+    const c = new THREE.Color();
+    if (hh <= 0.07) c.copy(SEA);
+    else if (t < 0.18) c.copy(LOW).lerp(MID, t / 0.18);
+    else if (t < 0.45) c.copy(MID).lerp(HIGH, (t - 0.18) / 0.27);
+    else c.copy(HIGH).lerp(SNOW, Math.min(1, (t - 0.45) / 0.55));
+    colors.push(c.r, c.g, c.b);
+  }
+  geo.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+  geo.computeVertexNormals();
+
+  const mat = new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide });
+  mesh = new THREE.Mesh(geo, mat);
+  mesh.rotation.x = -Math.PI / 2;
+  scene.add(mesh);
+}
+
+build();
+
+// 相机：随距离改变俯角
+let dist = 2300, yaw = 0, dragging = false, lx = 0, ly = 0, targetPitch = 1.35;
+const center = new THREE.Vector3(0, 0, 0);
+
+function placeCamera() {
+  const t = Math.min(1, Math.max(0, (2300 - dist) / 2100));   // 0 远 → 1 近
+  const pitch = 0.25 + t * 1.05;                              // 接近 30°→75° 俯视
+  const cy = Math.sin(pitch) * dist;
+  const ch = Math.cos(pitch) * dist;
+  camera.position.set(Math.sin(yaw) * ch, cy, Math.cos(yaw) * ch);
+  camera.lookAt(center.x, 0, center.z);
+  const km = Math.round(240 + t * (4700 - 240));
+  const el = document.getElementById('zoomline');
+  if (el) el.textContent = '视野约 ' + km + ' km · 俯角 ' + Math.round(pitch * 180 / Math.PI) + '°';
+}
+placeCamera();
+
+renderer.domElement.addEventListener('mousedown', (e) => { dragging = true; lx = e.clientX; ly = e.clientY; });
+addEventListener('mouseup', () => { dragging = false; });
+addEventListener('mousemove', (e) => {
+  if (!dragging) return;
+  yaw -= (e.clientX - lx) * 0.005;
+  lx = e.clientX; ly = e.clientY;
+  placeCamera();
+});
+addEventListener('wheel', (e) => {
+  e.preventDefault();
+  dist = Math.min(2400, Math.max(150, dist * (e.deltaY > 0 ? 1.1 : 0.9)));
+  placeCamera();
+}, { passive: false });
+
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+
+function loop() {
+  requestAnimationFrame(loop);
+  renderer.render(scene, camera);
+}
+loop();
+
+// 无头验证：?dist=200 直接设定距离
+const q = new URLSearchParams(location.search);
+if (q.get('dist')) {
+  dist = Number(q.get('dist'));
+  if (q.get('yaw')) yaw = Number(q.get('yaw'));
+  placeCamera();
+}
+</script>
+</body>
+</html>
