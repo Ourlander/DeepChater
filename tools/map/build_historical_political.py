@@ -362,16 +362,48 @@ def main():
             if len(pts2) > 2:
                 dr.line(pts2 + [pts2[0]], fill=(10, 14, 18), width=2)
 
-    # 标签
-    for p in polities:
+    # 标签：按地点数从多到少排，逐个找不重叠的位置；放不下就跳过
+    placed = []
+
+    def overlaps(box):
+        for b in placed:
+            if not (box[2] < b[0] or box[0] > b[2] or box[3] < b[1] or box[1] > b[3]):
+                return True
+        return False
+
+    order = sorted(polities, key=lambda p: -sum(1 for l in locs if l['polity_id'] == p['id']))
+    for p in order:
         own = [l for l in locs if l['polity_id'] == p['id']]
-        if len(own) < 3:
+        if len(own) < 2:
             continue
         cx = sum(px(l['lon'], l['lat'])[0] for l in own) / len(own)
         cy = sum(px(l['lon'], l['lat'])[1] for l in own) / len(own)
         fs = int(max(15, min(30, 11 + 6 * math.log(len(own) + 1))))
         txt = p['name_zh']
-        dr.text((cx - len(txt) * fs / 2, cy), txt, fill=INK, font=_font(fs))
+        w = len(txt) * fs
+        h = fs + 6
+        tried = None
+        # 先试重心，再按环形偏移尝试
+        for (dx, dy) in [(0, 0)] + [(dx, dy) for r in (0.7, 1.5, 2.6)
+                                    for dx, dy in ((0, -r), (0, r), (-r, 0), (r, 0),
+                                                   (-r, -r), (r, -r), (-r, r), (r, r))]:
+            bx = cx - w / 2 + dx * fs
+            by = cy - h / 2 + dy * fs
+            box = (bx, by, bx + w, by + h)
+            if box[0] < 8 or box[1] < 70 or box[2] > W - 8 or box[3] > H - 40:
+                continue
+            if not overlaps(box):
+                tried = (bx, by, box)
+                break
+        if tried is None:
+            continue
+        bx, by, box = tried
+        placed.append(box)
+        # 标签被推得较远时画一条引线，避免看起来落在邻国境内
+        lcx, lcy = bx + w / 2, by + h / 2
+        if math.hypot(lcx - cx, lcy - cy) > fs * 0.8:
+            dr.line([(cx, cy), (lcx, lcy)], fill=(210, 206, 194), width=1)
+        dr.text((bx, by), txt, fill=INK, font=_font(fs))
 
     # 经纬网（每 5°），淡到不抢边界
     grid_col = (78, 84, 92)
