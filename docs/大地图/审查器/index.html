@@ -402,7 +402,7 @@ function drawL2Vectors(ctx, W, H) {
   // 6. 名称：政体 → 行省 → 城市，共用避让盒
   const placed = [];
   const fits = (x, y, w, h) => !placed.some(b =>
-    Math.abs(x - b.x) < (w + b.w) / 2 + 4 && Math.abs(y - b.y) < (h + b.h) / 2 + 3);
+    Math.abs(x - b.x) < (w + b.w) / 2 + 7 && Math.abs(y - b.y) < (h + b.h) / 2 + 5);
   const put = (x, y, w, h) => placed.push({ x, y, w, h });
 
   const drawText = (txt, x, y, fs, bold) => {
@@ -438,8 +438,11 @@ function drawL2Vectors(ctx, W, H) {
   // 行省名：缩得太远会挤，视野大于 260 km 时只画一部分
   const provFs = Math.max(11, Math.min(16, 11 * Math.pow(300 / kmView, 0.3)));
   for (const p of (D.provinces || [])) {
+    // 行省名与治所同名时只留一个，否则会叠出两行一样的字
+    if (p.seat && p.n === p.seat) continue;
     const x = tx + p.x * baseW * scale;
-    const y = ty + p.y * baseH * scale;
+    // 治所与政体中心常常重合：行省名整体下移，几个名字才都看得见
+    const y = ty + p.y * baseH * scale + provFs * 1.9;
     const w = p.n.length * provFs, h = provFs + 4;
     if (x < w / 2 || y < h || x > W - w / 2 || y > H - h) continue;
     if (!fits(x, y, w, h)) continue;
@@ -460,18 +463,25 @@ function drawL2Vectors(ctx, W, H) {
     const y = ty + s.y * baseH * scale;
     if (x < -20 || y < -20 || x > W + 20 || y > H + 20) continue;
     const w = s.n.length * cityFs, h = cityFs + 3;
-    const lx = x + w / 2 + 6;
+    let left = false;
+    let lx = x + w / 2 + 6;
+    if (lx + w / 2 > W - 4) {
+      // 靠右边缘：改画在点左边
+      lx = x - w / 2 - 6;
+      left = true;
+      if (lx - w / 2 < 4) continue;
+    }
     if (!fits(lx, y, w, h)) continue;
     put(lx, y, w, h);
     cityShown++;
     ctx.font = `500 ${cityFs}px "Microsoft YaHei", sans-serif`;
-    ctx.textAlign = 'left';
+    ctx.textAlign = left ? 'right' : 'left';
     ctx.textBaseline = 'middle';
     ctx.lineWidth = 2.2;
     ctx.strokeStyle = 'rgba(10,12,16,0.85)';
-    ctx.strokeText(s.n, x + 6, y);
+    ctx.strokeText(s.n, left ? x - 6 : x + 6, y);
     ctx.fillStyle = '#ece3cd';
-    ctx.fillText(s.n, x + 6, y);
+    ctx.fillText(s.n, left ? x - 6 : x + 6, y);
   }
   ctx.textAlign = 'center';
 }
