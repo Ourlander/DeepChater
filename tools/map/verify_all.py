@@ -39,6 +39,7 @@ CHECKS = [
     ('兵人对照用例', ['tools/map/run_unit_cases.py']),
     ('基座贴地', ['tools/map/check_base_contact.py']),
     ('河流数据', ['tools/map/check_rivers.py']),
+    ('二级覆盖全欧', ['tools/map/check_l2_coverage.py']),
 ]
 
 

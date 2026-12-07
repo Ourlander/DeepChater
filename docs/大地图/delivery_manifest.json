@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-07 18:27",
- "file_count": 206,
- "total_bytes": 218896590,
+ "generated": "2026-12-07 18:31",
+ "file_count": 207,
+ "total_bytes": 218899481,
  "files": [
   {
    "path": "docs/大地图/data/locations.json",
@@ -1060,6 +1060,12 @@
    "group": "生成器与校验器"
   },
   {
+   "path": "tools/map/check_l2_coverage.py",
+   "bytes": 2827,
+   "sha256": "476779dd387d9505f8893fa5c2263c5d0058072d592d4ad87649a0416edd2fcc",
+   "group": "生成器与校验器"
+  },
+  {
    "path": "tools/map/check_links.py",
    "bytes": 3099,
    "sha256": "52731cce83d13d9c9e563288d93a46b7ad83b68b6a85aee0c4d88fe179cbce1c",
@@ -1169,8 +1175,8 @@
   },
   {
    "path": "tools/map/verify_all.py",
-   "bytes": 5886,
-   "sha256": "887b771512968eff87a8d58feb9d2b3c7d37163beb13cedfa7c9a2e76362de45",
+   "bytes": 5950,
+   "sha256": "67efc81bde285c2c9cb791a70278ab4637a31ca982afa7612751d8a3f7b612f4",
    "group": "生成器与校验器"
   },
   {
