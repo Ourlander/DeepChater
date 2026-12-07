@@ -641,7 +641,7 @@ def _province_layers(locations, provinces, prov_colors, group_of=None):
     import numpy as np
     from PIL import Image
 
-    step = 8
+    step = 2
     gw, gh = WIDTH // step, HEIGHT // step
     pid = {p['id']: i for i, p in enumerate(provinces)}
     pts = []
@@ -659,13 +659,24 @@ def _province_layers(locations, provinces, prov_colors, group_of=None):
         arr = np.load(lcc_path)['labels']
         if arr.shape == (gh, gw):
             grid = arr.astype(np.int16)
+        elif gh % arr.shape[0] == 0 and gw % arr.shape[1] == 0:
+            # 地形加权的划分分辨率更低，按整数倍放大保留它沿山脊的走向
+            ry, rx = gh // arr.shape[0], gw // arr.shape[1]
+            grid = np.repeat(np.repeat(arr, ry, axis=0), rx, axis=1).astype(np.int16)
+            if grid.shape != (gh, gw):
+                grid = None
     if grid is None:
-        d = ((xs[..., None] - xy[None, None, :, 0]) ** 2 +
-             (ys[..., None] - xy[None, None, :, 1]) ** 2)
-        grid = pidx[np.argmin(d, axis=2)]
+        # 分块算最近地点，避免一次开出几百 MB 的距离矩阵
+        grid = np.zeros((gh, gw), dtype=np.int16)
+        for y0 in range(0, gh, 50):
+            y1 = min(gh, y0 + 50)
+            dy = (ys[y0:y1] - xy[None, :, 1]) ** 2
+            dx = (xs - xy[None, :, 0]) ** 2
+            d = dy[:, :, None] + dx[None, :, :]
+            grid[y0:y1] = pidx[np.argmin(d, axis=2)]
 
     cols = np.array(prov_colors, dtype=np.uint8)
-    fill = Image.fromarray(cols[grid], 'RGB').resize((WIDTH, HEIGHT), Image.BILINEAR)
+    fill = Image.fromarray(cols[grid], 'RGB').resize((WIDTH, HEIGHT), Image.NEAREST)
 
     b = np.zeros_like(grid, dtype=bool)
     # 低缩放时按政体分组算边界，政体内部的行省界线不画
@@ -676,8 +687,7 @@ def _province_layers(locations, provinces, prov_colors, group_of=None):
         gid = grid
     b[:-1, :] |= gid[:-1, :] != gid[1:, :]
     b[:, :-1] |= gid[:, :-1] != gid[:, 1:]
-    border = Image.fromarray((b * 255).astype(np.uint8), 'L').resize((WIDTH, HEIGHT), Image.BILINEAR)
-    border = border.point(lambda v: 255 if v > 110 else 0)
+    border = Image.fromarray((b * 255).astype(np.uint8), 'L').resize((WIDTH, HEIGHT), Image.NEAREST)
     return fill, border
 
 
@@ -740,10 +750,8 @@ def render(meta, polities, provinces, locations, roads, out_path, mode='polity',
         # 先用腐蚀收细，再做斜向断点虚线，避免看起来像一堵墙。
         if not fill_only:
             border = Image.composite(border, Image.new('L', (WIDTH, HEIGHT), 0), mask)
-            from PIL import ImageFilter
-            border = border.filter(ImageFilter.MinFilter(3))
-            border = border.filter(ImageFilter.MinFilter(3))
-            border = border.filter(ImageFilter.MinFilter(3))
+            # 1/2 分辨率下边界只有 2px，再做腐蚀会整条消失；直接保留并靠虚线减淡
+            # 2px 宽的边框经不起任何腐蚀，直接保留原始边界
             arr = np.array(border)
             yy, xx = np.mgrid[0:HEIGHT, 0:WIDTH]
             dash = ((xx + yy) // 10) % 2 == 0

@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-07 16:56",
+ "generated": "2026-12-07 16:59",
  "file_count": 182,
- "total_bytes": 157742041,
+ "total_bytes": 157692897,
  "files": [
   {
    "path": "docs/大地图/data/locations.json",
@@ -126,7 +126,7 @@
   {
    "path": "docs/大地图/toscana/data/manifest.json",
    "bytes": 1962,
-   "sha256": "ec6004b6c62f5de32e1b362f2699f51094de3df4591001f69d0e5c9fe8897b6f",
+   "sha256": "7a3af2bd073517c2bc3321dc86ba697cf23e32549f99eae986b1ef3489eeaaa5",
    "group": "二级三数据"
   },
   {
@@ -155,14 +155,14 @@
   },
   {
    "path": "docs/大地图/toscana/art/lod_0_europe.png",
-   "bytes": 3193230,
-   "sha256": "9379c8b30a9b70d1843a455aecec157eeaf2ed3f51324613c08ca9ee3f486dd3",
+   "bytes": 3187079,
+   "sha256": "e537e014cc6f67a579976f57f5965eaf1d5b60a73b3a426892e8466989b2b44e",
    "group": "二级三图稿"
   },
   {
    "path": "docs/大地图/toscana/art/lod_1_region.png",
-   "bytes": 3224226,
-   "sha256": "105bf0591f8ce3ca3389f011205a7c6c7a3796cb2b7b78b9e842fddef7461eb9",
+   "bytes": 3211664,
+   "sha256": "d841bd00e84699c495535d21c94a643daa76b8d8989d2eb6045d35322e75ffe8",
    "group": "二级三图稿"
   },
   {
@@ -179,20 +179,20 @@
   },
   {
    "path": "docs/大地图/toscana/art/toscana_1450_clean.png",
-   "bytes": 3413346,
-   "sha256": "8bbf4fa12dcdc62aa2a063fb75aaf78a48771e14b8e4656c5fddfbcdd210df68",
+   "bytes": 3400226,
+   "sha256": "493eb325b4f2ec927f7a656be567b31b3afe812b0b95826c11c3431e7ce9a0d3",
    "group": "二级三图稿"
   },
   {
    "path": "docs/大地图/toscana/art/toscana_1450_fill.png",
-   "bytes": 3021801,
-   "sha256": "f05aeaf12b3e6bbfd052f2e28c413b5bf348d59d8bcfaa559ffc9f6ccb9061d5",
+   "bytes": 3012357,
+   "sha256": "a66fc89e7bc6cdb76bbd3e8d399f81b0b397cb5016726bda6db79bdf6385ca02",
    "group": "二级三图稿"
   },
   {
    "path": "docs/大地图/toscana/art/toscana_1450_provinces.png",
-   "bytes": 3283317,
-   "sha256": "0fa8264127de9cd2563c169031b27bd0570cf7158c1438d77d7ede087af5198a",
+   "bytes": 3274784,
+   "sha256": "11c3adf2959272412bef26d37b3ff661d0b617a7f021d1324392563e68d62786",
    "group": "二级三图稿"
   },
   {
@@ -611,8 +611,8 @@
   },
   {
    "path": "docs/大地图/审查器/README.md",
-   "bytes": 3203,
-   "sha256": "0d3fc71be902e3146158d1f792b0c34260f3b867cbcad57ce315e9b2c975e94f",
+   "bytes": 3353,
+   "sha256": "e783f3eccf78786b89486fe72d29a2d0b01143243d80c7ba33e0bbc11a556979",
    "group": "三级缩放审查器"
   },
   {
@@ -851,8 +851,8 @@
   },
   {
    "path": "tools/map/build_toscana_map.py",
-   "bytes": 51520,
-   "sha256": "3e3eb099382ec30170393663bbf8792a2b5f29c2c868afd7aaf562956277b325",
+   "bytes": 52036,
+   "sha256": "4b8af49e04013d0ae5b12dc26c8c51725212b9227ae3249c5c70f347dc1e8935",
    "group": "生成器与校验器"
   },
   {
