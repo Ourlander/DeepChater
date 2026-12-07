@@ -301,6 +301,61 @@ def export_fbx(path, objs):
 
 # ---------------------------------------------------------------- 摆放与渲染
 
+def build_border_ribbon(segments, height_at, depth, bounds, width, lift, color, name):
+    """把一组经纬度线段做成贴地色带。"""
+    verts, faces = [], []
+    for seg in segments:
+        (lon1, lat1), (lon2, lat2) = seg[0], seg[1]
+        n1 = merc_norm(lon1, lat1, bounds)
+        n2 = merc_norm(lon2, lat2, bounds)
+        x1, y1 = _norm_to_world(n1[0], n1[1], depth)
+        x2, y2 = _norm_to_world(n2[0], n2[1], depth)
+        dx, dy = x2 - x1, y2 - y1
+        ln = math.hypot(dx, dy)
+        if ln < 1e-6:
+            continue
+        px, py = -dy / ln * width / 2, dx / ln * width / 2
+        z1 = height_at(n1[0], n1[1]) + lift
+        z2 = height_at(n2[0], n2[1]) + lift
+        base = len(verts)
+        verts += [(x1 + px, y1 + py, z1), (x1 - px, y1 - py, z1),
+                  (x2 + px, y2 + py, z2), (x2 - px, y2 - py, z2)]
+        faces.append((base, base + 1, base + 3, base + 2))
+    if not verts:
+        return None
+    mesh = bpy.data.meshes.new(name + 'Mesh')
+    mesh.from_pydata(verts, [], faces)
+    mesh.update()
+    obj = bpy.data.objects.new(name, mesh)
+    bpy.context.collection.objects.link(obj)
+    obj.data.materials.append(make_material(name + 'Mat', color, 0.9))
+    return obj
+
+
+def build_borders(borders, height_at, depth, bounds):
+    """政体边界画粗色带（颜色取两侧政体的混色），行省边界画细浅线。"""
+    groups = {}
+    for item in borders.get('polity', []):
+        key = (item['a'], item['b'])
+        groups.setdefault(key, []).append(item['seg'])
+
+    objs = []
+    for (a, b), segs in groups.items():
+        ca = POLITY_COLOR.get(a, (0.5, 0.5, 0.5, 1))
+        cb = POLITY_COLOR.get(b, (0.5, 0.5, 0.5, 1))
+        mix = tuple(min(1.0, 1.25 * (0.5 * x + 0.5 * y)) for x, y in zip(ca[:3], cb[:3])) + (1,)
+        o = build_border_ribbon(segs, height_at, depth, bounds, 0.85, 0.22, mix,
+                                'border_%s_%s' % (a, b))
+        if o:
+            objs.append(o)
+
+    o = build_border_ribbon(borders.get('province', []), height_at, depth, bounds,
+                            0.26, 0.14, (0.38, 0.30, 0.22, 1), 'border_province')
+    if o:
+        objs.append(o)
+    return objs
+
+
 def make_height_sampler(data):
     ny, nx = data.shape
 
@@ -529,6 +584,12 @@ def main():
 
     road_obj = build_roads(locations, roads, make_height_sampler(data), depth, bounds)
     print('道路 1 个合并网格')
+
+    if args.get('borders') and os.path.exists(args['borders']):
+        with open(args['borders'], 'r', encoding='utf-8') as f:
+            borders = json.load(f)
+        bobj = build_borders(borders, make_height_sampler(data), depth, bounds)
+        print('边界色带 %d 个物体' % len(bobj))
 
     # 逐等级导出聚落预制件（取每种等级的第一个）
     done = set()
