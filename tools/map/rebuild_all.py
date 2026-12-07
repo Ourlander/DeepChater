@@ -35,6 +35,8 @@ STEPS_COMMON = [
     ('一级陆地轮廓', ['tools/map/build_vector_land.py']),
     ('一级水系', ['tools/map/build_vector_water.py']),
     ('一级道路', ['tools/map/build_l1_roads.py']),
+    ('一级省界', ['tools/map/build_l1_provinces.py']),
+    ('二级细节', ['tools/map/build_l2_detail.py']),
     ('二级矢量叠加', ['tools/map/build_viewer_l2.py']),
     ('一级城市标签', ['tools/map/build_l1_cities.py']),
     ('纸张颗粒', ['tools/map/build_paper_grain.py']),

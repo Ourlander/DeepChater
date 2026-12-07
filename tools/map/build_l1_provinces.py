@@ -58,10 +58,33 @@ def main():
     S, N = b['south'] - 8, b['north'] + 8
     box = [[W, S], [E, S], [E, N], [W, N]]
 
+    # 用程序化抖动把省撒密：每个地点周围再生成 2 个子省治所。
+    # 这是艺术化创造，不是史料；但能让地图密度接近 AoC2 的省格。
+    import random
+
+    def stable_hash(s):
+        h = 0
+        for ch in s:
+            h = (h * 131 + ord(ch)) & 0xFFFFFFFF
+        return h
+
+    seeds = []
+    for l in locs:
+        seeds.append(dict(lon=l['lon'], lat=l['lat'], name=l['name_zh'],
+                          polity=l['polity_id'], parent=l['id'], kind='seat'))
+        rng = random.Random(stable_hash(l['id']))
+        for k in range(2):
+            ang = rng.uniform(0, 2 * math.pi)
+            rad = 0.22 + rng.random() * 0.22
+            lon = l['lon'] + rad * math.cos(ang) / max(0.3, math.cos(math.radians(l['lat'])))
+            lat = l['lat'] + rad * math.sin(ang)
+            seeds.append(dict(lon=lon, lat=lat, name=l['name_zh'],
+                              polity=l['polity_id'], parent=l['id'], kind='sub'))
+
     cells = []
-    for i, li in enumerate(locs):
+    for i, li in enumerate(seeds):
         poly = [list(p) for p in box]
-        for j, lj in enumerate(locs):
+        for j, lj in enumerate(seeds):
             if i == j:
                 continue
             poly = clip_halfplane(poly, li['lon'], li['lat'], lj['lon'], lj['lat'])
@@ -74,7 +97,7 @@ def main():
         return (round(p[0], 3), round(p[1], 3))
 
     edge_owner = {}
-    for i, li in enumerate(locs):
+    for i, li in enumerate(seeds):
         poly = cells[i]
         for k in range(len(poly)):
             a = key(poly[k])
@@ -89,14 +112,15 @@ def main():
         if len(owners) != 2:
             continue
         a, c = owners
-        if locs[a]['polity_id'] != locs[c]['polity_id']:
+        if seeds[a]['polity'] != seeds[c]['polity']:
             continue
         borders.append([[e[0][0], e[0][1]], [e[1][0], e[1][1]]])
 
     provinces = []
-    for i, li in enumerate(locs):
+    for i, si in enumerate(seeds):
         provinces.append(dict(
-            id=li['id'], n=li['name_zh'], pol=li['polity_id'],
+            id=(si['parent'] if si['kind'] == 'seat' else '%s_%d' % (si['parent'], i)),
+            n=si['name'], pol=si['polity'], kind=si['kind'],
             cell=[[round(p[0], 3), round(p[1], 3)] for p in cells[i]],
         ))
 

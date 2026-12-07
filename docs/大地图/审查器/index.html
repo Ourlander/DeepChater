@@ -865,6 +865,59 @@ function renderVector() {
     ctx.stroke();
   }
 
+  // 托斯卡纳细节：同一张画布上随缩放出现，不换图
+  const DT = window.L2_DETAIL;
+  if (DT && km < 1200) {
+    ctx.beginPath();
+    for (const seg of DT.province) {
+      const a = toS(seg[0][0], seg[0][1]);
+      const b = toS(seg[1][0], seg[1][1]);
+      ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]);
+    }
+    ctx.lineWidth = 0.8;
+    ctx.strokeStyle = 'rgba(58,42,28,0.5)';
+    ctx.stroke();
+
+    ctx.beginPath();
+    for (const r of DT.roads) {
+      for (let i = 0; i < r.pts.length; i++) {
+        const q = toS(r.pts[i][0], r.pts[i][1]);
+        if (i === 0) ctx.moveTo(q[0], q[1]); else ctx.lineTo(q[0], q[1]);
+      }
+    }
+    ctx.lineWidth = Math.max(0.8, Math.min(1.6, 500 / km));
+    ctx.strokeStyle = 'rgba(150,112,66,0.9)';
+    ctx.stroke();
+
+    if (window.L2_RIVERS) {
+      for (const lv of [1, 2, 3]) {
+        ctx.beginPath();
+        for (const sg of window.L2_RIVERS.segments) {
+          if (sg.order !== lv) continue;
+          const a = toS(sg.a[0][0], sg.a[0][1]);
+          const b = toS(sg.a[1][0], sg.a[1][1]);
+          ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]);
+        }
+        ctx.lineWidth = lv === 3 ? 1.5 : lv === 2 ? 1.0 : 0.7;
+        ctx.strokeStyle = 'rgba(96,132,156,0.6)';
+        ctx.stroke();
+      }
+    }
+
+    for (const p of DT.places) {
+      const q = toS(p.lon, p.lat);
+      if (q[0] < -20 || q[1] < -20 || q[0] > W + 20 || q[1] > H + 20) continue;
+      const r = p.t === 'capital' ? 3.2 : p.t === 'city' ? 2.6 : p.t === 'town' ? 2.1 : 1.9;
+      ctx.beginPath();
+      ctx.arc(q[0], q[1], r, 0, Math.PI * 2);
+      ctx.fillStyle = '#f2ead6';
+      ctx.fill();
+      ctx.lineWidth = 0.9;
+      ctx.strokeStyle = 'rgba(20,16,10,0.9)';
+      ctx.stroke();
+    }
+  }
+
   // 首府：用王冠状图标，而不是普通圆点
   const crown = (x, y, r, col) => {
     ctx.beginPath();
@@ -1011,6 +1064,12 @@ function renderVector() {
   }
 }
 
+function centerOn(fx, fy, sc) {
+  const W = stage.clientWidth, H = stage.clientHeight;
+  tx = W / 2 - fx * baseW * sc;
+  ty = H / 2 - fy * baseH * sc;
+}
+
 function applyUrlView() {
   const q = new URLSearchParams(location.search);
   const zi = parseFloat(q.get('z') || '0');
@@ -1133,9 +1192,9 @@ function zoomAt(cx, cy, factor) {
 }
 
 function autoCross() {
-  const km = screenKm();
-  if (scene < 2 && km <= T_IN[scene]) switchScene(scene + 1);
-  else if (scene > 0 && km >= T_OUT[scene - 1]) switchScene(scene - 1);
+  // 一级与二级已合并成同一张连续地图：缩放只增加细节，不再切换场景。
+  // 三级（局部 3D）改为点击城镇进入，不做缩放跳转。
+  return;
 }
 
 stage.addEventListener('wheel', e => {
