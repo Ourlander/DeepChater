@@ -25,6 +25,11 @@ def main():
     with io.open(os.path.join(DATA, 'polities.json'), encoding='utf-8') as f:
         pols = {p['id']: p for p in json.load(f)}
 
+    # 政体规模：用该政体的地点数当权重，用于首府限量
+    pol_n = {}
+    for l in locs:
+        pol_n[l['polity_id']] = pol_n.get(l['polity_id'], 0) + 1
+
     out = []
     for l in locs:
         if l['type'] not in VISIBLE_KM:
@@ -34,6 +39,7 @@ def main():
             lon=round(l['lon'], 4), lat=round(l['lat'], 4),
             km=VISIBLE_KM[l['type']],
             pol=pols.get(l['polity_id'], {}).get('name_zh', ''),
+            pn=pol_n.get(l['polity_id'], 0),
         ))
     out.sort(key=lambda x: x['id'])
     doc = dict(note='一级城市标签：km = 视野宽度小于该值时显示', cities=out)
