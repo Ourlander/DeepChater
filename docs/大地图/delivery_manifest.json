@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-07 19:08",
- "file_count": 209,
- "total_bytes": 219017646,
+ "generated": "2026-12-07 19:14",
+ "file_count": 211,
+ "total_bytes": 219125223,
  "files": [
   {
    "path": "docs/大地图/data/locations.json",
@@ -623,14 +623,20 @@
   },
   {
    "path": "docs/大地图/审查器/README.md",
-   "bytes": 5861,
-   "sha256": "d072ae507bc17c23d64f8622342535e2901b50b4ee198892bcba914752a185b1",
+   "bytes": 6301,
+   "sha256": "853498cc8b1c6e02e35b287bf2a21c28571307e51b3db151ca6076c992a6bf1c",
    "group": "三级缩放审查器"
   },
   {
    "path": "docs/大地图/审查器/index.html",
-   "bytes": 69416,
-   "sha256": "34532d6fa85e0345098461c81ca6b934f91a71063c08f784b24f41f27c2ffc3d",
+   "bytes": 73678,
+   "sha256": "67a352ed34d91edb68ee37430479d03f59f35917b2864317ddd656ede51d9ee8",
+   "group": "三级缩放审查器"
+  },
+  {
+   "path": "docs/大地图/审查器/l1_armies.js",
+   "bytes": 98595,
+   "sha256": "9795cc418d223b840e7b3b65fcfa7a6828d0334e2cf57f5b1931a1a475730942",
    "group": "三级缩放审查器"
   },
   {
@@ -847,6 +853,12 @@
    "path": "tools/map/build_historical_political.py",
    "bytes": 26595,
    "sha256": "811552954ea9214f8855038858559212da4378d6ef2656771600b766ff935b06",
+   "group": "生成器与校验器"
+  },
+  {
+   "path": "tools/map/build_l1_armies.py",
+   "bytes": 4218,
+   "sha256": "cb322c8fcf4afffdf2d40fd2bfcbc75caf0680d422c3ea4f73192e1df92b2c88",
    "group": "生成器与校验器"
   },
   {
@@ -1157,8 +1169,8 @@
   },
   {
    "path": "tools/map/rebuild_all.py",
-   "bytes": 5402,
-   "sha256": "d52b8270ad0ca5cfae88513375bea567072e0d4a10d6e859a3a342e01b93e21b",
+   "bytes": 5464,
+   "sha256": "1ae02110b1b8f1fa4c2d2df2bfdbb12107b5cbe53753f1aae763b33c55995156",
    "group": "生成器与校验器"
   },
   {

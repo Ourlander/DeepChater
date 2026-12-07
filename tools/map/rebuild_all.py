@@ -42,6 +42,7 @@ STEPS_COMMON = [
     ('意大利 z9 地形', ['tools/map/build_terrain_region.py', '--dem', 'italy_z9.npy', '--meta', 'italy_z9.json', '--out', 'docs/大地图/art/italy_terrain.png']),
     ('无名小聚落', ['tools/map/build_l1_hamlets.py']),
     ('有名聚落', ['tools/map/build_l1_places.py']),
+    ('全欧军队演示', ['tools/map/build_l1_armies.py']),
     ('二级细节', ['tools/map/build_l2_detail.py']),
     ('二级矢量叠加', ['tools/map/build_viewer_l2.py']),
     ('一级城市标签', ['tools/map/build_l1_cities.py']),

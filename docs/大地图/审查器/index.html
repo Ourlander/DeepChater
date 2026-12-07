@@ -109,6 +109,7 @@
 <script src="l1_hamlets.js"></script>
 <script src="l1_places.js"></script>
 <script src="l1_province_names.js"></script>
+<script src="l1_armies.js"></script>
 <script src="l2_rivers.js"></script>
 <script src="units_render.js"></script>
 <script>
@@ -297,7 +298,7 @@ function startUnitsLoop() {
   requestAnimationFrame(function tick(ts) {
     const dt = lastTs ? Math.min(100, ts - lastTs) : 16;
     lastTs = ts;
-    if (scene === 1 && unitsOn && window.UNITS_RENDER) {
+    if ((scene === 0 || scene === 1) && unitsOn && window.UNITS_RENDER) {
       window.UNITS_RENDER.step(dt);
       drawUnitsLayer();
     }
@@ -324,6 +325,72 @@ function ctx0() { return document.getElementById('vec').getContext('2d'); }
 
 const unitsCanvas = document.getElementById('units');
 
+// 全欧军队 counter：随同一个模拟时钟移动
+function drawArmiesLayer(ctx, W, H) {
+  const A = window.L1_ARMIES;
+  if (!A || !A.armies || !window.UNITS_RENDER) return;
+  const hours = window.UNITS_RENDER.clockHours();
+  for (const a of A.armies) {
+    const s = a.samples;
+    if (!s || !s.length) continue;
+    const maxT = s[s.length - 1].t;
+    const t = hours % (maxT + 24);
+    const tt = Math.min(t, maxT);
+    let pt = s[s.length - 1];
+    for (let i = 1; i < s.length; i++) {
+      if (tt <= s[i].t) {
+        const p = s[i - 1], q = s[i];
+        const k = q.t === p.t ? 0 : (tt - p.t) / (q.t - p.t);
+        pt = { lon: p.lon + (q.lon - p.lon) * k, lat: p.lat + (q.lat - p.lat) * k };
+        break;
+      }
+    }
+    const ip = window.LCC.imageXY(pt.lon, pt.lat, baseW, baseH, SCENES[0].bounds);
+    const x = tx + ip[0] * scale, y = ty + ip[1] * scale;
+    if (x < -40 || y < -40 || x > W + 40 || y > H + 40) continue;
+
+    const wBox = 30, hBox = 18, r = 3;
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.beginPath();
+    ctx.moveTo(-wBox / 2 + r, -hBox / 2);
+    ctx.arcTo(wBox / 2, -hBox / 2, wBox / 2, hBox / 2, r);
+    ctx.arcTo(wBox / 2, hBox / 2, -wBox / 2, hBox / 2, r);
+    ctx.arcTo(-wBox / 2, hBox / 2, -wBox / 2, -hBox / 2, r);
+    ctx.arcTo(-wBox / 2, -hBox / 2, wBox / 2, -hBox / 2, r);
+    ctx.closePath();
+    ctx.fillStyle = a.color || '#888';
+    ctx.fill();
+    ctx.lineWidth = 1.6;
+    ctx.strokeStyle = 'rgba(8,10,14,0.95)';
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.strokeStyle = 'rgba(250,245,230,0.95)';
+    ctx.lineWidth = 1.6;
+    if (a.kind === 'infantry') {
+      ctx.moveTo(-6, -5); ctx.lineTo(6, 5);
+      ctx.moveTo(-6, 5); ctx.lineTo(6, -5);
+    } else if (a.kind === 'cavalry') {
+      ctx.moveTo(7, -5); ctx.lineTo(-7, 5);
+    } else {
+      ctx.moveTo(0, -5); ctx.lineTo(0, 5);
+      ctx.moveTo(-5, -5); ctx.lineTo(5, -5);
+    }
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.font = '600 11px "Microsoft YaHei", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'top';
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = 'rgba(8,10,14,0.9)';
+    ctx.strokeText(a.strength, x, y + 11);
+    ctx.fillStyle = '#f2ede0';
+    ctx.fillText(a.strength, x, y + 11);
+  }
+}
+
 function drawUnitsLayer() {
   const c = unitsCanvas;
   const W = stage.clientWidth, H = stage.clientHeight;
@@ -335,7 +402,9 @@ function drawUnitsLayer() {
   const ctx = c.getContext('2d');
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.clearRect(0, 0, W, H);
-  if (scene !== 1 || !unitsOn || !window.UNITS_RENDER) return;
+  if (!unitsOn || !window.UNITS_RENDER) return;
+  if (scene === 0 || scene === 1) drawArmiesLayer(ctx, W, H);
+  if (scene !== 1) return;
   window.UNITS_RENDER.draw(ctx, W, H, tx, ty, scale, baseW, baseH, SCENES[0].bounds, true);
 }
 
@@ -968,6 +1037,13 @@ function renderVector() {
     setTimeout(buildPopColors, 300);
     // 预计算每个格子的图像像素包围盒（只算一次），用于视口裁剪
     const toImg = (lon, lat) => window.VEC.imageXY(lon, lat, baseW, baseH);
+    P2.__cen = P2.provinces.map(function (pv) {
+      const c = pv.cell || [];
+      if (!c.length) return null;
+      let x = 0, y = 0;
+      for (const p of c) { x += p[0]; y += p[1]; }
+      return [x / c.length, y / c.length];
+    });
     P2.__bb = P2.provinces.map(function (pv) {
       let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
       const c = pv.cell || [];
@@ -1065,6 +1141,53 @@ function renderVector() {
     }
     ctx.fillStyle = `rgba(44,32,20,${(0.5 * hmAlpha).toFixed(2)})`;
     ctx.fill();
+  }
+
+  // 省名：近景常显（CK3 式），按到屏幕中心的距离限量
+  const PN = window.L1_PROVINCE_NAMES;
+  if (PN && P2 && P2.__cen && km < 300 && km > 130) {
+    const cxf = (W / 2 - tx) / scale, cyf = (H / 2 - ty) / scale;
+    const cands = [];
+    for (let i = 0; i < P2.__cen.length; i++) {
+      const c = P2.__cen[i];
+      if (!c) continue;
+      const q = toS(c[0], c[1]);
+      if (q[0] < 20 || q[1] < 20 || q[0] > W - 20 || q[1] > H - 20) continue;
+      cands.push([Math.hypot(q[0] - W / 2, q[1] - H / 2), i, q]);
+    }
+    cands.sort((a, b) => a[0] - b[0]);
+    const limit = km < 120 ? 60 : 26;
+    const pboxes = [];
+    const seenNames = new Set();
+    let shown = 0;
+    for (const item of cands) {
+      if (shown >= limit) break;
+      const i = item[1], q = item[2];
+      const txt = PN.names[i];
+      if (!txt) continue;
+      if (seenNames.has(txt)) continue;
+      const fs2 = 10;
+      ctx.font = `500 ${fs2}px "Microsoft YaHei", sans-serif`;
+      const w2 = ctx.measureText(txt).width, h2 = fs2 + 2;
+      const x = q[0], y = q[1] - 8;
+      let clash = false;
+      for (const b of pboxes) {
+        if (Math.abs(x - b.x) < (w2 + b.w) / 2 + 3 && Math.abs(y - b.y) < (h2 + b.h) / 2 + 2) {
+          clash = true; break;
+        }
+      }
+      if (clash) continue;
+      pboxes.push({ x: x, y: y, w: w2, h: h2 });
+      seenNames.add(txt);
+      shown++;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.lineWidth = 2.2;
+      ctx.strokeStyle = 'rgba(10,12,16,0.55)';
+      ctx.strokeText(txt, x, y);
+      ctx.fillStyle = 'rgba(232,222,200,0.72)';
+      ctx.fillText(txt, x, y);
+    }
   }
 
   // 全欧有名聚落（Natural Earth 现代地名，仅作密度与名称层）
