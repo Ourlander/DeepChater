@@ -901,7 +901,8 @@ function renderVector() {
 
   // 无名小聚落：只画点不标名，给二级放大后的密度（不是史料）
   const HM = window.L1_HAMLETS;
-  if (HM && km < 700) {
+  const hmAlpha = Math.max(0, Math.min(1, (700 - km) / 200));
+  if (HM && hmAlpha > 0) {
     ctx.beginPath();
     for (const p of HM.places) {
       const q = toS(p[0], p[1]);
@@ -909,13 +910,14 @@ function renderVector() {
       ctx.moveTo(q[0] + 1.1, q[1]);
       ctx.arc(q[0], q[1], 1.1, 0, Math.PI * 2);
     }
-    ctx.fillStyle = 'rgba(44,32,20,0.5)';
+    ctx.fillStyle = `rgba(44,32,20,${(0.5 * hmAlpha).toFixed(2)})`;
     ctx.fill();
   }
 
   // 全欧有名聚落（Natural Earth 现代地名，仅作密度与名称层）
   const PL = window.L1_PLACES;
-  if (PL && km < 900) {
+  const plAlpha = Math.max(0, Math.min(1, (900 - km) / 200));
+  if (PL && plAlpha > 0) {
     const boxes = [];
     const fitsP = (x, y, w, h) => !boxes.some(b =>
       Math.abs(x - b.x) < (w + b.w) / 2 + 3 && Math.abs(y - b.y) < (h + b.h) / 2 + 2);
@@ -923,10 +925,10 @@ function renderVector() {
     for (const p of PL.places) {
       const q = toS(p.lon, p.lat);
       if (q[0] < -10 || q[1] < -10 || q[0] > W + 10 || q[1] > H + 10) continue;
-      const r = p.pop > 200000 ? 2.4 : p.pop > 50000 ? 1.9 : 1.4;
+      const r = (p.pop > 200000 ? 2.4 : p.pop > 50000 ? 1.9 : 1.4) * (0.6 + 0.4 * plAlpha);
       ctx.beginPath();
       ctx.arc(q[0], q[1], r, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(52,38,24,0.75)';
+      ctx.fillStyle = `rgba(52,38,24,${(0.75 * plAlpha).toFixed(2)})`;
       ctx.fill();
     }
     // 再画名字：越近显示越多
@@ -956,7 +958,8 @@ function renderVector() {
 
   // 细省格：400 km 以内换成托斯卡纳的 435 个细格，缩放才"越来越细"
   const PF = window.L1_PROVINCES_FINE;
-  if (PF && (km <= 400 || forceProv)) {
+  const pfAlpha = Math.max(0, Math.min(1, (450 - km) / 70));
+  if (PF && (pfAlpha > 0 || forceProv)) {
     ctx.save();
     const LD2 = window.L1_LAND;
     if (LD2 && LD2.rings) {
@@ -979,7 +982,9 @@ function renderVector() {
         if (k === 0) ctx.moveTo(q[0], q[1]); else ctx.lineTo(q[0], q[1]);
       }
       ctx.closePath();
-      ctx.fillStyle = (i % 2 === 0) ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.045)';
+      ctx.fillStyle = (i % 2 === 0)
+        ? `rgba(255,255,255,${(0.05 * pfAlpha).toFixed(3)})`
+        : `rgba(0,0,0,${(0.045 * pfAlpha).toFixed(3)})`;
       ctx.fill();
     }
     ctx.beginPath();
@@ -989,7 +994,7 @@ function renderVector() {
       ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]);
     }
     ctx.lineWidth = 0.9;
-    ctx.strokeStyle = 'rgba(30,24,16,0.42)';
+    ctx.strokeStyle = `rgba(30,24,16,${(0.42 * pfAlpha).toFixed(2)})`;
     ctx.stroke();
     ctx.restore();
   }
