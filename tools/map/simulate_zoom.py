@@ -8,6 +8,7 @@
 """
 import io
 import json
+import math
 import os
 import sys
 
@@ -47,6 +48,32 @@ def scan(items, total, label, errors):
     return worst
 
 
+def reverse_scan(items, label, errors):
+    """从 zoom 3 缩回 0，逐档对比正反两次的可见集合。"""
+    prev_ids = {o['id'] for o in items if o.get('lod_min_zoom', 0) <= 3.0 + 1e-9}
+    z = round(2.95, 2)
+    while z >= -1e-9:
+        ids = {o['id'] for o in items if o.get('lod_min_zoom', 0) <= z + 1e-9}
+        if not ids <= prev_ids:
+            added = ids - prev_ids
+            errors.append('%s 缩小时在 zoom %.2f 反而新增：%s'
+                          % (label, z, sorted(added)[:3]))
+        prev_ids = ids
+        z = round(z - STEP, 2)
+
+
+def histogram(items, label):
+    """出现阈值的分布：任何 0.1 宽度的桶里不该挤进太多对象。"""
+    vals = [o.get('lod_min_zoom', 0) for o in items]
+    buckets = {}
+    for v in vals:
+        buckets[round(math.floor(v * 10) / 10, 1)] = buckets.get(round(math.floor(v * 10) / 10, 1), 0) + 1
+    worst = max(buckets.items(), key=lambda kv: kv[1])
+    print('%s 出现阈值分布（0.1 桶）：%s' % (label, ', '.join(
+        '%.1f:%d' % (k, buckets[k]) for k in sorted(buckets))))
+    return worst, len(items)
+
+
 def main():
     locs = load('locations.json')
     roads = load('roads.json')
@@ -57,6 +84,16 @@ def main():
     rw = scan(roads, len(roads), '道路', errors)
     print('聚落最大单步新增：zoom %.2f 时 +%d' % (zw[0], zw[2]))
     print('道路最大单步新增：zoom %.2f 时 +%d' % (rw[0], rw[2]))
+
+    reverse_scan(locs, '聚落', errors)
+    reverse_scan(roads, '道路', errors)
+
+    worst_l, total_l = histogram(locs, '聚落')
+    worst_r, total_r = histogram(roads, '道路')
+    if worst_l[1] > max(8, total_l * 0.35):
+        errors.append('聚落有 %.1f 档挤了 %d 个（总量 %d）' % (worst_l[0], worst_l[1], total_l))
+    if worst_r[1] > max(12, total_r * 0.35):
+        errors.append('道路有 %.1f 档挤了 %d 条（总量 %d）' % (worst_r[0], worst_r[1], total_r))
 
     # 各档可见数量（按 0.25 步长打印）
     print()

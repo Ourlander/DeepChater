@@ -357,7 +357,7 @@ RIVERS = [
 ]
 
 
-def _stagger(base, key):
+def _stagger(base, key, spread=0.24):
     """给 lod_min_zoom 加确定性抖动。
 
     同一等级如果阈值完全相同，缩放时会让几十个对象在同一帧一起出现，
@@ -366,7 +366,7 @@ def _stagger(base, key):
     h = 0
     for ch in str(key):
         h = (h * 131 + ord(ch)) & 0xFFFFFFFF
-    offset = ((h % 25) / 24.0 - 0.5) * 0.24
+    offset = ((h % 25) / 24.0 - 0.5) * spread
     return round(min(3.0, max(0.0, base + offset)), 2)
 
 
@@ -424,7 +424,7 @@ def build():
                 km=round(km, 1), days=days, terrain=terrain,
                 danger=DANGER.get(terrain, 2), seasonal=False, waypoints=[],
                 **{'class': 'main' if is_main else 'secondary'},
-                lod_min_zoom=_stagger(LOD_ROAD_ZOOM.get('main' if is_main else 'secondary', 1.5), a + b),
+                lod_min_zoom=_stagger(LOD_ROAD_ZOOM.get('main' if is_main else 'secondary', 1.5), a + b, 0.6),
             ))
 
     meta = dict(
