@@ -55,18 +55,27 @@
   <div id="perf" style="position:absolute;left:12px;bottom:44px;display:none;background:rgba(10,12,16,0.85);color:#d8e0c8;border-radius:4px;padding:4px 8px;font:12px/1.4 monospace;z-index:30"></div>
   <div id="sel" style="position:absolute;right:16px;bottom:60px;display:none;min-width:240px;background:rgba(12,14,18,0.94);color:#f2ecdc;border:1px solid rgba(200,180,140,0.5);border-radius:8px;padding:10px 14px;font:13px/1.6 'Microsoft YaHei',sans-serif;z-index:25"></div>
   <div id="tip" style="position:absolute;pointer-events:none;display:none;background:rgba(12,14,18,0.92);color:#f2ecdc;border:1px solid rgba(200,180,140,0.45);border-radius:6px;padding:8px 12px;font:13px/1.5 'Microsoft YaHei',sans-serif;max-width:260px;z-index:20;box-shadow:0 4px 18px rgba(0,0,0,0.45)"></div>
+  <div id="three" style="position:absolute;inset:0;display:none;background:#06080b;z-index:30">
+    <img id="threeimg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain">
+    <div style="position:absolute;left:16px;bottom:16px;display:flex;gap:8px;z-index:31">
+      <button id="three_ov">全景</button>
+      <button id="three_ob">斜视</button>
+      <button id="three_cl">近景</button>
+    </div>
+    <div id="threecap" style="position:absolute;right:16px;bottom:16px;color:#cbbf9f;
+      font:12px/1.5 'Microsoft YaHei',sans-serif;background:rgba(10,12,16,0.7);
+      padding:6px 10px;border-radius:6px;z-index:31">托斯卡纳 3D 沙盘 · 静态预览</div>
+  </div>
   <div id="labels"></div>
 </div>
 
 <div id="hud">
-  <h1>新纪元 · 三级地图审查器</h1>
-  <div class="sub">滚轮缩放（往返回跨级）· 拖拽平移 · 双击放大</div>
+  <h1>新纪元 · 战略地图</h1>
+  <div class="sub">滚轮缩放 · 拖拽平移 · 双击放大 · 同一张地图</div>
 
-  <div class="tabs">
-    <button data-scene="0" class="on">一级 全欧</button>
-    <button data-scene="1">二级 区域（×8）</button>
-    <button data-scene="2">三级 局部</button>
-    <button data-scene="3">三级 转盘</button>
+  <div class="row" style="margin-top:8px">
+    <button id="enter3d">进入 3D 场景</button>
+    <button id="backmap" style="display:none">返回地图</button>
   </div>
   <div id="modes" style="display:flex;gap:6px;margin:8px 0 4px">
     <button data-mode="political" class="on">政治</button>
@@ -127,7 +136,7 @@ window.onerror = function (msg, src, line) {
 
 const SCENES = [
   {
-    name: '一级 · 欧洲政治图 1450',
+    name: '战略地图 · 欧洲 1450',
     groundKm: 4700,
     bounds: [-12, 24, 48, 72],          // west, south, east, north
     layers: [
@@ -205,6 +214,13 @@ const legendEl = document.getElementById('legend');
 const autoBox = document.getElementById('auto');
 
 let scene = 0, layerIdx = 0, scale = 1, tx = 0, ty = 0;
+// ?scene3d=1：直接进入 3D（无头验证用）
+setTimeout(function () {
+  if (new URLSearchParams(location.search).get('scene3d') !== '1') return;
+  const b = document.getElementById('enter3d');
+  if (b) b.click();
+}, 1200);
+
 let mapMode = 'political';
 
 // 人口模式：每个二级省格按最近聚落的人口取色（现代人口，非 1450 实况）
@@ -300,7 +316,7 @@ function startUnitsLoop() {
   requestAnimationFrame(function tick(ts) {
     const dt = lastTs ? Math.min(100, ts - lastTs) : 16;
     lastTs = ts;
-    if ((scene === 0 || scene === 1) && unitsOn && window.UNITS_RENDER) {
+    if (!previewing && (scene === 0 || scene === 1) && unitsOn && window.UNITS_RENDER) {
       window.UNITS_RENDER.step(dt);
       drawUnitsLayer();
     }
@@ -798,6 +814,7 @@ if (!window.__l1HoverBound) {
 
 // 交互预览：把上一帧矢量层做几何变换，避免每格滚轮都重绘
 let lastVec = null;          // { tx, ty, s } 上一次精绘时的视图
+let previewing = false;      // 预览变换期间冻结军队层重画
 let vecTimer = null;
 
 function previewVec() {
@@ -808,6 +825,12 @@ function previewVec() {
   const py = ty - lastVec.ty * k;
   vecCanvas.style.transformOrigin = '0 0';
   vecCanvas.style.transform = `translate(${px}px, ${py}px) scale(${k})`;
+  // 军队层跟着一起变，否则缩放瞬间图标会"先飞走"
+  if (unitsCanvas) {
+    unitsCanvas.style.transformOrigin = '0 0';
+    unitsCanvas.style.transform = `translate(${px}px, ${py}px) scale(${k})`;
+  }
+  previewing = true;
 }
 
 function scheduleVector(delay) {
@@ -815,6 +838,8 @@ function scheduleVector(delay) {
   vecTimer = setTimeout(function () {
     vecTimer = null;
     vecCanvas.style.transform = 'none';
+    if (unitsCanvas) unitsCanvas.style.transform = 'none';
+    previewing = false;
     renderVector();
   }, typeof delay === 'number' ? delay : 110);
 }
@@ -2159,33 +2184,41 @@ stage.addEventListener('dblclick', e => {
   zoomAt(e.clientX - r.left, e.clientY - r.top, 1.8);
 });
 
-document.querySelectorAll('.tabs button').forEach(b =>
-  b.addEventListener('click', () => {
-    const idx = Number(b.dataset.scene);
-    const target = SCENES[idx];
-    if (idx === 0) {
-      // 一级 = 回到全欧视野
-      scene = 0;
-      layerIdx = 0;
-      fit();
-      render();
-      return;
+// 战略地图只有一张：3D 是"进入场景"，不是另一张地图
+(function () {
+  const e3 = document.getElementById('enter3d');
+  const bm = document.getElementById('backmap');
+  const ov = document.getElementById('three');
+  const im = document.getElementById('threeimg');
+  const SRC = {
+    ov: '../toscana/campaign/preview_overview.png',
+    ob: '../toscana/campaign/preview_oblique.png',
+    cl: '../toscana/campaign/preview_close.png'
+  };
+  function show(which) {
+    if (!ov || !im) return;
+    im.src = SRC[which] || SRC.ov;
+    ov.style.display = 'block';
+    if (bm) bm.style.display = '';
+    if (unitsCanvas) {
+      const c = unitsCanvas.getContext('2d');
+      c.setTransform(1, 0, 0, 1, 0, 0);
+      c.clearRect(0, 0, unitsCanvas.width, unitsCanvas.height);
     }
-    if (target && target.zoomPreset && (scene === 0 || scene === 1)) {
-      // 二级 = 在同一张连续地图上放大到区域尺度，不换图
-      const cx = stage.clientWidth / 2, cy = stage.clientHeight / 2;
-      const before = { x: (cx - tx) / scale, y: (cy - ty) / scale };
-      if (screenKm() > 1000) {
-        scale = Math.min(80, Math.max(0.05, scale * target.zoomPreset));
-        tx = cx - before.x * scale;
-        ty = cy - before.y * scale;
-      }
-      scene = 1;
-      render();
-      return;
-    }
-    switchScene(idx);
-  }));
+  }
+  if (e3) e3.onclick = () => show('ov');
+  if (bm) bm.onclick = () => {
+    if (ov) ov.style.display = 'none';
+    bm.style.display = 'none';
+    fit();
+    render();
+  };
+  const band = (id, key) => {
+    const el = document.getElementById(id);
+    if (el) el.onclick = () => show(key);
+  };
+  band('three_ov', 'ov'); band('three_ob', 'ob'); band('three_cl', 'cl');
+})();
 document.getElementById('fit').onclick = () => { fit(); render(); };
 document.getElementById('reset').onclick = () => { scene = 0; layerIdx = 0; applyLayer(false); };
 document.getElementById('mode').onclick = () => { layerIdx++; applyLayer(true); };
@@ -2206,7 +2239,6 @@ window.addEventListener('keydown', e => {
   if (e.key === '+' || e.key === '=') zoomAt(stage.clientWidth / 2, stage.clientHeight / 2, 1.2);
   if (e.key === '-') zoomAt(stage.clientWidth / 2, stage.clientHeight / 2, 1 / 1.2);
   if (e.key === '0') { fit(); render(); }
-  if (e.key >= '1' && e.key <= String(SCENES.length)) switchScene(Number(e.key) - 1);
 });
 
 const h = parseInt((location.hash || '').replace('#', ''), 10);
