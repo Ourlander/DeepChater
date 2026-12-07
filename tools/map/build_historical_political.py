@@ -492,9 +492,12 @@ def main():
     # 标签：按地点数从多到少排，逐个找不重叠的位置；放不下就跳过
     placed = []
 
+    PAD = 8  # 标签之间留出间距，单纯不重叠仍然读不清
+
     def overlaps(box):
         for b in placed:
-            if not (box[2] < b[0] or box[0] > b[2] or box[3] < b[1] or box[1] > b[3]):
+            if not (box[2] + PAD < b[0] or box[0] > b[2] + PAD or
+                    box[3] + PAD < b[1] or box[1] > b[3] + PAD):
                 return True
         return False
 
@@ -505,7 +508,9 @@ def main():
             continue
         cx = sum(px(l['lon'], l['lat'])[0] for l in own) / len(own)
         cy = sum(px(l['lon'], l['lat'])[1] for l in own) / len(own)
-        fs = int(max(15, min(30, 11 + 6 * math.log(len(own) + 1))))
+        # 小邦用更小的字号，避免意大利一带挤成一团
+        base_fs = 11 + 6 * math.log(len(own) + 1)
+        fs = int(max(13 if len(own) < 3 else 15, min(30, base_fs)))
         txt = p['name_zh']
         w = len(txt) * fs
         h = fs + 6

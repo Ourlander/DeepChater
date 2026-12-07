@@ -82,20 +82,24 @@ def main():
     for name, arr in details.items():
         Image.fromarray(arr, 'RGB').save(os.path.join(T, 'detail_%s.png' % name))
 
-    # 合成：半分辨率烘焙后放大，省内存
+    # 合成：半分辨率烘焙后放大，省内存。
+    # TILE_SCALE 把细节贴图放大后再平铺——1:1 平铺时噪声太密，远看像满屏颗粒。
     scale = 2
+    TILE_SCALE = 4
     ch, cw = h // scale, w // scale
     yy, xx = np.mgrid[0:ch, 0:cw]
-    sy = (yy * scale) % DETAIL
-    sx = (xx * scale) % DETAIL
+    sy = (yy * scale // TILE_SCALE) % DETAIL
+    sx = (xx * scale // TILE_SCALE) % DETAIL
     out = np.zeros((ch, cw, 3), dtype=np.float32)
     sw = [splat[:ch * scale:scale, :cw * scale:scale, i][..., None] for i in range(4)]
     for i, name in enumerate(('grass', 'rock', 'dirt', 'sand')):
         tex = details[name][sy, sx].astype(np.float32) / 255.0
         out += tex * sw[i]
     out = (np.clip(out, 0, 1) * 255).astype(np.uint8)
-    Image.fromarray(out, 'RGB').resize((w, h), Image.BILINEAR).save(
-        os.path.join(T, 'terrain_color.png'))
+    img = Image.fromarray(out, 'RGB').resize((w, h), Image.BILINEAR)
+    from PIL import ImageFilter
+    img = img.filter(ImageFilter.GaussianBlur(1.6))
+    img.save(os.path.join(T, 'terrain_color.png'))
 
     print('splat + 4 张细节贴图 + 合成地表已输出')
     print('权重均值：草 %.2f 岩 %.2f 泥 %.2f 沙 %.2f' % tuple(
