@@ -279,14 +279,51 @@ def _terrace(radius, mats):
 
 
 def _gate(x, y, angle, mats):
-    """城门：两侧塔楼 + 门楣。"""
+    """城门：两侧塔楼 + 门拱 + 吊闸 + 门扇。
+
+    托斯卡纳的城门通常是一对略高于城墙的方塔夹一道拱门，
+    门洞上方有吊闸槽，门扇是厚木板。
+    """
+    import math as _m
     parts = []
+    # 两侧塔楼（比城墙高，带小四坡顶）
     for s in (-1, 1):
-        gx = x + math.cos(angle) * s * 0.75
-        gy = y + math.sin(angle) * s * 0.75
-        parts.append(_box((0.5, 0.5, 1.6), (gx, gy, 0.8), mats['stone'], angle))
-    parts.append(_box((1.9, 0.45, 0.5), (x, y, 1.45), mats['stone'], angle))
-    parts.append(_box((1.1, 0.3, 1.0), (x, y, 0.5), mats['wood'], angle))
+        gx = x + _m.cos(angle) * s * 0.85
+        gy = y + _m.sin(angle) * s * 0.85
+        parts.append(_box((0.62, 0.62, 2.0), (gx, gy, 1.0), mats['stone'], angle))
+        bpy.ops.mesh.primitive_cone_add(vertices=4, radius1=0.52, depth=0.34,
+                                        rotation=(0, 0, angle + _m.radians(45)),
+                                        location=(gx, gy, 2.17))
+        cap = bpy.context.object
+        cap.data.materials.append(mats['roof'])
+        parts.append(cap)
+
+    # 门拱：两侧墩柱 + 顶部横梁 + 拱券（用三段矮盒近似圆弧）
+    for s in (-1, 1):
+        px = x + _m.cos(angle) * s * 0.42
+        py = y + _m.sin(angle) * s * 0.42
+        parts.append(_box((0.28, 0.55, 1.7), (px, py, 0.85), mats['stone'], angle))
+    parts.append(_box((1.15, 0.55, 0.32), (x, y, 1.86), mats['stone'], angle))
+    for k, dz in ((-1, 0.16), (0, 0.28), (1, 0.16)):
+        parts.append(_box((0.40, 0.50, 0.22),
+                          (x + _m.cos(angle) * k * 0.34,
+                           y + _m.sin(angle) * k * 0.34,
+                           1.72 + dz), mats['stone'], angle))
+
+    # 吊闸：竖栅 + 两道横梁
+    for k in (-1, 0, 1):
+        parts.append(_box((0.06, 0.06, 1.15),
+                          (x + _m.cos(angle) * k * 0.22,
+                           y + _m.sin(angle) * k * 0.22, 0.62),
+                          mats['wood'], angle))
+    for dz in (0.55, 1.05):
+        parts.append(_box((1.0, 0.07, 0.07), (x, y, dz), mats['wood'], angle))
+
+    # 门扇：两块厚木板
+    for s in (-1, 1):
+        dx = x + _m.cos(angle) * s * 0.24
+        dy = y + _m.sin(angle) * s * 0.24
+        parts.append(_box((0.46, 0.10, 1.30), (dx, dy, 0.65), mats['wood'], angle))
     return parts
 
 
