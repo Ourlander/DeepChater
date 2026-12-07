@@ -53,8 +53,12 @@ $py = 'C:\Users\21487\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\
 - 道路是战略示意，没有高程、渡口、季节封路。
 - 遭遇、人口、服务是玩法设定，不是史料。
 
-## 还没做
+## 交付与核对
 
+- 全量文件哈希清单：[docs/大地图/交付清单.md](../交付清单.md) 与 [delivery_manifest.json](../delivery_manifest.json)
+- 重新生成：`python tools/map/build_delivery_manifest.py`
+
+## 还没做
 - **Unity 导入验证**：等 Codex 释放 Unity 与 `Assets/` 后实际导入并截图。数据与指南已就绪。
 - **PBR 贴图**：石材、瓦面、木材的法线与粗糙度贴图，现在全是纯色材质。
 - **建筑精度**：窗户仍是贴片，屋顶缺瓦楞，墙角缺石。
