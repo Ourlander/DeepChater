@@ -266,9 +266,13 @@ def _gate(x, y, angle, mats):
 
 
 def build_kind(kind, mats, variant=0):
-    """按等级造聚落；variant 让同等级的聚落不完全一样。"""
+    """按等级造聚落；variant 让同等级的聚落不完全一样。
+
+    返回 (部件列表, 城门局部坐标或 None)。道路会吸附到城门，而不是聚落中心。
+    """
     import random
     rng = random.Random(hash((kind, variant)) & 0xFFFFFFFF)
+    gate = None
 
     def jit(base, lo=0.82, hi=1.18):
         return base * rng.uniform(lo, hi)
@@ -288,6 +292,7 @@ def build_kind(kind, mats, variant=0):
         ring_pts = ring(n, rad)
         for i, (px, py, a) in enumerate(ring_pts):
             if i == 0:                       # 留出城门位置
+                gate = (px, py)
                 p += _gate(px, py, a + math.pi / 2, mats)
                 continue
             p += _wall_segment(px, py, rad * 2 * math.pi / n * 0.92, 1.2, mats, a + math.pi / 2)
@@ -302,6 +307,7 @@ def build_kind(kind, mats, variant=0):
         ring_pts = ring(n, rad)
         for i, (px, py, a) in enumerate(ring_pts):
             if i == 0:
+                gate = (px, py)
                 p += _gate(px, py, a + math.pi / 2, mats)
                 continue
             p += _wall_segment(px, py, rad * 2 * math.pi / n * 0.92, 1.0, mats, a + math.pi / 2)
@@ -330,7 +336,7 @@ def build_kind(kind, mats, variant=0):
         p.append(_terrace(1.25, mats))
         for (hx, hy, a) in ring(2 + variant, jit(0.95, 0.9, 1.2)):
             p += _house(hx, hy, jit(0.95), jit(0.95), jit(1.0), mats, a)
-    return p
+    return p, gate
 
 
 def join_parts(parts, name):
@@ -504,9 +510,13 @@ def merc_norm(lon, lat, bounds):
     return x, y
 
 
-def build_roads(locations, roads, height_at, depth, bounds):
-    """把所有陆路做成贴地的带状网格，合并成一个物体。"""
+def build_roads(locations, roads, height_at, depth, bounds, gate_world=None):
+    """把所有陆路做成贴地的带状网格，合并成一个物体。
+
+    gate_world 里记录了每个聚落的城门口世界坐标，道路优先连到城门而不是中心。
+    """
     by = {l['id']: l for l in locations}
+    gate_world = gate_world or {}
     verts, faces = [], []
     for r in roads:
         if r.get('mode') != 'land':
@@ -514,8 +524,8 @@ def build_roads(locations, roads, height_at, depth, bounds):
         A, B = by.get(r['from_id']), by.get(r['to_id'])
         if not A or not B:
             continue
-        ax, ay = _norm_to_world(*merc_norm(A['lon'], A['lat'], bounds), depth)
-        bx, by2 = _norm_to_world(*merc_norm(B['lon'], B['lat'], bounds), depth)
+        ax, ay = gate_world.get(A['id']) or _norm_to_world(*merc_norm(A['lon'], A['lat'], bounds), depth)
+        bx, by2 = gate_world.get(B['id']) or _norm_to_world(*merc_norm(B['lon'], B['lat'], bounds), depth)
         seg_len = math.hypot(bx - ax, by2 - ay)
         n = max(2, int(seg_len / 1.2))
         pts = []
@@ -601,35 +611,47 @@ def scatter_trees(height_at, depth, settlements, count=1600, seed=1450):
 def place(locations, depth, height_at, protos, out_dir, bounds):
     placements = []
     created = []
+    gates = {}
     for loc in locations:
         kind, pol = loc['type'], loc['polity_id']
         h = hash(loc['id']) & 0xFFFFFFFF
         variant = h % 3
         proto = protos.get((kind, pol, variant))
         if proto is None:
-            parts = build_kind(kind, polity_materials(pol), variant)
+            parts, gate = build_kind(kind, polity_materials(pol), variant)
             proto = join_parts(parts, 'prefab_%s_%s_v%d' % (kind, pol, variant))
             protos[(kind, pol, variant)] = proto
+            protos[('gate', kind, pol, variant)] = gate
+        gate = protos.get(('gate', kind, pol, variant))
         obj = proto.copy()
         obj.data = proto.data
         obj.name = 'settle_%s' % loc['id']
         nx, ny = merc_norm(loc['lon'], loc['lat'], bounds)
         z = height_at(nx, ny)
-        obj.location = ((nx - 0.5) * WORLD_WIDTH, (0.5 - ny) * depth, z)
+        cx, cy = (nx - 0.5) * WORLD_WIDTH, (0.5 - ny) * depth
+        obj.location = (cx, cy, z)
         s = SETTLEMENT_SCALE * (0.92 + ((h >> 8) % 17) / 100.0)
         obj.scale = (s, s, s)
-        obj.rotation_euler[2] = ((h >> 16) % 360) * math.pi / 180.0
+        rot = ((h >> 16) % 360) * math.pi / 180.0
+        obj.rotation_euler[2] = rot
         bpy.context.collection.objects.link(obj)
         created.append(obj)
+        # 城门世界坐标：局部偏移按缩放与朝向变换
+        if gate:
+            gx = cx + (gate[0] * math.cos(rot) - gate[1] * math.sin(rot)) * s
+            gy = cy + (gate[0] * math.sin(rot) + gate[1] * math.cos(rot)) * s
+            gates[loc['id']] = (gx, gy)
         placements.append(dict(id=loc['id'], kind=kind, polity=pol, variant=variant,
                                x=round(obj.location.x, 3), y=round(obj.location.y, 3),
                                z=round(z, 3), scale=round(s, 3),
-                               rot=round(obj.rotation_euler[2], 4)))
+                               rot=round(rot, 4),
+                               gate=[round(gates[loc['id']][0], 3),
+                                     round(gates[loc['id']][1], 3)] if loc['id'] in gates else None))
     with open(os.path.join(out_dir, 'placement.json'), 'w', encoding='utf-8') as f:
         json.dump(dict(world_width=WORLD_WIDTH, world_depth=depth,
                        height_exaggeration=HEIGHT_EXAGGERATION,
                        settlements=placements), f, ensure_ascii=False, indent=1)
-    return created
+    return created, gates
 
 
 def render_views(depth, out_dir):
@@ -714,9 +736,9 @@ def main():
     bpy.data.objects.remove(low, do_unlink=True)
 
     protos = {}
-    created = place(locations, depth, make_height_sampler(data), protos, out_dir, bounds)
+    created, gates = place(locations, depth, make_height_sampler(data), protos, out_dir, bounds)
 
-    road_obj = build_roads(locations, roads, make_height_sampler(data), depth, bounds)
+    road_obj = build_roads(locations, roads, make_height_sampler(data), depth, bounds, gates)
     print('道路 1 个合并网格')
 
     if args.get('borders') and os.path.exists(args['borders']):
@@ -727,7 +749,7 @@ def main():
 
     # 逐等级 x 变体导出预制件（只用佛罗伦萨的配色，其余按需在场景里替换材质）
     done = set()
-    for (kind, pol, variant), obj in protos.items():
+    for (kind, pol, variant), obj in [(k, v) for k, v in protos.items() if len(k) == 3]:
         if pol != 'pol_firenze':
             continue
         name = 'settle_%s_v%d.fbx' % (kind, variant)
@@ -737,7 +759,8 @@ def main():
         export_fbx(os.path.join(out_dir, name), [obj])
 
     for obj in protos.values():
-        bpy.data.objects.remove(obj, do_unlink=True)
+        if isinstance(obj, bpy.types.Object):
+            bpy.data.objects.remove(obj, do_unlink=True)
 
     bpy.ops.object.select_all(action='SELECT')
     bpy.ops.export_scene.fbx(filepath=os.path.join(out_dir, 'campaign_tuscany.fbx'),
