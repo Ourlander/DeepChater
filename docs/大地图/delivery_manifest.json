@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-07 13:02",
- "file_count": 154,
- "total_bytes": 143543365,
+ "generated": "2026-12-07 13:15",
+ "file_count": 159,
+ "total_bytes": 153404734,
  "files": [
   {
    "path": "docs/大地图/data/locations.json",
@@ -79,6 +79,24 @@
    "path": "docs/大地图/art/state_1478.png",
    "bytes": 9059103,
    "sha256": "879579fb17fb315415d882ec43d621527cb923e32f6b2a1303549887e3a4dd1b",
+   "group": "一级图稿"
+  },
+  {
+   "path": "docs/大地图/art/state_toscana_1450.png",
+   "bytes": 3287262,
+   "sha256": "173fe78c07c5e7abb390e90bce685e0fda31463b30141acc8a328d412d8babc3",
+   "group": "一级图稿"
+  },
+  {
+   "path": "docs/大地图/art/state_toscana_1454.png",
+   "bytes": 3277634,
+   "sha256": "dcf057001d87a5d72c8b535d2ef882ca2aee8b9e7acb1d5c6f5ad626314ac13f",
+   "group": "一级图稿"
+  },
+  {
+   "path": "docs/大地图/art/state_toscana_1473.png",
+   "bytes": 3286805,
+   "sha256": "f392d07063176a3679c8fece58f605d3b6ed6f6f704b969f632a7cf02f76de54",
    "group": "一级图稿"
   },
   {
@@ -718,6 +736,12 @@
    "group": "生成器与校验器"
   },
   {
+   "path": "tools/map/build_state_map_toscana.py",
+   "bytes": 6293,
+   "sha256": "c40c0cccc433559ffc4b88cc809a0df21bb32db25ed37d6634f58b1b7b3721da",
+   "group": "生成器与校验器"
+  },
+  {
    "path": "tools/map/build_terrain_lcc.py",
    "bytes": 5341,
    "sha256": "eee8e292fe1342eb1e51283e08413836e64c127358603ca236b235a0c7d42a3a",
@@ -739,6 +763,12 @@
    "path": "tools/map/build_territory.py",
    "bytes": 3095,
    "sha256": "7b8976c54e814479c72d3083a2ae52c2cba5c6171babca389388a21a5a33b478",
+   "group": "生成器与校验器"
+  },
+  {
+   "path": "tools/map/build_territory_toscana.py",
+   "bytes": 2908,
+   "sha256": "1e556d443acc028a66e4c498bac3eb6de6e5c1ec93e4184aeb741700c3f0895b",
    "group": "生成器与校验器"
   },
   {
@@ -839,8 +869,8 @@
   },
   {
    "path": "tools/map/check_state.py",
-   "bytes": 3381,
-   "sha256": "ff1cdc77e294d87f200432c14c8467d1542fce36732539e6d2ceb6c502d3bff3",
+   "bytes": 3606,
+   "sha256": "3a5c5199fd1bc5a65f8c931f41a40f60dfb8bf2cfe4d15788ea706539fd27a9c",
    "group": "生成器与校验器"
   },
   {
@@ -863,8 +893,8 @@
   },
   {
    "path": "tools/map/rebuild_all.py",
-   "bytes": 4298,
-   "sha256": "ccb95d63a8e146c4c9c32fd380143a0ef231f1828368ef59c8db7a9b074cb9bc",
+   "bytes": 4392,
+   "sha256": "82c78c385a06c498151c27b765b86bba9061fe1f1437843bc67dd528f32e931d",
    "group": "生成器与校验器"
   },
   {
@@ -875,8 +905,8 @@
   },
   {
    "path": "tools/map/verify_all.py",
-   "bytes": 5441,
-   "sha256": "29568b728a6f0c98e70511afbdcac7840131f6592cf9b92e799cba301af106dc",
+   "bytes": 5589,
+   "sha256": "7d1216c8ad30a19cf6850c9f1bde7b131381da3443fbaa993348a2ad397f2eb8",
    "group": "生成器与校验器"
   },
   {

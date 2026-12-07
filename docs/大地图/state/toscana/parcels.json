@@ -1,0 +1,618 @@
+{
+ "note": "托斯卡纳县级地块：87 个地点各成一块，像素值=地块 id，0=海",
+ "grid": [
+  800,
+  1200
+ ],
+ "parcels": [
+  {
+   "id": 1,
+   "location": "loc_fi_florence",
+   "name": "佛罗伦萨",
+   "polity": "pol_firenze",
+   "province": "prov_firenze"
+  },
+  {
+   "id": 2,
+   "location": "loc_fi_fiesole",
+   "name": "菲耶索莱",
+   "polity": "pol_firenze",
+   "province": "prov_firenze"
+  },
+  {
+   "id": 3,
+   "location": "loc_fi_sesto",
+   "name": "塞斯托",
+   "polity": "pol_firenze",
+   "province": "prov_firenze"
+  },
+  {
+   "id": 4,
+   "location": "loc_fi_calenzano",
+   "name": "卡伦扎诺",
+   "polity": "pol_firenze",
+   "province": "prov_firenze"
+  },
+  {
+   "id": 5,
+   "location": "loc_fi_impruneta",
+   "name": "因普鲁内塔",
+   "polity": "pol_firenze",
+   "province": "prov_firenze"
+  },
+  {
+   "id": 6,
+   "location": "loc_fi_pontassieve",
+   "name": "蓬塔谢韦",
+   "polity": "pol_firenze",
+   "province": "prov_firenze"
+  },
+  {
+   "id": 7,
+   "location": "loc_fi_incisa",
+   "name": "因奇萨",
+   "polity": "pol_firenze",
+   "province": "prov_valdarno"
+  },
+  {
+   "id": 8,
+   "location": "loc_mu_borgo",
+   "name": "博尔戈圣洛伦佐",
+   "polity": "pol_firenze",
+   "province": "prov_mugello"
+  },
+  {
+   "id": 9,
+   "location": "loc_mu_scarperia",
+   "name": "斯卡尔佩里亚",
+   "polity": "pol_firenze",
+   "province": "prov_mugello"
+  },
+  {
+   "id": 10,
+   "location": "loc_mu_firenzuola",
+   "name": "菲伦佐拉",
+   "polity": "pol_firenze",
+   "province": "prov_mugello"
+  },
+  {
+   "id": 11,
+   "location": "loc_mu_barberino",
+   "name": "巴尔贝里诺",
+   "polity": "pol_firenze",
+   "province": "prov_mugello"
+  },
+  {
+   "id": 12,
+   "location": "loc_mu_marradi",
+   "name": "马拉迪",
+   "polity": "pol_firenze",
+   "province": "prov_mugello"
+  },
+  {
+   "id": 13,
+   "location": "loc_va_figline",
+   "name": "菲利内",
+   "polity": "pol_firenze",
+   "province": "prov_valdarno"
+  },
+  {
+   "id": 14,
+   "location": "loc_va_sangiovanni",
+   "name": "圣乔瓦尼",
+   "polity": "pol_firenze",
+   "province": "prov_valdarno"
+  },
+  {
+   "id": 15,
+   "location": "loc_va_montevarchi",
+   "name": "蒙特瓦尔基",
+   "polity": "pol_firenze",
+   "province": "prov_valdarno"
+  },
+  {
+   "id": 16,
+   "location": "loc_va_laterina",
+   "name": "拉泰里纳",
+   "polity": "pol_firenze",
+   "province": "prov_valdarno"
+  },
+  {
+   "id": 17,
+   "location": "loc_ch_greve",
+   "name": "格雷韦",
+   "polity": "pol_firenze",
+   "province": "prov_chianti"
+  },
+  {
+   "id": 18,
+   "location": "loc_ch_panzano",
+   "name": "潘扎诺",
+   "polity": "pol_firenze",
+   "province": "prov_chianti"
+  },
+  {
+   "id": 19,
+   "location": "loc_ch_castellina",
+   "name": "卡斯泰利纳",
+   "polity": "pol_firenze",
+   "province": "prov_chianti"
+  },
+  {
+   "id": 20,
+   "location": "loc_ch_rada",
+   "name": "拉达",
+   "polity": "pol_firenze",
+   "province": "prov_chianti"
+  },
+  {
+   "id": 21,
+   "location": "loc_el_certaldo",
+   "name": "切尔塔尔",
+   "polity": "pol_firenze",
+   "province": "prov_valdelsa"
+  },
+  {
+   "id": 22,
+   "location": "loc_el_castelfiorentino",
+   "name": "蒙特卢波",
+   "polity": "pol_firenze",
+   "province": "prov_valdelsa"
+  },
+  {
+   "id": 23,
+   "location": "loc_el_sangimignano",
+   "name": "圣吉米尼亚诺",
+   "polity": "pol_firenze",
+   "province": "prov_valdelsa"
+  },
+  {
+   "id": 24,
+   "location": "loc_el_poggibonsi",
+   "name": "波吉邦西",
+   "polity": "pol_firenze",
+   "province": "prov_valdelsa"
+  },
+  {
+   "id": 25,
+   "location": "loc_el_colle",
+   "name": "科莱",
+   "polity": "pol_firenze",
+   "province": "prov_valdelsa"
+  },
+  {
+   "id": 26,
+   "location": "loc_el_monteriggioni",
+   "name": "蒙特里焦尼",
+   "polity": "pol_firenze",
+   "province": "prov_valdelsa"
+  },
+  {
+   "id": 27,
+   "location": "loc_pi_pisa",
+   "name": "比萨",
+   "polity": "pol_firenze",
+   "province": "prov_pisa"
+  },
+  {
+   "id": 28,
+   "location": "loc_pi_livorno",
+   "name": "里窝那",
+   "polity": "pol_firenze",
+   "province": "prov_pisa"
+  },
+  {
+   "id": 29,
+   "location": "loc_pi_pontedera",
+   "name": "蓬泰代拉",
+   "polity": "pol_firenze",
+   "province": "prov_pisa"
+  },
+  {
+   "id": 30,
+   "location": "loc_pi_cascina",
+   "name": "卡希纳",
+   "polity": "pol_firenze",
+   "province": "prov_pisa"
+  },
+  {
+   "id": 31,
+   "location": "loc_pi_vicopisano",
+   "name": "维科皮萨诺",
+   "polity": "pol_firenze",
+   "province": "prov_pisa"
+  },
+  {
+   "id": 32,
+   "location": "loc_pi_sanminiat",
+   "name": "圣米尼亚托",
+   "polity": "pol_firenze",
+   "province": "prov_pisa"
+  },
+  {
+   "id": 33,
+   "location": "loc_pi_fucecchio",
+   "name": "富切基奥",
+   "polity": "pol_firenze",
+   "province": "prov_pisa"
+  },
+  {
+   "id": 34,
+   "location": "loc_pi_empoli",
+   "name": "恩波利",
+   "polity": "pol_firenze",
+   "province": "prov_pisa"
+  },
+  {
+   "id": 35,
+   "location": "loc_pi_vinci",
+   "name": "芬奇",
+   "polity": "pol_firenze",
+   "province": "prov_pisa"
+  },
+  {
+   "id": 36,
+   "location": "loc_pt_pistoia",
+   "name": "皮斯托亚",
+   "polity": "pol_firenze",
+   "province": "prov_pistoia"
+  },
+  {
+   "id": 37,
+   "location": "loc_pt_prato",
+   "name": "普拉托",
+   "polity": "pol_firenze",
+   "province": "prov_pistoia"
+  },
+  {
+   "id": 38,
+   "location": "loc_pt_sanmarcello",
+   "name": "圣马尔切洛",
+   "polity": "pol_firenze",
+   "province": "prov_pistoia"
+  },
+  {
+   "id": 39,
+   "location": "loc_pt_cutigliano",
+   "name": "库蒂利亚诺",
+   "polity": "pol_firenze",
+   "province": "prov_pistoia"
+  },
+  {
+   "id": 40,
+   "location": "loc_ar_arezzo",
+   "name": "阿雷佐",
+   "polity": "pol_firenze",
+   "province": "prov_arezzo"
+  },
+  {
+   "id": 41,
+   "location": "loc_ar_castiglion",
+   "name": "卡斯蒂利翁",
+   "polity": "pol_firenze",
+   "province": "prov_arezzo"
+  },
+  {
+   "id": 42,
+   "location": "loc_ar_cortona",
+   "name": "科尔托纳",
+   "polity": "pol_firenze",
+   "province": "prov_arezzo"
+  },
+  {
+   "id": 43,
+   "location": "loc_ar_lucignano",
+   "name": "卢奇尼亚诺",
+   "polity": "pol_firenze",
+   "province": "prov_valdichiana"
+  },
+  {
+   "id": 44,
+   "location": "loc_ar_foiano",
+   "name": "福亚诺",
+   "polity": "pol_firenze",
+   "province": "prov_valdichiana"
+  },
+  {
+   "id": 45,
+   "location": "loc_ar_montepulciano",
+   "name": "蒙特普尔恰诺",
+   "polity": "pol_firenze",
+   "province": "prov_valdichiana"
+  },
+  {
+   "id": 46,
+   "location": "loc_ar_chiusi",
+   "name": "基乌西",
+   "polity": "pol_firenze",
+   "province": "prov_valdichiana"
+  },
+  {
+   "id": 47,
+   "location": "loc_ar_chianciano",
+   "name": "基安恰诺",
+   "polity": "pol_firenze",
+   "province": "prov_valdichiana"
+  },
+  {
+   "id": 48,
+   "location": "loc_ar_sinalunga",
+   "name": "锡纳伦加",
+   "polity": "pol_firenze",
+   "province": "prov_valdichiana"
+  },
+  {
+   "id": 49,
+   "location": "loc_vo_volterra",
+   "name": "沃尔泰拉",
+   "polity": "pol_firenze",
+   "province": "prov_volterra"
+  },
+  {
+   "id": 50,
+   "location": "loc_vo_pomarance",
+   "name": "波马兰切",
+   "polity": "pol_firenze",
+   "province": "prov_volterra"
+  },
+  {
+   "id": 51,
+   "location": "loc_vo_montecatini",
+   "name": "蒙特卡蒂尼",
+   "polity": "pol_firenze",
+   "province": "prov_volterra"
+  },
+  {
+   "id": 52,
+   "location": "loc_vo_lari",
+   "name": "拉里",
+   "polity": "pol_firenze",
+   "province": "prov_pisa"
+  },
+  {
+   "id": 53,
+   "location": "loc_vo_peccioli",
+   "name": "佩乔利",
+   "polity": "pol_firenze",
+   "province": "prov_pisa"
+  },
+  {
+   "id": 54,
+   "location": "loc_si_siena",
+   "name": "锡耶纳",
+   "polity": "pol_siena",
+   "province": "prov_siena"
+  },
+  {
+   "id": 55,
+   "location": "loc_si_sovicille",
+   "name": "索维奇莱",
+   "polity": "pol_siena",
+   "province": "prov_siena"
+  },
+  {
+   "id": 56,
+   "location": "loc_si_monteroni",
+   "name": "蒙特罗尼",
+   "polity": "pol_siena",
+   "province": "prov_crete"
+  },
+  {
+   "id": 57,
+   "location": "loc_si_asciano",
+   "name": "阿夏诺",
+   "polity": "pol_siena",
+   "province": "prov_crete"
+  },
+  {
+   "id": 58,
+   "location": "loc_si_buonconvento",
+   "name": "博恩孔文托",
+   "polity": "pol_siena",
+   "province": "prov_crete"
+  },
+  {
+   "id": 59,
+   "location": "loc_si_montalcino",
+   "name": "蒙塔尔奇诺",
+   "polity": "pol_siena",
+   "province": "prov_valdorcia"
+  },
+  {
+   "id": 60,
+   "location": "loc_si_sanquirico",
+   "name": "圣奎里科",
+   "polity": "pol_siena",
+   "province": "prov_valdorcia"
+  },
+  {
+   "id": 61,
+   "location": "loc_si_pienza",
+   "name": "皮恩扎",
+   "polity": "pol_siena",
+   "province": "prov_valdorcia"
+  },
+  {
+   "id": 62,
+   "location": "loc_si_radicofani",
+   "name": "拉迪科法尼",
+   "polity": "pol_siena",
+   "province": "prov_valdorcia"
+  },
+  {
+   "id": 63,
+   "location": "loc_si_sancasciano",
+   "name": "圣卡夏诺",
+   "polity": "pol_siena",
+   "province": "prov_valdorcia"
+  },
+  {
+   "id": 64,
+   "location": "loc_si_massamarittima",
+   "name": "马萨马里蒂马",
+   "polity": "pol_siena",
+   "province": "prov_maremma"
+  },
+  {
+   "id": 65,
+   "location": "loc_si_grosseto",
+   "name": "格罗塞托",
+   "polity": "pol_siena",
+   "province": "prov_maremma"
+  },
+  {
+   "id": 66,
+   "location": "loc_si_roccastrada",
+   "name": "罗卡斯特拉达",
+   "polity": "pol_siena",
+   "province": "prov_maremma"
+  },
+  {
+   "id": 67,
+   "location": "loc_si_castiglione",
+   "name": "卡斯蒂利奥内",
+   "polity": "pol_siena",
+   "province": "prov_maremma"
+  },
+  {
+   "id": 68,
+   "location": "loc_si_montieri",
+   "name": "蒙蒂耶里",
+   "polity": "pol_siena",
+   "province": "prov_maremma"
+  },
+  {
+   "id": 69,
+   "location": "loc_si_chiusdino",
+   "name": "基乌斯迪诺",
+   "polity": "pol_siena",
+   "province": "prov_maremma"
+  },
+  {
+   "id": 70,
+   "location": "loc_lu_lucca",
+   "name": "卢卡",
+   "polity": "pol_lucca",
+   "province": "prov_lucca"
+  },
+  {
+   "id": 71,
+   "location": "loc_lu_bagnidilucca",
+   "name": "卢卡温泉",
+   "polity": "pol_lucca",
+   "province": "prov_garfagnana"
+  },
+  {
+   "id": 72,
+   "location": "loc_lu_barga",
+   "name": "巴尔加",
+   "polity": "pol_lucca",
+   "province": "prov_garfagnana"
+  },
+  {
+   "id": 73,
+   "location": "loc_lu_castelnuovo",
+   "name": "卡斯泰尔诺沃",
+   "polity": "pol_lucca",
+   "province": "prov_garfagnana"
+  },
+  {
+   "id": 74,
+   "location": "loc_lu_piazza",
+   "name": "皮亚扎",
+   "polity": "pol_lucca",
+   "province": "prov_garfagnana"
+  },
+  {
+   "id": 75,
+   "location": "loc_lu_viareggio",
+   "name": "维亚雷焦",
+   "polity": "pol_lucca",
+   "province": "prov_lucca"
+  },
+  {
+   "id": 76,
+   "location": "loc_lu_pietrasanta",
+   "name": "彼得拉桑塔",
+   "polity": "pol_lucca",
+   "province": "prov_lucca"
+  },
+  {
+   "id": 77,
+   "location": "loc_lu_camaiore",
+   "name": "卡迈奥雷",
+   "polity": "pol_lucca",
+   "province": "prov_lucca"
+  },
+  {
+   "id": 78,
+   "location": "loc_ma_massa",
+   "name": "马萨",
+   "polity": "pol_malaspina",
+   "province": "prov_malaspina"
+  },
+  {
+   "id": 79,
+   "location": "loc_ma_carrara",
+   "name": "卡拉拉",
+   "polity": "pol_malaspina",
+   "province": "prov_malaspina"
+  },
+  {
+   "id": 80,
+   "location": "loc_ma_fivizzano",
+   "name": "菲维扎诺",
+   "polity": "pol_malaspina",
+   "province": "prov_malaspina"
+  },
+  {
+   "id": 81,
+   "location": "loc_ma_pontremoli",
+   "name": "蓬特雷莫利",
+   "polity": "pol_malaspina",
+   "province": "prov_malaspina"
+  },
+  {
+   "id": 82,
+   "location": "loc_ma_aulla",
+   "name": "奥拉",
+   "polity": "pol_malaspina",
+   "province": "prov_malaspina"
+  },
+  {
+   "id": 83,
+   "location": "loc_ma_sarzana",
+   "name": "萨尔扎纳",
+   "polity": "pol_malaspina",
+   "province": "prov_malaspina"
+  },
+  {
+   "id": 84,
+   "location": "loc_pb_piombino",
+   "name": "皮翁比奥",
+   "polity": "pol_piombino",
+   "province": "prov_piombino"
+  },
+  {
+   "id": 85,
+   "location": "loc_pb_suvereto",
+   "name": "苏韦雷托",
+   "polity": "pol_piombino",
+   "province": "prov_piombino"
+  },
+  {
+   "id": 86,
+   "location": "loc_pb_campiglia",
+   "name": "坎皮利亚",
+   "polity": "pol_piombino",
+   "province": "prov_piombino"
+  },
+  {
+   "id": 87,
+   "location": "loc_pb_follonica",
+   "name": "福洛尼卡",
+   "polity": "pol_piombino",
+   "province": "prov_piombino"
+  }
+ ]
+}

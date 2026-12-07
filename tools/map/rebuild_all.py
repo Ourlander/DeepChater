@@ -30,7 +30,8 @@ STEPS_COMMON = [
     ('兵人模拟', ['tools/map/build_units_sim.py']),
     ('一级数据与图稿', ['tools/map/build_europe_map.py']),
     ('一级政治图', ['tools/map/build_historical_political.py']),
-    ('地图地块', ['tools/map/build_territory.py']),
+    ('地图地块（欧洲）', ['tools/map/build_territory.py']),
+    ('地图地块（托斯卡纳）', ['tools/map/build_territory_toscana.py']),
 ]
 
 STEPS_VERIFY = [

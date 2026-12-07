@@ -12,6 +12,10 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DATA = os.path.join(ROOT, 'docs', '大地图', 'data')
 STATE = os.path.join(ROOT, 'docs', '大地图', 'state')
+if len(sys.argv) > 1:
+    STATE = sys.argv[1] if os.path.isabs(sys.argv[1]) else os.path.join(ROOT, sys.argv[1])
+if len(sys.argv) > 2:
+    DATA = sys.argv[2] if os.path.isabs(sys.argv[2]) else os.path.join(ROOT, sys.argv[2])
 
 
 def main():
