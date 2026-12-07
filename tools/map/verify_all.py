@@ -25,6 +25,7 @@ CHECKS = [
     ('遭遇表', ['tools/map/check_encounters.py']),
     ('三维产物', ['tools/map/check_campaign.py']),
     ('三套坐标一致性', ['tools/map/check_coords.py']),
+    ('2D/3D 行省一致性', ['tools/map/check_province_sync.py']),
     ('FBX 结构', ['tools/map/check_fbx.py']),
     ('分层显示 LOD', ['tools/map/check_lod.py', '--no-render']),
     ('分级切换平滑性', ['tools/map/simulate_zoom.py']),
