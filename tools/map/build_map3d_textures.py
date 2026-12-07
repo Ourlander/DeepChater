@@ -23,7 +23,7 @@ ART = os.path.join(ROOT, 'docs', '大地图', 'art')
 OUT = os.path.join(ROOT, 'docs', '大地图', '审查器')
 META = os.path.join(ROOT, 'docs', '大地图', 'data', 'map_meta.json')
 
-W, H = 1024, 768          # 高度网格分辨率
+W, H = 2048, 1536         # 高度网格分辨率
 A = 6378137.0
 E = math.sqrt(1 - (6356752.314245 / A) ** 2)
 LAT1, LAT2, LAT0, LON0 = 35.0, 65.0, 50.0, 15.0
@@ -96,7 +96,7 @@ def main():
 
     # 颜色：直接用现成的 1450 政治图，缩放到同一分辨率
     src = Image.open(os.path.join(ART, 'europe_1450_political.png')).convert('RGB')
-    src = src.resize((W, H), Image.LANCZOS)
+    src = src.resize((1600, 1000), Image.LANCZOS)
     src.save(os.path.join(OUT, 'map3d_drape.png'))
 
     print('高度 %d×%d 与贴图已生成' % (W, H))

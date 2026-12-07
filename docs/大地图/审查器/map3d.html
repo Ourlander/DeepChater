@@ -32,7 +32,7 @@ window.onerror = function (m, src, line) {
 <script>
 // 原型：一张 3D 地形，缩放从俯视到斜视，验证"缩放到 3D"是否可行
 const W = 1400, H = 1050;          // 地图在世界里的尺寸
-const SEG_X = 512, SEG_Y = 384;    // 网格细分
+const SEG_X = 1024, SEG_Y = 768;   // 网格细分（与高度网格对齐）
 const EXAG = 110;                  // 高度夸张系数（地图可读性）
 
 const scene = new THREE.Scene();
@@ -95,12 +95,36 @@ function build() {
     else if (t < 0.18) c.copy(LOW).lerp(MID, t / 0.18);
     else if (t < 0.45) c.copy(MID).lerp(HIGH, (t - 0.18) / 0.27);
     else c.copy(HIGH).lerp(SNOW, Math.min(1, (t - 0.45) / 0.55));
+
+    // 山体阴影：取左右上下邻居算坡度，按西北光方向压暗/提亮
+    if (hh > 0.07) {
+      const l = data[py * gw + Math.max(0, px - 1)] / 255;
+      const r2 = data[py * gw + Math.min(gw - 1, px + 1)] / 255;
+      const u = data[Math.max(0, py - 1) * gw + px] / 255;
+      const d = data[Math.min(gh - 1, py + 1) * gw + px] / 255;
+      const dzx = (r2 - l) * EXAG;
+      const dzy = (d - u) * EXAG;
+      const nrm = new THREE.Vector3(-dzx, 2.0, -dzy).normalize();
+      const lit = nrm.dot(new THREE.Vector3(-0.55, 0.72, 0.42).normalize());
+      const k = 0.62 + 0.55 * Math.max(0, lit);
+      c.multiplyScalar(Math.min(1.35, k));
+    }
     colors.push(c.r, c.g, c.b);
   }
   geo.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
   geo.computeVertexNormals();
 
+  // 先顶点色兜底；政治色贴图加载成功后再换上
   const mat = new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide });
+  const drape = loader.load('map3d_drape.png',
+    (tex) => {
+      tex.colorSpace = THREE.SRGBColorSpace || tex.colorSpace;
+      mat.vertexColors = false;
+      mat.map = tex;
+      mat.needsUpdate = true;
+    },
+    undefined,
+    () => { /* 贴图失败就保持顶点色 */ });
   mesh = new THREE.Mesh(geo, mat);
   mesh.rotation.x = -Math.PI / 2;
   scene.add(mesh);
@@ -109,17 +133,17 @@ function build() {
 build();
 
 // 相机：随距离改变俯角
-let dist = 2300, yaw = 0, dragging = false, lx = 0, ly = 0, targetPitch = 1.35;
+let dist = 1900, yaw = 0, dragging = false, lx = 0, ly = 0, targetPitch = 1.35;
 const center = new THREE.Vector3(0, 0, 0);
 
 function placeCamera() {
   const t = Math.min(1, Math.max(0, (2300 - dist) / 2100));   // 0 远 → 1 近
-  const pitch = 0.25 + t * 1.05;                              // 接近 30°→75° 俯视
+  const pitch = 1.42 - t * 0.62;                              // 远 81°（近俯视）→ 近 46°（看得见起伏）
   const cy = Math.sin(pitch) * dist;
   const ch = Math.cos(pitch) * dist;
   camera.position.set(Math.sin(yaw) * ch, cy, Math.cos(yaw) * ch);
   camera.lookAt(center.x, 0, center.z);
-  const km = Math.round(240 + t * (4700 - 240));
+  const km = Math.round(4700 - t * (4700 - 240));
   const el = document.getElementById('zoomline');
   if (el) el.textContent = '视野约 ' + km + ' km · 俯角 ' + Math.round(pitch * 180 / Math.PI) + '°';
 }
@@ -135,7 +159,7 @@ addEventListener('mousemove', (e) => {
 });
 addEventListener('wheel', (e) => {
   e.preventDefault();
-  dist = Math.min(2400, Math.max(150, dist * (e.deltaY > 0 ? 1.1 : 0.9)));
+  dist = Math.min(1950, Math.max(150, dist * (e.deltaY > 0 ? 1.1 : 0.9)));
   placeCamera();
 }, { passive: false });
 

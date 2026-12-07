@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-07 20:41",
+ "generated": "2026-12-07 20:58",
  "file_count": 225,
- "total_bytes": 233398675,
+ "total_bytes": 238465859,
  "files": [
   {
    "path": "docs/大地图/data/locations.json",
@@ -755,26 +755,26 @@
   },
   {
    "path": "docs/大地图/审查器/map3d.html",
-   "bytes": 6055,
-   "sha256": "3cd4f253b578cefaefe348788c693cbb57448e48f5bd7d763e95d6fe44999e22",
+   "bytes": 7128,
+   "sha256": "909415df9cdc304de274e1b355bf13c373b77c5ebd42c78904559f546e486c76",
    "group": "三级缩放审查器"
   },
   {
    "path": "docs/大地图/审查器/map3d_drape.png",
-   "bytes": 1083157,
-   "sha256": "2dc0d716279ba6a7d2b41ba174f102388ce4b0e06281766af57453a676328cd5",
+   "bytes": 2291817,
+   "sha256": "d85f2dc1f51c3ef55cff9e56005de4d8597310fb8d477b2f7095ccd9dc560391",
    "group": "三级缩放审查器"
   },
   {
    "path": "docs/大地图/审查器/map3d_height.js",
-   "bytes": 1048707,
-   "sha256": "11e6c78d4c5d395f7b40c010a1afaff900c11fd24ef9d02e85348f83146c9f39",
+   "bytes": 4194437,
+   "sha256": "2871ea180ae03ea8561d5b3471b470c1caea5c186f10eae5d0d249bdb1d07dfd",
    "group": "三级缩放审查器"
   },
   {
    "path": "docs/大地图/审查器/map3d_height.png",
-   "bytes": 289575,
-   "sha256": "04d076fb9e3208258b75527ed76ba4edfd9c431935d42f6f72d168911b76ea90",
+   "bytes": 1001290,
+   "sha256": "4e4ee3c659abfe47b621f3744cd9ec5e9aeb44b7fc87b9bc728283ca0b2da062",
    "group": "三级缩放审查器"
   },
   {
@@ -989,8 +989,8 @@
   },
   {
    "path": "tools/map/build_map3d_textures.py",
-   "bytes": 3881,
-   "sha256": "965e70b443fd048f09c458c8c014cfe43e0aa10a3ae841bc78928551e370ca32",
+   "bytes": 3887,
+   "sha256": "ccb4b79a2d9df4ba9342031629ce9f2c275d8f81cd33f400dc36a9f83459952d",
    "group": "生成器与校验器"
   },
   {
