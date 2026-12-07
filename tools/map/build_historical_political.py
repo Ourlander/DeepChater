@@ -285,13 +285,13 @@ def main():
     idx_grid = voro_grid.copy()
 
     # 再用数据集里的真实边界覆盖大国
-    for pid in matched:
+    for pid in sorted(matched):
         img = draw_polys(NAME_MAP[pid], pidx[pid])
         if img is not None:
             idx_grid[np.array(img) > 0] = pidx[pid]
 
     # 最后把被真实多边形"吞掉"的小邦盖回来
-    for pid in OVERRIDE:
+    for pid in sorted(OVERRIDE):
         if pid not in pidx:
             continue
         i = pidx[pid]
@@ -330,8 +330,8 @@ def main():
     base = Image.composite(Image.new('RGB', (W, H), BORDER), base, border)
 
     # 近似区域：斜纹标记，与真实历史边界区分开
-    approx_ids = {pidx[p] for p in OVERRIDE if p in pidx}
-    approx_grid = np.isin(idx_grid, list(approx_ids))
+    approx_ids = sorted({pidx[p] for p in OVERRIDE if p in pidx})
+    approx_grid = np.isin(idx_grid, approx_ids)
     approx_mask = Image.fromarray((approx_grid * 255).astype(np.uint8), 'L').resize(
         (W, H), Image.NEAREST)
     approx_mask = Image.composite(approx_mask, Image.new('L', (W, H), 0), mask)
@@ -345,7 +345,7 @@ def main():
 
     # 真实大国的多边形轮廓再描一遍，边界更利落
     dr = ImageDraw.Draw(base)
-    for pid in matched:
+    for pid in sorted(matched):
         for (nm, year) in NAME_MAP[pid]:
             for geom in by_name.get((year, nm), []):
                 for ring in rings(geom):

@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-07 10:58",
+ "generated": "2026-12-07 11:00",
  "file_count": 106,
- "total_bytes": 67912899,
+ "total_bytes": 67852559,
  "files": [
   {
    "path": "docs/大地图/data/locations.json",
@@ -47,8 +47,8 @@
   },
   {
    "path": "docs/大地图/art/europe_1450_political.png",
-   "bytes": 344929,
-   "sha256": "d77e9085e8b85b972d434d673847fe97719c20e6ea486c7d24cc486debe012bb",
+   "bytes": 344247,
+   "sha256": "b10993199db02ce8710143a1e0a43868cf59ae2204ef422bf45ef4f54fdd7f1b",
    "group": "一级图稿"
   },
   {
@@ -155,26 +155,26 @@
   },
   {
    "path": "docs/大地图/toscana/art/lod_check/zoom_0_0.png",
-   "bytes": 752080,
-   "sha256": "ca01f000aa9361759c11744bcf263eef82a561994315f7d47b5e563218eef620",
+   "bytes": 741291,
+   "sha256": "338ac12aad227e3441ebbd2899a3014a2690359b6af232c4a6e276876a66a69f",
    "group": "二级三图稿"
   },
   {
    "path": "docs/大地图/toscana/art/lod_check/zoom_1_0.png",
-   "bytes": 828843,
-   "sha256": "fade44f0cae4408506087551e43c04a21adad83812d6f3755557388e4f0fbd67",
+   "bytes": 811570,
+   "sha256": "24bfc8704f2f0d7f735db79fad75eb66ff8ecc09b984b7160c2d1f5e0c270233",
    "group": "二级三图稿"
   },
   {
    "path": "docs/大地图/toscana/art/lod_check/zoom_1_5.png",
-   "bytes": 911274,
-   "sha256": "d88dfa5ad7400ec1c9e95041de168b4a798b1bc158ab5dc4f2ac4762989be2d0",
+   "bytes": 880540,
+   "sha256": "25959336f9d11c6fcc41ed95ab0cb005c34146023b854e35cf9165a32aea3dc9",
    "group": "二级三图稿"
   },
   {
    "path": "docs/大地图/toscana/art/lod_check/zoom_2_0.png",
-   "bytes": 913250,
-   "sha256": "0063a7a8892e220d44bd015a885d77fc467c0ba6696510902ab54a2535419c7a",
+   "bytes": 912362,
+   "sha256": "ff79ba71acd72436297d7f6834d48329995676f82246472b8ab2834636a9f206",
    "group": "二级三图稿"
   },
   {
@@ -491,8 +491,8 @@
   },
   {
    "path": "tools/map/build_historical_political.py",
-   "bytes": 20681,
-   "sha256": "4ead7d92eb102b8dac3ab853b811140fb437352996647c905a777c57817d2843",
+   "bytes": 20707,
+   "sha256": "51578bd6847fb2d0cdca57ead5dab6327d122fd7378dbdbc35fcb371a43627d8",
    "group": "生成器与校验器"
   },
   {
