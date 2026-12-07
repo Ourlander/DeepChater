@@ -520,7 +520,7 @@ def main():
     # 图例：真实边界 / 近似区域 / 未建模
     ly = 92
     dr.rectangle([22, ly, 540, ly + 118], fill=(10, 12, 16))
-    dr.text((38, ly + 8), '实线边界 = 历史数据集（LINDAT 1450–1500 / 1400 / 1492）', fill=INK, font=_font(16))
+    dr.text((38, ly + 8), '实线 = 历史数据集（LINDAT 1450–1500 / 1400 / 1492，年代不统一）', fill=INK, font=_font(16))
     for k in range(0, 3):
         dr.line([(38, ly + 44 + k * 8), (38 + 14, ly + 38 + k * 8)], fill=INK, width=2)
     dr.text((60, ly + 38), '斜纹区域 = 近似（数据集无此政体）', fill=INK, font=_font(16))
@@ -537,14 +537,14 @@ def main():
         dr.text((26, y - 8), '%d°N' % lat, fill=(150, 150, 140), font=_font(14))
 
     dr.rectangle([0, 0, W, 62], fill=(10, 12, 16))
-    dr.text((22, 12), '一级地图 · 欧洲政治版图 1450（真实历史边界）', fill=INK, font=_font(28))
+    dr.text((22, 12), '一级地图 · 欧洲政治版图 约1450（混合年代边界原型）', fill=INK, font=_font(28))
     dr.text((W - 520, 20), 'LINDAT 1450–1500（CC BY 4.0） + historical-basemaps', fill=(160, 160, 150), font=_font(16))
 
     # 图例：真实边界 vs 近似区域
     ly = 96
     dr.rectangle([22, ly, 470, ly + 78], fill=(10, 12, 16))
     dr.rectangle([36, ly + 16, 36, ly + 16], fill=INK)
-    dr.text((52, ly + 6), '实线边界 = 历史数据集（LINDAT 1450–1500 / 1400 / 1492）', fill=INK, font=_font(18))
+    dr.text((52, ly + 6), '实线 = 历史数据集（LINDAT 1450–1500 / 1400 / 1492，年代不统一）', fill=INK, font=_font(18))
     for k in range(0, 180, 16):
         dr.line([(38, ly + 44 + k * 0), (38 + 12, ly + 38)], fill=INK, width=2)
     dr.text((52, ly + 40), '斜纹区域 = 近似（数据集无此政体）', fill=INK, font=_font(18))

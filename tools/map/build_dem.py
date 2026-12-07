@@ -81,7 +81,9 @@ def main():
     crop = canvas[cy0:cy1, cx0:cx1]
     print('裁切后 %d x %d 像素' % (crop.shape[1], crop.shape[0]))
 
-    # 16 位高度图（米，负值截到 0）
+    # 16 位高度图（米，负值截到 0）。要注意：存储范围与原始范围不同，meta 里两个都要写。
+    raw_min = float(crop.min())
+    raw_max = float(crop.max())
     hm = np.clip(crop, 0, 65535).astype(np.uint16)
     Image.fromarray(hm, mode='I;16').save(os.path.join(OUT, 'heightmap.png'))
     # 供 Blender 读取的 numpy 版本（避免在 Blender 里解析 16 位 PNG）
@@ -104,8 +106,11 @@ def main():
         bounds=BOUNDS,
         width=int(crop.shape[1]),
         height=int(crop.shape[0]),
-        min_m=float(crop.min()),
-        max_m=float(crop.max()),
+        min_m=float(hm.min()),
+        max_m=float(hm.max()),
+        raw_min_m=raw_min,
+        raw_max_m=raw_max,
+        range_note='海底负高程在存储时截为 0；raw_* 是裁剪前范围，min_m/max_m 是实际存储范围',
         encoding='16-bit PNG，单位米',
         px_per_deg_lon=float(crop.shape[1] / (BOUNDS['east'] - BOUNDS['west'])),
         px_per_deg_lat=float(crop.shape[0] / (BOUNDS['north'] - BOUNDS['south'])),

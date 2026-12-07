@@ -717,8 +717,13 @@ def render(meta, polities, provinces, locations, roads, out_path, mode='polity',
     if mode == 'province':
         fill, border = _province_layers(locations, provinces, prov_colors, group_of)
         img = Image.composite(Image.blend(img, fill, 0.30), img, mask)
-        # 省界只在陆地上画，并用斜向断点做成虚线
+        # 省界只在陆地上画。边界来自低分辨率网格，放大后会变成 8 像素宽的带子，
+        # 先用腐蚀收细，再做斜向断点虚线，避免看起来像一堵墙。
         border = Image.composite(border, Image.new('L', (WIDTH, HEIGHT), 0), mask)
+        from PIL import ImageFilter
+        border = border.filter(ImageFilter.MinFilter(3))
+        border = border.filter(ImageFilter.MinFilter(3))
+        border = border.filter(ImageFilter.MinFilter(3))
         arr = np.array(border)
         yy, xx = np.mgrid[0:HEIGHT, 0:WIDTH]
         dash = ((xx + yy) // 10) % 2 == 0
@@ -920,7 +925,7 @@ def render(meta, polities, provinces, locations, roads, out_path, mode='polity',
         dr.text((WIDTH - 430, 26), '按 E 进入地点 · 旅行消耗时间', fill=(180, 180, 170), font=_font(18))
         dr.rectangle([0, HEIGHT - 38, WIDTH, HEIGHT], fill=(28, 32, 38))
         dr.text((28, HEIGHT - 30),
-                '资料：公开地名近似坐标，非测绘；地形由节点地形外推；道路为战略示意。',
+                '资料：公开地名近似坐标，非测绘；地形为 Terrarium DEM；道路为战略示意；省界为地形加权近似。',
                 fill=(225, 220, 205), font=_font(15))
 
     img.save(out_path)
