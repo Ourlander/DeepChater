@@ -611,6 +611,29 @@ if (!window.__l1HoverBound) {
   }
 }
 
+// 交互预览：把上一帧矢量层做几何变换，避免每格滚轮都重绘
+let lastVec = null;          // { tx, ty, s } 上一次精绘时的视图
+let vecTimer = null;
+
+function previewVec() {
+  if (scene !== 0 || !lastVec || !vecCanvas) return;
+  const k = scale / lastVec.s;
+  if (!isFinite(k) || k <= 0) return;
+  const px = tx - lastVec.tx * k;
+  const py = ty - lastVec.ty * k;
+  vecCanvas.style.transformOrigin = '0 0';
+  vecCanvas.style.transform = `translate(${px}px, ${py}px) scale(${k})`;
+}
+
+function scheduleVector(delay) {
+  if (vecTimer) clearTimeout(vecTimer);
+  vecTimer = setTimeout(function () {
+    vecTimer = null;
+    vecCanvas.style.transform = 'none';
+    renderVector();
+  }, typeof delay === 'number' ? delay : 110);
+}
+
 function renderVector() {
   const ctx = vecCanvas.getContext('2d');
   const W = stage.clientWidth, H = stage.clientHeight;
@@ -1313,7 +1336,9 @@ function render() {
     b.classList.toggle('on', Number(b.dataset.scene) === scene));
   document.getElementById('mode').textContent =
     '图层：' + (layerIdx % s.layers.length + 1) + '/' + s.layers.length;
-  renderVector();
+  // 交互期间先用旧画面做几何变换，停手后再精绘（见 previewVec / scheduleVector）
+  previewVec();
+  scheduleVector();
   renderLabels();
 }
 
