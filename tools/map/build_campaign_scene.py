@@ -194,16 +194,41 @@ def _house(x, y, w, d, hgt, mats, rot=0.0):
     return parts
 
 
-def _tower(x, y, r, hgt, mats, flag=False):
-    bpy.ops.mesh.primitive_cylinder_add(vertices=10, radius=r, depth=hgt,
-                                        location=(x, y, hgt / 2))
-    t = bpy.context.object
-    t.data.materials.append(mats['stone'])
-    bpy.ops.mesh.primitive_cone_add(vertices=10, radius1=r * 1.25, depth=hgt * 0.4,
-                                    location=(x, y, hgt + hgt * 0.2))
-    cap = bpy.context.object
-    cap.data.materials.append(mats['roof'])
-    parts = [t, cap]
+def _tower(x, y, r, hgt, mats, flag=False, style=0):
+    """塔楼：托斯卡纳以方塔为主，穹顶低坡；少量圆塔保留变化。
+
+    style 0 = 方塔 + 四坡低顶（当地主导样式）
+    style 1 = 圆塔 + 锥顶
+    style 2 = 方塔 + 平顶（带简化的垛口）
+    """
+    parts = []
+    if style == 1:
+        bpy.ops.mesh.primitive_cylinder_add(vertices=10, radius=r, depth=hgt,
+                                            location=(x, y, hgt / 2))
+        t = bpy.context.object
+        t.data.materials.append(mats['stone'])
+        bpy.ops.mesh.primitive_cone_add(vertices=10, radius1=r * 1.18, depth=hgt * 0.26,
+                                        location=(x, y, hgt + hgt * 0.13))
+        cap = bpy.context.object
+        cap.data.materials.append(mats['roof'])
+        parts += [t, cap]
+    elif style == 2:
+        parts.append(_box((r * 2.0, r * 2.0, hgt), (x, y, hgt / 2), mats['stone']))
+        # 平顶 + 四角垛口
+        for sx in (-1, 1):
+            for sy in (-1, 1):
+                parts.append(_box((r * 0.5, r * 0.5, 0.28),
+                                  (x + sx * r * 0.7, y + sy * r * 0.7, hgt + 0.14),
+                                  mats['stone']))
+    else:
+        parts.append(_box((r * 1.9, r * 1.9, hgt), (x, y, hgt / 2), mats['stone']))
+        # 四坡低顶：4 边锥体，高度只有塔高的 22%
+        bpy.ops.mesh.primitive_cone_add(vertices=4, radius1=r * 1.45, depth=hgt * 0.22,
+                                        rotation=(0, 0, math.radians(45)),
+                                        location=(x, y, hgt + hgt * 0.11))
+        cap = bpy.context.object
+        cap.data.materials.append(mats['roof'])
+        parts.append(cap)
     if flag:
         # 旗杆 + 旗帜：战略地图上最直观的归属标记
         bpy.ops.mesh.primitive_cylinder_add(vertices=6, radius=r * 0.05, depth=hgt * 0.55,
@@ -235,7 +260,7 @@ def _church(x, y, mats, rot=0.0):
     parts.append(_gable_roof(1.15, 2.35, 0.5, (x, y, 1.6), mats['roof'], rot))
     tx = x + math.cos(rot) * 0.85
     ty = y + math.sin(rot) * 0.85
-    parts.extend(_tower(tx, ty, 0.32, 2.6, mats))
+    parts.extend(_tower(tx, ty, 0.32, 2.6, mats, style=0))
     return parts
 
 
@@ -308,7 +333,7 @@ def build_kind(kind, mats, variant=0):
                 p += _gate(px, py, a + math.pi / 2, mats)
                 continue
             p += _wall_segment(px, py, rad * 2 * math.pi / n * 0.92, 1.2, mats, a + math.pi / 2)
-        p += _tower(0, 0, jit(0.85), jit(4.2), mats, flag=True)
+        p += _tower(0, 0, jit(0.85), jit(4.2), mats, flag=True, style=variant)
         p += _church(jit(1.4, 1.1, 1.3), -jit(0.6), mats, math.radians(90 + variant * 18))
         for (hx, hy, a) in ring(6 + variant, jit(1.9, 0.9, 1.1)):
             p += _house(hx, hy, jit(1.0), jit(1.0), jit(1.2), mats, a)
@@ -323,7 +348,7 @@ def build_kind(kind, mats, variant=0):
                 p += _gate(px, py, a + math.pi / 2, mats)
                 continue
             p += _wall_segment(px, py, rad * 2 * math.pi / n * 0.92, 1.0, mats, a + math.pi / 2)
-        p += _tower(0.2, 0.3, jit(0.7), jit(3.4), mats, flag=True)
+        p += _tower(0.2, 0.3, jit(0.7), jit(3.4), mats, flag=True, style=variant)
         p += _church(-jit(1.2), jit(0.5), mats, math.radians(variant * 30))
         for (hx, hy, a) in ring(4 + variant, jit(1.7, 0.9, 1.1)):
             p += _house(hx, hy, jit(0.95), jit(0.95), jit(1.1), mats, a)
@@ -340,12 +365,12 @@ def build_kind(kind, mats, variant=0):
                 continue
             p += _wall_segment(px, py, rad * 2 * math.pi / n * 0.9, 0.75, mats,
                                a + math.pi / 2)
-        p += _tower(0, 0, jit(0.5), jit(2.4), mats)
+        p += _tower(0, 0, jit(0.5), jit(2.4), mats, style=variant)
         for (hx, hy, a) in ring(2 + variant, jit(1.0, 0.9, 1.1)):
             p += _house(hx, hy, jit(0.9), jit(0.9), jit(1.0), mats, a)
     elif kind == 'castle':
         p.append(_terrace(2.1, mats))
-        p += _tower(0, 0, jit(0.95), jit(3.8), mats, flag=True)
+        p += _tower(0, 0, jit(0.95), jit(3.8), mats, flag=True, style=variant)
         rad = 1.5
         for i in range(4):
             a = i * math.pi / 2 + math.pi / 4 + variant * 0.12
@@ -538,13 +563,15 @@ def merc_norm(lon, lat, bounds):
     return x, y
 
 
-def build_roads(locations, roads, height_at, depth, bounds, gate_world=None):
+def build_roads(locations, roads, height_at, depth, bounds, gate_world=None, road_paths=None):
     """把所有陆路做成贴地的带状网格，合并成一个物体。
 
     gate_world 里记录了每个聚落的城门口世界坐标，道路优先连到城门而不是中心。
+    road_paths 若存在，道路按地形路径走；没有就用两点直线。
     """
     by = {l['id']: l for l in locations}
     gate_world = gate_world or {}
+    road_paths = (road_paths or {}).get('roads', {})
     verts, faces = [], []
     for r in roads:
         if r.get('mode') != 'land':
@@ -554,15 +581,32 @@ def build_roads(locations, roads, height_at, depth, bounds, gate_world=None):
             continue
         ax, ay = gate_world.get(A['id']) or _norm_to_world(*merc_norm(A['lon'], A['lat'], bounds), depth)
         bx, by2 = gate_world.get(B['id']) or _norm_to_world(*merc_norm(B['lon'], B['lat'], bounds), depth)
-        seg_len = math.hypot(bx - ax, by2 - ay)
-        n = max(2, int(seg_len / 1.2))
+
+        # 路径点：起点城门 → 地形路径 → 终点城门
+        wps = road_paths.get(r['id'], {}).get('waypoints') or []
+        pts_ll = [(A['lon'], A['lat'])] + [tuple(p) for p in wps] + [(B['lon'], B['lat'])]
+        world = [gate_world.get(A['id']) or _norm_to_world(*merc_norm(*pts_ll[0], bounds), depth)]
+        for lon, lat in pts_ll[1:-1]:
+            world.append(_norm_to_world(*merc_norm(lon, lat, bounds), depth))
+        world.append(gate_world.get(B['id']) or _norm_to_world(*merc_norm(*pts_ll[-1], bounds), depth))
+
         pts = []
-        for i in range(n + 1):
-            t = i / n
-            x = ax + (bx - ax) * t
-            y = ay + (by2 - ay) * t
-            z = height_at(x / WORLD_WIDTH + 0.5, 0.5 - y / depth)
-            pts.append((x, y, z))
+        for k in range(len(world) - 1):
+            x0, y0 = world[k]
+            x1, y1 = world[k + 1]
+            seg_len = math.hypot(x1 - x0, y1 - y0)
+            n = max(1, int(seg_len / 1.2))
+            for s in range(n):
+                t = s / n
+                x = x0 + (x1 - x0) * t
+                y = y0 + (y1 - y0) * t
+                z = height_at(x / WORLD_WIDTH + 0.5, 0.5 - y / depth)
+                pts.append((x, y, z))
+        pts.append((world[-1][0], world[-1][1],
+                    height_at(world[-1][0] / WORLD_WIDTH + 0.5, 0.5 - world[-1][1] / depth)))
+        n = len(pts) - 1
+        if n < 1:
+            continue
         base = len(verts)
         half_w = 0.10 if r.get('class') == 'main' else 0.06
         for i, (x, y, z) in enumerate(pts):
@@ -766,7 +810,15 @@ def main():
     protos = {}
     created, gates = place(locations, depth, make_height_sampler(data), protos, out_dir, bounds)
 
-    road_obj = build_roads(locations, roads, make_height_sampler(data), depth, bounds, gates)
+    # 优先用按地形 A* 求出的路径；没有就退回直线
+    road_paths = None
+    rp = args.get('road_paths') or os.path.join(os.path.dirname(args['borders'] or ''),
+                                                'road_paths.json')
+    if rp and os.path.exists(rp):
+        with open(rp, 'r', encoding='utf-8') as f:
+            road_paths = json.load(f)
+        print('使用地形路径：%d 条' % len(road_paths.get('roads', {})))
+    road_obj = build_roads(locations, roads, make_height_sampler(data), depth, bounds, gates, road_paths)
     print('道路 1 个合并网格')
 
     if args.get('borders') and os.path.exists(args['borders']):

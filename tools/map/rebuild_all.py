@@ -24,6 +24,7 @@ STEPS_COMMON = [
     ('遭遇表', ['tools/map/build_encounters.py']),
     ('地形加权行省', ['tools/map/build_province_terrain.py']),
     ('3D 边界线段', ['tools/map/build_borders.py']),
+    ('道路地形路径', ['tools/map/build_road_paths.py']),
     ('一级数据与图稿', ['tools/map/build_europe_map.py']),
     ('一级政治图', ['tools/map/build_historical_political.py']),
 ]
