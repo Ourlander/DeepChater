@@ -21,7 +21,6 @@ from PIL import Image
 
 ROOT = r'F:\文艺复兴游戏开发'
 CACHE = os.path.join(ROOT, 'tools', 'map', 'source', 'dem_cache')
-Z = 9
 URL = 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/%d/%d/%d.png'
 
 
@@ -33,14 +32,14 @@ def lonlat_to_tile(lon, lat, z):
     return x, y
 
 
-def fetch(name, x, y):
-    path = os.path.join(CACHE, '%s_z%d' % (name, Z), str(x), '%d.png' % y)
+def fetch(name, z, x, y):
+    path = os.path.join(CACHE, '%s_z%d' % (name, z), str(x), '%d.png' % y)
     if os.path.exists(path) and os.path.getsize(path) > 500:
         return path
     os.makedirs(os.path.dirname(path), exist_ok=True)
     for attempt in range(3):
         try:
-            with urllib.request.urlopen(URL % (Z, x, y), timeout=25) as r:
+            with urllib.request.urlopen(URL % (z, x, y), timeout=25) as r:
                 data = r.read()
             with open(path, 'wb') as f:
                 f.write(data)
@@ -59,7 +58,9 @@ def main():
     ap.add_argument('--east', type=float, required=True)
     ap.add_argument('--south', type=float, required=True)
     ap.add_argument('--north', type=float, required=True)
+    ap.add_argument('--z', type=int, default=9)
     a = ap.parse_args()
+    Z = a.z
 
     os.makedirs(CACHE, exist_ok=True)
     x0, y0 = lonlat_to_tile(a.west, a.north, Z)
@@ -70,7 +71,7 @@ def main():
 
     t0 = time.time()
     with ThreadPoolExecutor(max_workers=8) as ex:
-        list(ex.map(lambda j: fetch(a.name, *j), jobs))
+        list(ex.map(lambda j: fetch(a.name, Z, *j), jobs))
 
     rows = []
     missing = 0

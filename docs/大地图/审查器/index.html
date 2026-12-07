@@ -111,6 +111,7 @@
 <script src="l1_places.js"></script>
 <script src="l1_province_names.js"></script>
 <script src="l1_armies.js"></script>
+<script src="l1_regions.js"></script>
 <script src="l2_rivers.js"></script>
 <script src="units_render.js"></script>
 <script>
@@ -434,6 +435,16 @@ function drawUnitsLayer() {
 }
 
 // ---- 二级矢量叠加：行政区划优先 ----
+const REGION_IMG = {};
+function regionImg(src) {
+  if (REGION_IMG[src]) return REGION_IMG[src];
+  const rec = { img: new Image(), ready: false };
+  rec.img.onload = () => { rec.ready = true; renderVector(); };
+  rec.img.src = src;
+  REGION_IMG[src] = rec;
+  return rec;
+}
+
 const l1ce = new Image();
 l1ce.src = '../art/centraleurope_terrain.png';
 let l1ceReady = false;
@@ -1072,6 +1083,27 @@ function renderVector() {
     ctx.globalCompositeOperation = 'multiply';
     ctx.drawImage(l1ce, tx, ty, baseW * scale, baseH * scale);
     ctx.restore();
+  }
+
+  // 区域高清地形：只覆盖指定 bbox，像素都花在该区域
+  if (window.L1_REGIONS && window.L1_REGIONS.regions) {
+    for (const r of window.L1_REGIONS.regions) {
+      if (km > r.km) continue;
+      const a4 = Math.max(0, Math.min(1, (r.km - km) / 120)) *
+        (mapMode === 'terrain' ? 1 : terrainFade);
+      if (a4 <= 0) continue;
+      const im = regionImg(r.src);
+      if (!im || !im.ready) continue;
+      const x0 = tx + r.rect[0] * baseW * scale;
+      const y0 = ty + r.rect[1] * baseH * scale;
+      const w0 = (r.rect[2] - r.rect[0]) * baseW * scale;
+      const h0 = (r.rect[3] - r.rect[1]) * baseH * scale;
+      ctx.save();
+      ctx.globalAlpha = a4;
+      ctx.globalCompositeOperation = 'multiply';
+      ctx.drawImage(im.img, x0, y0, w0, h0);
+      ctx.restore();
+    }
   }
 
   // 政体填色（裁到陆地内，避免把海面染色）

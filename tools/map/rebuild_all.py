@@ -41,6 +41,7 @@ STEPS_COMMON = [
     ('全欧地形', ['tools/map/build_terrain_europe.py']),
     ('意大利 z9 地形', ['tools/map/build_terrain_region.py', '--dem', 'italy_z9.npy', '--meta', 'italy_z9.json', '--out', 'docs/大地图/art/italy_terrain.png']),
     ('中欧 z9 地形', ['tools/map/build_terrain_region.py', '--dem', 'centraleurope_z9.npy', '--meta', 'centraleurope_z9.json', '--out', 'docs/大地图/art/centraleurope_terrain.png']),
+    ('拉齐奥 z11 高清地形', ['tools/map/build_terrain_rect.py', '--dem', 'lazio_z11.npy', '--meta', 'lazio_z11.json', '--out', 'docs/大地图/art/lazio_terrain.png', '--width', '2400', '--height', '2000', '--json', 'docs/大地图/审查器/l1_regions.js', '--name', 'lazio', '--km', '420']),
     ('无名小聚落', ['tools/map/build_l1_hamlets.py']),
     ('有名聚落', ['tools/map/build_l1_places.py']),
     ('全欧军队演示', ['tools/map/build_l1_armies.py']),
