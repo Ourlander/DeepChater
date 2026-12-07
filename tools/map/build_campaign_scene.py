@@ -316,7 +316,23 @@ def _norm_to_world(nmx, nmy, depth):
     return (nmx - 0.5) * WORLD_WIDTH, (0.5 - nmy) * depth
 
 
-def build_roads(locations, roads, height_at, depth):
+def merc_norm(lon, lat, bounds):
+    """经纬度 → 地形贴图的归一化坐标。
+
+    3D 地形来自 Terrarium 瓦片，是**墨卡托**投影；2D 地图的 map_norm 是 LCC。
+    两者不能混用，否则聚落会偏出几公里。
+    """
+    west, east, south, north = bounds['west'], bounds['east'], bounds['south'], bounds['north']
+
+    def merc(deg):
+        return math.log(math.tan(math.pi / 4 + math.radians(deg) / 2))
+
+    x = (lon - west) / (east - west)
+    y = (merc(north) - merc(lat)) / (merc(north) - merc(south))
+    return x, y
+
+
+def build_roads(locations, roads, height_at, depth, bounds):
     """把所有陆路做成贴地的带状网格，合并成一个物体。"""
     by = {l['id']: l for l in locations}
     verts, faces = [], []
@@ -326,8 +342,8 @@ def build_roads(locations, roads, height_at, depth):
         A, B = by.get(r['from_id']), by.get(r['to_id'])
         if not A or not B:
             continue
-        ax, ay = _norm_to_world(*A['map_norm'], depth)
-        bx, by2 = _norm_to_world(*B['map_norm'], depth)
+        ax, ay = _norm_to_world(*merc_norm(A['lon'], A['lat'], bounds), depth)
+        bx, by2 = _norm_to_world(*merc_norm(B['lon'], B['lat'], bounds), depth)
         seg_len = math.hypot(bx - ax, by2 - ay)
         n = max(2, int(seg_len / 1.2))
         pts = []
@@ -410,7 +426,7 @@ def scatter_trees(height_at, depth, settlements, count=1600, seed=1450):
     return created
 
 
-def place(locations, depth, height_at, protos, out_dir):
+def place(locations, depth, height_at, protos, out_dir, bounds):
     placements = []
     created = []
     for loc in locations:
@@ -423,7 +439,7 @@ def place(locations, depth, height_at, protos, out_dir):
         obj = proto.copy()
         obj.data = proto.data
         obj.name = 'settle_%s' % loc['id']
-        nx, ny = loc['map_norm']
+        nx, ny = merc_norm(loc['lon'], loc['lat'], bounds)
         z = height_at(nx, ny)
         obj.location = ((nx - 0.5) * WORLD_WIDTH, (0.5 - ny) * depth, z)
         s = SETTLEMENT_SCALE
@@ -499,6 +515,8 @@ def main():
         locations = json.load(f)
     with open(args['roads'], 'r', encoding='utf-8') as f:
         roads = json.load(f)
+    with open(args['meta'], 'r', encoding='utf-8') as f:
+        bounds = json.load(f)['bounds']
 
     out_dir = args['out']
     os.makedirs(out_dir, exist_ok=True)
@@ -507,9 +525,9 @@ def main():
     export_fbx(os.path.join(out_dir, 'terrain.fbx'), [terrain])
 
     protos = {}
-    created = place(locations, depth, make_height_sampler(data), protos, out_dir)
+    created = place(locations, depth, make_height_sampler(data), protos, out_dir, bounds)
 
-    road_obj = build_roads(locations, roads, make_height_sampler(data), depth)
+    road_obj = build_roads(locations, roads, make_height_sampler(data), depth, bounds)
     print('道路 1 个合并网格')
 
     # 逐等级导出聚落预制件（取每种等级的第一个）
