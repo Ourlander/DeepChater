@@ -21,7 +21,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DATA = os.path.join(ROOT, 'docs', '大地图', 'data')
 ART = os.path.join(ROOT, 'docs', '大地图', 'art')
-HIST = os.path.join(ROOT, 'tools', 'map', 'source', 'historical', 'world_1492.geojson')
+HIST_DIR = os.path.join(ROOT, 'tools', 'map', 'source', 'historical')
 LAND = os.path.join(ROOT, 'tools', 'map', 'source', 'ne_50m_land.geojson')
 
 BOUNDS = dict(west=-12.0, east=48.0, south=24.0, north=72.0)
@@ -35,29 +35,37 @@ NONE_FILL = (86, 82, 72)
 BORDER = (16, 16, 18)
 INK = (240, 236, 224)
 
-# 我们的政体 -> 数据集里的名称（子串匹配）
+# 我们的政体 -> 数据集里的名称。
+# 优先用 1492（几何更细）；1492 里已经没有的（拜占庭、诺夫哥罗德等）退回 1400。
 NAME_MAP = {
-    'pol_france': ['France'],
-    'pol_england': ['England'],
-    'pol_scotland': ['Scotland'],
-    'pol_castile': ['Castile'],
-    'pol_aragon': ['Aragón', 'Aragon'],
-    'pol_portugal': ['Portugal'],
-    'pol_granada': ['Granada'],
-    'pol_navarre': ['Navarre'],
-    'pol_papal': ['Papal States'],
-    'pol_venice': ['Venice'],
-    'pol_hre': ['Holy Roman Empire'],
-    'pol_hungary': ['Imperial Hungary'],
-    'pol_poland': ['Poland-Lithuania'],
-    'pol_teutonic': ['Teutonic Knights'],
-    'pol_kalmar': ['Denmark-Norway', 'Kalmar'],
-    'pol_ottoman': ['Ottoman Empire'],
-    'pol_mamluk': ['Mamluke Sultanate'],
-    'pol_hafsid': ['Hafsid Caliphate'],
-    'pol_muscovy': ['Grand Duchy of Moscow'],
-    'pol_crimea': ['Crimean Khanate'],
-    'pol_cyprus': ['Cyprus'],
+    'pol_france': [('France', 1492)],
+    'pol_england': [('England', 1492)],
+    'pol_scotland': [('Scotland', 1492)],
+    'pol_castile': [('Castile', 1492)],
+    'pol_aragon': [('Aragón', 1492), ('Aragon', 1492)],
+    'pol_portugal': [('Portugal', 1492)],
+    'pol_granada': [('Granada', 1492)],
+    'pol_navarre': [('Navarre', 1492)],
+    'pol_papal': [('Papal States', 1492)],
+    'pol_venice': [('Venice', 1492)],
+    'pol_hre': [('Holy Roman Empire', 1492)],
+    'pol_hungary': [('Imperial Hungary', 1492), ('Kingdom of Hungary', 1400)],
+    'pol_poland': [('Poland-Lithuania', 1492)],
+    'pol_teutonic': [('Teutonic Knights', 1492)],
+    'pol_kalmar': [('Denmark-Norway', 1492), ('Kalmar Union', 1400)],
+    'pol_ottoman': [('Ottoman Empire', 1492)],
+    'pol_mamluk': [('Mamluke Sultanate', 1492)],
+    'pol_hafsid': [('Hafsid Caliphate', 1492)],
+    'pol_muscovy': [('Grand Duchy of Moscow', 1492)],
+    'pol_crimea': [('Crimean Khanate', 1492)],
+    'pol_cyprus': [('Cyprus', 1492)],
+    # 1492 已消失、1450 仍存在的：退回 1400 年的多边形
+    'pol_byzantium': [('Byzantine Empire', 1400)],
+    'pol_novgorod': [('Novgorod', 1400)],
+    'pol_trebizond': [('Trebizond', 1400)],
+    'pol_bosnia': [('Bosnia', 1400)],
+    'pol_wallachia': [('Principality of Wallachia', 1400)],
+    'pol_marinid': [('Morocco', 1400)],
 }
 
 
@@ -146,8 +154,10 @@ def main():
         locs = json.load(f)
     with io.open(os.path.join(DATA, 'polities.json'), encoding='utf-8') as f:
         polities = json.load(f)
-    with io.open(HIST, encoding='utf-8') as f:
-        hist = json.load(f)
+    with io.open(os.path.join(HIST_DIR, 'world_1492.geojson'), encoding='utf-8') as f:
+        hist = {1492: json.load(f)}
+    with io.open(os.path.join(HIST_DIR, 'world_1400.geojson'), encoding='utf-8') as f:
+        hist[1400] = json.load(f)
     with io.open(LAND, encoding='utf-8') as f:
         land = json.load(f)
 
@@ -156,23 +166,24 @@ def main():
     pidx = {pid: i for i, pid in enumerate(pids)}
     matched = {k for k in NAME_MAP if k in pidx}
 
-    # 数据集里按名称收集多边形
+    # 数据集里按（年份, 名称）收集多边形
     by_name = {}
-    for feat in hist['features']:
-        nm = str(feat['properties'].get('NAME') or '')
-        by_name.setdefault(nm, []).append(feat['geometry'])
+    for year, doc in hist.items():
+        for feat in doc['features']:
+            nm = str(feat['properties'].get('NAME') or '')
+            by_name.setdefault((year, nm), []).append(feat['geometry'])
 
     # 低分辨率索引图
     gw, gh = G, int(G * H / W)
     idx_grid = np.full((gh, gw), -1, dtype=np.int16)
     base_img = Image.new('L', (gw, gh), 0)
 
-    def draw_polys(names, value):
+    def draw_polys(cands, value):
         img = Image.new('L', (gw, gh), 0)
         dr = ImageDraw.Draw(img)
         any_hit = False
-        for nm in names:
-            for geom in by_name.get(nm, []):
+        for (nm, year) in cands:
+            for geom in by_name.get((year, nm), []):
                 for ring in rings(geom):
                     ring = unwrap(ring)
                     pts = []
@@ -237,8 +248,8 @@ def main():
     # 真实大国的多边形轮廓再描一遍，边界更利落
     dr = ImageDraw.Draw(base)
     for pid in matched:
-        for nm in NAME_MAP[pid]:
-            for geom in by_name.get(nm, []):
+        for (nm, year) in NAME_MAP[pid]:
+            for geom in by_name.get((year, nm), []):
                 for ring in rings(geom):
                     ring = unwrap(ring)
                     pts2 = [px(p[0], p[1]) for p in ring]
