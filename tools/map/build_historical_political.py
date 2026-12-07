@@ -154,8 +154,9 @@ def unmerc(v):
     return math.degrees(2 * math.atan(math.exp(v)) - math.pi / 2)
 
 
-def _font(size):
-    for p in (r'C:\Windows\Fonts\msyh.ttc', r'C:\Windows\Fonts\simhei.ttf'):
+def _font(size, bold=False):
+    paths = (r'C:\Windows\Fonts\msyhbd.ttc', r'C:\Windows\Fonts\msyhbd.ttf') if bold else ()
+    for p in paths + (r'C:\Windows\Fonts\msyh.ttc', r'C:\Windows\Fonts\simhei.ttf'):
         try:
             return ImageFont.truetype(p, size)
         except Exception:
@@ -429,8 +430,15 @@ def main():
     base = Image.composite(Image.new('RGB', (W, H), (246, 242, 232)), base,
                            hatch_mask.point(lambda v: 100 if v else 0))
 
-    # 真实大国的多边形轮廓再描一遍，边界更利落
+    # 真实大国的多边形轮廓：先画浅色外描边，再画深色内描边（CK3 式双层边）
     dr = ImageDraw.Draw(base)
+    for pid in sorted(matched):
+        for geom in geoms_for(pid):
+            for ring in rings(geom):
+                ring = unwrap(ring)
+                pts2 = [px(p[0], p[1]) for p in ring]
+                if len(pts2) > 2:
+                    dr.line(pts2 + [pts2[0]], fill=(246, 242, 230), width=6)
     for pid in sorted(matched):
         for geom in geoms_for(pid):
             for ring in rings(geom):
@@ -439,13 +447,47 @@ def main():
                 if len(pts2) > 2:
                     dr.line(pts2 + [pts2[0]], fill=BORDER, width=3)
 
-    # 海岸线
+    # 海岸线：外深内浅的双层描边，让陆地从海里读出来
     for feat in land['features']:
         for ring in rings(feat['geometry']):
             ring = unwrap(ring)
             pts2 = [px(p[0], p[1]) for p in ring]
             if len(pts2) > 2:
-                dr.line(pts2 + [pts2[0]], fill=(10, 14, 18), width=2)
+                dr.line(pts2 + [pts2[0]], fill=(120, 116, 100), width=4)
+    for feat in land['features']:
+        for ring in rings(feat['geometry']):
+            ring = unwrap(ring)
+            pts2 = [px(p[0], p[1]) for p in ring]
+            if len(pts2) > 2:
+                dr.line(pts2 + [pts2[0]], fill=(14, 18, 24), width=2)
+
+    # 羊皮纸质感：细噪声 + 轻微暖色 + 暗角，压在文字与 UI 之下
+    rng = np.random.default_rng(7)
+    arr = np.array(base, dtype=np.float32)
+    arr += rng.normal(0.0, 4.5, (H, W, 1)).astype(np.float32)
+    arr[..., 0] *= 1.012
+    arr[..., 2] *= 0.988
+    yy, xx = np.mgrid[0:H, 0:W]
+    dist = np.sqrt(((xx - W / 2) / (W / 2)) ** 2 + ((yy - H / 2) / (H / 2)) ** 2)
+    vig = np.clip(1.0 - 0.20 * np.clip(dist - 0.55, 0.0, 1.0), 0.0, 1.0)[..., None]
+    arr = np.clip(arr * vig, 0, 255)
+    base = Image.fromarray(arr.astype(np.uint8), 'RGB')
+    dr = ImageDraw.Draw(base)
+
+    # 首府标记：实心圆 + 深色环 + 中心高光，比纯文字更易读
+    for p in polities:
+        cap = p.get('capital_id')
+        if not cap:
+            continue
+        loc = next((l for l in locs if l['id'] == cap), None)
+        if not loc:
+            continue
+        cx, cy = px(loc['lon'], loc['lat'])
+        r = 7
+        dr.ellipse([cx - r - 2, cy - r - 2, cx + r + 2, cy + r + 2], fill=(24, 22, 20))
+        dr.ellipse([cx - r, cy - r, cx + r, cy + r],
+                   fill=pal.get(p['id'], (200, 198, 190)))
+        dr.ellipse([cx - 2, cy - 2, cx + 2, cy + 2], fill=(250, 248, 240))
 
     # 标签：按地点数从多到少排，逐个找不重叠的位置；放不下就跳过
     placed = []
@@ -488,7 +530,8 @@ def main():
         lcx, lcy = bx + w / 2, by + h / 2
         if math.hypot(lcx - cx, lcy - cy) > fs * 0.8:
             dr.line([(cx, cy), (lcx, lcy)], fill=(210, 206, 194), width=1)
-        dr.text((bx, by), txt, fill=INK, font=_font(fs))
+        # 大国用粗体，小邦用常规，形成标签层级
+        dr.text((bx, by), txt, fill=INK, font=_font(fs, bold=len(own) >= 8))
 
     # 经纬网（每 5°），淡到不抢边界
     grid_col = (78, 84, 92)
@@ -520,7 +563,7 @@ def main():
     # 图例：真实边界 / 近似区域 / 未建模
     ly = 92
     dr.rectangle([22, ly, 540, ly + 118], fill=(10, 12, 16))
-    dr.text((38, ly + 8), '实线 = 历史数据集（LINDAT 1450–1500 / 1400 / 1492，年代不统一）', fill=INK, font=_font(16))
+    dr.text((38, ly + 8), '实线 = 历史边界；1450 年存在而 1500 已亡的政体取自 1400 年数据', fill=INK, font=_font(16))
     for k in range(0, 3):
         dr.line([(38, ly + 44 + k * 8), (38 + 14, ly + 38 + k * 8)], fill=INK, width=2)
     dr.text((60, ly + 38), '斜纹区域 = 近似（数据集无此政体）', fill=INK, font=_font(16))
@@ -537,14 +580,14 @@ def main():
         dr.text((26, y - 8), '%d°N' % lat, fill=(150, 150, 140), font=_font(14))
 
     dr.rectangle([0, 0, W, 62], fill=(10, 12, 16))
-    dr.text((22, 12), '一级地图 · 欧洲政治版图 约1450（混合年代边界原型）', fill=INK, font=_font(28))
+    dr.text((22, 12), '一级地图 · 欧洲政治版图 1450', fill=INK, font=_font(28))
     dr.text((W - 520, 20), 'LINDAT 1450–1500（CC BY 4.0） + historical-basemaps', fill=(160, 160, 150), font=_font(16))
 
     # 图例：真实边界 vs 近似区域
     ly = 96
     dr.rectangle([22, ly, 470, ly + 78], fill=(10, 12, 16))
     dr.rectangle([36, ly + 16, 36, ly + 16], fill=INK)
-    dr.text((52, ly + 6), '实线 = 历史数据集（LINDAT 1450–1500 / 1400 / 1492，年代不统一）', fill=INK, font=_font(18))
+    dr.text((52, ly + 6), '实线 = 历史边界；1450 年存在而 1500 已亡的政体取自 1400 年数据', fill=INK, font=_font(18))
     for k in range(0, 180, 16):
         dr.line([(38, ly + 44 + k * 0), (38 + 12, ly + 38)], fill=INK, width=2)
     dr.text((52, ly + 40), '斜纹区域 = 近似（数据集无此政体）', fill=INK, font=_font(18))

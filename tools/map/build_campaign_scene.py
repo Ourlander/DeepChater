@@ -495,13 +495,13 @@ def build_borders(borders, height_at, depth, bounds):
         ca = POLITY_COLOR.get(a, (0.5, 0.5, 0.5, 1))
         cb = POLITY_COLOR.get(b, (0.5, 0.5, 0.5, 1))
         mix = tuple(min(1.0, 1.25 * (0.5 * x + 0.5 * y)) for x, y in zip(ca[:3], cb[:3])) + (1,)
-        o = build_border_ribbon(segs, height_at, depth, bounds, 0.85, 0.22, mix,
+        o = build_border_ribbon(segs, height_at, depth, bounds, 0.50, 0.05, mix,
                                 'border_%s_%s' % (a, b))
         if o:
             objs.append(o)
 
     o = build_border_ribbon(borders.get('province', []), height_at, depth, bounds,
-                            0.26, 0.14, (0.38, 0.30, 0.22, 1), 'border_province')
+                            0.18, 0.03, (0.38, 0.30, 0.22, 1), 'border_province')
     if o:
         objs.append(o)
     return objs
