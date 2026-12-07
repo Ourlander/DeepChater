@@ -90,6 +90,7 @@
 <script src="units.js"></script>
 <script src="units_sim.js"></script>
 <script src="l2_vectors.js"></script>
+<script src="l1_land.js"></script>
 <script src="units_render.js"></script>
 <script>
 // groundKm = 该级整张图覆盖的地面宽度（公里），用于跨级换算
@@ -244,7 +245,7 @@ function startUnitsLoop() {
 startUnitsLoop();
 
 function vectorActive() {
-  return scene === 0 && window.VEC && screenKm() < 1800;
+  return scene === 0 && window.VEC && !!window.L1_LAND;   // 一级始终矢量，不再依赖缩放阈值
 }
 
 // ---- 兵人层：单独画布，每帧只重画这一层 ----
@@ -375,7 +376,7 @@ function renderVector() {
     layers[front].querySelector('img').style.opacity = '1';
     return;
   }
-  layers[front].querySelector('img').style.opacity = '0.30';
+  layers[front].querySelector('img').style.opacity = '0';
 
   const D = window.VEC.data;
   const toS = (lon, lat) => {
@@ -385,7 +386,52 @@ function renderVector() {
   const km = screenKm();
   const lw = Math.max(1, Math.min(3, 2200 / km));
 
-  // 填充 + 边界
+  // 海面 + 陆地 + 海岸线：始终矢量，任何倍率都不糊
+  ctx.fillStyle = '#2b3c4d';
+  ctx.fillRect(0, 0, W, H);
+  const LAND = window.L1_LAND;
+  const landPath = () => {
+    ctx.beginPath();
+    for (const ring of LAND.rings) {
+      for (let i = 0; i < ring.length; i++) {
+        const s = toS(ring[i][0], ring[i][1]);
+        if (i === 0) ctx.moveTo(s[0], s[1]); else ctx.lineTo(s[0], s[1]);
+      }
+      ctx.closePath();
+    }
+  };
+  if (LAND) {
+    landPath();
+    ctx.fillStyle = '#8c8574';
+    ctx.fill('evenodd');
+    // 经纬网（每 5° / 2.5°）
+    ctx.save();
+    landPath();
+    ctx.clip('evenodd');
+    ctx.strokeStyle = 'rgba(90,78,58,0.16)';
+    ctx.lineWidth = 0.6;
+    const B = D.bounds;
+    for (let lon = Math.ceil(B.west / 5) * 5; lon <= B.east; lon += 5) {
+      const a = toS(lon, B.south), b = toS(lon, B.north);
+      ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+    }
+    for (let lat = Math.ceil(B.south / 2.5) * 2.5; lat <= B.north; lat += 2.5) {
+      const a = toS(B.west, lat), b = toS(B.east, lat);
+      ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+    }
+    ctx.restore();
+    ctx.lineWidth = Math.max(0.7, Math.min(1.6, 900 / km));
+    ctx.strokeStyle = 'rgba(40,34,26,0.9)';
+    landPath();
+    ctx.stroke();
+  }
+
+  // 政体填色（裁到陆地内，避免把海面染色）
+  if (LAND) {
+    ctx.save();
+    landPath();
+    ctx.clip('evenodd');
+  }
   for (const p of D.polities) {
     ctx.beginPath();
     for (const ring of p.rings) {
@@ -396,7 +442,20 @@ function renderVector() {
       ctx.closePath();
     }
     ctx.fillStyle = `rgba(${p.color[0]},${p.color[1]},${p.color[2]},0.82)`;
-    ctx.fill();
+    ctx.fill('evenodd');
+  }
+  if (LAND) ctx.restore();
+
+  // 政体边界
+  for (const p of D.polities) {
+    ctx.beginPath();
+    for (const ring of p.rings) {
+      for (let i = 0; i < ring.length; i++) {
+        const s = toS(ring[i][0], ring[i][1]);
+        if (i === 0) ctx.moveTo(s[0], s[1]); else ctx.lineTo(s[0], s[1]);
+      }
+      ctx.closePath();
+    }
     ctx.strokeStyle = p.approx ? 'rgba(90,70,40,0.95)' : 'rgba(14,14,18,0.95)';
     ctx.lineWidth = lw;
     if (p.approx) ctx.setLineDash([6, 4]);

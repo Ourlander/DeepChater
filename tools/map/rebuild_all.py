@@ -32,6 +32,8 @@ STEPS_COMMON = [
     ('一级政治图', ['tools/map/build_historical_political.py']),
     ('地图地块（欧洲）', ['tools/map/build_territory.py']),
     ('地图地块（托斯卡纳）', ['tools/map/build_territory_toscana.py']),
+    ('一级陆地轮廓', ['tools/map/build_vector_land.py']),
+    ('二级矢量叠加', ['tools/map/build_viewer_l2.py']),
 ]
 
 STEPS_VERIFY = [
