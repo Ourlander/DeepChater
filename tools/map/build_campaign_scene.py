@@ -218,6 +218,28 @@ def _dock(x, y, mats):
     return [_box((3.0, 1.0, 0.16), (x, y, 0.10), mats['wood'])]
 
 
+def _terrace(radius, mats):
+    """定居点基座：把地面找平，避免房子和城墙在斜坡上悬空。用土色，别像石盘。"""
+    bpy.ops.mesh.primitive_cylinder_add(vertices=18, radius=radius, depth=0.7,
+                                        location=(0, 0, -0.18))
+    t = bpy.context.object
+    t.name = 'terrace'
+    t.data.materials.append(mats['earth'])
+    return t
+
+
+def _gate(x, y, angle, mats):
+    """城门：两侧塔楼 + 门楣。"""
+    parts = []
+    for s in (-1, 1):
+        gx = x + math.cos(angle) * s * 0.75
+        gy = y + math.sin(angle) * s * 0.75
+        parts.append(_box((0.5, 0.5, 1.6), (gx, gy, 0.8), mats['stone'], angle))
+    parts.append(_box((1.9, 0.45, 0.5), (x, y, 1.45), mats['stone'], angle))
+    parts.append(_box((1.1, 0.3, 1.0), (x, y, 0.5), mats['wood'], angle))
+    return parts
+
+
 def build_kind(kind, mats, variant=0):
     """按等级造聚落；variant 让同等级的聚落不完全一样。"""
     import random
@@ -237,7 +259,12 @@ def build_kind(kind, mats, variant=0):
     if kind == 'capital':
         n = 11 + variant
         rad = jit(3.0, 0.92, 1.08)
-        for (px, py, a) in ring(n, rad):
+        p.append(_terrace(rad + 0.7, mats))
+        ring_pts = ring(n, rad)
+        for i, (px, py, a) in enumerate(ring_pts):
+            if i == 0:                       # 留出城门位置
+                p += _gate(px, py, a + math.pi / 2, mats)
+                continue
             p += _wall_segment(px, py, rad * 2 * math.pi / n * 0.92, 1.2, mats, a + math.pi / 2)
         p += _tower(0, 0, jit(0.85), jit(4.2), mats)
         p += _church(jit(1.4, 1.1, 1.3), -jit(0.6), mats, math.radians(90 + variant * 18))
@@ -246,27 +273,36 @@ def build_kind(kind, mats, variant=0):
     elif kind == 'city':
         n = 9 + variant
         rad = jit(2.7, 0.92, 1.08)
-        for (px, py, a) in ring(n, rad):
+        p.append(_terrace(rad + 0.6, mats))
+        ring_pts = ring(n, rad)
+        for i, (px, py, a) in enumerate(ring_pts):
+            if i == 0:
+                p += _gate(px, py, a + math.pi / 2, mats)
+                continue
             p += _wall_segment(px, py, rad * 2 * math.pi / n * 0.92, 1.0, mats, a + math.pi / 2)
         p += _tower(0.2, 0.3, jit(0.7), jit(3.4), mats)
         p += _church(-jit(1.2), jit(0.5), mats, math.radians(variant * 30))
         for (hx, hy, a) in ring(4 + variant, jit(1.7, 0.9, 1.1)):
             p += _house(hx, hy, jit(0.95), jit(0.95), jit(1.1), mats, a)
     elif kind == 'town':
+        p.append(_terrace(1.9, mats))
         p += _tower(0, 0, jit(0.55), jit(2.8), mats)
         for (hx, hy, a) in ring(3 + variant, jit(1.4, 0.9, 1.15)):
             p += _house(hx, hy, jit(1.0), jit(1.0), jit(1.1), mats, a)
     elif kind == 'castle':
+        p.append(_terrace(2.1, mats))
         p += _tower(0, 0, jit(0.95), jit(3.8), mats)
         for i in range(4):
             a = i * math.pi / 2 + math.pi / 4 + variant * 0.12
             p += _wall_segment(math.cos(a) * jit(1.5), math.sin(a) * jit(1.5),
                                jit(2.6), jit(1.0), mats, a + math.pi / 2)
     elif kind == 'port':
+        p.append(_terrace(1.7, mats))
         for (hx, hy, a) in ring(3 + variant, jit(1.2, 0.9, 1.2)):
             p += _house(hx, hy, jit(1.0), jit(1.0), jit(1.1), mats, a)
         p += _dock(0, jit(-1.3), mats)
     else:  # village
+        p.append(_terrace(1.25, mats))
         for (hx, hy, a) in ring(2 + variant, jit(0.95, 0.9, 1.2)):
             p += _house(hx, hy, jit(0.95), jit(0.95), jit(1.0), mats, a)
     return p
@@ -293,6 +329,7 @@ def polity_materials(polity_id):
         'roof': make_material('roof_%s' % polity_id, roof, 0.75),
         'wood': make_material('wood_%s' % polity_id, (0.30, 0.22, 0.14, 1), 0.9),
         'window': make_material('win_%s' % polity_id, (0.07, 0.07, 0.09, 1), 0.4),
+        'earth': make_material('earth_%s' % polity_id, (0.40, 0.34, 0.26, 1), 0.95),
     }
 
 
