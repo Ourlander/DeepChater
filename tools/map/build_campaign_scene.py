@@ -323,10 +323,15 @@ def build_kind(kind, mats, variant=0):
     elif kind == 'castle':
         p.append(_terrace(2.1, mats))
         p += _tower(0, 0, jit(0.95), jit(3.8), mats, flag=True)
+        rad = 1.5
         for i in range(4):
             a = i * math.pi / 2 + math.pi / 4 + variant * 0.12
-            p += _wall_segment(math.cos(a) * jit(1.5), math.sin(a) * jit(1.5),
-                               jit(2.6), jit(1.0), mats, a + math.pi / 2)
+            gx, gy = math.cos(a) * rad, math.sin(a) * rad
+            if i == 0:
+                gate = (gx, gy)
+                p += _gate(gx, gy, a + math.pi / 2, mats)
+                continue
+            p += _wall_segment(gx, gy, jit(2.6), jit(1.0), mats, a + math.pi / 2)
     elif kind == 'port':
         p.append(_terrace(1.7, mats))
         for (hx, hy, a) in ring(3 + variant, jit(1.2, 0.9, 1.2)):
