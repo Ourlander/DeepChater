@@ -21,6 +21,7 @@ CHECKS = [
     ('欧洲海路穿陆', ['tools/map/check_sea_clipping.py']),
     ('托斯卡纳海路穿陆', ['tools/map/check_sea_clipping.py', 'docs/大地图/toscana/data']),
     ('旅行时间合理性', ['tools/map/check_travel.py']),
+    ('托斯卡纳旅行时间', ['tools/map/check_travel.py', 'docs/大地图/toscana/data']),
     ('遭遇表', ['tools/map/check_encounters.py']),
     ('三维产物', ['tools/map/check_campaign.py']),
     ('FBX 结构', ['tools/map/check_fbx.py']),

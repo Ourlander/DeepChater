@@ -10,8 +10,18 @@
 import heapq
 import io
 import json
+import math
 import os
 import sys
+
+
+def haversine_km(lon1, lat1, lon2, lat2):
+    r = 6371.0
+    p1, p2 = math.radians(lat1), math.radians(lat2)
+    dp = p2 - p1
+    dl = math.radians(lon2 - lon1)
+    a = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
+    return 2 * r * math.asin(math.sqrt(a))
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DATA_DEFAULT = os.path.join(ROOT, 'docs', '大地图', 'toscana', 'data')
@@ -59,8 +69,58 @@ def main(base=None):
     base = base or DATA_DEFAULT
     nodes = {l['id']: l for l in load(base, 'locations')}
     roads = load(base, 'roads')
+    is_europe = os.path.normpath(base) == os.path.normpath(DATA_DEFAULT)
 
     failures = 0
+    warn = 0
+
+    # 逐条道路：里程与天数是否自洽，隐含速度是否落在合理区间
+    print('逐条道路检查（隐含速度 = 里程 / 天数）')
+    speeds = []
+    for r in roads:
+        a, b = nodes.get(r['from_id']), nodes.get(r['to_id'])
+        if not a or not b:
+            failures += 1
+            print('  道路 %s 端点缺失' % r['id'])
+            continue
+        km = r.get('km') or haversine_km(a['lon'], a['lat'], b['lon'], b['lat'])
+        days = r.get('days')
+        if not days or days <= 0:
+            failures += 1
+            print('  道路 %s 旅行天数非法：%s' % (r['id'], days))
+            continue
+        spd = km / days
+        speeds.append((spd, r, km, days))
+
+    if speeds:
+        speeds.sort(key=lambda x: x[0])
+        worst = speeds[:3]
+        fastest = speeds[-3:]
+        for spd, r, km, days in worst:
+            if spd < 8:
+                warn += 1
+                print('  偏慢：%s %s→%s %.0f km / %.1f 天 = %.1f km/天'
+                      % (r['id'], r['from_id'], r['to_id'], km, days, spd))
+        for spd, r, km, days in fastest:
+            if spd > 120:
+                warn += 1
+                print('  偏快：%s %s→%s %.0f km / %.1f 天 = %.1f km/天'
+                      % (r['id'], r['from_id'], r['to_id'], km, days, spd))
+        vals = sorted(s for s, _, _, _ in speeds)
+        mid = vals[len(vals) // 2]
+        print('  道路 %d 条；隐含速度 中位数 %.1f、最快 %.1f、最慢 %.1f km/天'
+              % (len(vals), mid, vals[-1], vals[0]))
+
+    if not is_europe:
+        print()
+        print('非欧洲图，跳过跨城参照路线检查。')
+        if failures:
+            print('错误 %d 条、警告 %d 条' % (failures, warn))
+            return 1
+        print('错误 0 条')
+        return 0
+
+    print()
     print('%-28s %6s %8s %10s  %s' % ('路线', '天数', '里程', '参考区间', '判定'))
     for (a, b, lo, hi, note) in PAIRS:
         if a not in nodes or b not in nodes:
