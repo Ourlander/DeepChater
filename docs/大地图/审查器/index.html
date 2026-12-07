@@ -705,7 +705,7 @@ function renderVector() {
   // 省级结构（AoC2/HOI4 做法）：省内交替微明暗 + 细省界，远处不画免得糊
   const PR = window.L1_PROVINCES;
   const forceProv = new URLSearchParams(location.search).get('provinces') === '1';
-  if (PR && (km < 2500 || forceProv)) {
+  if (PR && (km < 2800 || forceProv)) {
     ctx.save();
     // Voronoi 单元会被图幅矩形截断，沿海的省会在海上拉出扇形——
     // 所以先裁到陆地轮廓内再画。这里直接用全局数据建路径，
@@ -732,8 +732,10 @@ function renderVector() {
         if (k === 0) ctx.moveTo(q[0], q[1]); else ctx.lineTo(q[0], q[1]);
       }
       ctx.closePath();
-      ctx.fillStyle = (i % 2 === 0) ? 'rgba(255,255,255,0.055)' : 'rgba(0,0,0,0.045)';
-      ctx.fill();
+      if (km > 650) {
+        ctx.fillStyle = (i % 2 === 0) ? 'rgba(255,255,255,0.055)' : 'rgba(0,0,0,0.045)';
+        ctx.fill();
+      }
     }
     // 省内细线
     ctx.beginPath();
@@ -743,8 +745,8 @@ function renderVector() {
       ctx.moveTo(a[0], a[1]);
       ctx.lineTo(c[0], c[1]);
     }
-    ctx.lineWidth = 0.8;
-    ctx.strokeStyle = 'rgba(28,22,14,0.38)';
+    ctx.lineWidth = km < 650 ? 0.6 : 0.8;
+    ctx.strokeStyle = km < 650 ? 'rgba(28,22,14,0.28)' : 'rgba(28,22,14,0.38)';
     ctx.stroke();
     ctx.restore();
   }
@@ -904,6 +906,7 @@ function renderVector() {
       }
     }
 
+    const placeBoxes = [];
     for (const p of DT.places) {
       const q = toS(p.lon, p.lat);
       if (q[0] < -20 || q[1] < -20 || q[0] > W + 20 || q[1] > H + 20) continue;
@@ -915,6 +918,25 @@ function renderVector() {
       ctx.lineWidth = 0.9;
       ctx.strokeStyle = 'rgba(20,16,10,0.9)';
       ctx.stroke();
+      if (km < 420) {
+        const fs2 = p.t === 'capital' ? 13 : p.t === 'city' ? 12 : 11;
+        ctx.font = `${p.t === 'capital' ? 700 : 500} ${fs2}px "Microsoft YaHei", sans-serif`;
+        const w2 = ctx.measureText(p.n).width, h2 = fs2 + 3;
+        const lx2 = q[0] + w2 / 2 + 6;
+        let clash2 = placeBoxes.some(b =>
+          Math.abs(lx2 - b.x) < (w2 + b.w) / 2 + 3 && Math.abs(q[1] - b.y) < (h2 + b.h) / 2 + 2);
+        if (!clash2) {
+          placeBoxes.push({ x: lx2, y: q[1], w: w2, h: h2 });
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
+          ctx.lineWidth = 2.4;
+          ctx.strokeStyle = 'rgba(10,12,16,0.85)';
+          ctx.strokeText(p.n, q[0] + 6, q[1]);
+          ctx.fillStyle = '#efe6cf';
+          ctx.fillText(p.n, q[0] + 6, q[1]);
+          ctx.textAlign = 'center';
+        }
+      }
     }
   }
 
@@ -1108,6 +1130,11 @@ function fracToLonLat(fx, fy) {
   return [w + (e - w) * fx, n - (n - s) * fy];
 }
 function lonLatToFrac(lon, lat) {
+  // 一级是 LCC 投影：线性换算会让定位偏几百公里，必须用同一套投影
+  if (scene === 0 && window.VEC) {
+    const p = window.VEC.imageXY(lon, lat, baseW, baseH);
+    return [p[0] / baseW, p[1] / baseH];
+  }
   const [w, s, e, n] = SCENES[scene].bounds;
   return [(lon - w) / (e - w), (n - lat) / (n - s)];
 }

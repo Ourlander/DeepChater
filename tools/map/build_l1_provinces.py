@@ -73,7 +73,7 @@ def main():
         seeds.append(dict(lon=l['lon'], lat=l['lat'], name=l['name_zh'],
                           polity=l['polity_id'], parent=l['id'], kind='seat'))
         rng = random.Random(stable_hash(l['id']))
-        for k in range(2):
+        for k in range(4):
             ang = rng.uniform(0, 2 * math.pi)
             rad = 0.22 + rng.random() * 0.22
             lon = l['lon'] + rad * math.cos(ang) / max(0.3, math.cos(math.radians(l['lat'])))
