@@ -682,7 +682,8 @@ def _province_layers(locations, provinces, prov_colors, group_of=None):
 
 
 def render(meta, polities, provinces, locations, roads, out_path, mode='polity', title=None,
-           terrain_only=False, lod=3, show_labels=True, chrome=True, fill_only=False):
+           terrain_only=False, lod=3, show_labels=True, chrome=True, fill_only=False,
+           fill_strength=0.22):
     """lod: 0=全欧洲（只显示首府）、1=区域（+城市）、2=局部（+城镇）、3=全部（+村庄）"""
     from PIL import Image, ImageDraw
 
@@ -734,7 +735,7 @@ def render(meta, polities, provinces, locations, roads, out_path, mode='polity',
         group_of = None
     if mode == 'province':
         fill, border = _province_layers(locations, provinces, prov_colors, group_of)
-        img = Image.composite(Image.blend(img, fill, 0.22), img, mask)
+        img = Image.composite(Image.blend(img, fill, fill_strength), img, mask)
         # 省界只在陆地上画。边界来自低分辨率网格，放大后会变成 8 像素宽的带子，
         # 先用腐蚀收细，再做斜向断点虚线，避免看起来像一堵墙。
         if not fill_only:
@@ -1003,7 +1004,7 @@ if __name__ == '__main__':
            title='分层 2 · 局部视图（+ 城镇、城堡、村庄）', lod=3)
     # 审查器专用：只含地形与政体填色的淡色层（供矢量叠加当底色）
     render(*data, os.path.join(ART, 'toscana_1450_fill.png'), mode='province',
-           title=None, fill_only=True)
+           title=None, fill_only=True, fill_strength=0.45)
     # 审查器专用：不带文字标签的底图（标签由网页矢量叠加）
     render(*data, os.path.join(ART, 'toscana_1450_clean.png'), mode='province',
            title=None, show_labels=False, chrome=False)

@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-07 16:24",
+ "generated": "2026-12-07 16:36",
  "file_count": 180,
- "total_bytes": 158067900,
+ "total_bytes": 157645548,
  "files": [
   {
    "path": "docs/大地图/data/locations.json",
@@ -185,8 +185,8 @@
   },
   {
    "path": "docs/大地图/toscana/art/toscana_1450_fill.png",
-   "bytes": 3415010,
-   "sha256": "0d2b927a8ceaf511348fe918f434284aaa992cf89a5dd047ad432be91a99992a",
+   "bytes": 3021801,
+   "sha256": "f05aeaf12b3e6bbfd052f2e28c413b5bf348d59d8bcfaa559ffc9f6ccb9061d5",
    "group": "二级三图稿"
   },
   {
@@ -617,8 +617,8 @@
   },
   {
    "path": "docs/大地图/审查器/index.html",
-   "bytes": 30053,
-   "sha256": "7dcca7a9fec64b5e1aadf4c654720d8c506a82ff39ce53ab4dc49feaa8e2308a",
+   "bytes": 32784,
+   "sha256": "358799036a66e0e7b6d0a922fd63d83800ec60f013cbe554526854c9629badea",
    "group": "三级缩放审查器"
   },
   {
@@ -641,8 +641,8 @@
   },
   {
    "path": "docs/大地图/审查器/l2_vectors.js",
-   "bytes": 297748,
-   "sha256": "396bdbd33d3c1a227a2aac7c6db7e03e817d657e39a6d4a425074c943321eda9",
+   "bytes": 299518,
+   "sha256": "75ba21b665abc5a209c378f7bf6207e440e7b0fb1e2bc8267bb65229b3b68b04",
    "group": "三级缩放审查器"
   },
   {
@@ -653,8 +653,8 @@
   },
   {
    "path": "docs/大地图/审查器/paper_grain.png",
-   "bytes": 125158,
-   "sha256": "daafbb6bc73f045b35e3aa0d4b31ead58572a36ea198965e92de385d809d8b12",
+   "bytes": 90412,
+   "sha256": "368d189393ad0eb2881455989e00f80b7e81c7a00576e837ec9d237249917bb1",
    "group": "三级缩放审查器"
   },
   {
@@ -779,8 +779,8 @@
   },
   {
    "path": "tools/map/build_paper_grain.py",
-   "bytes": 1361,
-   "sha256": "6eee9e4fd5abe78db31d98d3ef7ce53db01f3c06341695e6f5c2afecd5ba927c",
+   "bytes": 1415,
+   "sha256": "c6cb7e55033b845e0a0a75b7d619a790a9bd90acf8fba60e3f067555da789029",
    "group": "生成器与校验器"
   },
   {
@@ -845,8 +845,8 @@
   },
   {
    "path": "tools/map/build_toscana_map.py",
-   "bytes": 51460,
-   "sha256": "ffe345f3fb9db8a3ef3da82b1222d7aeb8aa2dcc45dce3a3b777324bcee013ca",
+   "bytes": 51520,
+   "sha256": "3e3eb099382ec30170393663bbf8792a2b5f29c2c868afd7aaf562956277b325",
    "group": "生成器与校验器"
   },
   {
@@ -875,8 +875,8 @@
   },
   {
    "path": "tools/map/build_viewer_l2.py",
-   "bytes": 4480,
-   "sha256": "267a1a33b348513e2c4ddea5074240271bd8ba8edb3e14656fff295ebf30042e",
+   "bytes": 5468,
+   "sha256": "c95fa735cee7c1e9eaaaef947f062600369311161129f739529d1bd5e2944187",
    "group": "生成器与校验器"
   },
   {

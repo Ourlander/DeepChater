@@ -1,5 +1,8 @@
 # -*- coding: utf-8 -*-
-"""生成可平铺的纸张颗粒纹理（给一级地图当底纹，降低纯色块的塑料感）。
+"""生成可平铺的无缝纸张颗粒纹理。
+
+之前用随机噪声直接平铺，256px 的接缝在图上表现为一张方格网——
+这就是"去掉格子"要解决的。改用频域合成的周期噪声，天然无缝。
 
 产出 docs/大地图/审查器/paper_grain.png（256×256，带 alpha）
 """
@@ -17,21 +20,23 @@ SEED = 20261207
 
 def main():
     rng = np.random.default_rng(SEED)
-    # 多尺度噪声叠加，接近纸纤维的粗粝感
-    fine = rng.normal(0, 22, (SIZE, SIZE))
-    coarse = rng.normal(0, 14, (SIZE // 4, SIZE // 4))
-    coarse = np.array(Image.fromarray(((coarse - coarse.min()) /
-                                       (np.ptp(coarse) or 1) * 255).astype(np.uint8))
-                      .resize((SIZE, SIZE), Image.BICUBIC), dtype=np.float32)
-    coarse = (coarse - 128.0) * 0.6
-    v = fine + coarse
-    v = np.clip(128 + v, 0, 255)
+    white = rng.normal(size=(SIZE, SIZE))
+    spec = np.fft.fft2(white)
 
-    rgb = np.stack([v * 0.98, v * 0.96, v * 0.90], axis=2).astype(np.uint8)
-    alpha = np.full((SIZE, SIZE), 26, dtype=np.uint8)   # 很淡，只提供质感
-    img = np.dstack([rgb, alpha[..., None]])
-    Image.fromarray(img, 'RGBA').save(OUT)
-    print('已输出 paper_grain.png，%d×%d' % (SIZE, SIZE))
+    fy = np.fft.fftfreq(SIZE)[:, None]
+    fx = np.fft.fftfreq(SIZE)[None, :]
+    f = np.sqrt(fx * fx + fy * fy)
+    f[0, 0] = 1.0
+    spec = spec / np.power(f, 0.85)          # 1/f 风格，接近纸纤维
+    noise = np.real(np.fft.ifft2(spec))
+    noise = (noise - noise.min()) / (np.ptp(noise) or 1.0)
+
+    v = 128 + (noise - 0.5) * 46
+    v = np.clip(v, 0, 255)
+    rgb = np.stack([v * 0.99, v * 0.97, v * 0.91], axis=2).astype(np.uint8)
+    alpha = np.full((SIZE, SIZE), 22, dtype=np.uint8)
+    Image.fromarray(np.dstack([rgb, alpha[..., None]]), 'RGBA').save(OUT)
+    print('已输出无缝 paper_grain.png，%d×%d' % (SIZE, SIZE))
     return 0
 
 

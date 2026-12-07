@@ -23,6 +23,8 @@ def main():
         roads = json.load(f)
     with io.open(os.path.join(T, 'data', 'provinces.json'), encoding='utf-8') as f:
         provinces = {p['id']: p for p in json.load(f)}
+    with io.open(os.path.join(T, 'data', 'polities.json'), encoding='utf-8') as f:
+        polities = {p['id']: p for p in json.load(f)}
     with io.open(os.path.join(T, 'terrain', 'borders.json'), encoding='utf-8') as f:
         borders = json.load(f)
 
@@ -92,8 +94,34 @@ def main():
     polity_segs = dedupe(polity_segs)
     province_segs = dedupe(province_segs)
 
+    # 行省：用其下辖地点的重心当标签位置
+    prov_acc = {}
+    for l in locs:
+        pid = l.get('province_id')
+        mn = l.get('map_norm')
+        if not pid or not mn:
+            continue
+        a = prov_acc.setdefault(pid, [0.0, 0.0, 0])
+        a[0] += mn[0]
+        a[1] += mn[1]
+        a[2] += 1
+    province_out = []
+    for p in provinces.values():
+        a = prov_acc.get(p['id'])
+        if not a or not a[2]:
+            continue
+        province_out.append(dict(
+            id=p['id'], n=p.get('name_zh', p['id']), pol=p.get('polity_id'),
+            x=round(a[0] / a[2], 5), y=round(a[1] / a[2], 5),
+        ))
+    province_out.sort(key=lambda x: -x['n'].__len__())
+
+    pol_names = {p['id']: p.get('name_zh', p['id']) for p in polities.values()}
+
     doc = dict(
         polity_color=pol_colors,
+        polity_names=pol_names,
+        provinces=province_out,
         note='二级地图矢量叠加：坐标系与 2400×1600 的底图一致（map_norm，y 向下）',
         size=[2400, 1600],
         polity=polity_segs,
