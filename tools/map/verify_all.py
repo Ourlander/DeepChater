@@ -31,6 +31,7 @@ CHECKS = [
     ('分级切换平滑性', ['tools/map/simulate_zoom.py']),
     ('边界来源与可信度', ['tools/map/check_provenance.py']),
     ('生成确定性', ['tools/map/check_determinism.py']),
+    ('兵人模拟', ['tools/map/check_units.py']),
 ]
 
 

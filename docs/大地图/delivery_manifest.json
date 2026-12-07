@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-07 12:24",
- "file_count": 144,
- "total_bytes": 116308811,
+ "generated": "2026-12-07 12:28",
+ "file_count": 147,
+ "total_bytes": 116332230,
  "files": [
   {
    "path": "docs/大地图/data/locations.json",
@@ -569,8 +569,8 @@
   },
   {
    "path": "docs/大地图/审查器/index.html",
-   "bytes": 20498,
-   "sha256": "1f6ea490f4d1fce0ced9702fd14f203fba711c31625a4e363107ba04b5f48865",
+   "bytes": 20535,
+   "sha256": "51c443b44f757d36a0a5836993b76e292689b3c5858b4f5f776d2d7feec2eac1",
    "group": "三级缩放审查器"
   },
   {
@@ -587,8 +587,14 @@
   },
   {
    "path": "docs/大地图/审查器/units_render.js",
-   "bytes": 3117,
-   "sha256": "79e146082b2d859b1cd511c28118108bba114452ef0f51f42a0b298d04386c85",
+   "bytes": 3637,
+   "sha256": "a431ebed4071cb70f510a87fc6920367bb63309bb493b87aa8f9cc2fa0a3e349",
+   "group": "三级缩放审查器"
+  },
+  {
+   "path": "docs/大地图/审查器/units_sim.js",
+   "bytes": 13695,
+   "sha256": "d94a1bc6ece54b2ab3f3f67a89cdcf8c1a90d94bf1845fc03e8f517955c34365",
    "group": "三级缩放审查器"
   },
   {
@@ -718,6 +724,12 @@
    "group": "生成器与校验器"
   },
   {
+   "path": "tools/map/build_units_sim.py",
+   "bytes": 6427,
+   "sha256": "a96c31f7d56f1ce563a225a951bdbb1374de4a8d1f5fffbe40015c5f46fb312b",
+   "group": "生成器与校验器"
+  },
+  {
    "path": "tools/map/build_vector_l1.py",
    "bytes": 7288,
    "sha256": "86cc25e83f5ca2848a18b3d282711b7518e4461ba40ce03a007f39d83dac19ac",
@@ -802,9 +814,15 @@
    "group": "生成器与校验器"
   },
   {
+   "path": "tools/map/check_units.py",
+   "bytes": 2632,
+   "sha256": "aed7b0bc61f087ea29c6670a319f4cfe02642f36b0a6dec52643a94646fedb5d",
+   "group": "生成器与校验器"
+  },
+  {
    "path": "tools/map/rebuild_all.py",
-   "bytes": 4186,
-   "sha256": "ca7a3cce46cc03a4442bdaf8197e743fd365ce99fffbe772ddd996ddd8c6703f",
+   "bytes": 4242,
+   "sha256": "20444fa02625e0a8d40b15c346ce9029fd5cc33a1fdb02ff72d13f9aae2f1f7f",
    "group": "生成器与校验器"
   },
   {
@@ -815,8 +833,8 @@
   },
   {
    "path": "tools/map/verify_all.py",
-   "bytes": 5334,
-   "sha256": "0822a8512e1c0e52da69997880332ebfc7705723c1a54a9b05bb83b7043bb5a7",
+   "bytes": 5386,
+   "sha256": "2d402d209e7ae4600da1f46ad22cd131282f35854052bbde8bd38610ff9b0f6f",
    "group": "生成器与校验器"
   },
   {
