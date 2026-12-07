@@ -66,6 +66,8 @@ NAME_MAP = {
     'pol_bosnia': [('Bosnia', 1400)],
     'pol_wallachia': [('Principality of Wallachia', 1400)],
     'pol_marinid': [('Morocco', 1400)],
+    # 1400 年数据集把南意大利本土与西西里岛都叫 Sicily，用纬度过滤器只取本土
+    'pol_naples': [('Sicily', 1400)],
 }
 
 
@@ -144,6 +146,22 @@ def unwrap(ring, center=15.0):
     return out
 
 
+def bbox_max_lat(geom):
+    best = -90.0
+    for ring in rings(geom):
+        for _, lat in ring:
+            if lat > best:
+                best = lat
+    return best
+
+
+# 同一名称下有多个面时，用过滤函数挑出正确的那块
+NAME_FILTER = {
+    # 南意大利本土那块到 42.6°N，西西里岛那块不超过 39°N
+    'pol_naples': lambda g: bbox_max_lat(g) > 39.0,
+}
+
+
 def palette(polities):
     import colorsys
     out = {}
@@ -186,21 +204,36 @@ def main():
     idx_grid = np.full((gh, gw), -1, dtype=np.int16)
     base_img = Image.new('L', (gw, gh), 0)
 
-    def draw_polys(cands, value):
+    def geoms_for(pid):
+        out = []
+        for (nm, year) in NAME_MAP[pid]:
+            for geom in by_name.get((year, nm), []):
+                flt = NAME_FILTER.get(pid)
+                if flt and not flt(geom):
+                    continue
+                out.append(geom)
+        return out
+
+    def draw_polys(cands, value, pid=None):
         img = Image.new('L', (gw, gh), 0)
         dr = ImageDraw.Draw(img)
         any_hit = False
-        for (nm, year) in cands:
-            for geom in by_name.get((year, nm), []):
-                for ring in rings(geom):
-                    ring = unwrap(ring)
-                    pts = []
-                    for lon, lat in ring:
-                        x, y = px(lon, lat)
-                        pts.append((x / W * gw, y / H * gh))
-                    if len(pts) > 2:
-                        dr.polygon(pts, fill=255)
-                        any_hit = True
+        if pid is not None:
+            geoms = geoms_for(pid)
+        else:
+            geoms = []
+            for (nm, year) in cands:
+                geoms.extend(by_name.get((year, nm), []))
+        for geom in geoms:
+            for ring in rings(geom):
+                ring = unwrap(ring)
+                pts = []
+                for lon, lat in ring:
+                    x, y = px(lon, lat)
+                    pts.append((x / W * gw, y / H * gh))
+                if len(pts) > 2:
+                    dr.polygon(pts, fill=255)
+                    any_hit = True
         return img if any_hit else None
 
     # 先用「最近地点」铺满整张图，再用真实历史多边形覆盖。
@@ -286,7 +319,7 @@ def main():
 
     # 再用数据集里的真实边界覆盖大国
     for pid in sorted(matched):
-        img = draw_polys(NAME_MAP[pid], pidx[pid])
+        img = draw_polys(NAME_MAP[pid], pidx[pid], pid)
         if img is not None:
             idx_grid[np.array(img) > 0] = pidx[pid]
 
@@ -346,13 +379,12 @@ def main():
     # 真实大国的多边形轮廓再描一遍，边界更利落
     dr = ImageDraw.Draw(base)
     for pid in sorted(matched):
-        for (nm, year) in NAME_MAP[pid]:
-            for geom in by_name.get((year, nm), []):
-                for ring in rings(geom):
-                    ring = unwrap(ring)
-                    pts2 = [px(p[0], p[1]) for p in ring]
-                    if len(pts2) > 2:
-                        dr.line(pts2 + [pts2[0]], fill=BORDER, width=3)
+        for geom in geoms_for(pid):
+            for ring in rings(geom):
+                ring = unwrap(ring)
+                pts2 = [px(p[0], p[1]) for p in ring]
+                if len(pts2) > 2:
+                    dr.line(pts2 + [pts2[0]], fill=BORDER, width=3)
 
     # 海岸线
     for feat in land['features']:

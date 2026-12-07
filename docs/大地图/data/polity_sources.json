@@ -43,10 +43,11 @@
    "confidence": "史料"
   },
   "pol_naples": {
-   "boundary": "approximate",
-   "method": "nearest-node-radius",
-   "radius_km": 60,
-   "confidence": "推测"
+   "boundary": "historical",
+   "dataset": "historical-basemaps",
+   "year": 1400,
+   "feature": "Sicily",
+   "confidence": "史料"
   },
   "pol_portugal": {
    "boundary": "historical",
