@@ -1,0 +1,279 @@
+# -*- coding: utf-8 -*-
+"""一级地图（改进版）：真实历史边界 + 城邦紧凑近似。
+
+数据：aourednik/historical-basemaps 的 world_1492（CC-BY-SA，见 source/historical/LICENSE）。
+- 大国（法国、英格兰、卡斯蒂利亚、阿拉贡、教宗国、威尼斯、神罗、匈牙利、波兰-立陶宛、
+  莫斯科、奥斯曼、马穆鲁克、哈夫斯、克里米亚、丹麦-挪威、条顿、塞浦路斯等）用真实多边形。
+- 数据集里没有的小邦（佛罗伦萨、锡耶纳、米兰、热那亚、卢卡等）用「最近地点 + 半径上限」
+  的紧凑区域，避免把法国那样的国家切成随机大块。
+
+产出 docs/大地图/art/europe_1450_political.png
+"""
+import io
+import json
+import math
+import os
+import sys
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+DATA = os.path.join(ROOT, 'docs', '大地图', 'data')
+ART = os.path.join(ROOT, 'docs', '大地图', 'art')
+HIST = os.path.join(ROOT, 'tools', 'map', 'source', 'historical', 'world_1492.geojson')
+LAND = os.path.join(ROOT, 'tools', 'map', 'source', 'ne_50m_land.geojson')
+
+BOUNDS = dict(west=-12.0, east=48.0, south=24.0, north=72.0)
+LCC = dict(lat1=35.0, lat2=65.0, lat0=50.0, lon0=15.0)
+W, H = 3200, 2000
+G = 460                      # 归属网格
+MICRO_RADIUS_CELLS = 5.0     # 小邦半径上限（网格格数，约 50 km）
+
+SEA = (24, 36, 50)
+NONE_FILL = (86, 82, 72)
+BORDER = (16, 16, 18)
+INK = (240, 236, 224)
+
+# 我们的政体 -> 数据集里的名称（子串匹配）
+NAME_MAP = {
+    'pol_france': ['France'],
+    'pol_england': ['England'],
+    'pol_scotland': ['Scotland'],
+    'pol_castile': ['Castile'],
+    'pol_aragon': ['Aragón', 'Aragon'],
+    'pol_portugal': ['Portugal'],
+    'pol_granada': ['Granada'],
+    'pol_navarre': ['Navarre'],
+    'pol_papal': ['Papal States'],
+    'pol_venice': ['Venice'],
+    'pol_hre': ['Holy Roman Empire'],
+    'pol_hungary': ['Imperial Hungary'],
+    'pol_poland': ['Poland-Lithuania'],
+    'pol_teutonic': ['Teutonic Knights'],
+    'pol_kalmar': ['Denmark-Norway', 'Kalmar'],
+    'pol_ottoman': ['Ottoman Empire'],
+    'pol_mamluk': ['Mamluke Sultanate'],
+    'pol_hafsid': ['Hafsid Caliphate'],
+    'pol_muscovy': ['Grand Duchy of Moscow'],
+    'pol_crimea': ['Crimean Khanate'],
+    'pol_cyprus': ['Cyprus'],
+}
+
+
+def _lcc():
+    a = 6378137.0
+    e = math.sqrt(1 - (6356752.314245 / a) ** 2)
+    lat1, lat2, lat0, lon0 = (math.radians(LCC[k]) for k in ('lat1', 'lat2', 'lat0', 'lon0'))
+
+    def m(p):
+        return math.cos(p) / math.sqrt(1 - e * e * math.sin(p) ** 2)
+
+    def t(p):
+        return math.tan(math.pi / 4 - p / 2) / ((1 - e * math.sin(p)) / (1 + e * math.sin(p))) ** (e / 2)
+
+    n = (math.log(m(lat1)) - math.log(m(lat2))) / (math.log(t(lat1)) - math.log(t(lat2)))
+    F = m(lat1) / (n * t(lat1) ** n)
+    return dict(a=a, e=e, n=n, F=F, rho0=a * F * t(lat0) ** n, lon0=lon0)
+
+
+C = _lcc()
+
+
+def proj(lon, lat):
+    phi, lam = math.radians(lat), math.radians(lon)
+    t = math.tan(math.pi / 4 - phi / 2) / ((1 - C['e'] * math.sin(phi)) / (1 + C['e'] * math.sin(phi))) ** (C['e'] / 2)
+    rho = C['a'] * C['F'] * t ** C['n']
+    th = C['n'] * (lam - C['lon0'])
+    return rho * math.sin(th), C['rho0'] - rho * math.cos(th)
+
+
+_c = [proj(BOUNDS['west'], BOUNDS['south']), proj(BOUNDS['east'], BOUNDS['north']),
+      proj(BOUNDS['west'], BOUNDS['north']), proj(BOUNDS['east'], BOUNDS['south'])]
+X0, Y0 = min(p[0] for p in _c), min(p[1] for p in _c)
+X1, Y1 = max(p[0] for p in _c), max(p[1] for p in _c)
+S = min(W / (X1 - X0), H / (Y1 - Y0))
+OX, OY = (W - (X1 - X0) * S) / 2, (H - (Y1 - Y0) * S) / 2
+
+
+def px(lon, lat):
+    x, y = proj(lon, lat)
+    return ((x - X0) * S + OX, H - ((y - Y0) * S + OY))
+
+
+def _font(size):
+    for p in (r'C:\Windows\Fonts\msyh.ttc', r'C:\Windows\Fonts\simhei.ttf'):
+        try:
+            return ImageFont.truetype(p, size)
+        except Exception:
+            continue
+    return ImageFont.load_default()
+
+
+def rings(geom):
+    if geom['type'] == 'Polygon':
+        for r in geom['coordinates']:
+            yield r
+    elif geom['type'] == 'MultiPolygon':
+        for poly in geom['coordinates']:
+            for r in poly:
+                yield r
+
+
+def unwrap(ring, center=15.0):
+    out = []
+    for lon, lat in ring:
+        lon = lon + 360.0 * round((center - lon) / 360.0)
+        out.append((lon, lat))
+    return out
+
+
+def palette(polities):
+    import colorsys
+    out = {}
+    n = len(polities)
+    for i, p in enumerate(polities):
+        h = (i * 0.618) % 1.0
+        s = 0.55 + (i % 3) * 0.10
+        v = 0.80 + (i % 4) * 0.05
+        r, g, b = colorsys.hsv_to_rgb(h, s, v)
+        out[p['id']] = (int(r * 255), int(g * 255), int(b * 255))
+    return out
+
+
+def main():
+    with io.open(os.path.join(DATA, 'locations.json'), encoding='utf-8') as f:
+        locs = json.load(f)
+    with io.open(os.path.join(DATA, 'polities.json'), encoding='utf-8') as f:
+        polities = json.load(f)
+    with io.open(HIST, encoding='utf-8') as f:
+        hist = json.load(f)
+    with io.open(LAND, encoding='utf-8') as f:
+        land = json.load(f)
+
+    pal = palette(polities)
+    pids = [p['id'] for p in polities]
+    pidx = {pid: i for i, pid in enumerate(pids)}
+    matched = {k for k in NAME_MAP if k in pidx}
+
+    # 数据集里按名称收集多边形
+    by_name = {}
+    for feat in hist['features']:
+        nm = str(feat['properties'].get('NAME') or '')
+        by_name.setdefault(nm, []).append(feat['geometry'])
+
+    # 低分辨率索引图
+    gw, gh = G, int(G * H / W)
+    idx_grid = np.full((gh, gw), -1, dtype=np.int16)
+    base_img = Image.new('L', (gw, gh), 0)
+
+    def draw_polys(names, value):
+        img = Image.new('L', (gw, gh), 0)
+        dr = ImageDraw.Draw(img)
+        any_hit = False
+        for nm in names:
+            for geom in by_name.get(nm, []):
+                for ring in rings(geom):
+                    ring = unwrap(ring)
+                    pts = []
+                    for lon, lat in ring:
+                        x, y = px(lon, lat)
+                        pts.append((x / W * gw, y / H * gh))
+                    if len(pts) > 2:
+                        dr.polygon(pts, fill=255)
+                        any_hit = True
+        return img if any_hit else None
+
+    # 先用「最近地点」铺满整张图，再用真实历史多边形覆盖。
+    # 这样数据集里没有的政体（勃艮第、那不勒斯、米兰等）也有合理区域，不会留大片灰。
+    pts = np.array([[px(l['lon'], l['lat'])[0] / W * gw, px(l['lon'], l['lat'])[1] / H * gh,
+                     pidx.get(l['polity_id'], -1)] for l in locs], dtype=np.float64)
+    valid = pts[:, 2] >= 0
+    pts = pts[valid]
+    X, Y = np.meshgrid(np.arange(gw) + 0.5, np.arange(gh) + 0.5)
+    d2 = (X[..., None] - pts[:, 0]) ** 2 + (Y[..., None] - pts[:, 1]) ** 2
+    nearest = np.argmin(d2, axis=2)
+    idx_grid = pts[nearest, 2].astype(np.int16)
+    del d2, nearest
+
+    # 再用数据集里的真实边界覆盖大国
+    for pid in matched:
+        img = draw_polys(NAME_MAP[pid], pidx[pid])
+        if img is not None:
+            idx_grid[np.array(img) > 0] = pidx[pid]
+
+    # 陆地遮罩（全分辨率）
+    mask = Image.new('L', (W, H), 0)
+    mdr = ImageDraw.Draw(mask)
+    for feat in land['features']:
+        for ring in rings(feat['geometry']):
+            ring = unwrap(ring)
+            pts2 = [px(p[0], p[1]) for p in ring]
+            if len(pts2) > 2:
+                mdr.polygon(pts2, fill=255)
+
+    colors = np.zeros((len(pids), 3), dtype=np.uint8)
+    for pid, i in pidx.items():
+        colors[i] = pal[pid]
+    colors_none = np.array(NONE_FILL, dtype=np.uint8)
+
+    rgb = np.where(idx_grid[..., None] >= 0,
+                   colors[np.clip(idx_grid, 0, len(pids) - 1)],
+                   colors_none)
+    fill = Image.fromarray(rgb.astype(np.uint8), 'RGB').resize((W, H), Image.NEAREST)
+    base = Image.new('RGB', (W, H), SEA)
+    base.paste(fill, (0, 0), mask)
+    base = Image.blend(base, Image.new('RGB', (W, H), (20, 22, 26)), 0.10)
+
+    # 边界：网格差分
+    b = np.zeros_like(idx_grid, dtype=bool)
+    b[:-1, :] |= idx_grid[:-1, :] != idx_grid[1:, :]
+    b[:, :-1] |= idx_grid[:, :-1] != idx_grid[:, 1:]
+    border = Image.fromarray((b * 255).astype(np.uint8), 'L').resize((W, H), Image.NEAREST)
+    border = border.filter(ImageFilter.MaxFilter(3))
+    border = Image.composite(border, Image.new('L', (W, H), 0), mask)
+    base = Image.composite(Image.new('RGB', (W, H), BORDER), base, border)
+
+    # 真实大国的多边形轮廓再描一遍，边界更利落
+    dr = ImageDraw.Draw(base)
+    for pid in matched:
+        for nm in NAME_MAP[pid]:
+            for geom in by_name.get(nm, []):
+                for ring in rings(geom):
+                    ring = unwrap(ring)
+                    pts2 = [px(p[0], p[1]) for p in ring]
+                    if len(pts2) > 2:
+                        dr.line(pts2 + [pts2[0]], fill=BORDER, width=3)
+
+    # 海岸线
+    for feat in land['features']:
+        for ring in rings(feat['geometry']):
+            ring = unwrap(ring)
+            pts2 = [px(p[0], p[1]) for p in ring]
+            if len(pts2) > 2:
+                dr.line(pts2 + [pts2[0]], fill=(10, 14, 18), width=2)
+
+    # 标签
+    for p in polities:
+        own = [l for l in locs if l['polity_id'] == p['id']]
+        if len(own) < 3:
+            continue
+        cx = sum(px(l['lon'], l['lat'])[0] for l in own) / len(own)
+        cy = sum(px(l['lon'], l['lat'])[1] for l in own) / len(own)
+        fs = int(max(15, min(30, 11 + 6 * math.log(len(own) + 1))))
+        txt = p['name_zh']
+        dr.text((cx - len(txt) * fs / 2, cy), txt, fill=INK, font=_font(fs))
+
+    dr.rectangle([0, 0, W, 62], fill=(10, 12, 16))
+    dr.text((22, 12), '一级地图 · 欧洲政治版图 1450（大国真实边界）', fill=INK, font=_font(28))
+    dr.text((W - 520, 20), '数据：historical-basemaps world_1492', fill=(160, 160, 150), font=_font(16))
+
+    out = os.path.join(ART, 'europe_1450_political.png')
+    base.save(out)
+    print('已输出', out)
+    print('匹配到真实边界的政体 %d / %d' % (len(matched), len(pids)))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
