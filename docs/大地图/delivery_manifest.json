@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-07 19:42",
+ "generated": "2026-12-07 19:51",
  "file_count": 219,
- "total_bytes": 230333732,
+ "total_bytes": 230357423,
  "files": [
   {
    "path": "docs/大地图/data/locations.json",
@@ -77,8 +77,8 @@
   },
   {
    "path": "docs/大地图/art/flanders_terrain.png",
-   "bytes": 2998451,
-   "sha256": "3ed039d8d3de07e6822b1914c38e611dcfa0622e841be4fa9f680968aeca2d07",
+   "bytes": 3032280,
+   "sha256": "69d54795a0de4a5d3e83618aab0891d13646a804d89ae371e45aa2407d39e5a2",
    "group": "一级图稿"
   },
   {
@@ -89,8 +89,8 @@
   },
   {
    "path": "docs/大地图/art/lazio_terrain.png",
-   "bytes": 3527932,
-   "sha256": "b2b568f02e193b6857472c76b21900cb7e5b639b4103aa4d48db289fbf4811f4",
+   "bytes": 3517780,
+   "sha256": "3d0d259d257668ae2cc41cb7264d7c6d81ae73a02d8544f767b70d3f7aa55d69",
    "group": "一级图稿"
   },
   {
@@ -647,8 +647,8 @@
   },
   {
    "path": "docs/大地图/审查器/index.html",
-   "bytes": 82314,
-   "sha256": "592146cbecf20a25032f08531f78f9f2f15546a5770d414b3949837f6844ac84",
+   "bytes": 82328,
+   "sha256": "9e65f99b02857e4d10c99d27c18580c5b72003c4ef20b4e56aa092e87b8217e5",
    "group": "三级缩放审查器"
   },
   {
@@ -1014,7 +1014,7 @@
   {
    "path": "tools/map/build_terrain_rect.py",
    "bytes": 7747,
-   "sha256": "b167c966d9c768b5be9b4e48790e13ffb0c7298e00977f8e6bd9bf2a30e542c4",
+   "sha256": "ddb0d2e407b79f951dd3b1eba8725cfd255a0b1fe4beda086c8f9fa1e6c1eb0f",
    "group": "生成器与校验器"
   },
   {

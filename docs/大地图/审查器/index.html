@@ -1035,7 +1035,7 @@ function renderVector() {
     ctx.stroke();
   }
 
-  const terrainFade = Math.max(0, Math.min(1, (km - 120) / 100));
+  const terrainFade = 0.25 + 0.75 * Math.max(0, Math.min(1, (km - 120) / 100));
   // 全欧地形：2400 km 内渐显，multiply 只叠起伏不盖政体色
   if (l1terrainReady && km < 2400 && scene === 0) {
     const a1 = terrainFade * Math.max(0, Math.min(1.0, (2400 - km) / 1200)) *
