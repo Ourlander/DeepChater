@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-07 13:25",
- "file_count": 161,
- "total_bytes": 153343544,
+ "generated": "2026-12-07 13:34",
+ "file_count": 164,
+ "total_bytes": 153355780,
  "files": [
   {
    "path": "docs/大地图/data/locations.json",
@@ -652,6 +652,12 @@
    "group": "三级缩放审查器"
   },
   {
+   "path": "tools/map/bench_pathfind.py",
+   "bytes": 2287,
+   "sha256": "8607fa7b7eae8169a0b17f93f25b7cd1b7aaffc22d94bca6bbcd5dd854262441",
+   "group": "生成器与校验器"
+  },
+  {
    "path": "tools/map/bench_state_redraw.py",
    "bytes": 2865,
    "sha256": "7c17a90b820c81fb4bedadf7373c720923d1cefa32d8f360b554d7d904c528ac",
@@ -868,6 +874,12 @@
    "group": "生成器与校验器"
   },
   {
+   "path": "tools/map/check_router.py",
+   "bytes": 1953,
+   "sha256": "3cd9413731d35a0a5bdfd96c7b81531eea873be65d7f2b5aaf78454e2b673d18",
+   "group": "生成器与校验器"
+  },
+  {
    "path": "tools/map/check_sea_clipping.py",
    "bytes": 5695,
    "sha256": "30f2126c056b6c061ab8aa27e128dc071cc4de29b73144902506ce3446ae5e8f",
@@ -892,9 +904,15 @@
    "group": "生成器与校验器"
   },
   {
+   "path": "tools/map/graph_router.py",
+   "bytes": 4289,
+   "sha256": "641f4723c1609c7f4b37b720df248638f63a278697259177e0abdd3ff043a8ba",
+   "group": "生成器与校验器"
+  },
+  {
    "path": "tools/map/pathfind.py",
-   "bytes": 4111,
-   "sha256": "3367981f4812329d53ca41031406b9243298edc562ca022f1059e32371fa6ea6",
+   "bytes": 7762,
+   "sha256": "169862935ecfefb82fd4cc659fb299c11bb8d8a2b9658ebf15456cdfaaba60f1",
    "group": "生成器与校验器"
   },
   {
@@ -917,8 +935,8 @@
   },
   {
    "path": "tools/map/verify_all.py",
-   "bytes": 5657,
-   "sha256": "1ba5777a1b998422b245309729b6adebfb4a160696c60de2b615fd85f0bae838",
+   "bytes": 5713,
+   "sha256": "2f1c66851df7289e9fe1d9f7227ddcb4bd9773b8f481c23d6ab1b00631fdc9de",
    "group": "生成器与校验器"
   },
   {

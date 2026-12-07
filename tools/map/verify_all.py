@@ -35,6 +35,7 @@ CHECKS = [
     ('地图状态层（欧洲）', ['tools/map/check_state.py']),
     ('地图状态层（托斯卡纳）', ['tools/map/check_state.py', 'docs/大地图/state/toscana', 'docs/大地图/toscana/data']),
     ('增量重绘一致性', ['tools/map/bench_state_redraw.py']),
+    ('运行时寻路', ['tools/map/check_router.py']),
 ]
 
 
