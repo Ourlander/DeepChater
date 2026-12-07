@@ -118,12 +118,27 @@ def main():
         locs = json.load(f)
     with io.open(os.path.join(DATA, 'polities.json'), encoding='utf-8') as f:
         polities = json.load(f)
+    with io.open(os.path.join(DATA, 'regions.json'), encoding='utf-8') as f:
+        regions = json.load(f)
     with io.open(LAND, encoding='utf-8') as f:
         land = json.load(f)
 
     pal = polity_palette(polities)
     pol_ids = [p['id'] for p in polities]
     idx = {pid: i for i, pid in enumerate(pol_ids)}
+
+    # 中间层：政体 × 区域 = 行政区（类似维多利亚3的州）
+    units = sorted({(l['polity_id'], l['region_id']) for l in locs
+                    if l.get('polity_id') and l.get('region_id')})
+    unit_index = {u: i for i, u in enumerate(units)}
+
+    def unit_color(u):
+        pid, rid = u
+        r, g, b = pal.get(pid, (150, 150, 150))
+        # 同一政体内按区域调明度，形成色系
+        k = sum(ord(c) for c in rid) % 5
+        f = 0.82 + k * 0.09
+        return (min(255, int(r * f)), min(255, int(g * f)), min(255, int(b * f)))
 
     # 陆地遮罩
     mask = Image.new('L', (W, H), 0)
@@ -135,9 +150,10 @@ def main():
             if len(pts) > 2:
                 mdr.polygon(pts, fill=255)
 
-    # 政体归属网格
+    # 归属网格：每格取最近地点，记录其行政区与政体
     pts = np.array([[px(l['lon'], l['lat'])[0], px(l['lon'], l['lat'])[1],
-                     idx.get(l['polity_id'], -1)] for l in locs], dtype=np.float64)
+                     unit_index.get((l.get('polity_id'), l.get('region_id')), -1)]
+                    for l in locs], dtype=np.float64)
     valid = pts[:, 2] >= 0
     pts = pts[valid]
 
@@ -147,27 +163,37 @@ def main():
     grid = pts[np.argmin(d, axis=2), 2].astype(np.int16)
     del d
 
-    colors = np.zeros((len(polities), 3), dtype=np.uint8)
-    for i, pid in enumerate(pol_ids):
-        colors[i] = pal[pid]
+    unit_rgb = np.zeros((len(units), 3), dtype=np.uint8)
+    unit_pol = np.zeros(len(units), dtype=np.int16)
+    for i, u in enumerate(units):
+        unit_rgb[i] = unit_color(u)
+        unit_pol[i] = idx.get(u[0], -1)
+    pol_grid = unit_pol[grid]
 
-    fill_small = Image.fromarray(colors[grid], 'RGB').resize((W, H), Image.BILINEAR)
+    fill_small = Image.fromarray(unit_rgb[grid], 'RGB').resize((W, H), Image.BILINEAR)
     base = Image.new('RGB', (W, H), SEA)
     base.paste(fill_small, (0, 0), mask)
 
     # 暗化底图，让边界和标签突出
     base = Image.blend(base, Image.new('RGB', (W, H), (26, 28, 32)), 0.14)
 
-    # 国界
-    b = np.zeros_like(grid, dtype=bool)
-    b[:-1, :] |= grid[:-1, :] != grid[1:, :]
-    b[:, :-1] |= grid[:, :-1] != grid[:, 1:]
-    border = Image.fromarray((b * 255).astype(np.uint8), 'L').resize((W, H), Image.BILINEAR)
-    border = border.point(lambda v: 255 if v > 120 else 0)
     from PIL import ImageFilter
-    border = border.filter(ImageFilter.MaxFilter(3))
-    border = Image.composite(border, Image.new('L', (W, H), 0), mask)
-    base = Image.composite(Image.new('RGB', (W, H), BORDER), base, border)
+
+    def border_mask(arr):
+        b = np.zeros_like(arr, dtype=bool)
+        b[:-1, :] |= arr[:-1, :] != arr[1:, :]
+        b[:, :-1] |= arr[:, :-1] != arr[:, 1:]
+        img = Image.fromarray((b * 255).astype(np.uint8), 'L').resize((W, H), Image.BILINEAR)
+        img = img.point(lambda v: 255 if v > 120 else 0)
+        return Image.composite(img, Image.new('L', (W, H), 0), mask)
+
+    # 行省界（同政体内部）：细、浅
+    province_border = border_mask(grid).filter(ImageFilter.MaxFilter(3))
+    base = Image.composite(Image.new('RGB', (W, H), (44, 40, 36)), base, province_border)
+
+    # 国界：粗、黑
+    polity_border = border_mask(pol_grid).filter(ImageFilter.MaxFilter(5))
+    base = Image.composite(Image.new('RGB', (W, H), BORDER), base, polity_border)
 
     # 海岸线
     dr = ImageDraw.Draw(base)
@@ -181,7 +207,7 @@ def main():
     # 政体名：取其领土重心；只有一两个地点的政体不再标注，避免糊成一团
     for p in polities:
         own = [l for l in locs if l['polity_id'] == p['id']]
-        if len(own) < 2:
+        if len(own) < 3:
             continue
         cx = sum(px(l['lon'], l['lat'])[0] for l in own) / len(own)
         cy = sum(px(l['lon'], l['lat'])[1] for l in own) / len(own)
