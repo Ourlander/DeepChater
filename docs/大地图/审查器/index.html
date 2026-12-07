@@ -106,6 +106,7 @@
 <script src="l1_provinces.js"></script>
 <script src="l1_provinces_fine.js"></script>
 <script src="l1_provinces_lod2.js"></script>
+<script src="l1_provinces_lod3.js"></script>
 <script src="l1_hamlets.js"></script>
 <script src="l1_places.js"></script>
 <script src="l1_province_names.js"></script>
@@ -1253,6 +1254,31 @@ function renderVector() {
       ctx.fillText(p.n, q[0] + 4, q[1]);
       ctx.textAlign = 'center';
     }
+  }
+
+  // 全欧三级省格：460 km 内淡入，只画细描边，补近景粒度
+  const P3 = window.L1_PROVINCES_LOD3;
+  if (P3 && km < 460) {
+    const a3 = Math.max(0, Math.min(1, (460 - km) / 100));
+    ctx.save();
+    ctx.beginPath();
+    for (let i = 0; i < P3.provinces.length; i++) {
+      const pv = P3.provinces[i];
+      const bb = pv.bb;
+      const p0 = toS(bb[0], bb[3]);
+      const p1 = toS(bb[2], bb[1]);
+      if (p1[0] < -20 || p1[1] < -20 || p0[0] > W + 20 || p0[1] > H + 20) continue;
+      const c = pv.cell;
+      for (let k = 0; k < c.length; k++) {
+        const q = toS(c[k][0], c[k][1]);
+        if (k === 0) ctx.moveTo(q[0], q[1]); else ctx.lineTo(q[0], q[1]);
+      }
+      ctx.closePath();
+    }
+    ctx.lineWidth = 0.6;
+    ctx.strokeStyle = `rgba(28,22,14,${(0.34 * a3).toFixed(2)})`;
+    ctx.stroke();
+    ctx.restore();
   }
 
   // 细省格：400 km 以内换成托斯卡纳的 435 个细格，缩放才"越来越细"
