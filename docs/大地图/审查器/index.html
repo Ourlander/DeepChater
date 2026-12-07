@@ -92,6 +92,7 @@
 <script src="l2_vectors.js"></script>
 <script src="l1_land.js"></script>
 <script src="l1_cities.js"></script>
+<script src="l1_water.js"></script>
 <script src="l2_rivers.js"></script>
 <script src="units_render.js"></script>
 <script>
@@ -108,7 +109,8 @@ const SCENES = [
     legend: [
       ['#c8a06a', '实线 = 历史边界（43/46 政体）'],
       ['#8d96a3', '斜纹 = 近似区域（阿尔巴尼亚、拉古萨、罗德岛）'],
-      ['#4a4f57', '灰 = 未建模（距已知地点过远）']
+      ['#4a4f57', '灰 = 未建模（距已知地点过远）'],
+  ['#5c86a6', '蓝线 / 蓝块 = 水系（Natural Earth 现代底图，非 1450 实况）']
     ],
     info: [['政体', '46'], ['地点', '172'], ['道路', '203'], ['真实边界', '43 / 46']]
   },
@@ -585,6 +587,43 @@ function renderVector() {
     ctx.fill('evenodd');
   }
   if (LAND) ctx.restore();
+
+  // 水系：湖泊与河流（Natural Earth 现代底图，非 1450 年实况）
+  const WA = window.L1_WATER;
+  if (WA) {
+    if (WA.lakes && WA.lakes.length) {
+      ctx.beginPath();
+      for (const ring of WA.lakes) {
+        for (let i = 0; i < ring.length; i++) {
+          const p = toS(ring[i][0], ring[i][1]);
+          if (i === 0) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]);
+        }
+        ctx.closePath();
+      }
+      ctx.fillStyle = 'rgba(150,182,205,0.92)';
+      ctx.fill('evenodd');
+      ctx.lineWidth = 0.7;
+      ctx.strokeStyle = 'rgba(64,92,112,0.85)';
+      ctx.stroke();
+    }
+    if (WA.rivers && WA.rivers.length) {
+      for (const lv of [1, 2, 3]) {
+        ctx.beginPath();
+        for (const r of WA.rivers) {
+          const rank = r.rank;
+          const l = rank <= 2 ? 1 : rank <= 4 ? 2 : 3;
+          if (l !== lv) continue;
+          for (let i = 0; i < r.pts.length; i++) {
+            const p = toS(r.pts[i][0], r.pts[i][1]);
+            if (i === 0) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]);
+          }
+        }
+        ctx.lineWidth = lv === 1 ? 1.7 : lv === 2 ? 1.1 : 0.75;
+        ctx.strokeStyle = 'rgba(74,112,146,0.85)';
+        ctx.stroke();
+      }
+    }
+  }
 
   // 暖色薄雾 + 纸张颗粒：把纯色块压回羊皮纸的手感
   if (LAND) {

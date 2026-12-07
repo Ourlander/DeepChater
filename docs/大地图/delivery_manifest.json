@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-07 16:51",
- "file_count": 180,
- "total_bytes": 157648241,
+ "generated": "2026-12-07 16:56",
+ "file_count": 182,
+ "total_bytes": 157742041,
  "files": [
   {
    "path": "docs/大地图/data/locations.json",
@@ -617,8 +617,8 @@
   },
   {
    "path": "docs/大地图/审查器/index.html",
-   "bytes": 34010,
-   "sha256": "1ade0a2b89f1192c131f4b9400a9b9887311934a800aa6cf8f2b84badee27e04",
+   "bytes": 35374,
+   "sha256": "9dd846537722e1117a39648ea7eaf1b2489ff0094c088de6bedde54b3582a709",
    "group": "三级缩放审查器"
   },
   {
@@ -631,6 +631,12 @@
    "path": "docs/大地图/审查器/l1_land.js",
    "bytes": 123273,
    "sha256": "d9f2417cd26241bfda57890a7609e3e33b123ec10d3bafcd5c2109472d49b912",
+   "group": "三级缩放审查器"
+  },
+  {
+   "path": "docs/大地图/审查器/l1_water.js",
+   "bytes": 88385,
+   "sha256": "7f4d08e743eb98f0e554f7ca6918f35979e8426ab0dcc928cc73c66dfdd44565",
    "group": "三级缩放审查器"
   },
   {
@@ -874,6 +880,12 @@
    "group": "生成器与校验器"
   },
   {
+   "path": "tools/map/build_vector_water.py",
+   "bytes": 3992,
+   "sha256": "59a6b7684c2935e1c62bc8925fd88575a606b3f377f26500ce82a8594ef1ac70",
+   "group": "生成器与校验器"
+  },
+  {
    "path": "tools/map/build_viewer_l2.py",
    "bytes": 6082,
    "sha256": "67398a381db00c08076d011fe3755c4df67f34b45deb7b0ecf467df5142aef03",
@@ -1001,8 +1013,8 @@
   },
   {
    "path": "tools/map/rebuild_all.py",
-   "bytes": 4685,
-   "sha256": "c33f2116feb78bc3b5ced8b2e0bd78f9301dbbd90cb08c4dbfce253bb742a152",
+   "bytes": 4744,
+   "sha256": "2d2bba013108ec5e3e5eaa4dd2620944ce127188ee9999afc0ff454df6e32304",
    "group": "生成器与校验器"
   },
   {
