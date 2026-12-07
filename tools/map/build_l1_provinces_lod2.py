@@ -126,6 +126,8 @@ def main():
             if len(owners) == 2:
                 borders.append([[e[0][0], e[0][1]], [e[1][0], e[1][1]]])
 
+    from border_jitter import smooth_borders
+    borders = smooth_borders(borders)
     borders.sort()
     out = dict(note='全欧二级省格 LOD2：每个一级省格再切 4 份（艺术化推测）',
                provinces=out_cells, borders=borders)

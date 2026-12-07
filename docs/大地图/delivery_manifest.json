@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-07 18:03",
- "file_count": 195,
- "total_bytes": 164865043,
+ "generated": "2026-12-07 18:05",
+ "file_count": 198,
+ "total_bytes": 165253422,
  "files": [
   {
    "path": "docs/大地图/data/locations.json",
@@ -623,14 +623,20 @@
   },
   {
    "path": "docs/大地图/审查器/index.html",
-   "bytes": 56340,
-   "sha256": "3c1f50ede3d137907b299263c9ac50a06b167f6b151cede77580200352c501a5",
+   "bytes": 56988,
+   "sha256": "5a09087fcf14d37952ec9d453e56e56dd52bacb350f388ae2bf979973962585b",
    "group": "三级缩放审查器"
   },
   {
    "path": "docs/大地图/审查器/l1_cities.js",
    "bytes": 20073,
    "sha256": "a698b3eab56e5c71e7eea8c75146de13d22c46a4fee3c0726ea16d6a59f7bf8a",
+   "group": "三级缩放审查器"
+  },
+  {
+   "path": "docs/大地图/审查器/l1_hamlets.js",
+   "bytes": 59772,
+   "sha256": "05c5793c1e02473deab178eafc3bd173041d240330cc0fbef4f5fecb7c722ebe",
    "group": "三级缩放审查器"
   },
   {
@@ -653,8 +659,8 @@
   },
   {
    "path": "docs/大地图/审查器/l1_provinces_lod2.js",
-   "bytes": 643472,
-   "sha256": "d7cada97bbb77c305857d31335287ff6c0be05839b0e1109d9f94dd1c9861513",
+   "bytes": 967977,
+   "sha256": "fe8374d6fda18269e3633fec2907e4283808822abbf2c0010e94ad2515bca4e9",
    "group": "三级缩放审查器"
   },
   {
@@ -748,6 +754,12 @@
    "group": "生成器与校验器"
   },
   {
+   "path": "tools/map/border_jitter.py",
+   "bytes": 1354,
+   "sha256": "9b574b9ff732f0ba058420f7156fe4a84eb24db4d8537fd8e68a72316a77e9f6",
+   "group": "生成器与校验器"
+  },
+  {
    "path": "tools/map/build_borders.py",
    "bytes": 3794,
    "sha256": "43eed889778c5c1d1dd5a0068176ca32d48945c4506e36580ac55f8b6f362192",
@@ -820,6 +832,12 @@
    "group": "生成器与校验器"
   },
   {
+   "path": "tools/map/build_l1_hamlets.py",
+   "bytes": 1957,
+   "sha256": "2a9e43625fc32886903c767e81a7031d2acf931239ea637c19fa9eaf5ee155cc",
+   "group": "生成器与校验器"
+  },
+  {
    "path": "tools/map/build_l1_provinces.py",
    "bytes": 5052,
    "sha256": "960253fc7cf2c2feabd9648f14a06afabb65bd421e7eaed6cb14a39f606051bd",
@@ -833,8 +851,8 @@
   },
   {
    "path": "tools/map/build_l1_provinces_lod2.py",
-   "bytes": 4678,
-   "sha256": "04b0dd0fdaed26f49225eef1dc62191539d8cef1000dad21ccd1401172bf78eb",
+   "bytes": 4761,
+   "sha256": "4c37367b6d958469d3f9b025fd3b0667dad70e3174e99aec19889807fa96874f",
    "group": "生成器与校验器"
   },
   {
@@ -1091,8 +1109,8 @@
   },
   {
    "path": "tools/map/rebuild_all.py",
-   "bytes": 5117,
-   "sha256": "d65206432054e65e453796e6ca1864cdba27b6a31c4cb08cff60bf71602cd637",
+   "bytes": 5177,
+   "sha256": "e30fd2bb745f2baf5d315f4ad369dea7472d56fc7e98309914660e3d267ded34",
    "group": "生成器与校验器"
   },
   {
