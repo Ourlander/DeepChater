@@ -147,6 +147,20 @@ def _gable_roof(w, d, h, loc, mat, rot=0.0):
     mesh = bpy.data.meshes.new('RoofMesh')
     mesh.from_pydata(verts, [], faces)
     mesh.update()
+    # 坡屋顶是手工拼的面，法线方向不保证朝外，统一重算，否则背面全黑
+    import bmesh
+    bm = bmesh.new()
+    bm.from_mesh(mesh)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(mesh)
+    bm.free()
+    # 手工网格没有 UV，贴图会一直采样同一个像素（结果发黑），这里补一个平面投影
+    uv = mesh.uv_layers.new(name='UVMap')
+    for poly in mesh.polygons:
+        for li in poly.loop_indices:
+            vi = mesh.loops[li].vertex_index
+            vx, vy = verts[vi][0], verts[vi][1]
+            uv.data[li].uv = ((vx + hw) / max(1e-6, w), (vy + hd) / max(1e-6, d))
     mesh.materials.append(mat)
     o = bpy.data.objects.new('roof', mesh)
     bpy.context.collection.objects.link(o)
@@ -199,7 +213,7 @@ def _tower(x, y, r, hgt, mats, flag=False):
         parts.append(pole)
         fh = hgt * 0.30
         parts.append(_box((r * 1.5, 0.04, fh), (x + r * 0.78, y, hgt + hgt * 0.68),
-                          mats['roof']))
+                          mats['flag']))
     return parts
 
 
@@ -331,16 +345,65 @@ def join_parts(parts, name):
     return obj
 
 
+TEXTURE_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(
+    os.path.abspath(__file__)))), 'docs', '大地图', 'toscana', 'terrain')
+
+
+def textured_material(name, tex_name, tint, uv_scale=3.0, rough=0.85, normal_strength=1.2):
+    """带贴图与法线的材质：贴图颜色 × 政体色调。"""
+    mat = bpy.data.materials.new(name)
+    mat.use_nodes = True
+    nt = mat.node_tree
+    bsdf = nt.nodes.get('Principled BSDF')
+    bsdf.inputs['Roughness'].default_value = rough
+
+    coord = nt.nodes.new('ShaderNodeTexCoord')
+    mapping = nt.nodes.new('ShaderNodeMapping')
+    mapping.inputs['Scale'].default_value = (uv_scale, uv_scale, 1.0)
+    nt.links.new(coord.outputs['UV'], mapping.inputs['Vector'])
+
+    tex = nt.nodes.new('ShaderNodeTexImage')
+    tex.image = bpy.data.images.load(os.path.join(TEXTURE_DIR, 'mat_%s.png' % tex_name),
+                                     check_existing=True)
+    nt.links.new(mapping.outputs['Vector'], tex.inputs['Vector'])
+
+    mix = nt.nodes.new('ShaderNodeMixRGB')
+    mix.blend_type = 'MULTIPLY'
+    mix.inputs['Fac'].default_value = 0.85
+    mix.inputs['Color2'].default_value = tint
+    nt.links.new(tex.outputs['Color'], mix.inputs['Color1'])
+    nt.links.new(mix.outputs['Color'], bsdf.inputs['Base Color'])
+
+    ntex = nt.nodes.new('ShaderNodeTexImage')
+    ntex.image = bpy.data.images.load(os.path.join(TEXTURE_DIR, 'mat_%s_n.png' % tex_name),
+                                      check_existing=True)
+    ntex.image.colorspace_settings.name = 'Non-Color'
+    nt.links.new(mapping.outputs['Vector'], ntex.inputs['Vector'])
+    nmap = nt.nodes.new('ShaderNodeNormalMap')
+    nmap.inputs['Strength'].default_value = normal_strength
+    nt.links.new(ntex.outputs['Color'], nmap.inputs['Color'])
+    nt.links.new(nmap.outputs['Normal'], bsdf.inputs['Normal'])
+    return mat
+
+
+def _norm_tint(t):
+    """把色调归一化到最亮通道=1，避免乘上贴图后整体变暗。"""
+    m = max(t[0], t[1], t[2]) or 1.0
+    return (t[0] / m, t[1] / m, t[2] / m, 1)
+
+
 def polity_materials(polity_id):
     c = POLITY_COLOR.get(polity_id, (0.5, 0.5, 0.5, 1))
-    stone = tuple(0.88 * s + 0.12 * k for s, k in zip(STONE[:3], c[:3])) + (1,)
-    roof = tuple(0.15 * s + 0.85 * k for s, k in zip(ROOF[:3], c[:3])) + (1,)
+    stone = _norm_tint(tuple(0.88 * s + 0.12 * k for s, k in zip(STONE[:3], c[:3])))
+    roof = _norm_tint(tuple(0.15 * s + 0.85 * k for s, k in zip(ROOF[:3], c[:3])))
     return {
-        'stone': make_material('stone_%s' % polity_id, stone, 0.9),
-        'roof': make_material('roof_%s' % polity_id, roof, 0.75),
-        'wood': make_material('wood_%s' % polity_id, (0.30, 0.22, 0.14, 1), 0.9),
+        'stone': textured_material('stone_%s' % polity_id, 'stone', stone, 3.0, 0.9, 1.4),
+        'roof': textured_material('roof_%s' % polity_id, 'roof', roof, 2.0, 0.75, 1.8),
+        'wood': textured_material('wood_%s' % polity_id, 'wood', (0.9, 0.85, 0.8, 1), 2.0, 0.9, 1.0),
         'window': make_material('win_%s' % polity_id, (0.07, 0.07, 0.09, 1), 0.4),
         'earth': make_material('earth_%s' % polity_id, (0.40, 0.34, 0.26, 1), 0.95),
+        'flag': make_material('flag_%s' % polity_id,
+                              (c[0], c[1], c[2], 1), 0.8),
     }
 
 
