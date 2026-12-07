@@ -1,0 +1,64 @@
+{
+ "note": "演示用事件表：历史事件 + 玩家受封。按日期排序，渲染时只应用 <= 当前日期的事件。",
+ "events": [
+  {
+   "id": "ev_1452_player_spawn",
+   "date": "1452-06-01",
+   "type": "spawn",
+   "polity": "pol_player",
+   "name": "卢卡领主",
+   "rank": "lordship",
+   "holder": "玩家",
+   "color": [
+    150,
+    40,
+    40
+   ],
+   "note": "玩家受封为领主，新建政体"
+  },
+  {
+   "id": "ev_1452_player_fief",
+   "date": "1452-06-01",
+   "type": "transfer",
+   "parcels": [
+    "loc_lucca"
+   ],
+   "to": "pol_player",
+   "note": "玩家获得卢卡封地（演示：该地点在托斯卡纳数据里叫 loc_lu_lucca，欧洲图用 loc_lucca）"
+  },
+  {
+   "id": "ev_1453_byzantium",
+   "date": "1453-05-29",
+   "type": "transfer",
+   "parcels": [
+    "loc_constantinople"
+   ],
+   "to": "pol_ottoman",
+   "note": "君士坦丁堡陷落，拜占庭灭亡"
+  },
+  {
+   "id": "ev_1477_burgundy_france",
+   "date": "1477-01-05",
+   "type": "transfer",
+   "parcels": [
+    "loc_dijon",
+    "loc_besancon"
+   ],
+   "to": "pol_france",
+   "note": "勃艮第公国本土归法国"
+  },
+  {
+   "id": "ev_1477_burgundy_habsburg",
+   "date": "1477-01-05",
+   "type": "transfer",
+   "parcels": [
+    "loc_bruges",
+    "loc_ghent",
+    "loc_antwerp",
+    "loc_luxembourg"
+   ],
+   "to": "pol_hre",
+   "note": "低地归哈布斯堡（此处简化为神罗）"
+  }
+ ]
+}

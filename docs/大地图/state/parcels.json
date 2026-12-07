@@ -1,0 +1,869 @@
+{
+ "note": "地块光栅：像素值 = 地块 id，0 = 海/非陆地；地块以地点为种子（Voronoi 近似）",
+ "grid": [
+  750,
+  1200
+ ],
+ "parcels": [
+  {
+   "id": 1,
+   "location": "loc_santiago",
+   "polity": "pol_castile"
+  },
+  {
+   "id": 2,
+   "location": "loc_porto",
+   "polity": "pol_portugal"
+  },
+  {
+   "id": 3,
+   "location": "loc_lisbon",
+   "polity": "pol_portugal"
+  },
+  {
+   "id": 4,
+   "location": "loc_evora",
+   "polity": "pol_portugal"
+  },
+  {
+   "id": 5,
+   "location": "loc_seville",
+   "polity": "pol_castile"
+  },
+  {
+   "id": 6,
+   "location": "loc_cordoba",
+   "polity": "pol_castile"
+  },
+  {
+   "id": 7,
+   "location": "loc_granada",
+   "polity": "pol_granada"
+  },
+  {
+   "id": 8,
+   "location": "loc_malaga",
+   "polity": "pol_granada"
+  },
+  {
+   "id": 9,
+   "location": "loc_valencia",
+   "polity": "pol_aragon"
+  },
+  {
+   "id": 10,
+   "location": "loc_barcelona",
+   "polity": "pol_aragon"
+  },
+  {
+   "id": 11,
+   "location": "loc_zaragoza",
+   "polity": "pol_aragon"
+  },
+  {
+   "id": 12,
+   "location": "loc_toledo",
+   "polity": "pol_castile"
+  },
+  {
+   "id": 13,
+   "location": "loc_burgos",
+   "polity": "pol_castile"
+  },
+  {
+   "id": 14,
+   "location": "loc_valladolid",
+   "polity": "pol_castile"
+  },
+  {
+   "id": 15,
+   "location": "loc_pamplona",
+   "polity": "pol_navarre"
+  },
+  {
+   "id": 16,
+   "location": "loc_calais",
+   "polity": "pol_england"
+  },
+  {
+   "id": 17,
+   "location": "loc_rouen",
+   "polity": "pol_france"
+  },
+  {
+   "id": 18,
+   "location": "loc_caen",
+   "polity": "pol_france"
+  },
+  {
+   "id": 19,
+   "location": "loc_rennes",
+   "polity": "pol_france"
+  },
+  {
+   "id": 20,
+   "location": "loc_nantes",
+   "polity": "pol_france"
+  },
+  {
+   "id": 21,
+   "location": "loc_bordeaux",
+   "polity": "pol_france"
+  },
+  {
+   "id": 22,
+   "location": "loc_toulouse",
+   "polity": "pol_france"
+  },
+  {
+   "id": 23,
+   "location": "loc_montpellier",
+   "polity": "pol_france"
+  },
+  {
+   "id": 24,
+   "location": "loc_marseille",
+   "polity": "pol_france"
+  },
+  {
+   "id": 25,
+   "location": "loc_avignon",
+   "polity": "pol_papal"
+  },
+  {
+   "id": 26,
+   "location": "loc_lyon",
+   "polity": "pol_france"
+  },
+  {
+   "id": 27,
+   "location": "loc_dijon",
+   "polity": "pol_burgundy"
+  },
+  {
+   "id": 28,
+   "location": "loc_troyes",
+   "polity": "pol_france"
+  },
+  {
+   "id": 29,
+   "location": "loc_paris",
+   "polity": "pol_france"
+  },
+  {
+   "id": 30,
+   "location": "loc_orleans",
+   "polity": "pol_france"
+  },
+  {
+   "id": 31,
+   "location": "loc_poitiers",
+   "polity": "pol_france"
+  },
+  {
+   "id": 32,
+   "location": "loc_london",
+   "polity": "pol_england"
+  },
+  {
+   "id": 33,
+   "location": "loc_canterbury",
+   "polity": "pol_england"
+  },
+  {
+   "id": 34,
+   "location": "loc_dover",
+   "polity": "pol_england"
+  },
+  {
+   "id": 35,
+   "location": "loc_southampton",
+   "polity": "pol_england"
+  },
+  {
+   "id": 36,
+   "location": "loc_bristol",
+   "polity": "pol_england"
+  },
+  {
+   "id": 37,
+   "location": "loc_norwich",
+   "polity": "pol_england"
+  },
+  {
+   "id": 38,
+   "location": "loc_york",
+   "polity": "pol_england"
+  },
+  {
+   "id": 39,
+   "location": "loc_edinburgh",
+   "polity": "pol_scotland"
+  },
+  {
+   "id": 40,
+   "location": "loc_dublin",
+   "polity": "pol_england"
+  },
+  {
+   "id": 41,
+   "location": "loc_bruges",
+   "polity": "pol_burgundy"
+  },
+  {
+   "id": 42,
+   "location": "loc_ghent",
+   "polity": "pol_burgundy"
+  },
+  {
+   "id": 43,
+   "location": "loc_antwerp",
+   "polity": "pol_burgundy"
+  },
+  {
+   "id": 44,
+   "location": "loc_besancon",
+   "polity": "pol_burgundy"
+  },
+  {
+   "id": 45,
+   "location": "loc_luxembourg",
+   "polity": "pol_burgundy"
+  },
+  {
+   "id": 46,
+   "location": "loc_cologne",
+   "polity": "pol_hre"
+  },
+  {
+   "id": 47,
+   "location": "loc_mainz",
+   "polity": "pol_hre"
+  },
+  {
+   "id": 48,
+   "location": "loc_frankfurt",
+   "polity": "pol_hre"
+  },
+  {
+   "id": 49,
+   "location": "loc_nuremberg",
+   "polity": "pol_hre"
+  },
+  {
+   "id": 50,
+   "location": "loc_augsburg",
+   "polity": "pol_hre"
+  },
+  {
+   "id": 51,
+   "location": "loc_munich",
+   "polity": "pol_hre"
+  },
+  {
+   "id": 52,
+   "location": "loc_vienna",
+   "polity": "pol_hre"
+  },
+  {
+   "id": 53,
+   "location": "loc_salzburg",
+   "polity": "pol_hre"
+  },
+  {
+   "id": 54,
+   "location": "loc_innsbruck",
+   "polity": "pol_hre"
+  },
+  {
+   "id": 55,
+   "location": "loc_zurich",
+   "polity": "pol_hre"
+  },
+  {
+   "id": 56,
+   "location": "loc_basel",
+   "polity": "pol_hre"
+  },
+  {
+   "id": 57,
+   "location": "loc_geneva",
+   "polity": "pol_savoy"
+  },
+  {
+   "id": 58,
+   "location": "loc_strasbourg",
+   "polity": "pol_hre"
+  },
+  {
+   "id": 59,
+   "location": "loc_hamburg",
+   "polity": "pol_hre"
+  },
+  {
+   "id": 60,
+   "location": "loc_bremen",
+   "polity": "pol_hre"
+  },
+  {
+   "id": 61,
+   "location": "loc_turin",
+   "polity": "pol_savoy"
+  },
+  {
+   "id": 62,
+   "location": "loc_milan",
+   "polity": "pol_milan"
+  },
+  {
+   "id": 63,
+   "location": "loc_pavia",
+   "polity": "pol_milan"
+  },
+  {
+   "id": 64,
+   "location": "loc_genoa",
+   "polity": "pol_genoa"
+  },
+  {
+   "id": 65,
+   "location": "loc_nice",
+   "polity": "pol_savoy"
+  },
+  {
+   "id": 66,
+   "location": "loc_parma",
+   "polity": "pol_milan"
+  },
+  {
+   "id": 67,
+   "location": "loc_modena",
+   "polity": "pol_ferrara"
+  },
+  {
+   "id": 68,
+   "location": "loc_bologna",
+   "polity": "pol_papal"
+  },
+  {
+   "id": 69,
+   "location": "loc_ferrara",
+   "polity": "pol_ferrara"
+  },
+  {
+   "id": 70,
+   "location": "loc_mantua",
+   "polity": "pol_mantua"
+  },
+  {
+   "id": 71,
+   "location": "loc_verona",
+   "polity": "pol_venice"
+  },
+  {
+   "id": 72,
+   "location": "loc_padua",
+   "polity": "pol_venice"
+  },
+  {
+   "id": 73,
+   "location": "loc_venice",
+   "polity": "pol_venice"
+  },
+  {
+   "id": 74,
+   "location": "loc_udine",
+   "polity": "pol_venice"
+  },
+  {
+   "id": 75,
+   "location": "loc_trento",
+   "polity": "pol_hre"
+  },
+  {
+   "id": 76,
+   "location": "loc_brescia",
+   "polity": "pol_venice"
+  },
+  {
+   "id": 77,
+   "location": "loc_piacenza",
+   "polity": "pol_milan"
+  },
+  {
+   "id": 78,
+   "location": "loc_rimini",
+   "polity": "pol_papal"
+  },
+  {
+   "id": 79,
+   "location": "loc_florence",
+   "polity": "pol_florence"
+  },
+  {
+   "id": 80,
+   "location": "loc_pisa",
+   "polity": "pol_florence"
+  },
+  {
+   "id": 81,
+   "location": "loc_lucca",
+   "polity": "pol_lucca"
+  },
+  {
+   "id": 82,
+   "location": "loc_siena",
+   "polity": "pol_siena"
+  },
+  {
+   "id": 83,
+   "location": "loc_arezzo",
+   "polity": "pol_florence"
+  },
+  {
+   "id": 84,
+   "location": "loc_sangimignano",
+   "polity": "pol_florence"
+  },
+  {
+   "id": 85,
+   "location": "loc_poggibonsi",
+   "polity": "pol_florence"
+  },
+  {
+   "id": 86,
+   "location": "loc_perugia",
+   "polity": "pol_papal"
+  },
+  {
+   "id": 87,
+   "location": "loc_assisi",
+   "polity": "pol_papal"
+  },
+  {
+   "id": 88,
+   "location": "loc_urbino",
+   "polity": "pol_urbino"
+  },
+  {
+   "id": 89,
+   "location": "loc_ancona",
+   "polity": "pol_papal"
+  },
+  {
+   "id": 90,
+   "location": "loc_rome",
+   "polity": "pol_papal"
+  },
+  {
+   "id": 91,
+   "location": "loc_viterbo",
+   "polity": "pol_papal"
+  },
+  {
+   "id": 92,
+   "location": "loc_naples",
+   "polity": "pol_naples"
+  },
+  {
+   "id": 93,
+   "location": "loc_capua",
+   "polity": "pol_naples"
+  },
+  {
+   "id": 94,
+   "location": "loc_bari",
+   "polity": "pol_naples"
+  },
+  {
+   "id": 95,
+   "location": "loc_taranto",
+   "polity": "pol_naples"
+  },
+  {
+   "id": 96,
+   "location": "loc_brindisi",
+   "polity": "pol_naples"
+  },
+  {
+   "id": 97,
+   "location": "loc_palermo",
+   "polity": "pol_aragon"
+  },
+  {
+   "id": 98,
+   "location": "loc_messina",
+   "polity": "pol_aragon"
+  },
+  {
+   "id": 99,
+   "location": "loc_syracuse",
+   "polity": "pol_aragon"
+  },
+  {
+   "id": 100,
+   "location": "loc_cagliari",
+   "polity": "pol_aragon"
+  },
+  {
+   "id": 101,
+   "location": "loc_sassari",
+   "polity": "pol_aragon"
+  },
+  {
+   "id": 102,
+   "location": "loc_bastia",
+   "polity": "pol_genoa"
+  },
+  {
+   "id": 103,
+   "location": "loc_ajaccio",
+   "polity": "pol_genoa"
+  },
+  {
+   "id": 104,
+   "location": "loc_malta",
+   "polity": "pol_aragon"
+  },
+  {
+   "id": 105,
+   "location": "loc_candia",
+   "polity": "pol_venice"
+  },
+  {
+   "id": 106,
+   "location": "loc_rhodes",
+   "polity": "pol_rhodes"
+  },
+  {
+   "id": 107,
+   "location": "loc_nicosia",
+   "polity": "pol_cyprus"
+  },
+  {
+   "id": 108,
+   "location": "loc_famagusta",
+   "polity": "pol_cyprus"
+  },
+  {
+   "id": 109,
+   "location": "loc_ragusa",
+   "polity": "pol_ragusa"
+  },
+  {
+   "id": 110,
+   "location": "loc_spalato",
+   "polity": "pol_venice"
+  },
+  {
+   "id": 111,
+   "location": "loc_zara",
+   "polity": "pol_venice"
+  },
+  {
+   "id": 112,
+   "location": "loc_zagreb",
+   "polity": "pol_hungary"
+  },
+  {
+   "id": 113,
+   "location": "loc_jajce",
+   "polity": "pol_bosnia"
+  },
+  {
+   "id": 114,
+   "location": "loc_sarajevo",
+   "polity": "pol_bosnia"
+  },
+  {
+   "id": 115,
+   "location": "loc_scutari",
+   "polity": "pol_albania"
+  },
+  {
+   "id": 116,
+   "location": "loc_durazzo",
+   "polity": "pol_albania"
+  },
+  {
+   "id": 117,
+   "location": "loc_buda",
+   "polity": "pol_hungary"
+  },
+  {
+   "id": 118,
+   "location": "loc_pressburg",
+   "polity": "pol_hungary"
+  },
+  {
+   "id": 119,
+   "location": "loc_belgrade",
+   "polity": "pol_hungary"
+  },
+  {
+   "id": 120,
+   "location": "loc_smederevo",
+   "polity": "pol_serbia"
+  },
+  {
+   "id": 121,
+   "location": "loc_targoviste",
+   "polity": "pol_wallachia"
+  },
+  {
+   "id": 122,
+   "location": "loc_suceava",
+   "polity": "pol_moldavia"
+  },
+  {
+   "id": 123,
+   "location": "loc_prague",
+   "polity": "pol_bohemia"
+  },
+  {
+   "id": 124,
+   "location": "loc_brno",
+   "polity": "pol_bohemia"
+  },
+  {
+   "id": 125,
+   "location": "loc_krakow",
+   "polity": "pol_poland"
+  },
+  {
+   "id": 126,
+   "location": "loc_wroclaw",
+   "polity": "pol_bohemia"
+  },
+  {
+   "id": 127,
+   "location": "loc_gdansk",
+   "polity": "pol_teutonic"
+  },
+  {
+   "id": 128,
+   "location": "loc_torun",
+   "polity": "pol_poland"
+  },
+  {
+   "id": 129,
+   "location": "loc_warsaw",
+   "polity": "pol_poland"
+  },
+  {
+   "id": 130,
+   "location": "loc_vilnius",
+   "polity": "pol_lithuania"
+  },
+  {
+   "id": 131,
+   "location": "loc_riga",
+   "polity": "pol_lithuania"
+  },
+  {
+   "id": 132,
+   "location": "loc_tallinn",
+   "polity": "pol_lithuania"
+  },
+  {
+   "id": 133,
+   "location": "loc_novgorod",
+   "polity": "pol_novgorod"
+  },
+  {
+   "id": 134,
+   "location": "loc_pskov",
+   "polity": "pol_novgorod"
+  },
+  {
+   "id": 135,
+   "location": "loc_moscow",
+   "polity": "pol_muscovy"
+  },
+  {
+   "id": 136,
+   "location": "loc_kiev",
+   "polity": "pol_lithuania"
+  },
+  {
+   "id": 137,
+   "location": "loc_lviv",
+   "polity": "pol_poland"
+  },
+  {
+   "id": 138,
+   "location": "loc_kaffa",
+   "polity": "pol_genoa"
+  },
+  {
+   "id": 139,
+   "location": "loc_bakhchisaray",
+   "polity": "pol_crimea"
+  },
+  {
+   "id": 140,
+   "location": "loc_copenhagen",
+   "polity": "pol_kalmar"
+  },
+  {
+   "id": 141,
+   "location": "loc_stockholm",
+   "polity": "pol_kalmar"
+  },
+  {
+   "id": 142,
+   "location": "loc_bergen",
+   "polity": "pol_kalmar"
+  },
+  {
+   "id": 143,
+   "location": "loc_oslo",
+   "polity": "pol_kalmar"
+  },
+  {
+   "id": 144,
+   "location": "loc_trondheim",
+   "polity": "pol_kalmar"
+  },
+  {
+   "id": 145,
+   "location": "loc_constantinople",
+   "polity": "pol_byzantium"
+  },
+  {
+   "id": 146,
+   "location": "loc_adrianople",
+   "polity": "pol_ottoman"
+  },
+  {
+   "id": 147,
+   "location": "loc_gallipoli",
+   "polity": "pol_ottoman"
+  },
+  {
+   "id": 148,
+   "location": "loc_bursa",
+   "polity": "pol_ottoman"
+  },
+  {
+   "id": 149,
+   "location": "loc_izmit",
+   "polity": "pol_ottoman"
+  },
+  {
+   "id": 150,
+   "location": "loc_ankara",
+   "polity": "pol_ottoman"
+  },
+  {
+   "id": 151,
+   "location": "loc_konya",
+   "polity": "pol_ottoman"
+  },
+  {
+   "id": 152,
+   "location": "loc_sivas",
+   "polity": "pol_ottoman"
+  },
+  {
+   "id": 153,
+   "location": "loc_trebizond",
+   "polity": "pol_trebizond"
+  },
+  {
+   "id": 154,
+   "location": "loc_sinope",
+   "polity": "pol_trebizond"
+  },
+  {
+   "id": 155,
+   "location": "loc_smyrna",
+   "polity": "pol_ottoman"
+  },
+  {
+   "id": 156,
+   "location": "loc_aleppo",
+   "polity": "pol_mamluk"
+  },
+  {
+   "id": 157,
+   "location": "loc_damascus",
+   "polity": "pol_mamluk"
+  },
+  {
+   "id": 158,
+   "location": "loc_jerusalem",
+   "polity": "pol_mamluk"
+  },
+  {
+   "id": 159,
+   "location": "loc_acre",
+   "polity": "pol_mamluk"
+  },
+  {
+   "id": 160,
+   "location": "loc_beirut",
+   "polity": "pol_mamluk"
+  },
+  {
+   "id": 161,
+   "location": "loc_alexandria",
+   "polity": "pol_mamluk"
+  },
+  {
+   "id": 162,
+   "location": "loc_cairo",
+   "polity": "pol_mamluk"
+  },
+  {
+   "id": 163,
+   "location": "loc_damietta",
+   "polity": "pol_mamluk"
+  },
+  {
+   "id": 164,
+   "location": "loc_tunis",
+   "polity": "pol_hafsid"
+  },
+  {
+   "id": 165,
+   "location": "loc_algiers",
+   "polity": "pol_hafsid"
+  },
+  {
+   "id": 166,
+   "location": "loc_oran",
+   "polity": "pol_tlemcen"
+  },
+  {
+   "id": 167,
+   "location": "loc_tlemcen",
+   "polity": "pol_tlemcen"
+  },
+  {
+   "id": 168,
+   "location": "loc_fez",
+   "polity": "pol_marinid"
+  },
+  {
+   "id": 169,
+   "location": "loc_marrakesh",
+   "polity": "pol_marinid"
+  },
+  {
+   "id": 170,
+   "location": "loc_ceuta",
+   "polity": "pol_portugal"
+  },
+  {
+   "id": 171,
+   "location": "loc_tangier",
+   "polity": "pol_marinid"
+  },
+  {
+   "id": 172,
+   "location": "loc_tripoli_libya",
+   "polity": "pol_hafsid"
+  }
+ ]
+}
