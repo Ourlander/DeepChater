@@ -38,7 +38,7 @@ def main():
     if extra:
         errors.append('来源清单里有不存在的政体：%s' % ', '.join(extra[:6]))
 
-    # 载入两个年份的要素名
+    # 载入各数据集的要素名
     names = {}
     for year in (1400, 1492):
         p = os.path.join(HIST_DIR, 'world_%d.geojson' % year)
@@ -47,7 +47,22 @@ def main():
             continue
         with io.open(p, encoding='utf-8') as f:
             root = json.load(f)
-        names[year] = {str(ft['properties'].get('NAME') or '') for ft in root['features']}
+        names[(year, 'historical-basemaps')] = {str(ft['properties'].get('NAME') or '')
+                                                for ft in root['features']}
+
+    lindat = os.path.join(HIST_DIR, 'lindat_political_1500.geojson')
+    if os.path.exists(lindat):
+        with io.open(lindat, encoding='utf-8') as f:
+            root = json.load(f)
+        ns = set()
+        for ft in root['features']:
+            for key in ('L3', 'L4'):
+                v = ft['properties'].get(key)
+                if v:
+                    ns.add(str(v).strip())
+        names[(1500, 'lindat-1450-1500')] = ns
+    else:
+        warn.append('缺少 LINDAT 数据集，跳过该数据集核对')
 
     n_hist = n_approx = 0
     for pid, s in sources.items():
@@ -55,11 +70,13 @@ def main():
             n_hist += 1
             year = s.get('year')
             feat = s.get('feature')
-            if year not in names:
-                errors.append('%s 的年份 %s 不在数据集里' % (pid, year))
+            ds = s.get('dataset', 'historical-basemaps')
+            key = (year, ds)
+            if key not in names:
+                errors.append('%s 的数据集/年份组合不在已加载数据里：%s %s' % (pid, ds, year))
                 continue
-            if feat not in names[year]:
-                errors.append('%s 的要素 %r 在 %d 年数据里找不到' % (pid, feat, year))
+            if feat not in names[key]:
+                errors.append('%s 的要素 %r 在 %s(%s) 里找不到' % (pid, feat, ds, year))
             if s.get('confidence') != '史料':
                 warn.append('%s 标为 historical 但可信度是 %s' % (pid, s.get('confidence')))
         elif s.get('boundary') == 'approximate':

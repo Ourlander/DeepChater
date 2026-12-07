@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-07 11:06",
- "file_count": 108,
- "total_bytes": 67879002,
+ "generated": "2026-12-07 11:10",
+ "file_count": 110,
+ "total_bytes": 75220515,
  "files": [
   {
    "path": "docs/大地图/data/locations.json",
@@ -23,8 +23,8 @@
   },
   {
    "path": "docs/大地图/data/polity_sources.json",
-   "bytes": 7019,
-   "sha256": "ea1617be0eee8c3a7b49d37eeb501f2fde2d6af0bc4f3dbc3e58b256fd9a76d3",
+   "bytes": 7952,
+   "sha256": "5b8b63075831ee085340afebea292ed4d8ccbafb7d2de29f012a081f6ec4d399",
    "group": "一级（欧洲）数据"
   },
   {
@@ -47,8 +47,8 @@
   },
   {
    "path": "docs/大地图/art/europe_1450_political.png",
-   "bytes": 344919,
-   "sha256": "6fa2ef267b05cb90402f2ebf83d97028ec28c6e4392231dcad8bc01ab006ef7b",
+   "bytes": 350374,
+   "sha256": "2956ccd87ecbf803a94c1130cf50bc13e5d2274e6535abb60e2c3c7492eab438",
    "group": "一级图稿"
   },
   {
@@ -491,8 +491,8 @@
   },
   {
    "path": "tools/map/build_historical_political.py",
-   "bytes": 21674,
-   "sha256": "24e0014dcaccda034d692f100c89eb373ad15033404ece5f8940a22e48495fdb",
+   "bytes": 24267,
+   "sha256": "a21608d292147d5df74e8d253a2f72992d0b17269e7d2294f335fd9c8ced34dd",
    "group": "生成器与校验器"
   },
   {
@@ -575,8 +575,8 @@
   },
   {
    "path": "tools/map/check_provenance.py",
-   "bytes": 3307,
-   "sha256": "7597937859f80baf3d0c706cb8df06238be755cf0a662b6eafd671bf7822eb02",
+   "bytes": 4013,
+   "sha256": "8acf2fe0bff7d023262be5a62a3699227b5e23b4ef7ff9313beac4d55032b1bb",
    "group": "生成器与校验器"
   },
   {
@@ -637,6 +637,18 @@
    "path": "tools/map/source/historical/LICENSE",
    "bytes": 35147,
    "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+   "group": "生成器与校验器"
+  },
+  {
+   "path": "tools/map/source/historical/LINDAT-ATTRIBUTION.txt",
+   "bytes": 444,
+   "sha256": "be32beeb388f202887757362415d5ff0b86af2d52adff68b9a2c2e8d08f74d1c",
+   "group": "生成器与校验器"
+  },
+  {
+   "path": "tools/map/source/historical/lindat_political_1500.geojson",
+   "bytes": 7331382,
+   "sha256": "c946cd18941aa3c81aa02c61c21fc8e16e6787a6ead3b39898431c0f56baef09",
    "group": "生成器与校验器"
   },
   {

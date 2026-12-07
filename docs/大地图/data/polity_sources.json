@@ -9,10 +9,12 @@
    "confidence": "史料"
   },
   "pol_burgundy": {
-   "boundary": "approximate",
-   "method": "nearest-node-radius",
-   "radius_km": 60,
-   "confidence": "推测"
+   "boundary": "historical",
+   "dataset": "lindat-1450-1500",
+   "year": 1500,
+   "feature": "Duchy of Burgundy",
+   "license": "CC BY 4.0",
+   "confidence": "史料"
   },
   "pol_england": {
    "boundary": "historical",
@@ -44,9 +46,10 @@
   },
   "pol_naples": {
    "boundary": "historical",
-   "dataset": "historical-basemaps",
-   "year": 1400,
-   "feature": "Sicily",
+   "dataset": "lindat-1450-1500",
+   "year": 1500,
+   "feature": "Kingdom of Sicily",
+   "license": "CC BY 4.0",
    "confidence": "史料"
   },
   "pol_portugal": {
@@ -72,71 +75,91 @@
   },
   "pol_papal": {
    "boundary": "historical",
-   "dataset": "historical-basemaps",
-   "year": 1492,
+   "dataset": "lindat-1450-1500",
+   "year": 1500,
    "feature": "Papal States",
+   "license": "CC BY 4.0",
    "confidence": "史料"
   },
   "pol_venice": {
    "boundary": "historical",
-   "dataset": "historical-basemaps",
-   "year": 1492,
-   "feature": "Venice",
+   "dataset": "lindat-1450-1500",
+   "year": 1500,
+   "feature": "Republic of Venice",
+   "license": "CC BY 4.0",
    "confidence": "史料"
   },
   "pol_milan": {
-   "boundary": "approximate",
-   "method": "nearest-node-radius",
-   "radius_km": 60,
-   "confidence": "推测"
+   "boundary": "historical",
+   "dataset": "lindat-1450-1500",
+   "year": 1500,
+   "feature": "Duchy of Milan",
+   "license": "CC BY 4.0",
+   "confidence": "史料"
   },
   "pol_florence": {
-   "boundary": "approximate",
-   "method": "nearest-node-radius",
-   "radius_km": 60,
-   "confidence": "推测"
+   "boundary": "historical",
+   "dataset": "lindat-1450-1500",
+   "year": 1500,
+   "feature": "Republic of Florence",
+   "license": "CC BY 4.0",
+   "confidence": "史料"
   },
   "pol_siena": {
-   "boundary": "approximate",
-   "method": "nearest-node-radius",
-   "radius_km": 60,
-   "confidence": "推测"
+   "boundary": "historical",
+   "dataset": "lindat-1450-1500",
+   "year": 1500,
+   "feature": "Republic of Siena",
+   "license": "CC BY 4.0",
+   "confidence": "史料"
   },
   "pol_genoa": {
-   "boundary": "approximate",
-   "method": "nearest-node-radius",
-   "radius_km": 60,
-   "confidence": "推测"
+   "boundary": "historical",
+   "dataset": "lindat-1450-1500",
+   "year": 1500,
+   "feature": "Republic of Genoa",
+   "license": "CC BY 4.0",
+   "confidence": "史料"
   },
   "pol_lucca": {
-   "boundary": "approximate",
-   "method": "nearest-node-radius",
-   "radius_km": 60,
-   "confidence": "推测"
+   "boundary": "historical",
+   "dataset": "lindat-1450-1500",
+   "year": 1500,
+   "feature": "Republic of Lucca",
+   "license": "CC BY 4.0",
+   "confidence": "史料"
   },
   "pol_mantua": {
-   "boundary": "approximate",
-   "method": "nearest-node-radius",
-   "radius_km": 60,
-   "confidence": "推测"
+   "boundary": "historical",
+   "dataset": "lindat-1450-1500",
+   "year": 1500,
+   "feature": "Marquisate of Mantua",
+   "license": "CC BY 4.0",
+   "confidence": "史料"
   },
   "pol_ferrara": {
-   "boundary": "approximate",
-   "method": "nearest-node-radius",
-   "radius_km": 60,
-   "confidence": "推测"
+   "boundary": "historical",
+   "dataset": "lindat-1450-1500",
+   "year": 1500,
+   "feature": "Duchy of Ferrara",
+   "license": "CC BY 4.0",
+   "confidence": "史料"
   },
   "pol_urbino": {
-   "boundary": "approximate",
-   "method": "nearest-node-radius",
-   "radius_km": 60,
-   "confidence": "推测"
+   "boundary": "historical",
+   "dataset": "lindat-1450-1500",
+   "year": 1500,
+   "feature": "Duchy of Urbino",
+   "license": "CC BY 4.0",
+   "confidence": "史料"
   },
   "pol_savoy": {
-   "boundary": "approximate",
-   "method": "nearest-node-radius",
-   "radius_km": 60,
-   "confidence": "推测"
+   "boundary": "historical",
+   "dataset": "lindat-1450-1500",
+   "year": 1500,
+   "feature": "Duchy of Savoy",
+   "license": "CC BY 4.0",
+   "confidence": "史料"
   },
   "pol_hre": {
    "boundary": "historical",
@@ -146,9 +169,12 @@
    "confidence": "史料"
   },
   "pol_bohemia": {
-   "boundary": "approximate",
-   "method": "nearest-node",
-   "confidence": "推测"
+   "boundary": "historical",
+   "dataset": "lindat-1450-1500",
+   "year": 1500,
+   "feature": "Kingdom of Bohemia",
+   "license": "CC BY 4.0",
+   "confidence": "史料"
   },
   "pol_hungary": {
    "boundary": "historical",
@@ -165,9 +191,12 @@
    "confidence": "史料"
   },
   "pol_lithuania": {
-   "boundary": "approximate",
-   "method": "nearest-node",
-   "confidence": "推测"
+   "boundary": "historical",
+   "dataset": "lindat-1450-1500",
+   "year": 1500,
+   "feature": "Duchy of Lithuania",
+   "license": "CC BY 4.0",
+   "confidence": "史料"
   },
   "pol_teutonic": {
    "boundary": "historical",
@@ -266,9 +295,12 @@
    "confidence": "史料"
   },
   "pol_serbia": {
-   "boundary": "approximate",
-   "method": "nearest-node",
-   "confidence": "推测"
+   "boundary": "historical",
+   "dataset": "lindat-1450-1500",
+   "year": 1500,
+   "feature": "Serbia",
+   "license": "CC BY 4.0",
+   "confidence": "史料"
   },
   "pol_albania": {
    "boundary": "approximate",
@@ -289,9 +321,10 @@
   },
   "pol_moldavia": {
    "boundary": "historical",
-   "dataset": "historical-basemaps",
-   "year": 1400,
-   "feature": "Moldova",
+   "dataset": "lindat-1450-1500",
+   "year": 1500,
+   "feature": "Principality of Moldavia",
+   "license": "CC BY 4.0",
    "confidence": "史料"
   },
   "pol_crimea": {

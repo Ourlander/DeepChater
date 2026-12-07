@@ -1,0 +1,7 @@
+LINDAT/CLARIAH-CZ: Political and language borders of Europe in ca. 1450-1500
+Doležalová, Lucie; Kozák, Jakub (2026). LINDAT/CLARIAH-CZ digital library,
+Institute of Formal and Applied Linguistics (UFAL), Charles University.
+Handle: http://hdl.handle.net/11234/1-6280
+License: CC BY 4.0 (also stated CC 3.0 BY)
+File used: Political_borders_1500_Europe.geojson
+Coordinate system: Web Mercator (EPSG:3857), metres; converted to lon/lat on load.

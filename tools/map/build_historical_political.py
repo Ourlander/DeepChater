@@ -22,6 +22,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 DATA = os.path.join(ROOT, 'docs', '大地图', 'data')
 ART = os.path.join(ROOT, 'docs', '大地图', 'art')
 HIST_DIR = os.path.join(ROOT, 'tools', 'map', 'source', 'historical')
+LINDAT_PATH = os.path.join(HIST_DIR, 'lindat_political_1500.geojson')
 LAND = os.path.join(ROOT, 'tools', 'map', 'source', 'ne_50m_land.geojson')
 
 BOUNDS = dict(west=-12.0, east=48.0, south=24.0, north=72.0)
@@ -35,7 +36,39 @@ NONE_FILL = (86, 82, 72)
 BORDER = (16, 16, 18)
 INK = (240, 236, 224)
 
-# 我们的政体 -> 数据集里的名称。
+# LINDAT/CLARIAH-CZ《1450-1500 年欧洲政治边界》（CC BY 4.0）命名更细，
+# 覆盖 historical-basemaps 缺失的意大利城邦、波希米亚、立陶宛等。优先用它。
+LINDAT_MAP = {
+    'pol_milan': ['Duchy of Milan'],
+    'pol_florence': ['Republic of Florence'],
+    'pol_siena': ['Republic of Siena'],
+    'pol_lucca': ['Republic of Lucca'],
+    'pol_genoa': ['Republic of Genoa'],
+    'pol_savoy': ['Duchy of Savoy'],
+    'pol_mantua': ['Marquisate of Mantua'],
+    'pol_ferrara': ['Duchy of Ferrara'],
+    'pol_urbino': ['Duchy of Urbino'],
+    'pol_bohemia': ['Kingdom of Bohemia'],
+    'pol_lithuania': ['Duchy of Lithuania'],
+    'pol_burgundy': ['Duchy of Burgundy', 'County of Burgundy'],
+    'pol_moldavia': ['Principality of Moldavia'],
+    'pol_serbia': ['Serbia'],
+    'pol_venice': ['Republic of Venice'],
+    'pol_papal': ['Papal States'],
+    'pol_naples': ['Kingdom of Naples', 'Kingdom of Sicily'],
+}
+
+
+def lindat_rings(geom):
+    """LINDAT 的坐标是 Web 墨卡托（米），转成经纬度。"""
+    def conv(c):
+        if isinstance(c[0], (int, float)):
+            x, y = c[0], c[1]
+            lon = x / 111319.49079327358
+            lat = math.degrees(2 * math.atan(math.exp(y / 6378137.0)) - math.pi / 2)
+            return [lon, lat]
+        return [conv(v) for v in c]
+    return {'type': geom['type'], 'coordinates': conv(geom['coordinates'])}
 # 优先用 1492（几何更细）；1492 里已经没有的（拜占庭、诺夫哥罗德等）退回 1400。
 NAME_MAP = {
     'pol_france': [('France', 1492)],
@@ -192,7 +225,20 @@ def main():
     pal = palette(polities)
     pids = [p['id'] for p in polities]
     pidx = {pid: i for i, pid in enumerate(pids)}
-    matched = {k for k in NAME_MAP if k in pidx}
+    matched = {k for k in set(NAME_MAP) | set(LINDAT_MAP) if k in pidx}
+
+    # LINDAT 数据集：按 L3/L4 名称建索引，坐标转经纬度
+    lindat_by_name = {}
+    if os.path.exists(LINDAT_PATH):
+        with io.open(LINDAT_PATH, encoding='utf-8') as f:
+            ldoc = json.load(f)
+        for feat in ldoc['features']:
+            props = feat['properties']
+            geom = lindat_rings(feat['geometry'])
+            for key in ('L3', 'L4'):
+                nm = str(props.get(key) or '').strip()
+                if nm:
+                    lindat_by_name.setdefault(nm, []).append(geom)
 
     # 数据集里按（年份, 名称）收集多边形
     by_name = {}
@@ -207,8 +253,13 @@ def main():
     base_img = Image.new('L', (gw, gh), 0)
 
     def geoms_for(pid):
+        # 优先 LINDAT（1450-1500，命名更细）
         out = []
-        for (nm, year) in NAME_MAP[pid]:
+        for nm in LINDAT_MAP.get(pid, []):
+            out.extend(lindat_by_name.get(nm, []))
+        if out:
+            return out
+        for (nm, year) in NAME_MAP.get(pid, []):
             for geom in by_name.get((year, nm), []):
                 flt = NAME_FILTER.get(pid)
                 if flt and not flt(geom):
@@ -321,13 +372,13 @@ def main():
 
     # 再用数据集里的真实边界覆盖大国
     for pid in sorted(matched):
-        img = draw_polys(NAME_MAP[pid], pidx[pid], pid)
+        img = draw_polys(NAME_MAP.get(pid, []), pidx[pid], pid)
         if img is not None:
             idx_grid[np.array(img) > 0] = pidx[pid]
 
-    # 最后把被真实多边形"吞掉"的小邦盖回来
+    # 最后把被真实多边形"吞掉"的小邦盖回来（只处理没有真实多边形的）
     for pid in sorted(OVERRIDE):
-        if pid not in pidx:
+        if pid not in pidx or pid in matched:
             continue
         i = pidx[pid]
         idx_grid[(voro_grid == i) & (voro_d <= OVERRIDE_RADIUS)] = i
@@ -469,7 +520,7 @@ def main():
     # 图例：真实边界 / 近似区域 / 未建模
     ly = 92
     dr.rectangle([22, ly, 540, ly + 118], fill=(10, 12, 16))
-    dr.text((38, ly + 8), '实线边界 = 来自历史数据集（1400/1492 拼接）', fill=INK, font=_font(16))
+    dr.text((38, ly + 8), '实线边界 = 历史数据集（LINDAT 1450–1500 / 1400 / 1492）', fill=INK, font=_font(16))
     for k in range(0, 3):
         dr.line([(38, ly + 44 + k * 8), (38 + 14, ly + 38 + k * 8)], fill=INK, width=2)
     dr.text((60, ly + 38), '斜纹区域 = 近似（数据集无此政体）', fill=INK, font=_font(16))
@@ -486,14 +537,14 @@ def main():
         dr.text((26, y - 8), '%d°N' % lat, fill=(150, 150, 140), font=_font(14))
 
     dr.rectangle([0, 0, W, 62], fill=(10, 12, 16))
-    dr.text((22, 12), '一级地图 · 欧洲政治版图 1450（大国真实边界）', fill=INK, font=_font(28))
-    dr.text((W - 520, 20), '数据：historical-basemaps world_1400/1492', fill=(160, 160, 150), font=_font(16))
+    dr.text((22, 12), '一级地图 · 欧洲政治版图 1450（真实历史边界）', fill=INK, font=_font(28))
+    dr.text((W - 520, 20), 'LINDAT 1450–1500（CC BY 4.0） + historical-basemaps', fill=(160, 160, 150), font=_font(16))
 
     # 图例：真实边界 vs 近似区域
     ly = 96
     dr.rectangle([22, ly, 470, ly + 78], fill=(10, 12, 16))
     dr.rectangle([36, ly + 16, 36, ly + 16], fill=INK)
-    dr.text((52, ly + 6), '实线边界 = 来自历史数据集（1400/1492 拼接）', fill=INK, font=_font(18))
+    dr.text((52, ly + 6), '实线边界 = 历史数据集（LINDAT 1450–1500 / 1400 / 1492）', fill=INK, font=_font(18))
     for k in range(0, 180, 16):
         dr.line([(38, ly + 44 + k * 0), (38 + 12, ly + 38)], fill=INK, width=2)
     dr.text((52, ly + 40), '斜纹区域 = 近似（数据集无此政体）', fill=INK, font=_font(18))
@@ -506,7 +557,12 @@ def main():
     # 边界来源清单：哪些是史料边界、哪些是近似
     sources = {}
     for pid in pids:
-        if pid in NAME_MAP:
+        found = next((n for n in LINDAT_MAP.get(pid, []) if n in lindat_by_name), None)
+        if found:
+            sources[pid] = dict(boundary='historical', dataset='lindat-1450-1500',
+                                year=1500, feature=found,
+                                license='CC BY 4.0', confidence='史料')
+        elif pid in NAME_MAP:
             (nm, yr) = NAME_MAP[pid][0]
             sources[pid] = dict(boundary='historical', dataset='historical-basemaps',
                                 year=yr, feature=nm, confidence='史料')
