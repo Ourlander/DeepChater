@@ -1213,53 +1213,6 @@ function renderVector() {
     ctx.fill();
   }
 
-  // 省名：近景常显（CK3 式），按到屏幕中心的距离限量
-  const PN = window.L1_PROVINCE_NAMES;
-  if (PN && P2 && P2.__cen && km < 300 && km > 130) {
-    const cxf = (W / 2 - tx) / scale, cyf = (H / 2 - ty) / scale;
-    const cands = [];
-    for (let i = 0; i < P2.__cen.length; i++) {
-      const c = P2.__cen[i];
-      if (!c) continue;
-      const q = toS(c[0], c[1]);
-      if (q[0] < 20 || q[1] < 20 || q[0] > W - 20 || q[1] > H - 20) continue;
-      cands.push([Math.hypot(q[0] - W / 2, q[1] - H / 2), i, q]);
-    }
-    cands.sort((a, b) => a[0] - b[0]);
-    const limit = km < 120 ? 60 : 26;
-    const pboxes = [];
-    const seenNames = new Set();
-    let shown = 0;
-    for (const item of cands) {
-      if (shown >= limit) break;
-      const i = item[1], q = item[2];
-      const txt = PN.names[i];
-      if (!txt) continue;
-      if (seenNames.has(txt)) continue;
-      const fs2 = 10;
-      ctx.font = `500 ${fs2}px "Microsoft YaHei", sans-serif`;
-      const w2 = ctx.measureText(txt).width, h2 = fs2 + 2;
-      const x = q[0], y = q[1] - 8;
-      let clash = false;
-      for (const b of pboxes) {
-        if (Math.abs(x - b.x) < (w2 + b.w) / 2 + 3 && Math.abs(y - b.y) < (h2 + b.h) / 2 + 2) {
-          clash = true; break;
-        }
-      }
-      if (clash) continue;
-      pboxes.push({ x: x, y: y, w: w2, h: h2 });
-      seenNames.add(txt);
-      shown++;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.lineWidth = 2.2;
-      ctx.strokeStyle = 'rgba(10,12,16,0.55)';
-      ctx.strokeText(txt, x, y);
-      ctx.fillStyle = 'rgba(232,222,200,0.72)';
-      ctx.fillText(txt, x, y);
-    }
-  }
-
   // 全欧有名聚落（Natural Earth 现代地名，仅作密度与名称层）
   const PL = window.L1_PLACES;
   const plAlpha = Math.max(0, Math.min(1, (900 - km) / 200));
@@ -1705,6 +1658,54 @@ function renderVector() {
     ctx.strokeText(p.name, x, y);
     ctx.fillStyle = '#f4efe2';
     ctx.fillText(p.name, x, y);
+  }
+
+  // 省名：近景常显（CK3 式），按到屏幕中心的距离限量
+  const PN = window.L1_PROVINCE_NAMES;
+  const pnAlpha = Math.max(0, Math.min(1, Math.min((km - 110) / 30, (320 - km) / 40)));
+  if (PN && P2 && P2.__cen && pnAlpha > 0) {
+    const cxf = (W / 2 - tx) / scale, cyf = (H / 2 - ty) / scale;
+    const cands = [];
+    for (let i = 0; i < P2.__cen.length; i++) {
+      const c = P2.__cen[i];
+      if (!c) continue;
+      const q = toS(c[0], c[1]);
+      if (q[0] < 20 || q[1] < 20 || q[0] > W - 20 || q[1] > H - 20) continue;
+      cands.push([Math.hypot(q[0] - W / 2, q[1] - H / 2), i, q]);
+    }
+    cands.sort((a, b) => a[0] - b[0]);
+    const limit = km < 120 ? 60 : 26;
+    const pboxes = placed;   // 复用政体名的占位，城市名会避让省名
+    const seenNames = new Set();
+    let shown = 0;
+    for (const item of cands) {
+      if (shown >= limit) break;
+      const i = item[1], q = item[2];
+      const txt = PN.names[i];
+      if (!txt) continue;
+      if (seenNames.has(txt)) continue;
+      const fs2 = 11;
+      ctx.font = `500 ${fs2}px "Microsoft YaHei", sans-serif`;
+      const w2 = ctx.measureText(txt).width, h2 = fs2 + 2;
+      const x = q[0], y = q[1] - 8;
+      let clash = false;
+      for (const b of pboxes) {
+        if (Math.abs(x - b.x) < (w2 + b.w) / 2 + 3 && Math.abs(y - b.y) < (h2 + b.h) / 2 + 2) {
+          clash = true; break;
+        }
+      }
+      if (clash) continue;
+      pboxes.push({ x: x, y: y, w: w2, h: h2 });
+      seenNames.add(txt);
+      shown++;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.lineWidth = 2.2;
+      ctx.strokeStyle = `rgba(10,12,16,${(0.55 * pnAlpha).toFixed(2)})`;
+      ctx.strokeText(txt, x, y);
+      ctx.fillStyle = `rgba(232,222,200,${(0.72 * pnAlpha).toFixed(2)})`;
+      ctx.fillText(txt, x, y);
+    }
   }
 
   // 城市名：首府按政体规模限量，其余按视野逐级显示
