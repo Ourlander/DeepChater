@@ -316,10 +316,21 @@ def build_kind(kind, mats, variant=0):
         for (hx, hy, a) in ring(4 + variant, jit(1.7, 0.9, 1.1)):
             p += _house(hx, hy, jit(0.95), jit(0.95), jit(1.1), mats, a)
     elif kind == 'town':
-        p.append(_terrace(1.9, mats))
-        p += _tower(0, 0, jit(0.55), jit(2.8), mats)
-        for (hx, hy, a) in ring(3 + variant, jit(1.4, 0.9, 1.15)):
-            p += _house(hx, hy, jit(1.0), jit(1.0), jit(1.1), mats, a)
+        p.append(_terrace(2.0, mats))
+        # 意大利城镇多带城墙，给一圈矮墙和一个城门
+        n = 6
+        rad = 1.6
+        ring_pts = ring(n, rad)
+        for i, (px, py, a) in enumerate(ring_pts):
+            if i == 0:
+                gate = (px, py)
+                p += _gate(px, py, a + math.pi / 2, mats)
+                continue
+            p += _wall_segment(px, py, rad * 2 * math.pi / n * 0.9, 0.75, mats,
+                               a + math.pi / 2)
+        p += _tower(0, 0, jit(0.5), jit(2.4), mats)
+        for (hx, hy, a) in ring(2 + variant, jit(1.0, 0.9, 1.1)):
+            p += _house(hx, hy, jit(0.9), jit(0.9), jit(1.0), mats, a)
     elif kind == 'castle':
         p.append(_terrace(2.1, mats))
         p += _tower(0, 0, jit(0.95), jit(3.8), mats, flag=True)
