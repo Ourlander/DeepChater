@@ -620,7 +620,11 @@ def _province_colors(provinces):
 
 
 def _province_layers(locations, provinces, prov_colors, group_of=None):
-    """按最近地点把陆地划成行省色块，并生成省界遮罩。"""
+    """按最近地点把陆地划成行省色块，并生成省界遮罩。
+
+    如果 build_province_terrain.py 已生成地形加权的划分（province_lcc.npz），优先用它，
+    边界会沿山脊与河谷，而不是两点连线。
+    """
     import numpy as np
     from PIL import Image
 
@@ -636,9 +640,16 @@ def _province_layers(locations, provinces, prov_colors, group_of=None):
 
     xs = (np.arange(gw) * step + step / 2)[None, :]
     ys = (np.arange(gh) * step + step / 2)[:, None]
-    d = ((xs[..., None] - xy[None, None, :, 0]) ** 2 +
-         (ys[..., None] - xy[None, None, :, 1]) ** 2)
-    grid = pidx[np.argmin(d, axis=2)]
+    grid = None
+    lcc_path = os.path.join(OUT, 'terrain', 'province_lcc.npz')
+    if os.path.exists(lcc_path):
+        arr = np.load(lcc_path)['labels']
+        if arr.shape == (gh, gw):
+            grid = arr.astype(np.int16)
+    if grid is None:
+        d = ((xs[..., None] - xy[None, None, :, 0]) ** 2 +
+             (ys[..., None] - xy[None, None, :, 1]) ** 2)
+        grid = pidx[np.argmin(d, axis=2)]
 
     cols = np.array(prov_colors, dtype=np.uint8)
     fill = Image.fromarray(cols[grid], 'RGB').resize((WIDTH, HEIGHT), Image.BILINEAR)
