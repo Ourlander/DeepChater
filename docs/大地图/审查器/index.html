@@ -723,6 +723,14 @@ function provinceAt(lon, lat) {
   return null;
 }
 
+function showArmyTip(text, sx, sy) {
+  if (!tipEl) return;
+  tipEl.innerHTML = '<b style="font-size:14px">' + text + '</b>';
+  tipEl.style.display = 'block';
+  tipEl.style.left = Math.min(sx + 16, stage.clientWidth - 220) + 'px';
+  tipEl.style.top = Math.max(8, sy - 34) + 'px';
+}
+
 function showTip(p, sx, sy) {
   if (!tipEl) return;
   if (!p) { tipEl.style.display = 'none'; return; }
@@ -880,6 +888,31 @@ setTimeout(function () {
 
 if (!window.__selBound) {
   window.__selBound = true;
+  // 军队悬停提示
+  if (!window.__armyHover && window.L1_ARMIES) {
+    window.__armyHover = true;
+    stage.addEventListener('mousemove', function (ev) {
+      if (scene !== 0 && scene !== 1) return;
+      if (!window.UNITS_RENDER) return;
+      const r = stage.getBoundingClientRect();
+      const mx = ev.clientX - r.left, my = ev.clientY - r.top;
+      const hours = window.UNITS_RENDER.clockHours();
+      for (const a of window.L1_ARMIES.armies) {
+        const pt = armyPos(a, hours);
+        if (!pt) continue;
+        const ip = window.LCC.imageXY(pt.lon, pt.lat, baseW, baseH, SCENES[0].bounds);
+        const ax = tx + ip[0] * scale, ay = ty + ip[1] * scale;
+        if (Math.hypot(ax - mx, ay - my) < 18) {
+          stage.style.cursor = 'pointer';
+          const kn = { infantry: '步兵', cavalry: '骑兵', ranged: '弓兵' }[a.kind] || a.kind;
+          showArmyTip(kn + ' · 兵力 ' + a.strength, mx, my);
+          return;
+        }
+      }
+      stage.style.cursor = '';
+    });
+  }
+
   stage.addEventListener('click', function (ev) {
     if (scene !== 0 && scene !== 1) return;
     const r = stage.getBoundingClientRect();
@@ -1235,6 +1268,8 @@ function renderVector() {
   const plAlpha = Math.max(0, Math.min(1, (900 - km) / 200));
   if (PL && plAlpha > 0) {
     const boxes = [];
+    window.__placeNamesShown = window.__placeNamesShown || new Set();
+    window.__placeNamesShown.clear();
     const fitsP = (x, y, w, h) => !boxes.some(b =>
       Math.abs(x - b.x) < (w + b.w) / 2 + 3 && Math.abs(y - b.y) < (h + b.h) / 2 + 2);
     // 先画点
@@ -1260,6 +1295,7 @@ function renderVector() {
       const lx = q[0] + w2 / 2 + 4;
       if (!fitsP(lx, q[1], w2, h2)) continue;
       boxes.push({ x: lx, y: q[1], w: w2, h: h2 });
+      window.__placeNamesShown.add(p.n);
       shown++;
       ctx.textAlign = 'left';
       ctx.textBaseline = 'middle';
@@ -1666,6 +1702,70 @@ function renderVector() {
     placedArea.push({ x: anchor[0], y: anchor[1], w: target, h: afs });
   }
 
+  // 省名：近景常显（CK3 式），按到屏幕中心的距离限量
+  const PN = window.L1_PROVINCE_NAMES;
+  const pnAlpha = Math.max(0, Math.min(1, Math.min((km - 110) / 30, (320 - km) / 40)));
+  if (PN && P2 && P2.__cen && pnAlpha > 0) {
+    const cxf = (W / 2 - tx) / scale, cyf = (H / 2 - ty) / scale;
+    const cands = [];
+    for (let i = 0; i < P2.__cen.length; i++) {
+      const c = P2.__cen[i];
+      if (!c) continue;
+      const q = toS(c[0], c[1]);
+      if (q[0] < 20 || q[1] < 20 || q[0] > W - 20 || q[1] > H - 20) continue;
+      cands.push([Math.hypot(q[0] - W / 2, q[1] - H / 2), i, q]);
+    }
+    cands.sort((a, b) => a[0] - b[0]);
+    const limit = km < 120 ? 60 : 26;
+    const pboxes = [];
+    const seenNames = new Set();
+    let shown = 0;
+    // 视野内会出现的城市名：省名与它同名（去掉"地区"）就不重复
+    const cityNames = new Set();
+    if (window.L1_CITIES) {
+      for (const c of window.L1_CITIES.cities) {
+        if (km > c.km) continue;
+        const q = toS(c.lon, c.lat);
+        if (q[0] < 0 || q[1] < 0 || q[0] > W || q[1] > H) continue;
+        cityNames.add(c.n);
+      }
+    }
+    for (const item of cands) {
+      if (shown >= limit) break;
+      const i = item[1], q = item[2];
+      const txt = PN.names[i];
+      if (!txt) continue;
+      if (seenNames.has(txt)) continue;
+      // 与城市名同名（去掉"地区"）就不再重复显示
+      const base = txt.replace(/地区$/, '');
+      if (cityNames.has(base) || cityNames.has(txt)) continue;
+      if (window.__placeNamesShown &&
+          (window.__placeNamesShown.has(base) || window.__placeNamesShown.has(txt))) continue;
+      const fs2 = 11;
+      ctx.font = `500 ${fs2}px "Microsoft YaHei", sans-serif`;
+      const w2 = ctx.measureText(txt).width, h2 = fs2 + 2;
+      const x = q[0], y = q[1] - 8;
+      let clash = false;
+      for (const b of pboxes) {
+        if (Math.abs(x - b.x) < (w2 + b.w) / 2 + 3 && Math.abs(y - b.y) < (h2 + b.h) / 2 + 2) {
+          clash = true; break;
+        }
+      }
+      if (clash) continue;
+      pboxes.push({ x: x, y: y, w: w2, h: h2 });
+      seenNames.add(txt);
+      shown++;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.lineWidth = 2.2;
+      ctx.strokeStyle = `rgba(10,12,16,${(0.55 * pnAlpha).toFixed(2)})`;
+      ctx.strokeText(txt, x, y);
+      ctx.fillStyle = `rgba(232,222,200,${(0.72 * pnAlpha).toFixed(2)})`;
+      ctx.fillText(txt, x, y);
+    }
+    window.__provBoxes = pboxes;
+  }
+
   // 政体名：用真实字宽，并允许上下左右挪位置，减少地中海一带的重叠
   const fs = Math.max(11, Math.min(26, 12 * Math.pow(1400 / km, 0.45)));
   ctx.textAlign = 'center';
@@ -1702,53 +1802,8 @@ function renderVector() {
     ctx.fillText(p.name, x, y);
   }
 
-  // 省名：近景常显（CK3 式），按到屏幕中心的距离限量
-  const PN = window.L1_PROVINCE_NAMES;
-  const pnAlpha = Math.max(0, Math.min(1, Math.min((km - 110) / 30, (320 - km) / 40)));
-  if (PN && P2 && P2.__cen && pnAlpha > 0) {
-    const cxf = (W / 2 - tx) / scale, cyf = (H / 2 - ty) / scale;
-    const cands = [];
-    for (let i = 0; i < P2.__cen.length; i++) {
-      const c = P2.__cen[i];
-      if (!c) continue;
-      const q = toS(c[0], c[1]);
-      if (q[0] < 20 || q[1] < 20 || q[0] > W - 20 || q[1] > H - 20) continue;
-      cands.push([Math.hypot(q[0] - W / 2, q[1] - H / 2), i, q]);
-    }
-    cands.sort((a, b) => a[0] - b[0]);
-    const limit = km < 120 ? 60 : 26;
-    const pboxes = placed;   // 复用政体名的占位，城市名会避让省名
-    const seenNames = new Set();
-    let shown = 0;
-    for (const item of cands) {
-      if (shown >= limit) break;
-      const i = item[1], q = item[2];
-      const txt = PN.names[i];
-      if (!txt) continue;
-      if (seenNames.has(txt)) continue;
-      const fs2 = 11;
-      ctx.font = `500 ${fs2}px "Microsoft YaHei", sans-serif`;
-      const w2 = ctx.measureText(txt).width, h2 = fs2 + 2;
-      const x = q[0], y = q[1] - 8;
-      let clash = false;
-      for (const b of pboxes) {
-        if (Math.abs(x - b.x) < (w2 + b.w) / 2 + 3 && Math.abs(y - b.y) < (h2 + b.h) / 2 + 2) {
-          clash = true; break;
-        }
-      }
-      if (clash) continue;
-      pboxes.push({ x: x, y: y, w: w2, h: h2 });
-      seenNames.add(txt);
-      shown++;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.lineWidth = 2.2;
-      ctx.strokeStyle = `rgba(10,12,16,${(0.55 * pnAlpha).toFixed(2)})`;
-      ctx.strokeText(txt, x, y);
-      ctx.fillStyle = `rgba(232,222,200,${(0.72 * pnAlpha).toFixed(2)})`;
-      ctx.fillText(txt, x, y);
-    }
-  }
+  window.__cityNamesShown = window.__cityNamesShown || new Set();
+  window.__cityNamesShown.clear();
 
   // 城市名：首府按政体规模限量，其余按视野逐级显示
   if (window.L1_CITIES) {
@@ -1767,7 +1822,8 @@ function renderVector() {
       if (s[0] < -40 || s[1] < -20 || s[0] > W + 40 || s[1] > H + 20) continue;
       const w = c.n.length * cfs, h = cfs + 2;
       let clash = false;
-      for (const b of placed) {
+      const pb = window.__provBoxes || [];
+      for (const b of placed.concat(pb)) {
         if (Math.abs(s[0] + w / 2 + 5 - b.x) < (w + b.w) / 2 + 4 &&
             Math.abs(s[1] - b.y) < (h + b.h) / 2 + 3) { clash = true; break; }
       }
