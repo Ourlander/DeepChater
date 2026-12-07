@@ -109,6 +109,14 @@ def px(lon, lat):
     return ((x - X0) * S + OX, H - ((y - Y0) * S + OY))
 
 
+def merc(deg):
+    return math.log(math.tan(math.pi / 4 + math.radians(deg) / 2))
+
+
+def unmerc(v):
+    return math.degrees(2 * math.atan(math.exp(v)) - math.pi / 2)
+
+
 def _font(size):
     for p in (r'C:\Windows\Fonts\msyh.ttc', r'C:\Windows\Fonts\simhei.ttf'):
         try:
@@ -210,11 +218,69 @@ def main():
     OVERRIDE_RADIUS = 6.0
 
     X, Y = np.meshgrid(np.arange(gw) + 0.5, np.arange(gh) + 0.5)
-    d2 = (X[..., None] - pts[:, 0]) ** 2 + (Y[..., None] - pts[:, 1]) ** 2
-    nearest = np.argmin(d2, axis=2)
-    voro_grid = pts[nearest, 2].astype(np.int16)
-    voro_d = np.sqrt(np.take_along_axis(d2, nearest[..., None], axis=2)[..., 0])
-    del d2, nearest
+
+    # 代价场：有托斯卡纳 DEM 的地方按坡度加价，让近似区域沿山脊分开
+    cost = np.ones((gh, gw), dtype=np.float32)
+    dem_path = os.path.join(ROOT, 'docs', '大地图', 'toscana', 'terrain', 'heightmap.npy')
+    meta_path = os.path.join(ROOT, 'docs', '大地图', 'toscana', 'terrain', 'heightmap_meta.json')
+    if os.path.exists(dem_path) and os.path.exists(meta_path):
+        hm = np.load(dem_path).astype(np.float32)
+        with io.open(meta_path, encoding='utf-8') as f:
+            tb = json.load(f)['bounds']
+        gy, gx = np.gradient(hm)
+        slope = np.sqrt(gx * gx + gy * gy)
+        slope = slope / (np.percentile(slope, 95) or 1.0)
+        hh, hw = slope.shape
+        mn, ms = merc(tb['north']), merc(tb['south'])
+        mn_l1, ms_l1 = merc(BOUNDS['north']), merc(BOUNDS['south'])
+        # 每个 L1 网格单元映射到 DEM 取坡度
+        for j in range(gh):
+            lat = unmerc(mn_l1 - (j + 0.5) / gh * (mn_l1 - ms_l1))
+            if not (tb['south'] <= lat <= tb['north']):
+                continue
+            dj = int((mn - merc(lat)) / (mn - ms) * (hh - 1))
+            dj = min(hh - 1, max(0, dj))
+            for i in range(gw):
+                lon = BOUNDS['west'] + (i + 0.5) / gw * (BOUNDS['east'] - BOUNDS['west'])
+                if not (tb['west'] <= lon <= tb['east']):
+                    continue
+                di = int((lon - tb['west']) / (tb['east'] - tb['west']) * (hw - 1))
+                di = min(hw - 1, max(0, di))
+                cost[j, i] = 1.0 + 6.0 * min(1.5, float(slope[dj, di]))
+
+    # 多源 Dijkstra：从每个地点出发，翻越高差代价更高
+    import heapq
+    labels = np.full((gh, gw), -1, dtype=np.int16)
+    dist = np.full((gh, gw), np.inf, dtype=np.float32)
+    heap = []
+    for (cx, cy, pidv) in pts:
+        j = min(gh - 1, max(0, int(cy - 0.5)))
+        i = min(gw - 1, max(0, int(cx - 0.5)))
+        if dist[j, i] > 0:
+            dist[j, i] = 0.0
+            labels[j, i] = int(pidv)
+            heapq.heappush(heap, (0.0, j, i))
+    nbrs = ((1, 0), (-1, 0), (0, 1), (0, -1))
+    while heap:
+        d, j, i = heapq.heappop(heap)
+        if d > dist[j, i]:
+            continue
+        lab = labels[j, i]
+        for dj, di in nbrs:
+            nj, ni = j + dj, i + di
+            if nj < 0 or ni < 0 or nj >= gh or ni >= gw:
+                continue
+            step = cost[nj, ni] * (1.0 if dj == 0 or di == 0 else 1.414)
+            nd = d + step
+            if nd < dist[nj, ni] - 1e-6:
+                dist[nj, ni] = nd
+                labels[nj, ni] = lab
+                heapq.heappush(heap, (nd, nj, ni))
+
+    voro_grid = labels
+    voro_d = dist
+    # 离任何地点都太远的区域不再硬塞给某个政体，标为未建模（中性灰）
+    voro_grid = np.where(voro_d > 45.0, np.int16(-1), voro_grid)
 
     idx_grid = voro_grid.copy()
 
