@@ -16,7 +16,7 @@
 <body>
 <div id="hud">
   <b>新纪元 · 3D 战略地图（原型）</b>
-  <div class="k">拖拽：转视角 · 滚轮：缩放（越近越倾斜，像 HOI4）</div>
+  <div class="k">左键拖拽：平移 · 右键/Shift 拖拽：旋转 · 滚轮：缩放</div>
   <div class="k" id="zoomline">距离 ——</div>
 </div>
 <script>
@@ -32,7 +32,7 @@ window.onerror = function (m, src, line) {
 <script>
 // 原型：一张 3D 地形，缩放从俯视到斜视，验证"缩放到 3D"是否可行
 const W = 1400, H = 1050;          // 地图在世界里的尺寸
-const SEG_X = 1024, SEG_Y = 768;   // 网格细分（与高度网格对齐）
+const SEG_X = 768, SEG_Y = 576;  // 网格细分（与 2048×1536 高度网格对齐）
 const EXAG = 110;                  // 高度夸张系数（地图可读性）
 
 const scene = new THREE.Scene();
@@ -68,6 +68,7 @@ let mesh = null;
 let regionMeshes = [];
 let regionsLoaded = false;
 let viewKm = 4700;
+let lastHud = '';
 
 function build() {
   const M = window.MAP3D;
@@ -90,17 +91,17 @@ function build() {
     const px = Math.min(gw - 1, Math.max(0, Math.round(u * (gw - 1))));
     const py = Math.min(gh - 1, Math.max(0, Math.round((1 - v) * (gh - 1))));
     const hh = data[py * gw + px] / 255;
-    const z = hh <= 0.07 ? 0 : (hh - 0.07);
+    const z = hh <= 0.062 ? 0 : (hh - 0.062);
     pos.setZ(i, -z);
-    const t = hh <= 0.07 ? 0 : (hh - 0.07) / 0.93;
+    const t = hh <= 0.062 ? 0 : (hh - 0.062) / 0.938;
     const c = new THREE.Color();
-    if (hh <= 0.07) c.copy(SEA);
+    if (hh <= 0.062) c.copy(SEA);
     else if (t < 0.18) c.copy(LOW).lerp(MID, t / 0.18);
     else if (t < 0.45) c.copy(MID).lerp(HIGH, (t - 0.18) / 0.27);
     else c.copy(HIGH).lerp(SNOW, Math.min(1, (t - 0.45) / 0.55));
 
     // 山体阴影：取左右上下邻居算坡度，按西北光方向压暗/提亮
-    if (hh > 0.07) {
+    if (hh > 0.062) {
       const l = data[py * gw + Math.max(0, px - 1)] / 255;
       const r2 = data[py * gw + Math.min(gw - 1, px + 1)] / 255;
       const u = data[Math.max(0, py - 1) * gw + px] / 255;
@@ -138,6 +139,13 @@ build();
 // ---- 区域细网格（LOD）----
 // 远景用全欧网格；视野进入某区域阈值后，叠加该区域的细网格
 function buildRegions() {
+  try { buildRegionsInner(); }
+  catch (e) {
+    window.__regionErr = e && e.message ? e.message : String(e);
+  }
+}
+
+function buildRegionsInner() {
   const R = window.MAP3D_REGIONS;
   if (!R || !R.regions) return;
   for (const r of R.regions) {
@@ -166,16 +174,16 @@ function buildRegions() {
       const px = Math.min(gw - 1, Math.max(0, Math.round(u * (gw - 1))));
       const py = Math.min(gh - 1, Math.max(0, Math.round((1 - v) * (gh - 1))));
       const hh = data[py * gw + px] / 255;
-      const z = hh <= 0.07 ? 0 : (hh - 0.07);
+      const z = hh <= 0.062 ? -0.08 : (hh - 0.062);   // 海面沉下去，避免盖住陆地
       pos.setZ(i, -z);
 
-      const t = hh <= 0.07 ? 0 : (hh - 0.07) / 0.93;
+      const t = hh <= 0.062 ? 0 : (hh - 0.062) / 0.938;
       const c = new THREE.Color();
-      if (hh <= 0.07) c.copy(SEA);
+      if (hh <= 0.062) c.copy(SEA);
       else if (t < 0.18) c.copy(LOW).lerp(MID, t / 0.18);
       else if (t < 0.45) c.copy(MID).lerp(HIGH, (t - 0.18) / 0.27);
       else c.copy(HIGH).lerp(SNOW, Math.min(1, (t - 0.45) / 0.55));
-      if (hh > 0.07) {
+      if (hh > 0.062) {
         const l = data[py * gw + Math.max(0, px - 1)] / 255;
         const r2 = data[py * gw + Math.min(gw - 1, px + 1)] / 255;
         const uu = data[Math.max(0, py - 1) * gw + px] / 255;
@@ -212,6 +220,7 @@ function ensureRegions() {
   sc.id = 'regionsjs';
   sc.src = 'map3d_regions.js';
   sc.onload = () => buildRegions();
+  sc.onerror = () => { window.__regionErr = 'map3d_regions.js 加载失败'; };
   document.body.appendChild(sc);
 }
 
@@ -255,24 +264,45 @@ function placeCamera() {
   const ch = Math.cos(pitch) * dist;
   camera.position.set(Math.sin(yaw) * ch, cy, Math.cos(yaw) * ch);
   camera.lookAt(center.x, 0, center.z);
-  const km = Math.round(4700 - t * (4700 - 240));
+  const km = dist >= 150 ? Math.round(4700 - t * (4700 - 240))
+                         : Math.round(240 * Math.max(0.34, dist / 150));
   const el = document.getElementById('zoomline');
   viewKm = km;
-  if (el) el.textContent = '视野约 ' + km + ' km · 俯角 ' + Math.round(pitch * 180 / Math.PI) + '°';
+  lastHud = '视野约 ' + km + ' km · 俯角 ' + Math.round(pitch * 180 / Math.PI) + '°';
 }
 placeCamera();
 
-renderer.domElement.addEventListener('mousedown', (e) => { dragging = true; lx = e.clientX; ly = e.clientY; });
-addEventListener('mouseup', () => { dragging = false; });
+let mode = null;   // 'pan' | 'rotate'
+renderer.domElement.addEventListener('contextmenu', (e) => e.preventDefault());
+renderer.domElement.addEventListener('mousedown', (e) => {
+  mode = (e.button === 2 || e.shiftKey) ? 'rotate' : 'pan';
+  dragging = true; lx = e.clientX; ly = e.clientY;
+});
+addEventListener('mouseup', () => { dragging = false; mode = null; });
 addEventListener('mousemove', (e) => {
   if (!dragging) return;
-  yaw -= (e.clientX - lx) * 0.005;
+  const dx = e.clientX - lx, dy = e.clientY - ly;
   lx = e.clientX; ly = e.clientY;
+  if (mode === 'rotate') {
+    yaw -= dx * 0.005;
+  } else {
+    // 平移：按当前视距换算，拖多少走多少
+    const k = dist * 0.0016;
+    const rx = Math.cos(yaw), rz = -Math.sin(yaw);
+    const fx = -Math.sin(yaw), fz = -Math.cos(yaw);
+    center.x -= dx * k * rx;
+    center.z -= dx * k * rz;
+    center.x += dy * k * fx;
+    center.z += dy * k * fz;
+    // 限制在地图范围内
+    center.x = Math.max(-W / 2, Math.min(W / 2, center.x));
+    center.z = Math.max(-H / 2, Math.min(H / 2, center.z));
+  }
   placeCamera();
 });
 addEventListener('wheel', (e) => {
   e.preventDefault();
-  dist = Math.min(1950, Math.max(150, dist * (e.deltaY > 0 ? 1.1 : 0.9)));
+  dist = Math.min(1950, Math.max(55, dist * (e.deltaY > 0 ? 1.11 : 0.9)));
   placeCamera();
 }, { passive: false });
 
@@ -283,9 +313,10 @@ addEventListener('resize', () => {
 });
 
 // 垂直夸张随视距变化：远景夸张大、近景收敛，避免近看像刀山
+// 垂直夸张保持恒定：地形高度是真实尺度，缩放时自然变大
+// （之前随视距变小是反的，近看反而成了平地）
 function exagFor(d) {
-  const k = Math.min(1, Math.max(0.06, d / 1900));
-  return 130 * k;
+  return 14;
 }
 
 function loop() {
@@ -298,6 +329,11 @@ function loop() {
     m.visible = viewKm <= m.userData.km;
     m.scale.z = ey;
   }
+  const hud = lastHud + ' · 焦点 ' + center.x.toFixed(0) + ',' + center.z.toFixed(0) + ' · 区域网格 ' + regionMeshes.length +
+    '（可见 ' + regionMeshes.filter(m => m.visible).length + '）' +
+    (window.__regionErr ? ' · 错误: ' + window.__regionErr : '');
+  const el2 = document.getElementById('zoomline');
+  if (el2 && el2.textContent !== hud) el2.textContent = hud;
   renderer.render(scene, camera);
 }
 loop();
