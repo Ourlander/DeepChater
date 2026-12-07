@@ -34,6 +34,8 @@ STEPS_COMMON = [
     ('地图地块（托斯卡纳）', ['tools/map/build_territory_toscana.py']),
     ('一级陆地轮廓', ['tools/map/build_vector_land.py']),
     ('二级矢量叠加', ['tools/map/build_viewer_l2.py']),
+    ('一级城市标签', ['tools/map/build_l1_cities.py']),
+    ('纸张颗粒', ['tools/map/build_paper_grain.py']),
 ]
 
 STEPS_VERIFY = [

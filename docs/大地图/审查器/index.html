@@ -91,6 +91,7 @@
 <script src="units_sim.js"></script>
 <script src="l2_vectors.js"></script>
 <script src="l1_land.js"></script>
+<script src="l1_cities.js"></script>
 <script src="units_render.js"></script>
 <script>
 // groundKm = 该级整张图覆盖的地面宽度（公里），用于跨级换算
@@ -249,6 +250,17 @@ function vectorActive() {
 }
 
 // ---- 兵人层：单独画布，每帧只重画这一层 ----
+const paperImg = new Image();
+paperImg.src = 'paper_grain.png';
+let paperPattern = null;
+paperImg.onload = () => {
+  try {
+    paperPattern = ctx0().createPattern(paperImg, 'repeat');
+    renderVector();
+  } catch (e) { /* 拿不到上下文就跳过质感 */ }
+};
+function ctx0() { return document.getElementById('vec').getContext('2d'); }
+
 const unitsCanvas = document.getElementById('units');
 
 function drawUnitsLayer() {
@@ -446,6 +458,20 @@ function renderVector() {
   }
   if (LAND) ctx.restore();
 
+  // 暖色薄雾 + 纸张颗粒：把纯色块压回羊皮纸的手感
+  if (LAND) {
+    ctx.save();
+    landPath();
+    ctx.clip('evenodd');
+    ctx.fillStyle = 'rgba(214,198,168,0.13)';
+    ctx.fillRect(0, 0, W, H);
+    if (paperPattern) {
+      ctx.fillStyle = paperPattern;
+      ctx.fillRect(0, 0, W, H);
+    }
+    ctx.restore();
+  }
+
   // 政体边界
   for (const p of D.polities) {
     ctx.beginPath();
@@ -500,6 +526,39 @@ function renderVector() {
     ctx.strokeText(p.name, s[0], s[1]);
     ctx.fillStyle = '#f4efe2';
     ctx.fillText(p.name, s[0], s[1]);
+  }
+
+  // 城市名：按视野逐级显示，重叠就跳过
+  if (window.L1_CITIES) {
+    const cfs = Math.max(10, Math.min(15, fs * 0.72));
+    ctx.font = `500 ${cfs}px "Microsoft YaHei", sans-serif`;
+    ctx.textAlign = 'left';
+    for (const c of window.L1_CITIES.cities) {
+      if (km > c.km) continue;
+      const s = toS(c.lon, c.lat);
+      if (s[0] < -40 || s[1] < -20 || s[0] > W + 40 || s[1] > H + 20) continue;
+      const w = c.n.length * cfs, h = cfs + 2;
+      let clash = false;
+      for (const b of placed) {
+        if (Math.abs(s[0] + w / 2 + 5 - b.x) < (w + b.w) / 2 + 4 &&
+            Math.abs(s[1] - b.y) < (h + b.h) / 2 + 3) { clash = true; break; }
+      }
+      if (clash) continue;
+      ctx.beginPath();
+      ctx.arc(s[0], s[1], c.t === 'capital' ? 2.6 : 1.8, 0, Math.PI * 2);
+      ctx.fillStyle = '#f2ead6';
+      ctx.fill();
+      ctx.lineWidth = 0.8;
+      ctx.strokeStyle = 'rgba(20,18,14,0.85)';
+      ctx.stroke();
+      placed.push({ x: s[0] + w / 2 + 5, y: s[1], w, h });
+      ctx.lineWidth = 2.6;
+      ctx.strokeStyle = 'rgba(10,12,16,0.85)';
+      ctx.strokeText(c.n, s[0] + 5, s[1]);
+      ctx.fillStyle = '#efe6cf';
+      ctx.fillText(c.n, s[0] + 5, s[1]);
+    }
+    ctx.textAlign = 'center';
   }
 }
 

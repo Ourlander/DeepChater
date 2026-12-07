@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-07 16:03",
- "file_count": 172,
- "total_bytes": 157276814,
+ "generated": "2026-12-07 16:08",
+ "file_count": 176,
+ "total_bytes": 157426591,
  "files": [
   {
    "path": "docs/大地图/data/locations.json",
@@ -605,14 +605,20 @@
   },
   {
    "path": "docs/大地图/审查器/README.md",
-   "bytes": 2339,
-   "sha256": "9a4c86176a6fcedd722a781c8706948cbcff6c2a76e3c615980244ed88bb8543",
+   "bytes": 2573,
+   "sha256": "d95dc2c11fd915649958b2a3aac30344faf774f6aa4973d105c95b22caf41dbb",
    "group": "三级缩放审查器"
   },
   {
    "path": "docs/大地图/审查器/index.html",
-   "bytes": 26322,
-   "sha256": "d3b8c7d953a9ddf9b99bce449685f547c4d8f653b714d31473dee868da2962cd",
+   "bytes": 28281,
+   "sha256": "b611d1b9591eac89e605bf47dca698d4ac63fbecaaf1d4235c1881bb0f8cb3d5",
+   "group": "三级缩放审查器"
+  },
+  {
+   "path": "docs/大地图/审查器/l1_cities.js",
+   "bytes": 18841,
+   "sha256": "e01e0616ae235cd4ce1dd1fbd6f320a5f0e17b1322b0d4ece5312562f7759d61",
    "group": "三级缩放审查器"
   },
   {
@@ -631,6 +637,12 @@
    "path": "docs/大地图/审查器/labels.js",
    "bytes": 8541,
    "sha256": "bce16eb904fdfff05f4931ec2d41e32985e27faf5ac51f84461448038f09859f",
+   "group": "三级缩放审查器"
+  },
+  {
+   "path": "docs/大地图/审查器/paper_grain.png",
+   "bytes": 125158,
+   "sha256": "daafbb6bc73f045b35e3aa0d4b31ead58572a36ea198965e92de385d809d8b12",
    "group": "三级缩放审查器"
   },
   {
@@ -742,9 +754,21 @@
    "group": "生成器与校验器"
   },
   {
+   "path": "tools/map/build_l1_cities.py",
+   "bytes": 2104,
+   "sha256": "9a7375aadc2c5a1050a85579cc6369bbb879505b0c3f383a3645035873eee628",
+   "group": "生成器与校验器"
+  },
+  {
    "path": "tools/map/build_material_textures.py",
    "bytes": 4748,
    "sha256": "a0d3bf603d168243761ec4c7318643ac43743759bbf95104fd41f2a2b8af2ae3",
+   "group": "生成器与校验器"
+  },
+  {
+   "path": "tools/map/build_paper_grain.py",
+   "bytes": 1361,
+   "sha256": "6eee9e4fd5abe78db31d98d3ef7ce53db01f3c06341695e6f5c2afecd5ba927c",
    "group": "生成器与校验器"
   },
   {
@@ -953,8 +977,8 @@
   },
   {
    "path": "tools/map/rebuild_all.py",
-   "bytes": 4518,
-   "sha256": "bc4f1fc448331e041a5a4c796740dd8e76a60afa90f23a3bf211e9f77f8f12fa",
+   "bytes": 4638,
+   "sha256": "a98a514105b82f65a68cc783b625fe8bd8ef43b77a9e3668002213ce9b2fcadd",
    "group": "生成器与校验器"
   },
   {
