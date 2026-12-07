@@ -434,6 +434,11 @@ function drawUnitsLayer() {
 }
 
 // ---- 二级矢量叠加：行政区划优先 ----
+const l1ce = new Image();
+l1ce.src = '../art/centraleurope_terrain.png';
+let l1ceReady = false;
+l1ce.onload = () => { l1ceReady = true; renderVector(); };
+
 const l1italy = new Image();
 l1italy.src = '../art/italy_terrain.png';
 let l1italyReady = false;
@@ -986,9 +991,10 @@ function renderVector() {
     ctx.stroke();
   }
 
+  const terrainFade = Math.max(0, Math.min(1, (km - 120) / 100));
   // 全欧地形：2400 km 内渐显，multiply 只叠起伏不盖政体色
   if (l1terrainReady && km < 2400 && scene === 0) {
-    const a1 = Math.max(0, Math.min(1.0, (2400 - km) / 1200)) *
+    const a1 = terrainFade * Math.max(0, Math.min(1.0, (2400 - km) / 1200)) *
     (mapMode === 'terrain' ? 1.0 : mapMode === 'pop' ? 0.45 :
      mapMode === 'infra' ? 0.6 : 1.0);
     ctx.save();
@@ -1016,12 +1022,22 @@ function renderVector() {
 
   // 意大利范围 z9 地形：近景叠在全欧地形之上，补清晰度
   if (l1italyReady && km < 600) {
-    const a2 = Math.max(0, Math.min(1, (600 - km) / 250)) *
+    const a2 = terrainFade * Math.max(0, Math.min(1, (600 - km) / 250)) *
     (mapMode === 'terrain' ? 1.0 : mapMode === 'pop' ? 0.45 : 0.7);
     ctx.save();
     ctx.globalAlpha = a2;
     ctx.globalCompositeOperation = 'multiply';
     ctx.drawImage(l1italy, tx, ty, baseW * scale, baseH * scale);
+    ctx.restore();
+  }
+
+  // 中欧范围 z9 地形：近景叠在全欧地形之上
+  if (l1ceReady && km < 420) {
+    const a3 = terrainFade * Math.max(0, Math.min(1, (420 - km) / 200));
+    ctx.save();
+    ctx.globalAlpha = a3;
+    ctx.globalCompositeOperation = 'multiply';
+    ctx.drawImage(l1ce, tx, ty, baseW * scale, baseH * scale);
     ctx.restore();
   }
 

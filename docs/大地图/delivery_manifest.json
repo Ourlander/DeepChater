@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-07 19:21",
- "file_count": 213,
- "total_bytes": 221025951,
+ "generated": "2026-12-07 19:27",
+ "file_count": 215,
+ "total_bytes": 223794991,
  "files": [
   {
    "path": "docs/大地图/data/locations.json",
@@ -38,6 +38,12 @@
    "bytes": 56825,
    "sha256": "eab6414964aea29b39a2024749a1f29575e80d95b2a22b23acecf159526158aa",
    "group": "一级（欧洲）数据"
+  },
+  {
+   "path": "docs/大地图/art/centraleurope_terrain.png",
+   "bytes": 2708785,
+   "sha256": "4c1e4a8c3ef5934623df6d50a1e190d4355d35d6dfa84807eb5672165e9b518b",
+   "group": "一级图稿"
   },
   {
    "path": "docs/大地图/art/europe_1450_base.png",
@@ -623,14 +629,14 @@
   },
   {
    "path": "docs/大地图/审查器/README.md",
-   "bytes": 6662,
-   "sha256": "06ff1b4e161f4bfca48592e2eac9104486ba9fd71652e38d24e29d41cd2bdf18",
+   "bytes": 7020,
+   "sha256": "c5e82bb6bcbc5472b4b15b57e8c3cf315d93b65d775e6d480d184f5c68be9279",
    "group": "三级缩放审查器"
   },
   {
    "path": "docs/大地图/审查器/index.html",
-   "bytes": 78158,
-   "sha256": "ba84cba15fed403053dbf3f06def624ff693328385f2bd4770e197d802d5ab98",
+   "bytes": 78749,
+   "sha256": "187af6be337a2061c92fea434607349d7e1493b52dcdcdd9767c8d603591a970",
    "group": "三级缩放审查器"
   },
   {
@@ -689,8 +695,8 @@
   },
   {
    "path": "docs/大地图/审查器/l1_provinces_lod3.js",
-   "bytes": 1892923,
-   "sha256": "c3847710e46ea396825e86d5f5a280f3bcbf1e52fd31bd4099a8dc779efd7d47",
+   "bytes": 1946231,
+   "sha256": "8dc6f64d5a7ce826f1da4ac6475e47e98cd25ddb336b8662e4f161ebdfbde9a6",
    "group": "三级缩放审查器"
   },
   {
@@ -826,6 +832,12 @@
    "group": "生成器与校验器"
   },
   {
+   "path": "tools/map/build_dem_region.py",
+   "bytes": 3842,
+   "sha256": "df4130d2278fb3fdbf9ecc090c6d07c4ef2961c3d94873f0d39e5a478f421e1d",
+   "group": "生成器与校验器"
+  },
+  {
    "path": "tools/map/build_dem_wide.py",
    "bytes": 4861,
    "sha256": "24fa97ae814b06615fcc8ae657d76f44f795e971d3e1c416739d972d97932028",
@@ -911,8 +923,8 @@
   },
   {
    "path": "tools/map/build_l1_provinces_lod3.py",
-   "bytes": 2964,
-   "sha256": "97fc839ae6646f1931dbcbd2fd3a6c03437cbb2dfee246321cea1a7051286d03",
+   "bytes": 4930,
+   "sha256": "22860903cf610d0c25c180ccacf8e79a178acf39799384b90f3a77378f0e0a8b",
    "group": "生成器与校验器"
   },
   {
@@ -1181,8 +1193,8 @@
   },
   {
    "path": "tools/map/rebuild_all.py",
-   "bytes": 5464,
-   "sha256": "1ae02110b1b8f1fa4c2d2df2bfdbb12107b5cbe53753f1aae763b33c55995156",
+   "bytes": 5654,
+   "sha256": "3f46ca38bd5ae22ecb7f0441e177d95c5b1cda2477ef81016b87b368e3c416ad",
    "group": "生成器与校验器"
   },
   {
