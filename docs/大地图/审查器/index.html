@@ -97,6 +97,7 @@
 <script src="l1_roads.js"></script>
 <script src="l1_provinces.js"></script>
 <script src="l1_provinces_fine.js"></script>
+<script src="l1_provinces_lod2.js"></script>
 <script src="l2_rivers.js"></script>
 <script src="units_render.js"></script>
 <script>
@@ -706,7 +707,8 @@ function renderVector() {
   // 省级结构（AoC2/HOI4 做法）：省内交替微明暗 + 细省界，远处不画免得糊
   const PR = window.L1_PROVINCES;
   const forceProv = new URLSearchParams(location.search).get('provinces') === '1';
-  if (PR && ((km < 2800 && km > 400) || forceProv)) {
+  const lod1Alpha = Math.max(0, Math.min(1, (km - 1500) / 300));
+  if (PR && ((km < 2800 && lod1Alpha > 0) || forceProv)) {
     ctx.save();
     // Voronoi 单元会被图幅矩形截断，沿海的省会在海上拉出扇形——
     // 所以先裁到陆地轮廓内再画。这里直接用全局数据建路径，
@@ -734,7 +736,10 @@ function renderVector() {
       }
       ctx.closePath();
       if (km > 650) {
-        ctx.fillStyle = (i % 2 === 0) ? 'rgba(255,255,255,0.055)' : 'rgba(0,0,0,0.045)';
+        const fa = (i % 2 === 0) ? 0.055 : 0.045;
+        ctx.fillStyle = (i % 2 === 0)
+          ? `rgba(255,255,255,${(fa * Math.max(0.15, lod1Alpha)).toFixed(3)})`
+          : `rgba(0,0,0,${(fa * Math.max(0.15, lod1Alpha)).toFixed(3)})`;
         ctx.fill();
       }
     }
@@ -748,6 +753,53 @@ function renderVector() {
     }
     ctx.lineWidth = km < 650 ? 0.6 : 0.8;
     ctx.strokeStyle = km < 650 ? 'rgba(28,22,14,0.28)' : 'rgba(28,22,14,0.38)';
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // LOD2：1600 km 以内换成 3410 个二级省格（全欧）
+  const P2 = window.L1_PROVINCES_LOD2;
+  const lod2Alpha = Math.max(0, Math.min(1, (1800 - km) / 300));
+  if (P2 && (lod2Alpha > 0 || forceProv)) {
+    ctx.save();
+    const LD3 = window.L1_LAND;
+    if (LD3 && LD3.rings) {
+      ctx.beginPath();
+      for (const ring of LD3.rings) {
+        for (let k = 0; k < ring.length; k++) {
+          const q = toS(ring[k][0], ring[k][1]);
+          if (k === 0) ctx.moveTo(q[0], q[1]); else ctx.lineTo(q[0], q[1]);
+        }
+        ctx.closePath();
+      }
+      ctx.clip('evenodd');
+    }
+    if (km > 420) {
+      for (let i = 0; i < P2.provinces.length; i++) {
+        const pv = P2.provinces[i];
+        const c = pv.cell;
+        if (!c || c.length < 3) continue;
+        ctx.beginPath();
+        for (let k = 0; k < c.length; k++) {
+          const q = toS(c[k][0], c[k][1]);
+          if (k === 0) ctx.moveTo(q[0], q[1]); else ctx.lineTo(q[0], q[1]);
+        }
+        ctx.closePath();
+        const fa2 = (i % 2 === 0) ? 0.045 : 0.04;
+        ctx.fillStyle = (i % 2 === 0)
+          ? `rgba(255,255,255,${(fa2 * Math.max(0.15, lod2Alpha)).toFixed(3)})`
+          : `rgba(0,0,0,${(fa2 * Math.max(0.15, lod2Alpha)).toFixed(3)})`;
+        ctx.fill();
+      }
+    }
+    ctx.beginPath();
+    for (const seg of P2.borders) {
+      const a = toS(seg[0][0], seg[0][1]);
+      const b = toS(seg[1][0], seg[1][1]);
+      ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]);
+    }
+    ctx.lineWidth = 0.7;
+    ctx.strokeStyle = 'rgba(30,24,16,0.34)';
     ctx.stroke();
     ctx.restore();
   }

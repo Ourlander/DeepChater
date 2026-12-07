@@ -37,6 +37,7 @@ STEPS_COMMON = [
     ('一级道路', ['tools/map/build_l1_roads.py']),
     ('一级省界', ['tools/map/build_l1_provinces.py']),
     ('托斯卡纳细省格', ['tools/map/build_l1_provinces_fine.py']),
+    ('二级省格 LOD2', ['tools/map/build_l1_provinces_lod2.py']),
     ('二级细节', ['tools/map/build_l2_detail.py']),
     ('二级矢量叠加', ['tools/map/build_viewer_l2.py']),
     ('一级城市标签', ['tools/map/build_l1_cities.py']),
