@@ -24,6 +24,7 @@ CHECKS = [
     ('托斯卡纳旅行时间', ['tools/map/check_travel.py', 'docs/大地图/toscana/data']),
     ('遭遇表', ['tools/map/check_encounters.py']),
     ('三维产物', ['tools/map/check_campaign.py']),
+    ('三套坐标一致性', ['tools/map/check_coords.py']),
     ('FBX 结构', ['tools/map/check_fbx.py']),
     ('分层显示 LOD', ['tools/map/check_lod.py', '--no-render']),
     ('边界来源与可信度', ['tools/map/check_provenance.py']),
