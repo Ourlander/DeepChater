@@ -24,6 +24,7 @@ CHECKS = [
     ('遭遇表', ['tools/map/check_encounters.py']),
     ('三维产物', ['tools/map/check_campaign.py']),
     ('FBX 结构', ['tools/map/check_fbx.py']),
+    ('分层显示 LOD', ['tools/map/check_lod.py', '--no-render']),
     ('边界来源与可信度', ['tools/map/check_provenance.py']),
 ]
 
