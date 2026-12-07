@@ -50,6 +50,7 @@
 <div id="stage">
   <div class="layer" id="layerA"><img id="imgA" alt=""></div>
   <div class="layer" id="layerB"><img id="imgB" alt="" style="opacity:0"></div>
+  <canvas id="vec" style="position:absolute;inset:0;pointer-events:none"></canvas>
   <div id="labels"></div>
 </div>
 
@@ -82,6 +83,8 @@
 <div id="foot">数据与生成脚本：docs/大地图 · 校验：tools/map/verify_all.py</div>
 
 <script src="labels.js"></script>
+<script src="vector_l1.js"></script>
+<script src="vec.js"></script>
 <script>
 // groundKm = 该级整张图覆盖的地面宽度（公里），用于跨级换算
 const SCENES = [
@@ -201,6 +204,114 @@ function renderLabels() {
   }
 }
 
+// ---- 一级图矢量渲染：放大到一定程度后改画真实边界，避免位图糊 ----
+const vecCanvas = document.getElementById('vec');
+let vecOn = false;
+
+function vectorActive() {
+  return scene === 0 && window.VEC && screenKm() < 1800;
+}
+
+function renderVector() {
+  const ctx = vecCanvas.getContext('2d');
+  const W = stage.clientWidth, H = stage.clientHeight;
+  const dpr = window.devicePixelRatio || 1;
+  if (vecCanvas.width !== Math.round(W * dpr) || vecCanvas.height !== Math.round(H * dpr)) {
+    vecCanvas.width = Math.round(W * dpr);
+    vecCanvas.height = Math.round(H * dpr);
+    vecCanvas.style.width = W + 'px';
+    vecCanvas.style.height = H + 'px';
+  }
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+
+  const active = vectorActive();
+  vecOn = active;
+  if (!active) {
+    layers[front].querySelector('img').style.opacity = '1';
+    return;
+  }
+  layers[front].querySelector('img').style.opacity = '0.30';
+
+  const D = window.VEC.data;
+  const toS = (lon, lat) => {
+    const p = window.VEC.imageXY(lon, lat, baseW, baseH);
+    return [tx + p[0] * scale, ty + p[1] * scale];
+  };
+  const km = screenKm();
+  const lw = Math.max(1, Math.min(3, 2200 / km));
+
+  // 填充 + 边界
+  for (const p of D.polities) {
+    ctx.beginPath();
+    for (const ring of p.rings) {
+      for (let i = 0; i < ring.length; i++) {
+        const s = toS(ring[i][0], ring[i][1]);
+        if (i === 0) ctx.moveTo(s[0], s[1]); else ctx.lineTo(s[0], s[1]);
+      }
+      ctx.closePath();
+    }
+    ctx.fillStyle = `rgba(${p.color[0]},${p.color[1]},${p.color[2]},0.82)`;
+    ctx.fill();
+    ctx.strokeStyle = p.approx ? 'rgba(90,70,40,0.95)' : 'rgba(14,14,18,0.95)';
+    ctx.lineWidth = lw;
+    if (p.approx) ctx.setLineDash([6, 4]);
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+
+  // 首府
+  for (const p of D.polities) {
+    if (!p.capital) continue;
+    const s = toS(p.capital[0], p.capital[1]);
+    if (s[0] < -10 || s[1] < -10 || s[0] > W + 10 || s[1] > H + 10) continue;
+    ctx.beginPath();
+    ctx.arc(s[0], s[1], 3.2, 0, Math.PI * 2);
+    ctx.fillStyle = `rgb(${p.color[0]},${p.color[1]},${p.color[2]})`;
+    ctx.fill();
+    ctx.lineWidth = 1.2;
+    ctx.strokeStyle = '#14171c';
+    ctx.stroke();
+  }
+
+  // 政体名：按地点数排序，重叠就跳过
+  const fs = Math.max(11, Math.min(26, 12 * Math.pow(1400 / km, 0.45)));
+  ctx.font = `600 ${fs}px "Microsoft YaHei", sans-serif`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  const placed = [];
+  const sorted = [...D.polities].sort((a, b) => b.n - a.n);
+  for (const p of sorted) {
+    if (!p.label || p.n < 2) continue;
+    const s = toS(p.label[0], p.label[1]);
+    if (s[0] < -60 || s[1] < -30 || s[0] > W + 60 || s[1] > H + 30) continue;
+    const w = p.name.length * fs, h = fs + 4;
+    let clash = false;
+    for (const b of placed) {
+      if (Math.abs(s[0] - b.x) < (w + b.w) / 2 + 6 && Math.abs(s[1] - b.y) < (h + b.h) / 2 + 4) { clash = true; break; }
+    }
+    if (clash) continue;
+    placed.push({ x: s[0], y: s[1], w, h });
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = 'rgba(10,12,16,0.9)';
+    ctx.strokeText(p.name, s[0], s[1]);
+    ctx.fillStyle = '#f4efe2';
+    ctx.fillText(p.name, s[0], s[1]);
+  }
+}
+
+function applyUrlView() {
+  const q = new URLSearchParams(location.search);
+  const zi = parseFloat(q.get('z') || '0');
+  if (!(zi > 1)) return;
+  scale *= zi;
+  const at = (q.get('at') || '').split(',').map(Number);
+  if (at.length === 2 && !isNaN(at[0])) {
+    const f = lonLatToFrac(at[0], at[1]);
+    centerOn(f[0], f[1], scale);
+  }
+}
+
 function render() {
   layers[front].style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
   const s = cur();
@@ -217,6 +328,7 @@ function render() {
     b.classList.toggle('on', Number(b.dataset.scene) === scene));
   document.getElementById('mode').textContent =
     '图层：' + (layerIdx % s.layers.length + 1) + '/' + s.layers.length;
+  renderVector();
   renderLabels();
 }
 
@@ -278,6 +390,7 @@ function applyLayer(keepView) {
   img.onload = () => {
     baseW = img.naturalWidth; baseH = img.naturalHeight;
     fit();
+    applyUrlView();
     render();
   };
   img.src = l.src;
