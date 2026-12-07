@@ -1408,6 +1408,33 @@ function applyLayer(keepView) {
     fit();
     setTimeout(() => { applyUrlView(); if (typeof render === 'function') render(); renderVector(); }, 60);   // 等布局完成再定位
 
+// ?sweep=1：程序化扫缩放，验证"全程同一场景、视野连续"
+(function () {
+  if (new URLSearchParams(location.search).get('sweep') !== '1') return;
+  const el = document.getElementById('perf');
+  if (!el) return;
+  el.style.display = 'block';
+  el.style.bottom = '80px';
+  el.style.fontSize = '13px';
+  setTimeout(function () {
+    const zs = [1, 2, 3, 5, 8, 12, 20, 40, 70];
+    const rows = [];
+    const baseScale = scale;
+    const [fx, fy] = lonLatToFrac(11.25, 43.77);
+    for (const z of zs) {
+      scale = baseScale * z;
+      centerOn(fx, fy, scale);
+      renderVector();
+      rows.push(z + '× → ' + Math.round(screenKm()) + ' km · 场景 ' + scene);
+    }
+    // 还原到 8 倍，便于观察
+    scale = baseScale * 8;
+    centerOn(fx, fy, scale);
+    renderVector();
+    el.innerHTML = rows.join('<br>');
+  }, 1200);
+})();
+
 // ?perf=1：把 renderVector 包一层，直接显示每次绘制耗时
 (function () {
   const el = document.getElementById('perf');
