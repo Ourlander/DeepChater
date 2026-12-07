@@ -326,6 +326,23 @@ function ctx0() { return document.getElementById('vec').getContext('2d'); }
 const unitsCanvas = document.getElementById('units');
 
 // 全欧军队 counter：随同一个模拟时钟移动
+function armyPos(a, hours) {
+  const s = a.samples;
+  if (!s || !s.length) return null;
+  const maxT = s[s.length - 1].t;
+  const tt = Math.min(hours % (maxT + 24), maxT);
+  let pt = { lon: s[s.length - 1].lon, lat: s[s.length - 1].lat };
+  for (let i = 1; i < s.length; i++) {
+    if (tt <= s[i].t) {
+      const p = s[i - 1], q = s[i];
+      const k = q.t === p.t ? 0 : (tt - p.t) / (q.t - p.t);
+      pt = { lon: p.lon + (q.lon - p.lon) * k, lat: p.lat + (q.lat - p.lat) * k };
+      break;
+    }
+  }
+  return pt;
+}
+
 function drawArmiesLayer(ctx, W, H) {
   const A = window.L1_ARMIES;
   if (!A || !A.armies || !window.UNITS_RENDER) return;
@@ -380,6 +397,13 @@ function drawArmiesLayer(ctx, W, H) {
     ctx.stroke();
     ctx.restore();
 
+    if (selectedArmy === a) {
+      ctx.beginPath();
+      ctx.arc(x, y, 15, 0, Math.PI * 2);
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = 'rgba(255,232,170,0.95)';
+      ctx.stroke();
+    }
     ctx.font = '600 11px "Microsoft YaHei", sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'top';
@@ -770,6 +794,21 @@ function scheduleVector(delay) {
   }, typeof delay === 'number' ? delay : 110);
 }
 
+// ---- 军队选中 ----
+let selectedArmy = null;
+
+function showArmyPanel(a) {
+  if (!selEl) return;
+  if (!a) { selEl.style.display = 'none'; return; }
+  const kindName = { infantry: '步兵', cavalry: '骑兵', ranged: '弓兵', garrison: '驻军' }[a.kind] || a.kind;
+  selEl.innerHTML =
+    '<div style="font-size:15px;font-weight:700;margin-bottom:4px">' + kindName + '部队</div>' +
+    '<div>兵力：' + a.strength + '</div>' +
+    '<div>行程：' + a.total.toFixed(0) + ' km · 约 ' + a.hours + ' 小时</div>' +
+    '<div style="color:#9aa0a8;font-size:11px;margin-top:4px">金色虚线为行军路线；点击空白取消</div>';
+  selEl.style.display = 'block';
+}
+
 // ---- 点击选中（CK3 式）：省 + 所属政体 ----
 let selected = null;
 const selEl = document.getElementById('sel');
@@ -802,6 +841,7 @@ function showSelPanel(pv, pol, lon, lat) {
 
 function clearSelection() {
   selected = null;
+  selectedArmy = null;
   if (selEl) selEl.style.display = 'none';
   renderVector();
 }
@@ -820,6 +860,18 @@ setTimeout(function () {
   renderVector();
 }, 900);
 
+// ?army=army_fi：选中某支军队
+setTimeout(function () {
+  const q = new URLSearchParams(location.search).get('army');
+  if (!q || !window.L1_ARMIES) return;
+  const a = window.L1_ARMIES.armies.find(function (x) { return x.id === q; });
+  if (!a) return;
+  selectedArmy = a;
+  selected = null;
+  showArmyPanel(a);
+  renderVector();
+}, 1100);
+
 if (!window.__selBound) {
   window.__selBound = true;
   stage.addEventListener('click', function (ev) {
@@ -827,6 +879,24 @@ if (!window.__selBound) {
     const r = stage.getBoundingClientRect();
     const ll = invertLCC(ev.clientX - r.left, ev.clientY - r.top, baseW, baseH);
     if (!ll) return;
+    // 先看有没有点到军队 counter
+    if (window.L1_ARMIES && window.UNITS_RENDER) {
+      const hours = window.UNITS_RENDER.clockHours();
+      for (const a of window.L1_ARMIES.armies) {
+        const pt = armyPos(a, hours);
+        if (!pt) continue;
+        const ip = window.LCC.imageXY(pt.lon, pt.lat, baseW, baseH, SCENES[0].bounds);
+        const ax = tx + ip[0] * scale, ay = ty + ip[1] * scale;
+        if (Math.hypot(ax - (ev.clientX - r.left), ay - (ev.clientY - r.top)) < 20) {
+          selectedArmy = a;
+          selected = null;
+          showArmyPanel(a);
+          renderVector();
+          return;
+        }
+      }
+    }
+    selectedArmy = null;
     const pol = polityAt(ll[0], ll[1]);
     if (!pol) { clearSelection(); return; }
     let pv = provinceAtL2(ll[0], ll[1]) || provinceAt(ll[0], ll[1]);
@@ -1383,11 +1453,37 @@ function renderVector() {
       }
       ctx.closePath();
     }
-    ctx.strokeStyle = p.approx ? 'rgba(90,70,40,0.95)' : 'rgba(14,14,18,0.95)';
-    ctx.lineWidth = lw;
+    // 双层：先画一层半透明外晕，再压实心线，远看也有分量
+    ctx.strokeStyle = p.approx ? 'rgba(90,70,40,0.28)' : 'rgba(14,14,18,0.30)';
+    ctx.lineWidth = lw * 2.6;
     if (p.approx) ctx.setLineDash([6, 4]);
     ctx.stroke();
     ctx.setLineDash([]);
+    ctx.strokeStyle = p.approx ? 'rgba(90,70,40,0.95)' : 'rgba(14,14,18,0.95)';
+    ctx.lineWidth = lw * 1.15;
+    if (p.approx) ctx.setLineDash([6, 4]);
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+
+  // 选中军队：画行军路线 + 当前位置环
+  if (selectedArmy && (scene === 0 || scene === 1) && window.UNITS_RENDER) {
+    const a = selectedArmy;
+    ctx.save();
+    ctx.setLineDash([6, 5]);
+    ctx.lineWidth = 1.8;
+    ctx.strokeStyle = (a.color || '#c0392b');
+    ctx.globalAlpha = 0.8;
+    ctx.beginPath();
+    for (let i = 0; i < a.samples.length; i += 2) {
+      const p = a.samples[i];
+      const ip = window.LCC.imageXY(p.lon, p.lat, baseW, baseH, SCENES[0].bounds);
+      const x = tx + ip[0] * scale, y = ty + ip[1] * scale;
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+    ctx.restore();
+
   }
 
   // 选中高亮：省份亮框 + 政体外框
