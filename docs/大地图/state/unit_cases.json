@@ -1,0 +1,137 @@
+{
+ "note": "兵人移动对照用例：输入与期望值。Unity 侧按同样规则实现后逐项对比。",
+ "rules": {
+  "state": "只存已走里程 travelled_km；位置由里程在路径上插值",
+  "step": "travelled += speed/24 * hours * time_scale",
+  "arrive": "travelled >= total - 1e-9 时置 arrived，位置取路径终点",
+  "clamp": "位置需夹在 bounds=(west,south,east,north) 内"
+ },
+ "bounds": [
+  9.55,
+  42.2,
+  12.6,
+  44.6
+ ],
+ "cases": [
+  {
+   "id": "C1",
+   "name": "经纬度移动（24h / 32km 每天）",
+   "input": null,
+   "expected": {
+    "travelled_km": 32.0,
+    "remaining_km": 31.320457,
+    "dist_from_start": 31.99531
+   },
+   "got": {
+    "travelled_km": 32.0,
+    "remaining_km": 31.320457,
+    "dist_from_start": 31.99531
+   },
+   "ok": true
+  },
+  {
+   "id": "C2",
+   "name": "剩余路程（3×8h）",
+   "input": null,
+   "expected": {
+    "travelled_km": 32.0,
+    "remaining_km": 31.320457
+   },
+   "got": {
+    "travelled_km": 32.0,
+    "remaining_km": 31.320457
+   },
+   "ok": true
+  },
+  {
+   "id": "C3",
+   "name": "浮点时间（0.25h / 24km 每天）",
+   "input": null,
+   "expected": {
+    "travelled_km": 0.25,
+    "elapsed_hours": 0.25
+   },
+   "got": {
+    "travelled_km": 0.25,
+    "elapsed_hours": 0.25
+   },
+   "ok": true
+  },
+  {
+   "id": "C4",
+   "name": "暂停与快进（4 倍速 + 暂停）",
+   "input": null,
+   "expected": {
+    "after_2h": 16.0,
+    "paused_no_change": 16.0,
+    "elapsed_hours": 8.0
+   },
+   "got": {
+    "after_2h": 16.0,
+    "paused_no_change": 16.0,
+    "elapsed_hours": 8.0
+   },
+   "ok": true
+  },
+  {
+   "id": "C5",
+   "name": "拆步与大步一致（24×1h vs 1×24h）",
+   "input": null,
+   "expected": {
+    "travelled_km": 32.0,
+    "lon": 11.148927,
+    "lat": 43.492049
+   },
+   "got": {
+    "travelled_km": 32.0,
+    "lon": 11.148927,
+    "lat": 43.492049
+   },
+   "ok": true
+  },
+  {
+   "id": "C6a",
+   "name": "抵达（超时后停在终点）",
+   "input": null,
+   "expected": {
+    "arrived": 1,
+    "travelled_km": 63.320457,
+    "lon": 11.05,
+    "lat": 43.22
+   },
+   "got": {
+    "arrived": 1,
+    "travelled_km": 63.320457,
+    "lon": 11.05,
+    "lat": 43.22
+   },
+   "ok": true
+  },
+  {
+   "id": "C6b",
+   "name": "越界（路径在图外，位置需夹到图幅内）",
+   "input": null,
+   "expected": {
+    "lon": 12.6,
+    "lat": 44.6
+   },
+   "got": {
+    "lon": 12.6,
+    "lat": 44.6
+   },
+   "ok": true
+  },
+  {
+   "id": "C7",
+   "name": "固定随机种子（同种子两次结果一致）",
+   "input": null,
+   "expected": {
+    "checksum": 37.5
+   },
+   "got": {
+    "checksum": 37.5
+   },
+   "ok": true
+  }
+ ]
+}
