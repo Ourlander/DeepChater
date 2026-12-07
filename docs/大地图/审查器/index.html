@@ -51,6 +51,7 @@
   <div class="layer" id="layerA"><img id="imgA" alt=""></div>
   <div class="layer" id="layerB"><img id="imgB" alt="" style="opacity:0"></div>
   <canvas id="vec" style="position:absolute;inset:0;pointer-events:none"></canvas>
+  <canvas id="units" style="position:absolute;inset:0;pointer-events:none"></canvas>
   <div id="labels"></div>
 </div>
 
@@ -88,6 +89,7 @@
 <script src="vec.js"></script>
 <script src="units.js"></script>
 <script src="units_sim.js"></script>
+<script src="l2_vectors.js"></script>
 <script src="units_render.js"></script>
 <script>
 // groundKm = 该级整张图覆盖的地面宽度（公里），用于跨级换算
@@ -112,7 +114,7 @@ const SCENES = [
     groundKm: 260,
     bounds: [9.55, 42.2, 12.6, 44.6],
     layers: [
-      { src: '../toscana/art/toscana_1450_clean.png', label: '政体配色 + 聚落 + 道路（文字由网页叠加）' },
+      { src: '../toscana/art/toscana_1450_terrain.png', label: '地形底图 + 矢量边界/道路/聚落（缩放不糊）', vectors: true },
       { src: '../toscana/art/toscana_1450_provinces.png', label: '行省上色与划界（地形加权）' },
       { src: '../toscana/art/toscana_1450_terrain.png', label: '纯地形底图（无标注）' }
     ],
@@ -234,7 +236,7 @@ function startUnitsLoop() {
     lastTs = ts;
     if (scene === 1 && unitsOn && window.UNITS_RENDER) {
       window.UNITS_RENDER.step(dt);
-      renderVector();
+      drawUnitsLayer();
     }
     requestAnimationFrame(tick);
   });
@@ -243,6 +245,104 @@ startUnitsLoop();
 
 function vectorActive() {
   return scene === 0 && window.VEC && screenKm() < 1800;
+}
+
+// ---- 兵人层：单独画布，每帧只重画这一层 ----
+const unitsCanvas = document.getElementById('units');
+
+function drawUnitsLayer() {
+  const c = unitsCanvas;
+  const W = stage.clientWidth, H = stage.clientHeight;
+  const dpr = window.devicePixelRatio || 1;
+  if (c.width !== Math.round(W * dpr) || c.height !== Math.round(H * dpr)) {
+    c.width = Math.round(W * dpr); c.height = Math.round(H * dpr);
+    c.style.width = W + 'px'; c.style.height = H + 'px';
+  }
+  const ctx = c.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+  if (scene !== 1 || !unitsOn || !window.UNITS_RENDER) return;
+  window.UNITS_RENDER.draw(ctx, W, H, tx, ty, scale, baseW, baseH, [9.55, 42.2, 12.6, 44.6], true);
+}
+
+// ---- 二级矢量叠加：边界、道路、聚落点 ----
+const l2tint = new Image();
+l2tint.src = '../toscana/art/toscana_1450_fill.png';
+let l2tintReady = false;
+l2tint.onload = () => { l2tintReady = true; renderVector(); };
+
+function drawL2Vectors(ctx, W, H) {
+  const D = window.L2_VECTORS;
+  if (!D || !window.LCC) return;
+  // 先铺一层淡的政体填色，避免只剩线条没有分区
+  if (l2tintReady) {
+    ctx.save();
+    ctx.globalAlpha = 0.55;
+    ctx.drawImage(l2tint, tx, ty, baseW * scale, baseH * scale);
+    ctx.restore();
+  }
+  const bounds = [9.55, 42.2, 12.6, 44.6];
+  const toS = (lon, lat) => {
+    const p = window.LCC.imageXY(lon, lat, baseW, baseH, bounds);
+    return [tx + p[0] * scale, ty + p[1] * scale];
+  };
+  const kmView = cur().groundKm * (stage.clientWidth / (baseW * scale));
+  const lw = 1.0;   // 屏幕像素，不随缩放变粗
+
+  ctx.lineCap = 'round';
+  // 政体界：所有线段合并成一条路径，只 stroke 一次（逐条 stroke 会让无头渲染卡死）
+  ctx.beginPath();
+  for (const item of D.polity) {
+    const seg = item.seg || item;
+    const a = toS(seg[0][0], seg[0][1]);
+    const b = toS(seg[1][0], seg[1][1]);
+    ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]);
+  }
+  ctx.lineWidth = 1.2;
+  ctx.strokeStyle = 'rgba(24,18,12,0.85)';
+  ctx.stroke();
+  // 行省界：细虚线（同样批量）
+  ctx.beginPath();
+  for (const seg of D.province) {
+    const a = toS(seg[0][0], seg[0][1]);
+    const b = toS(seg[1][0], seg[1][1]);
+    ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]);
+  }
+  ctx.lineWidth = 0.8;
+  ctx.setLineDash([4, 6]);
+  ctx.strokeStyle = 'rgba(74,58,40,0.5)';
+  ctx.stroke();
+  ctx.setLineDash([]);
+  // 道路
+  for (const cls of ['secondary', 'main']) {
+    ctx.beginPath();
+    for (const r of D.roads) {
+      if ((r.cls === 'main') !== (cls === 'main')) continue;
+      r.pts.forEach((p, i) => {
+        const s = toS(p[0], p[1]);
+        if (i === 0) ctx.moveTo(s[0], s[1]); else ctx.lineTo(s[0], s[1]);
+      });
+    }
+    ctx.lineWidth = cls === 'main' ? 1.5 : 0.9;
+    ctx.strokeStyle = cls === 'main' ? 'rgba(198,158,96,0.95)' : 'rgba(166,130,84,0.8)';
+    ctx.stroke();
+  }
+  // 聚落点
+  const dotScale = Math.max(0.8, Math.min(1.8, 300 / kmView));
+  for (const s of D.settlements) {
+    const x = tx + s.x * baseW * scale;
+    const y = ty + s.y * baseH * scale;
+    if (x < -30 || y < -30 || x > W + 30 || y > H + 30) continue;
+    const base = s.t === 'capital' ? 5 : s.t === 'city' ? 4 : s.t === 'town' ? 3 : 2.2;
+    const col = D.polity_color[s.pol] || [200, 200, 200];
+    ctx.beginPath();
+    ctx.arc(x, y, base * dotScale, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(${col[0]},${col[1]},${col[2]},0.95)`;
+    ctx.fill();
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = 'rgba(10,10,14,0.9)';
+    ctx.stroke();
+  }
 }
 
 function renderVector() {
@@ -260,9 +360,15 @@ function renderVector() {
 
   const active = vectorActive();
   vecOn = active;
-  if (scene === 1 && unitsOn && window.UNITS_RENDER) {
+  const l2layer = scene === 1 ? cur().layers[layerIdx % cur().layers.length] : null;
+  const noVec = new URLSearchParams(location.search).get('novec') === '1';
+  if (l2layer && l2layer.vectors && !noVec) {
     layers[front].querySelector('img').style.opacity = '1';
-    window.UNITS_RENDER.draw(ctx, W, H, tx, ty, scale, baseW, baseH, [9.55, 42.2, 12.6, 44.6], true);
+    drawL2Vectors(ctx, W, H);
+    return;
+  }
+  if (scene === 1) {
+    layers[front].querySelector('img').style.opacity = '1';
     return;
   }
   if (!active) {

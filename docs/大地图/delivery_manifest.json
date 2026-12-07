@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-07 15:29",
- "file_count": 167,
- "total_bytes": 153424378,
+ "generated": "2026-12-07 15:50",
+ "file_count": 170,
+ "total_bytes": 157145914,
  "files": [
   {
    "path": "docs/大地图/data/locations.json",
@@ -181,6 +181,12 @@
    "path": "docs/大地图/toscana/art/toscana_1450_clean.png",
    "bytes": 3413346,
    "sha256": "8bbf4fa12dcdc62aa2a063fb75aaf78a48771e14b8e4656c5fddfbcdd210df68",
+   "group": "二级三图稿"
+  },
+  {
+   "path": "docs/大地图/toscana/art/toscana_1450_fill.png",
+   "bytes": 3415010,
+   "sha256": "0d2b927a8ceaf511348fe918f434284aaa992cf89a5dd047ad432be91a99992a",
    "group": "二级三图稿"
   },
   {
@@ -605,8 +611,14 @@
   },
   {
    "path": "docs/大地图/审查器/index.html",
-   "bytes": 20535,
-   "sha256": "51c443b44f757d36a0a5836993b76e292689b3c5858b4f5f776d2d7feec2eac1",
+   "bytes": 24432,
+   "sha256": "2c8c3071c731a044e14a83dcc2339a972855a185e27b19b7844c18711effdcff",
+   "group": "三级缩放审查器"
+  },
+  {
+   "path": "docs/大地图/审查器/l2_vectors.js",
+   "bytes": 297748,
+   "sha256": "396bdbd33d3c1a227a2aac7c6db7e03e817d657e39a6d4a425074c943321eda9",
    "group": "三级缩放审查器"
   },
   {
@@ -785,8 +797,8 @@
   },
   {
    "path": "tools/map/build_toscana_map.py",
-   "bytes": 51059,
-   "sha256": "36aedff0b555ee47d3e5e460d426cd92405c2ed5a8fa6b110ff08f4ed78496a1",
+   "bytes": 51460,
+   "sha256": "ffe345f3fb9db8a3ef3da82b1222d7aeb8aa2dcc45dce3a3b777324bcee013ca",
    "group": "生成器与校验器"
   },
   {
@@ -805,6 +817,12 @@
    "path": "tools/map/build_vector_l1.py",
    "bytes": 7288,
    "sha256": "86cc25e83f5ca2848a18b3d282711b7518e4461ba40ce03a007f39d83dac19ac",
+   "group": "生成器与校验器"
+  },
+  {
+   "path": "tools/map/build_viewer_l2.py",
+   "bytes": 4480,
+   "sha256": "267a1a33b348513e2c4ddea5074240271bd8ba8edb3e14656fff295ebf30042e",
    "group": "生成器与校验器"
   },
   {

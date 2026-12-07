@@ -682,7 +682,7 @@ def _province_layers(locations, provinces, prov_colors, group_of=None):
 
 
 def render(meta, polities, provinces, locations, roads, out_path, mode='polity', title=None,
-           terrain_only=False, lod=3, show_labels=True, chrome=True):
+           terrain_only=False, lod=3, show_labels=True, chrome=True, fill_only=False):
     """lod: 0=全欧洲（只显示首府）、1=区域（+城市）、2=局部（+城镇）、3=全部（+村庄）"""
     from PIL import Image, ImageDraw
 
@@ -737,20 +737,26 @@ def render(meta, polities, provinces, locations, roads, out_path, mode='polity',
         img = Image.composite(Image.blend(img, fill, 0.22), img, mask)
         # 省界只在陆地上画。边界来自低分辨率网格，放大后会变成 8 像素宽的带子，
         # 先用腐蚀收细，再做斜向断点虚线，避免看起来像一堵墙。
-        border = Image.composite(border, Image.new('L', (WIDTH, HEIGHT), 0), mask)
-        from PIL import ImageFilter
-        border = border.filter(ImageFilter.MinFilter(3))
-        border = border.filter(ImageFilter.MinFilter(3))
-        border = border.filter(ImageFilter.MinFilter(3))
-        arr = np.array(border)
-        yy, xx = np.mgrid[0:HEIGHT, 0:WIDTH]
-        dash = ((xx + yy) // 10) % 2 == 0
-        arr = np.where(dash, arr, 0).astype(np.uint8)
-        border = Image.fromarray(arr, 'L')
-        border_layer = Image.new('RGB', (WIDTH, HEIGHT), (62, 54, 44))
-        img = Image.composite(border_layer, img, border)
+        if not fill_only:
+            border = Image.composite(border, Image.new('L', (WIDTH, HEIGHT), 0), mask)
+            from PIL import ImageFilter
+            border = border.filter(ImageFilter.MinFilter(3))
+            border = border.filter(ImageFilter.MinFilter(3))
+            border = border.filter(ImageFilter.MinFilter(3))
+            arr = np.array(border)
+            yy, xx = np.mgrid[0:HEIGHT, 0:WIDTH]
+            dash = ((xx + yy) // 10) % 2 == 0
+            arr = np.where(dash, arr, 0).astype(np.uint8)
+            border = Image.fromarray(arr, 'L')
+            border_layer = Image.new('RGB', (WIDTH, HEIGHT), (62, 54, 44))
+            img = Image.composite(border_layer, img, border)
 
     dr = ImageDraw.Draw(img)
+
+    if fill_only:
+        img.save(out_path)
+        print('已输出', out_path)
+        return
 
     # 2c. 海岸线描边
     for feat in land['features']:
@@ -995,6 +1001,9 @@ if __name__ == '__main__':
            title='分层 1 · 区域视图（+ 城市与省界）', lod=1)
     render(*data, os.path.join(ART, 'lod_2_local.png'), mode='polity',
            title='分层 2 · 局部视图（+ 城镇、城堡、村庄）', lod=3)
+    # 审查器专用：只含地形与政体填色的淡色层（供矢量叠加当底色）
+    render(*data, os.path.join(ART, 'toscana_1450_fill.png'), mode='province',
+           title=None, fill_only=True)
     # 审查器专用：不带文字标签的底图（标签由网页矢量叠加）
     render(*data, os.path.join(ART, 'toscana_1450_clean.png'), mode='province',
            title=None, show_labels=False, chrome=False)
