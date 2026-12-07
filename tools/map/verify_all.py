@@ -38,6 +38,7 @@ CHECKS = [
     ('运行时寻路', ['tools/map/check_router.py']),
     ('兵人对照用例', ['tools/map/run_unit_cases.py']),
     ('基座贴地', ['tools/map/check_base_contact.py']),
+    ('河流数据', ['tools/map/check_rivers.py']),
 ]
 
 

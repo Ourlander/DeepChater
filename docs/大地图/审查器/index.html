@@ -92,6 +92,7 @@
 <script src="l2_vectors.js"></script>
 <script src="l1_land.js"></script>
 <script src="l1_cities.js"></script>
+<script src="l2_rivers.js"></script>
 <script src="units_render.js"></script>
 <script>
 // groundKm = 该级整张图覆盖的地面宽度（公里），用于跨级换算
@@ -307,6 +308,33 @@ function drawL2Vectors(ctx, W, H) {
   };
   const kmView = cur().groundKm * (stage.clientWidth / (baseW * scale));
   const lw = 1.0;   // 屏幕像素，不随缩放变粗
+
+  // 河流：由 DEM 汇流累积导出，按等级分粗细
+  const RV = window.L2_RIVERS;
+  if (RV && RV.segments) {
+    const toR = (lon, lat) => {
+      const p = window.LCC.imageXY(lon, lat, baseW, baseH, [9.55, 42.2, 12.6, 44.6]);
+      return [tx + p[0] * scale, ty + p[1] * scale];
+    };
+    ctx.lineCap = 'round';
+    for (const lv of [1, 2, 3]) {
+      // 按缩放分级：远景只留主河道，近了才显示支流
+      if (lv === 1 && kmView > 180) continue;
+      if (lv === 2 && kmView > 420) continue;
+      ctx.beginPath();
+      for (const s of RV.segments) {
+        if (s.order !== lv) continue;
+        const a = toR(s.a[0][0], s.a[0][1]);
+        const b = toR(s.a[1][0], s.a[1][1]);
+        ctx.moveTo(a[0], a[1]);
+        ctx.lineTo(b[0], b[1]);
+      }
+      ctx.lineWidth = lv === 3 ? 2.2 : lv === 2 ? 1.3 : 0.8;
+      ctx.strokeStyle = 'rgba(74,120,158,0.9)';
+      ctx.stroke();
+    }
+  }
+
 
   ctx.lineCap = 'round';
   // 政体界：所有线段合并成一条路径，只 stroke 一次（逐条 stroke 会让无头渲染卡死）

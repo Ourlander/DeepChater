@@ -36,6 +36,7 @@ STEPS_COMMON = [
     ('二级矢量叠加', ['tools/map/build_viewer_l2.py']),
     ('一级城市标签', ['tools/map/build_l1_cities.py']),
     ('纸张颗粒', ['tools/map/build_paper_grain.py']),
+    ('河流', ['tools/map/build_rivers.py']),
 ]
 
 STEPS_VERIFY = [
