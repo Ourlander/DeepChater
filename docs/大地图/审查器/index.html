@@ -52,6 +52,7 @@
   <div class="layer" id="layerB"><img id="imgB" alt="" style="opacity:0"></div>
   <canvas id="vec" style="position:absolute;inset:0;pointer-events:none"></canvas>
   <canvas id="units" style="position:absolute;inset:0;pointer-events:none"></canvas>
+  <div id="tip" style="position:absolute;pointer-events:none;display:none;background:rgba(12,14,18,0.92);color:#f2ecdc;border:1px solid rgba(200,180,140,0.45);border-radius:6px;padding:8px 12px;font:13px/1.5 'Microsoft YaHei',sans-serif;max-width:260px;z-index:20;box-shadow:0 4px 18px rgba(0,0,0,0.45)"></div>
   <div id="labels"></div>
 </div>
 
@@ -490,6 +491,104 @@ function drawL2Vectors(ctx, W, H) {
   ctx.textAlign = 'center';
 }
 
+// ---- 一级交互：反解 LCC + 点在多边形内 + 悬停高亮 ----
+let hoverPol = null;
+const tipEl = document.getElementById('tip');
+
+function invertLCC(px, py, W, H) {
+  const D = window.VEC && window.VEC.data ? window.VEC.data : null;
+  if (!D || !window.VEC) return null;
+  const B = D.bounds;
+  let lon = B.west + (px / W) * (B.east - B.west);
+  let lat = B.north - (py / H) * (B.north - B.south);
+  for (let it = 0; it < 6; it++) {
+    const q = window.VEC.imageXY(lon, lat, W, H);
+    let ex = px - q[0], ey = py - q[1];
+    if (Math.abs(ex) < 0.05 && Math.abs(ey) < 0.05) break;
+    const dLon = 0.02, dLat = 0.02;
+    const qx = window.VEC.imageXY(lon + dLon, lat, W, H);
+    const qy = window.VEC.imageXY(lon, lat + dLat, W, H);
+    const j11 = (qx[0] - q[0]) / dLon, j21 = (qx[1] - q[1]) / dLon;
+    const j12 = (qy[0] - q[0]) / dLat, j22 = (qy[1] - q[1]) / dLat;
+    const det = j11 * j22 - j12 * j21;
+    if (Math.abs(det) < 1e-9) break;
+    lon += (ex * j22 - ey * j12) / det;
+    lat += (ey * j11 - ex * j21) / det;
+  }
+  return [lon, lat];
+}
+
+function pointInRing(lon, lat, ring) {
+  let inside = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const xi = ring[i][0], yi = ring[i][1], xj = ring[j][0], yj = ring[j][1];
+    if ((yi > lat) !== (yj > lat) &&
+        lon < (xj - xi) * (lat - yi) / (yj - yi) + xi) inside = !inside;
+  }
+  return inside;
+}
+
+function polityAt(lon, lat) {
+  const D = window.VEC.data;
+  for (const p of D.polities) {
+    for (const ring of p.rings) {
+      if (pointInRing(lon, lat, ring)) return p;
+    }
+  }
+  return null;
+}
+
+function showTip(p, sx, sy) {
+  if (!tipEl) return;
+  if (!p) { tipEl.style.display = 'none'; return; }
+  let cap = '';
+  if (p.capital && window.L1_CITIES) {
+    let best = 1e9, name = '';
+    for (const c of window.L1_CITIES.cities) {
+      const d = Math.hypot(c.lon - p.capital[0], c.lat - p.capital[1]);
+      if (d < best) { best = d; name = c.n; }
+    }
+    if (best < 0.35) cap = name;
+  }
+  tipEl.innerHTML =
+    '<b style="font-size:15px">' + p.name + '</b>' +
+    (p.approx ? ' <span style="color:#e0b46a">（近似边界）</span>' : '') +
+    '<br>辖地 ' + p.n + ' 处' +
+    (cap ? '<br>首府 ' + cap : '');
+  tipEl.style.display = 'block';
+  tipEl.style.left = Math.min(sx + 16, stage.clientWidth - 270) + 'px';
+  tipEl.style.top = Math.max(8, sy - 40) + 'px';
+}
+
+function onStageMove(ev) {
+  if (scene !== 0 || !window.VEC) return;
+  const r = stage.getBoundingClientRect();
+  const sx = ev.clientX - r.left, sy = ev.clientY - r.top;
+  const ll = invertLCC(sx, sy, baseW, baseH);
+  if (!ll) return;
+  const p = polityAt(ll[0], ll[1]);
+  const changed = (p ? p.id : null) !== (hoverPol ? hoverPol.id : null);
+  hoverPol = p;
+  showTip(p, sx, sy);
+  if (changed) renderVector();
+}
+
+if (!window.__l1HoverBound) {
+  window.__l1HoverBound = true;
+  stage.addEventListener('mousemove', onStageMove);
+  stage.addEventListener('mouseleave', () => {
+    hoverPol = null;
+    if (tipEl) tipEl.style.display = 'none';
+    renderVector();
+  });
+  // 调试：?hover=pol_france 强制高亮
+  const hv = new URLSearchParams(location.search).get('hover');
+  if (hv && window.VEC) {
+    const p = window.VEC.data.polities.find(x => x.id === hv);
+    if (p) hoverPol = p;
+  }
+}
+
 function renderVector() {
   const ctx = vecCanvas.getContext('2d');
   const W = stage.clientWidth, H = stage.clientHeight;
@@ -689,6 +788,23 @@ function renderVector() {
     ctx.setLineDash([]);
   }
 
+  // 悬停高亮：描金边 + 提亮填充，一眼看出选中了谁
+  if (hoverPol && scene === 0) {
+    ctx.beginPath();
+    for (const ring of hoverPol.rings) {
+      for (let i = 0; i < ring.length; i++) {
+        const q = toS(ring[i][0], ring[i][1]);
+        if (i === 0) ctx.moveTo(q[0], q[1]); else ctx.lineTo(q[0], q[1]);
+      }
+      ctx.closePath();
+    }
+    ctx.fillStyle = 'rgba(255,244,214,0.20)';
+    ctx.fill('evenodd');
+    ctx.lineWidth = 2.6;
+    ctx.strokeStyle = 'rgba(255,232,170,0.95)';
+    ctx.stroke();
+  }
+
   // 首府：用王冠状图标，而不是普通圆点
   const crown = (x, y, r, col) => {
     ctx.beginPath();
@@ -730,19 +846,29 @@ function renderVector() {
     if (maxx < 0 || minx > W || maxy < 0 || miny > H) continue;
     const bw = Math.max(40, maxx - minx);
     const bh = Math.max(24, maxy - miny);
-    const afs = Math.max(18, Math.min(64, Math.min(bw / (p.name.length * 0.9), bh * 0.42)));
+    // 用治所位置当中心：包围盒中心常落在别国领土上
+    const anchor = p.label ? toS(p.label[0], p.label[1]) : [(minx + maxx) / 2, (miny + maxy) / 2];
+    const afs = Math.max(16, Math.min(54, Math.min(bw / (p.name.length * 1.15), bh * 0.38)));
     ctx.font = `700 ${afs}px "Microsoft YaHei", sans-serif`;
     const baseW = ctx.measureText(p.name).width;
-    const target = Math.min(bw * 0.74, W * 0.6);
+    const target = Math.min(bw * 0.55, W * 0.32, baseW * 2.6);
+    if (target < baseW + p.name.length * 4) continue;   // 铺不开就别铺
     const gap = Math.max(0, (target - baseW) / Math.max(1, p.name.length - 1));
     if ('letterSpacing' in ctx) ctx.letterSpacing = `${gap.toFixed(1)}px`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    const cx = (minx + maxx) / 2, cy = (miny + maxy) / 2;
-    ctx.fillStyle = 'rgba(26,20,12,0.30)';
-    ctx.fillText(p.name, cx, cy);
+    // 与其他大字互相避让
+    let clash = false;
+    for (const b of placedArea) {
+      if (Math.abs(anchor[0] - b.x) < (target + b.w) / 2 && Math.abs(anchor[1] - b.y) < afs * 1.6) {
+        clash = true; break;
+      }
+    }
+    if (clash) { if ('letterSpacing' in ctx) ctx.letterSpacing = '0px'; continue; }
+    ctx.fillStyle = 'rgba(26,20,12,0.16)';
+    ctx.fillText(p.name, anchor[0], anchor[1]);
     if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
-    placedArea.push({ x: cx, y: cy, w: target, h: afs });
+    placedArea.push({ x: anchor[0], y: anchor[1], w: target, h: afs });
   }
 
   // 政体名：用真实字宽，并允许上下左右挪位置，减少地中海一带的重叠
@@ -754,7 +880,7 @@ function renderVector() {
     Math.abs(x - b.x) < (w + b.w) / 2 + 6 && Math.abs(y - b.y) < (h + b.h) / 2 + 4);
   const sorted = [...D.polities].sort((a, b) => b.n - a.n);
   for (const p of sorted) {
-    if (!p.label || p.n < 2 || p.n >= 10) continue;
+    if (!p.label || p.n < 2) continue;
     const s = toS(p.label[0], p.label[1]);
     if (s[0] < -60 || s[1] < -30 || s[0] > W + 60 || s[1] > H + 30) continue;
     // 大国用大字号，小国用小字号，避免小国名字挤占
