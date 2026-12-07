@@ -19,13 +19,13 @@
   },
   {
    "file": "data/locations.json",
-   "bytes": 48270,
-   "sha256": "b3e6d28f18fd4c385b96dd8985cf8a6dfbb4658980b20ea09edf0a85401fd8f3"
+   "bytes": 48349,
+   "sha256": "09b314f071ee5860b5d773761542f26a21aaa6c9cd4df641d8bdc982e2b1190c"
   },
   {
    "file": "data/roads.json",
-   "bytes": 25419,
-   "sha256": "f7a4c9f17fe2ee80246f135116b0faae5a69c20015c1130194190721c2d4510b"
+   "bytes": 25498,
+   "sha256": "4463066228300246fe84024d7736c4bdc9dbc4270d4b96faadd9b873d84d6b1b"
   },
   {
    "file": "data/link.json",
@@ -54,13 +54,13 @@
   },
   {
    "file": "art/lod_0_europe.png",
-   "bytes": 759188,
-   "sha256": "c16eef050313e8812bfe6b9bcf324f3bcf547aeb2babb89e4d5720e65adf910f"
+   "bytes": 747844,
+   "sha256": "66b96a3fa52a4193f66735ea44910e342fe0c6049b22286c14a7141792c22c88"
   },
   {
    "file": "art/lod_1_region.png",
-   "bytes": 832302,
-   "sha256": "138990bf9db510a4e2b85c645f4e6f77dc03b577e22e0224613de54c47461dd4"
+   "bytes": 815383,
+   "sha256": "ddb76ee065b2d1da7196e2e4b44d8ba98f50b49cdb26d059cc419be89f1050b9"
   },
   {
    "file": "art/lod_2_local.png",

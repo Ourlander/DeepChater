@@ -357,6 +357,19 @@ RIVERS = [
 ]
 
 
+def _stagger(base, key):
+    """给 lod_min_zoom 加确定性抖动。
+
+    同一等级如果阈值完全相同，缩放时会让几十个对象在同一帧一起出现，
+    观感上就是"啪一下全冒出来"。按 id 做稳定哈希错开 ±0.12。
+    """
+    h = 0
+    for ch in str(key):
+        h = (h * 131 + ord(ch)) & 0xFFFFFFFF
+    offset = ((h % 25) / 24.0 - 0.5) * 0.24
+    return round(min(3.0, max(0.0, base + offset)), 2)
+
+
 def haversine_km(lon1, lat1, lon2, lat2):
     r = 6371.0
     p1, p2 = math.radians(lat1), math.radians(lat2)
@@ -381,7 +394,7 @@ def build():
             population_estimate=POP_OVERRIDES.get(nid, POPULATION.get(tier, 250)),
             garrison_estimate=GARRISON.get(tier, 0),
             produces=PRODUCES.get(terrain, ['grain']),
-            lod_min_zoom=LOD_MIN_ZOOM.get(tier, 2.0),
+            lod_min_zoom=_stagger(LOD_MIN_ZOOM.get(tier, 2.0), nid),
         ))
 
     roads = []
@@ -411,7 +424,7 @@ def build():
                 km=round(km, 1), days=days, terrain=terrain,
                 danger=DANGER.get(terrain, 2), seasonal=False, waypoints=[],
                 **{'class': 'main' if is_main else 'secondary'},
-                lod_min_zoom=LOD_ROAD_ZOOM.get('main' if is_main else 'secondary', 1.5),
+                lod_min_zoom=_stagger(LOD_ROAD_ZOOM.get('main' if is_main else 'secondary', 1.5), a + b),
             ))
 
     meta = dict(

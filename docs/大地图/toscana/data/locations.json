@@ -32,7 +32,7 @@
    "grain",
    "wine"
   ],
-  "lod_min_zoom": 0.0
+  "lod_min_zoom": 0.06
  },
  {
   "id": "loc_fi_fiesole",
@@ -64,7 +64,7 @@
    "wine",
    "olive"
   ],
-  "lod_min_zoom": 1.5
+  "lod_min_zoom": 1.39
  },
  {
   "id": "loc_fi_sesto",
@@ -94,7 +94,7 @@
    "grain",
    "wine"
   ],
-  "lod_min_zoom": 2.0
+  "lod_min_zoom": 2.09
  },
  {
   "id": "loc_fi_calenzano",
@@ -124,7 +124,7 @@
    "wine",
    "olive"
   ],
-  "lod_min_zoom": 2.0
+  "lod_min_zoom": 2.06
  },
  {
   "id": "loc_fi_impruneta",
@@ -154,7 +154,7 @@
    "wine",
    "olive"
   ],
-  "lod_min_zoom": 2.0
+  "lod_min_zoom": 1.92
  },
  {
   "id": "loc_fi_pontassieve",
@@ -186,7 +186,7 @@
    "wine",
    "olive"
   ],
-  "lod_min_zoom": 1.5
+  "lod_min_zoom": 1.49
  },
  {
   "id": "loc_fi_incisa",
@@ -216,7 +216,7 @@
    "wine",
    "olive"
   ],
-  "lod_min_zoom": 2.0
+  "lod_min_zoom": 2.02
  },
  {
   "id": "loc_mu_borgo",
@@ -248,7 +248,7 @@
    "wine",
    "olive"
   ],
-  "lod_min_zoom": 1.5
+  "lod_min_zoom": 1.58
  },
  {
   "id": "loc_mu_scarperia",
@@ -280,7 +280,7 @@
    "wine",
    "olive"
   ],
-  "lod_min_zoom": 1.5
+  "lod_min_zoom": 1.54
  },
  {
   "id": "loc_mu_firenzuola",
@@ -312,7 +312,7 @@
    "chestnut",
    "wool"
   ],
-  "lod_min_zoom": 1.5
+  "lod_min_zoom": 1.45
  },
  {
   "id": "loc_mu_barberino",
@@ -342,7 +342,7 @@
    "wine",
    "olive"
   ],
-  "lod_min_zoom": 2.0
+  "lod_min_zoom": 2.05
  },
  {
   "id": "loc_mu_marradi",
@@ -373,7 +373,7 @@
    "chestnut",
    "wool"
   ],
-  "lod_min_zoom": 2.0
+  "lod_min_zoom": 2.08
  },
  {
   "id": "loc_va_figline",
@@ -405,7 +405,7 @@
    "grain",
    "wine"
   ],
-  "lod_min_zoom": 1.5
+  "lod_min_zoom": 1.62
  },
  {
   "id": "loc_va_sangiovanni",
@@ -437,7 +437,7 @@
    "grain",
    "wine"
   ],
-  "lod_min_zoom": 1.5
+  "lod_min_zoom": 1.44
  },
  {
   "id": "loc_va_montevarchi",
@@ -469,7 +469,7 @@
    "grain",
    "wine"
   ],
-  "lod_min_zoom": 1.5
+  "lod_min_zoom": 1.38
  },
  {
   "id": "loc_va_laterina",
@@ -500,7 +500,7 @@
    "wine",
    "olive"
   ],
-  "lod_min_zoom": 1.5
+  "lod_min_zoom": 1.39
  },
  {
   "id": "loc_ch_greve",
@@ -530,7 +530,7 @@
    "wine",
    "olive"
   ],
-  "lod_min_zoom": 2.0
+  "lod_min_zoom": 2.07
  },
  {
   "id": "loc_ch_panzano",
@@ -560,7 +560,7 @@
    "wine",
    "olive"
   ],
-  "lod_min_zoom": 2.0
+  "lod_min_zoom": 2.1
  },
  {
   "id": "loc_ch_castellina",
@@ -591,7 +591,7 @@
    "wine",
    "olive"
   ],
-  "lod_min_zoom": 1.5
+  "lod_min_zoom": 1.51
  },
  {
   "id": "loc_ch_rada",
@@ -621,7 +621,7 @@
    "wine",
    "olive"
   ],
-  "lod_min_zoom": 2.0
+  "lod_min_zoom": 1.95
  },
  {
   "id": "loc_el_certaldo",
@@ -653,7 +653,7 @@
    "wine",
    "olive"
   ],
-  "lod_min_zoom": 1.5
+  "lod_min_zoom": 1.52
  },
  {
   "id": "loc_el_castelfiorentino",
@@ -685,7 +685,7 @@
    "wine",
    "olive"
   ],
-  "lod_min_zoom": 1.5
+  "lod_min_zoom": 1.48
  },
  {
   "id": "loc_el_sangimignano",
@@ -717,7 +717,7 @@
    "wine",
    "olive"
   ],
-  "lod_min_zoom": 1.0
+  "lod_min_zoom": 1.07
  },
  {
   "id": "loc_el_poggibonsi",
@@ -749,7 +749,7 @@
    "grain",
    "wine"
   ],
-  "lod_min_zoom": 1.5
+  "lod_min_zoom": 1.6
  },
  {
   "id": "loc_el_colle",
@@ -781,7 +781,7 @@
    "wine",
    "olive"
   ],
-  "lod_min_zoom": 1.5
+  "lod_min_zoom": 1.54
  },
  {
   "id": "loc_el_monteriggioni",
@@ -812,7 +812,7 @@
    "wine",
    "olive"
   ],
-  "lod_min_zoom": 1.0
+  "lod_min_zoom": 0.88
  },
  {
   "id": "loc_pi_pisa",
@@ -880,7 +880,7 @@
    "fish",
    "salt"
   ],
-  "lod_min_zoom": 1.5
+  "lod_min_zoom": 1.49
  },
  {
   "id": "loc_pi_pontedera",
@@ -912,7 +912,7 @@
    "grain",
    "wine"
   ],
-  "lod_min_zoom": 1.5
+  "lod_min_zoom": 1.52
  },
  {
   "id": "loc_pi_cascina",
@@ -944,7 +944,7 @@
    "grain",
    "wine"
   ],
-  "lod_min_zoom": 1.5
+  "lod_min_zoom": 1.46
  },
  {
   "id": "loc_pi_vicopisano",
@@ -974,7 +974,7 @@
    "wine",
    "olive"
   ],
-  "lod_min_zoom": 2.0
+  "lod_min_zoom": 1.89
  },
  {
   "id": "loc_pi_sanminiat",
@@ -1006,7 +1006,7 @@
    "wine",
    "olive"
   ],
-  "lod_min_zoom": 1.5
+  "lod_min_zoom": 1.43
  },
  {
   "id": "loc_pi_fucecchio",
@@ -1038,7 +1038,7 @@
    "grain",
    "wine"
   ],
-  "lod_min_zoom": 1.5
+  "lod_min_zoom": 1.46
  },
  {
   "id": "loc_pi_empoli",
@@ -1070,7 +1070,7 @@
    "grain",
    "wine"
   ],
-  "lod_min_zoom": 1.0
+  "lod_min_zoom": 0.97
  },
  {
   "id": "loc_pi_vinci",
@@ -1100,7 +1100,7 @@
    "wine",
    "olive"
   ],
-  "lod_min_zoom": 2.0
+  "lod_min_zoom": 1.98
  },
  {
   "id": "loc_pt_pistoia",
@@ -1134,7 +1134,7 @@
    "grain",
    "wine"
   ],
-  "lod_min_zoom": 1.0
+  "lod_min_zoom": 1.02
  },
  {
   "id": "loc_pt_prato",
@@ -1168,7 +1168,7 @@
    "grain",
    "wine"
   ],
-  "lod_min_zoom": 1.0
+  "lod_min_zoom": 0.94
  },
  {
   "id": "loc_pt_sanmarcello",
@@ -1199,7 +1199,7 @@
    "chestnut",
    "wool"
   ],
-  "lod_min_zoom": 2.0
+  "lod_min_zoom": 1.9
  },
  {
   "id": "loc_pt_cutigliano",
@@ -1230,7 +1230,7 @@
    "chestnut",
    "wool"
   ],
-  "lod_min_zoom": 2.0
+  "lod_min_zoom": 1.93
  },
  {
   "id": "loc_ar_arezzo",
@@ -1296,7 +1296,7 @@
    "wine",
    "olive"
   ],
-  "lod_min_zoom": 1.5
+  "lod_min_zoom": 1.45
  },
  {
   "id": "loc_ar_cortona",
@@ -1328,7 +1328,7 @@
    "wine",
    "olive"
   ],
-  "lod_min_zoom": 1.0
+  "lod_min_zoom": 0.91
  },
  {
   "id": "loc_ar_lucignano",
@@ -1358,7 +1358,7 @@
    "wine",
    "olive"
   ],
-  "lod_min_zoom": 2.0
+  "lod_min_zoom": 2.02
  },
  {
   "id": "loc_ar_foiano",
@@ -1388,7 +1388,7 @@
    "grain",
    "wine"
   ],
-  "lod_min_zoom": 2.0
+  "lod_min_zoom": 2.12
  },
  {
   "id": "loc_ar_montepulciano",
@@ -1420,7 +1420,7 @@
    "wine",
    "olive"
   ],
-  "lod_min_zoom": 1.0
+  "lod_min_zoom": 0.98
  },
  {
   "id": "loc_ar_chiusi",
@@ -1452,7 +1452,7 @@
    "wine",
    "olive"
   ],
-  "lod_min_zoom": 1.5
+  "lod_min_zoom": 1.44
  },
  {
   "id": "loc_ar_chianciano",
@@ -1482,7 +1482,7 @@
    "wine",
    "olive"
   ],
-  "lod_min_zoom": 2.0
+  "lod_min_zoom": 2.01
  },
  {
   "id": "loc_ar_sinalunga",
@@ -1512,7 +1512,7 @@
    "wine",
    "olive"
   ],
-  "lod_min_zoom": 2.0
+  "lod_min_zoom": 2.05
  },
  {
   "id": "loc_vo_volterra",
@@ -1546,7 +1546,7 @@
    "wine",
    "olive"
   ],
-  "lod_min_zoom": 1.0
+  "lod_min_zoom": 1.06
  },
  {
   "id": "loc_vo_pomarance",
@@ -1576,7 +1576,7 @@
    "wine",
    "olive"
   ],
-  "lod_min_zoom": 2.0
+  "lod_min_zoom": 2.08
  },
  {
   "id": "loc_vo_montecatini",
@@ -1606,7 +1606,7 @@
    "wine",
    "olive"
   ],
-  "lod_min_zoom": 2.0
+  "lod_min_zoom": 2.01
  },
  {
   "id": "loc_vo_lari",
@@ -1637,7 +1637,7 @@
    "wine",
    "olive"
   ],
-  "lod_min_zoom": 1.5
+  "lod_min_zoom": 1.46
  },
  {
   "id": "loc_vo_peccioli",
@@ -1667,7 +1667,7 @@
    "wine",
    "olive"
   ],
-  "lod_min_zoom": 2.0
+  "lod_min_zoom": 2.07
  },
  {
   "id": "loc_si_siena",
@@ -1702,7 +1702,7 @@
    "wine",
    "olive"
   ],
-  "lod_min_zoom": 0.0
+  "lod_min_zoom": 0.07
  },
  {
   "id": "loc_si_sovicille",
@@ -1732,7 +1732,7 @@
    "wine",
    "olive"
   ],
-  "lod_min_zoom": 2.0
+  "lod_min_zoom": 2.11
  },
  {
   "id": "loc_si_monteroni",
@@ -1762,7 +1762,7 @@
    "grain",
    "wine"
   ],
-  "lod_min_zoom": 2.0
+  "lod_min_zoom": 1.98
  },
  {
   "id": "loc_si_asciano",
@@ -1794,7 +1794,7 @@
    "wine",
    "olive"
   ],
-  "lod_min_zoom": 1.5
+  "lod_min_zoom": 1.38
  },
  {
   "id": "loc_si_buonconvento",
@@ -1824,7 +1824,7 @@
    "grain",
    "wine"
   ],
-  "lod_min_zoom": 2.0
+  "lod_min_zoom": 1.96
  },
  {
   "id": "loc_si_montalcino",
@@ -1856,7 +1856,7 @@
    "wine",
    "olive"
   ],
-  "lod_min_zoom": 1.0
+  "lod_min_zoom": 0.98
  },
  {
   "id": "loc_si_sanquirico",
@@ -1916,7 +1916,7 @@
    "wine",
    "olive"
   ],
-  "lod_min_zoom": 2.0
+  "lod_min_zoom": 1.95
  },
  {
   "id": "loc_si_radicofani",
@@ -1948,7 +1948,7 @@
    "chestnut",
    "wool"
   ],
-  "lod_min_zoom": 1.5
+  "lod_min_zoom": 1.45
  },
  {
   "id": "loc_si_sancasciano",
@@ -1978,7 +1978,7 @@
    "wine",
    "olive"
   ],
-  "lod_min_zoom": 2.0
+  "lod_min_zoom": 2.03
  },
  {
   "id": "loc_si_massamarittima",
@@ -2010,7 +2010,7 @@
    "wine",
    "olive"
   ],
-  "lod_min_zoom": 1.0
+  "lod_min_zoom": 1.1
  },
  {
   "id": "loc_si_grosseto",
@@ -2042,7 +2042,7 @@
    "grain",
    "wine"
   ],
-  "lod_min_zoom": 1.0
+  "lod_min_zoom": 0.93
  },
  {
   "id": "loc_si_roccastrada",
@@ -2072,7 +2072,7 @@
    "wine",
    "olive"
   ],
-  "lod_min_zoom": 2.0
+  "lod_min_zoom": 1.95
  },
  {
   "id": "loc_si_castiglione",
@@ -2106,7 +2106,7 @@
    "fish",
    "salt"
   ],
-  "lod_min_zoom": 1.5
+  "lod_min_zoom": 1.62
  },
  {
   "id": "loc_si_montieri",
@@ -2136,7 +2136,7 @@
    "wine",
    "olive"
   ],
-  "lod_min_zoom": 2.0
+  "lod_min_zoom": 1.91
  },
  {
   "id": "loc_si_chiusdino",
@@ -2166,7 +2166,7 @@
    "wine",
    "olive"
   ],
-  "lod_min_zoom": 2.0
+  "lod_min_zoom": 2.01
  },
  {
   "id": "loc_lu_lucca",
@@ -2201,7 +2201,7 @@
    "grain",
    "wine"
   ],
-  "lod_min_zoom": 0.0
+  "lod_min_zoom": 0.08
  },
  {
   "id": "loc_lu_bagnidilucca",
@@ -2232,7 +2232,7 @@
    "chestnut",
    "wool"
   ],
-  "lod_min_zoom": 2.0
+  "lod_min_zoom": 2.09
  },
  {
   "id": "loc_lu_barga",
@@ -2265,7 +2265,7 @@
    "chestnut",
    "wool"
   ],
-  "lod_min_zoom": 1.5
+  "lod_min_zoom": 1.38
  },
  {
   "id": "loc_lu_castelnuovo",
@@ -2298,7 +2298,7 @@
    "chestnut",
    "wool"
   ],
-  "lod_min_zoom": 1.5
+  "lod_min_zoom": 1.51
  },
  {
   "id": "loc_lu_piazza",
@@ -2329,7 +2329,7 @@
    "chestnut",
    "wool"
   ],
-  "lod_min_zoom": 2.0
+  "lod_min_zoom": 2.06
  },
  {
   "id": "loc_lu_viareggio",
@@ -2363,7 +2363,7 @@
    "fish",
    "salt"
   ],
-  "lod_min_zoom": 1.5
+  "lod_min_zoom": 1.4
  },
  {
   "id": "loc_lu_pietrasanta",
@@ -2395,7 +2395,7 @@
    "grain",
    "wine"
   ],
-  "lod_min_zoom": 1.5
+  "lod_min_zoom": 1.49
  },
  {
   "id": "loc_lu_camaiore",
@@ -2425,7 +2425,7 @@
    "wine",
    "olive"
   ],
-  "lod_min_zoom": 2.0
+  "lod_min_zoom": 2.06
  },
  {
   "id": "loc_ma_massa",
@@ -2457,7 +2457,7 @@
    "fish",
    "salt"
   ],
-  "lod_min_zoom": 1.0
+  "lod_min_zoom": 1.03
  },
  {
   "id": "loc_ma_carrara",
@@ -2490,7 +2490,7 @@
    "chestnut",
    "wool"
   ],
-  "lod_min_zoom": 1.5
+  "lod_min_zoom": 1.58
  },
  {
   "id": "loc_ma_fivizzano",
@@ -2522,7 +2522,7 @@
    "chestnut",
    "wool"
   ],
-  "lod_min_zoom": 1.5
+  "lod_min_zoom": 1.42
  },
  {
   "id": "loc_ma_pontremoli",
@@ -2555,7 +2555,7 @@
    "chestnut",
    "wool"
   ],
-  "lod_min_zoom": 1.5
+  "lod_min_zoom": 1.54
  },
  {
   "id": "loc_ma_aulla",
@@ -2585,7 +2585,7 @@
    "wine",
    "olive"
   ],
-  "lod_min_zoom": 2.0
+  "lod_min_zoom": 2.02
  },
  {
   "id": "loc_ma_sarzana",
@@ -2617,7 +2617,7 @@
    "grain",
    "wine"
   ],
-  "lod_min_zoom": 1.5
+  "lod_min_zoom": 1.41
  },
  {
   "id": "loc_pb_piombino",
@@ -2651,7 +2651,7 @@
    "fish",
    "salt"
   ],
-  "lod_min_zoom": 1.0
+  "lod_min_zoom": 1.04
  },
  {
   "id": "loc_pb_suvereto",
@@ -2681,7 +2681,7 @@
    "wine",
    "olive"
   ],
-  "lod_min_zoom": 2.0
+  "lod_min_zoom": 2.12
  },
  {
   "id": "loc_pb_campiglia",
@@ -2711,7 +2711,7 @@
    "wine",
    "olive"
   ],
-  "lod_min_zoom": 2.0
+  "lod_min_zoom": 1.93
  },
  {
   "id": "loc_pb_follonica",
@@ -2741,6 +2741,6 @@
    "fish",
    "salt"
   ],
-  "lod_min_zoom": 2.0
+  "lod_min_zoom": 2.06
  }
 ]

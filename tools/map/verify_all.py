@@ -27,6 +27,7 @@ CHECKS = [
     ('三套坐标一致性', ['tools/map/check_coords.py']),
     ('FBX 结构', ['tools/map/check_fbx.py']),
     ('分层显示 LOD', ['tools/map/check_lod.py', '--no-render']),
+    ('分级切换平滑性', ['tools/map/simulate_zoom.py']),
     ('边界来源与可信度', ['tools/map/check_provenance.py']),
 ]
 

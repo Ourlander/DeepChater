@@ -20,13 +20,15 @@ ART = os.path.join(T, 'art')
 OUT = os.path.join(ART, 'lod_check')
 
 ZOOMS = [0.0, 1.0, 1.5, 2.0, 3.0]
+# lod_min_zoom 带 ±0.12 的确定性抖动（避免同帧批量出现），
+# 且同一类型可能按重要性落在相邻档，所以区间留出余量。
 EXPECT = {
-    'capital': (0.0, 0.0),
-    'city': (0.0, 1.5),
-    'town': (1.0, 2.0),
-    'castle': (1.0, 2.0),
-    'port': (1.0, 2.0),
-    'village': (1.5, 2.5),
+    'capital': (0.0, 0.2),
+    'city': (0.0, 1.6),
+    'town': (0.7, 2.1),
+    'castle': (0.7, 2.1),
+    'port': (0.7, 2.1),
+    'village': (1.7, 2.4),
 }
 
 
