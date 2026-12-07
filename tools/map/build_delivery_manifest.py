@@ -23,6 +23,7 @@ SCAN = [
     ('docs/大地图/toscana/art', '二级三图稿'),
     ('docs/大地图/toscana/terrain', '高程与地形贴图'),
     ('docs/大地图/toscana/campaign', '三维网格与预制件'),
+    ('docs/大地图/审查器', '三级缩放审查器'),
     ('tools/map', '生成器与校验器'),
 ]
 SKIP_EXT = {'.pyc'}

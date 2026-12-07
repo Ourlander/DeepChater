@@ -682,7 +682,7 @@ def _province_layers(locations, provinces, prov_colors, group_of=None):
 
 
 def render(meta, polities, provinces, locations, roads, out_path, mode='polity', title=None,
-           terrain_only=False, lod=3):
+           terrain_only=False, lod=3, show_labels=True, chrome=True):
     """lod: 0=全欧洲（只显示首府）、1=区域（+城市）、2=局部（+城镇）、3=全部（+村庄）"""
     from PIL import Image, ImageDraw
 
@@ -904,8 +904,9 @@ def render(meta, polities, provinces, locations, roads, out_path, mode='polity',
             continue
         labels.append(placed)
         # 先画深色描边再画文字，浅色地形上也读得清
-        dr.text((placed[0] + 1, placed[1] + 1), text, fill=(250, 246, 234), font=_font(fs))
-        dr.text((placed[0], placed[1]), text, fill=INK, font=_font(fs))
+        if show_labels:
+            dr.text((placed[0] + 1, placed[1] + 1), text, fill=(250, 246, 234), font=_font(fs))
+            dr.text((placed[0], placed[1]), text, fill=INK, font=_font(fs))
         if l['tier'] in ('A', 'B'):
             placed_ab.append((x, y))
         # 引线：位置明显偏离默认右侧时，画一条细线指回节点
@@ -938,11 +939,13 @@ def render(meta, polities, provinces, locations, roads, out_path, mode='polity',
         dr.line([(bx + bar_px, by - 6), (bx + bar_px, by + 6)], fill=INK, width=4)
         dr.text((bx, by - 26), '%d km' % bar_km, fill=INK, font=_font(16))
 
-        dr.rectangle([0, 0, WIDTH, 74], fill=(28, 32, 38))
-        dr.text((28, 18), title or '新纪元 · 托斯卡纳沙盘 1450', fill=(240, 232, 214), font=_font(34))
-        dr.text((WIDTH - 430, 26), '按 E 进入地点 · 旅行消耗时间', fill=(180, 180, 170), font=_font(18))
-        dr.rectangle([0, HEIGHT - 38, WIDTH, HEIGHT], fill=(28, 32, 38))
-        dr.text((28, HEIGHT - 30),
+        if chrome:
+            dr.rectangle([0, 0, WIDTH, 74], fill=(28, 32, 38))
+            dr.text((28, 18), title or '新纪元 · 托斯卡纳沙盘 1450', fill=(240, 232, 214), font=_font(34))
+            dr.text((WIDTH - 430, 26), '按 E 进入地点 · 旅行消耗时间', fill=(180, 180, 170), font=_font(18))
+        if chrome:
+            dr.rectangle([0, HEIGHT - 38, WIDTH, HEIGHT], fill=(28, 32, 38))
+            dr.text((28, HEIGHT - 30),
                 '资料：公开地名近似坐标，非测绘；地形为 Terrarium DEM；道路为战略示意；省界为地形加权近似。',
                 fill=(225, 220, 205), font=_font(15))
 
@@ -992,6 +995,9 @@ if __name__ == '__main__':
            title='分层 1 · 区域视图（+ 城市与省界）', lod=1)
     render(*data, os.path.join(ART, 'lod_2_local.png'), mode='polity',
            title='分层 2 · 局部视图（+ 城镇、城堡、村庄）', lod=3)
+    # 审查器专用：不带文字标签的底图（标签由网页矢量叠加）
+    render(*data, os.path.join(ART, 'toscana_1450_clean.png'), mode='province',
+           title=None, show_labels=False, chrome=False)
     write_manifest()
 
 

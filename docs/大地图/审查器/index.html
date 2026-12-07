@@ -38,6 +38,11 @@
   .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px;
         vertical-align: -1px; }
   label.chk { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: #9aa3ae; margin-top: 8px; }
+  #labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  #labels span { position: absolute; transform: translate(-50%, -50%); white-space: nowrap;
+                 color: #f4efe2; text-shadow: 0 1px 2px #000, 0 0 6px rgba(0,0,0,.85);
+                 font-weight: 400; letter-spacing: .3px; }
+  #labels span.hi { font-weight: 700; }
 </style>
 </head>
 <body>
@@ -45,6 +50,7 @@
 <div id="stage">
   <div class="layer" id="layerA"><img id="imgA" alt=""></div>
   <div class="layer" id="layerB"><img id="imgB" alt="" style="opacity:0"></div>
+  <div id="labels"></div>
 </div>
 
 <div id="hud">
@@ -75,6 +81,7 @@
 <div id="info"></div>
 <div id="foot">数据与生成脚本：docs/大地图 · 校验：tools/map/verify_all.py</div>
 
+<script src="labels.js"></script>
 <script>
 // groundKm = 该级整张图覆盖的地面宽度（公里），用于跨级换算
 const SCENES = [
@@ -98,7 +105,7 @@ const SCENES = [
     groundKm: 260,
     bounds: [9.55, 42.2, 12.6, 44.6],
     layers: [
-      { src: '../toscana/art/toscana_1450.png', label: '政体配色 + 聚落 + 道路（含晕渲地形）' },
+      { src: '../toscana/art/toscana_1450_clean.png', label: '政体配色 + 聚落 + 道路（文字由网页叠加）' },
       { src: '../toscana/art/toscana_1450_provinces.png', label: '行省上色与划界（地形加权）' },
       { src: '../toscana/art/toscana_1450_terrain.png', label: '纯地形底图（无标注）' }
     ],
@@ -145,6 +152,55 @@ let dragging = false, lastX = 0, lastY = 0;
 const cur = () => SCENES[scene];
 const screenKm = () => cur().groundKm * (stage.clientWidth / (baseW * scale));
 
+// ---- 矢量标签：位置随图片变换，字号与可见性随视野 ----
+const labelsBox = document.getElementById('labels');
+let labelEls = null;
+let labelsOn = true;
+
+function buildLabelEls() {
+  if (!window.MAP_LABELS || labelEls) return;
+  labelEls = window.MAP_LABELS.map(d => {
+    const el = document.createElement('span');
+    el.textContent = d.n;
+    if (d.r) el.classList.add('hi');
+    labelsBox.appendChild(el);
+    return { el, d };
+  });
+}
+
+function renderLabels() {
+  if (!labelEls) buildLabelEls();
+  if (!labelEls) return;
+  const s = cur();
+  const km = screenKm();
+  // 只有二级（托斯卡纳 2D）叠加标签；一级/三级用烘焙图里的文字
+  const show = labelsOn && scene === 1 && (layerIdx % s.layers.length) !== 2;
+  if (!show) { labelEls.forEach(o => o.el.style.display = 'none'); return; }
+
+  const sz = Math.max(9, Math.min(22, 12 * Math.min(2.0, Math.max(0.8, 260 / km))));
+  const placed = [];
+  const W = stage.clientWidth, H = stage.clientHeight;
+  const w = baseW * scale, h = baseH * scale;
+  // 按优先级排序后逐个放置，重叠就跳过
+  for (const o of labelEls) {
+    const d = o.d;
+    if (km > d.km) { o.el.style.display = 'none'; continue; }
+    const x = tx + d.x * w, y = ty + d.y * h;
+    if (x < -60 || y < -30 || x > W + 60 || y > H + 30) { o.el.style.display = 'none'; continue; }
+    const bw = d.n.length * sz, bh = sz + 4;
+    let clash = false;
+    for (const b of placed) {
+      if (Math.abs(x - b.x) < (bw + b.w) / 2 + 6 && Math.abs(y - b.y) < (bh + b.h) / 2 + 4) { clash = true; break; }
+    }
+    if (clash && !d.r) { o.el.style.display = 'none'; continue; }
+    placed.push({ x, y, w: bw, h: bh });
+    o.el.style.display = 'block';
+    o.el.style.left = x + 'px';
+    o.el.style.top = y + 'px';
+    o.el.style.fontSize = sz + 'px';
+  }
+}
+
 function render() {
   layers[front].style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
   const s = cur();
@@ -161,6 +217,7 @@ function render() {
     b.classList.toggle('on', Number(b.dataset.scene) === scene));
   document.getElementById('mode').textContent =
     '图层：' + (layerIdx % s.layers.length + 1) + '/' + s.layers.length;
+  renderLabels();
 }
 
 // 地理中心换算：图片相对坐标 <-> 经纬度
@@ -278,6 +335,12 @@ document.querySelectorAll('.tabs button').forEach(b =>
 document.getElementById('fit').onclick = () => { fit(); render(); };
 document.getElementById('reset').onclick = () => { scene = 0; layerIdx = 0; applyLayer(false); };
 document.getElementById('mode').onclick = () => { layerIdx++; applyLayer(true); };
+const labBtn = document.getElementById('lab');
+if (labBtn) labBtn.onclick = () => {
+  labelsOn = !labelsOn;
+  labBtn.textContent = '标签：' + (labelsOn ? '开' : '关');
+  renderLabels();
+};
 
 window.addEventListener('keydown', e => {
   if (e.key === '+' || e.key === '=') zoomAt(stage.clientWidth / 2, stage.clientHeight / 2, 1.2);

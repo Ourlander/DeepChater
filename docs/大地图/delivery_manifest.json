@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-07 11:54",
- "file_count": 119,
- "total_bytes": 104355851,
+ "generated": "2026-12-07 12:04",
+ "file_count": 124,
+ "total_bytes": 107795946,
  "files": [
   {
    "path": "docs/大地图/data/locations.json",
@@ -139,6 +139,12 @@
    "path": "docs/大地图/toscana/art/toscana_1450.png",
    "bytes": 3522459,
    "sha256": "2219e497dc9e9620b64789e3097bebafe741d9d30415a84da2cf14e2b3538b78",
+   "group": "二级三图稿"
+  },
+  {
+   "path": "docs/大地图/toscana/art/toscana_1450_clean.png",
+   "bytes": 3413346,
+   "sha256": "8bbf4fa12dcdc62aa2a063fb75aaf78a48771e14b8e4656c5fddfbcdd210df68",
    "group": "二级三图稿"
   },
   {
@@ -478,6 +484,24 @@
    "group": "三维网格与预制件"
   },
   {
+   "path": "docs/大地图/审查器/README.md",
+   "bytes": 1356,
+   "sha256": "3c22c4fcacfbcbc7bfcfb5affeb18ab3182f443a50f74b8278924940f8bca8b3",
+   "group": "三级缩放审查器"
+  },
+  {
+   "path": "docs/大地图/审查器/index.html",
+   "bytes": 14631,
+   "sha256": "a32c7bb66e21033e9c2d7137af5ffe08da3dbb8f086cdd504a73ea99489ba071",
+   "group": "三级缩放审查器"
+  },
+  {
+   "path": "docs/大地图/审查器/labels.js",
+   "bytes": 8541,
+   "sha256": "bce16eb904fdfff05f4931ec2d41e32985e27faf5ac51f84461448038f09859f",
+   "group": "三级缩放审查器"
+  },
+  {
    "path": "tools/map/build_borders.py",
    "bytes": 3794,
    "sha256": "43eed889778c5c1d1dd5a0068176ca32d48945c4506e36580ac55f8b6f362192",
@@ -491,8 +515,8 @@
   },
   {
    "path": "tools/map/build_delivery_manifest.py",
-   "bytes": 5513,
-   "sha256": "14d0e126738b43392e9d796f021e8799978aff7fca202fa23310bda98122bd8b",
+   "bytes": 5572,
+   "sha256": "5ca420416fc902c2fbf8b876c06eabd6f41be9bfb29b9dc6f2e04feca591f1a9",
    "group": "生成器与校验器"
   },
   {
@@ -575,8 +599,14 @@
   },
   {
    "path": "tools/map/build_toscana_map.py",
-   "bytes": 50717,
-   "sha256": "5ed7ad56ee21b7da14a6d31b321e7ade15397f016913b20ba2d16e54c192b852",
+   "bytes": 51059,
+   "sha256": "36aedff0b555ee47d3e5e460d426cd92405c2ed5a8fa6b110ff08f4ed78496a1",
+   "group": "生成器与校验器"
+  },
+  {
+   "path": "tools/map/build_viewer_labels.py",
+   "bytes": 1820,
+   "sha256": "4c6fcb687527bd14c7b1223f4562b6de4e0fba52baad6f14a76042651f42d81b",
    "group": "生成器与校验器"
   },
   {
