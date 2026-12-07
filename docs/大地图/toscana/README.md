@@ -54,5 +54,14 @@ $py = 'C:\Users\21487\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\
 ## 还没做
 
 - **Unity 导入验证**：等 Codex 释放 Unity 与 `Assets/` 后实际导入并截图。数据与指南已就绪。
-- 衔接的运行时切换逻辑（`link.json` 已备好，需 Unity 侧实现）。
-- 地形与河流更高精度（需要 DEM 与水文数据）。
+- **PBR 贴图**：石材、瓦面、木材的法线与粗糙度贴图，现在全是纯色材质。
+- **建筑精度**：窗户仍是贴片，屋顶缺瓦楞，墙角缺石。
+- **动态元素**：炊烟、旗帜飘动、昼夜光照。
+- **欧洲图 3D 化**：目前只有托斯卡纳区域是 3D 沙盘。
+
+## 三维资源在哪
+
+3D 沙盘在 `campaign/` 与 `terrain/` 下，用法见 `导入指南.md` 第二节。核心是：
+
+- `terrain/heightmap.png`（16 位高程）、`terrain/splat.png`（四层权重）、`terrain/detail_*.png`（可平铺细节）
+- `campaign/terrain.fbx` / `terrain_low.fbx`（高低两档）、`campaign/settle_*.fbx`（聚落变体）、`campaign/placement.json`（摆放数据）
