@@ -263,6 +263,20 @@ def main():
     border = Image.composite(border, Image.new('L', (W, H), 0), mask)
     base = Image.composite(Image.new('RGB', (W, H), BORDER), base, border)
 
+    # 近似区域：斜纹标记，与真实历史边界区分开
+    approx_ids = {pidx[p] for p in OVERRIDE if p in pidx}
+    approx_grid = np.isin(idx_grid, list(approx_ids))
+    approx_mask = Image.fromarray((approx_grid * 255).astype(np.uint8), 'L').resize(
+        (W, H), Image.NEAREST)
+    approx_mask = Image.composite(approx_mask, Image.new('L', (W, H), 0), mask)
+
+    yy, xx = np.mgrid[0:H, 0:W]
+    hatch = (((xx + yy) % 16) < 3).astype(np.uint8) * 255
+    hatch_mask = Image.composite(Image.fromarray(hatch, 'L'),
+                                 Image.new('L', (W, H), 0), approx_mask)
+    base = Image.composite(Image.new('RGB', (W, H), (246, 242, 232)), base,
+                           hatch_mask.point(lambda v: 100 if v else 0))
+
     # 真实大国的多边形轮廓再描一遍，边界更利落
     dr = ImageDraw.Draw(base)
     for pid in matched:
@@ -295,12 +309,41 @@ def main():
 
     dr.rectangle([0, 0, W, 62], fill=(10, 12, 16))
     dr.text((22, 12), '一级地图 · 欧洲政治版图 1450（大国真实边界）', fill=INK, font=_font(28))
-    dr.text((W - 520, 20), '数据：historical-basemaps world_1492', fill=(160, 160, 150), font=_font(16))
+    dr.text((W - 520, 20), '数据：historical-basemaps world_1400/1492', fill=(160, 160, 150), font=_font(16))
+
+    # 图例：真实边界 vs 近似区域
+    ly = 96
+    dr.rectangle([22, ly, 470, ly + 78], fill=(10, 12, 16))
+    dr.rectangle([36, ly + 16, 36, ly + 16], fill=INK)
+    dr.text((52, ly + 6), '实线边界 = 来自历史数据集（1400/1492 拼接）', fill=INK, font=_font(18))
+    for k in range(0, 180, 16):
+        dr.line([(38, ly + 44 + k * 0), (38 + 12, ly + 38)], fill=INK, width=2)
+    dr.text((52, ly + 40), '斜纹区域 = 近似（数据集无此政体）', fill=INK, font=_font(18))
 
     out = os.path.join(ART, 'europe_1450_political.png')
     base.save(out)
     print('已输出', out)
     print('匹配到真实边界的政体 %d / %d' % (len(matched), len(pids)))
+
+    # 边界来源清单：哪些是史料边界、哪些是近似
+    sources = {}
+    for pid in pids:
+        if pid in NAME_MAP:
+            (nm, yr) = NAME_MAP[pid][0]
+            sources[pid] = dict(boundary='historical', dataset='historical-basemaps',
+                                year=yr, feature=nm, confidence='史料')
+        elif pid in OVERRIDE:
+            sources[pid] = dict(boundary='approximate', method='nearest-node-radius',
+                                radius_km=60, confidence='推测')
+        else:
+            sources[pid] = dict(boundary='approximate', method='nearest-node',
+                                confidence='推测')
+    with io.open(os.path.join(DATA, 'polity_sources.json'), 'w',
+                 encoding='utf-8', newline='\n') as f:
+        json.dump(dict(
+            note='边界来源与可信度。historical=来自历史数据集；approximate=按最近地点近似，不是史料。',
+            polities=sources), f, ensure_ascii=False, indent=1)
+    print('已输出 polity_sources.json')
     return 0
 
 

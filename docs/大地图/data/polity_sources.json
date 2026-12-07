@@ -1,0 +1,300 @@
+{
+ "note": "边界来源与可信度。historical=来自历史数据集；approximate=按最近地点近似，不是史料。",
+ "polities": {
+  "pol_france": {
+   "boundary": "historical",
+   "dataset": "historical-basemaps",
+   "year": 1492,
+   "feature": "France",
+   "confidence": "史料"
+  },
+  "pol_burgundy": {
+   "boundary": "approximate",
+   "method": "nearest-node-radius",
+   "radius_km": 60,
+   "confidence": "推测"
+  },
+  "pol_england": {
+   "boundary": "historical",
+   "dataset": "historical-basemaps",
+   "year": 1492,
+   "feature": "England",
+   "confidence": "史料"
+  },
+  "pol_scotland": {
+   "boundary": "historical",
+   "dataset": "historical-basemaps",
+   "year": 1492,
+   "feature": "Scotland",
+   "confidence": "史料"
+  },
+  "pol_castile": {
+   "boundary": "historical",
+   "dataset": "historical-basemaps",
+   "year": 1492,
+   "feature": "Castile",
+   "confidence": "史料"
+  },
+  "pol_aragon": {
+   "boundary": "historical",
+   "dataset": "historical-basemaps",
+   "year": 1492,
+   "feature": "Aragón",
+   "confidence": "史料"
+  },
+  "pol_naples": {
+   "boundary": "approximate",
+   "method": "nearest-node-radius",
+   "radius_km": 60,
+   "confidence": "推测"
+  },
+  "pol_portugal": {
+   "boundary": "historical",
+   "dataset": "historical-basemaps",
+   "year": 1492,
+   "feature": "Portugal",
+   "confidence": "史料"
+  },
+  "pol_granada": {
+   "boundary": "historical",
+   "dataset": "historical-basemaps",
+   "year": 1492,
+   "feature": "Granada",
+   "confidence": "史料"
+  },
+  "pol_navarre": {
+   "boundary": "historical",
+   "dataset": "historical-basemaps",
+   "year": 1492,
+   "feature": "Navarre",
+   "confidence": "史料"
+  },
+  "pol_papal": {
+   "boundary": "historical",
+   "dataset": "historical-basemaps",
+   "year": 1492,
+   "feature": "Papal States",
+   "confidence": "史料"
+  },
+  "pol_venice": {
+   "boundary": "historical",
+   "dataset": "historical-basemaps",
+   "year": 1492,
+   "feature": "Venice",
+   "confidence": "史料"
+  },
+  "pol_milan": {
+   "boundary": "approximate",
+   "method": "nearest-node-radius",
+   "radius_km": 60,
+   "confidence": "推测"
+  },
+  "pol_florence": {
+   "boundary": "approximate",
+   "method": "nearest-node-radius",
+   "radius_km": 60,
+   "confidence": "推测"
+  },
+  "pol_siena": {
+   "boundary": "approximate",
+   "method": "nearest-node-radius",
+   "radius_km": 60,
+   "confidence": "推测"
+  },
+  "pol_genoa": {
+   "boundary": "approximate",
+   "method": "nearest-node-radius",
+   "radius_km": 60,
+   "confidence": "推测"
+  },
+  "pol_lucca": {
+   "boundary": "approximate",
+   "method": "nearest-node-radius",
+   "radius_km": 60,
+   "confidence": "推测"
+  },
+  "pol_mantua": {
+   "boundary": "approximate",
+   "method": "nearest-node-radius",
+   "radius_km": 60,
+   "confidence": "推测"
+  },
+  "pol_ferrara": {
+   "boundary": "approximate",
+   "method": "nearest-node-radius",
+   "radius_km": 60,
+   "confidence": "推测"
+  },
+  "pol_urbino": {
+   "boundary": "approximate",
+   "method": "nearest-node-radius",
+   "radius_km": 60,
+   "confidence": "推测"
+  },
+  "pol_savoy": {
+   "boundary": "approximate",
+   "method": "nearest-node-radius",
+   "radius_km": 60,
+   "confidence": "推测"
+  },
+  "pol_hre": {
+   "boundary": "historical",
+   "dataset": "historical-basemaps",
+   "year": 1492,
+   "feature": "Holy Roman Empire",
+   "confidence": "史料"
+  },
+  "pol_bohemia": {
+   "boundary": "approximate",
+   "method": "nearest-node",
+   "confidence": "推测"
+  },
+  "pol_hungary": {
+   "boundary": "historical",
+   "dataset": "historical-basemaps",
+   "year": 1492,
+   "feature": "Imperial Hungary",
+   "confidence": "史料"
+  },
+  "pol_poland": {
+   "boundary": "historical",
+   "dataset": "historical-basemaps",
+   "year": 1492,
+   "feature": "Poland-Lithuania",
+   "confidence": "史料"
+  },
+  "pol_lithuania": {
+   "boundary": "approximate",
+   "method": "nearest-node",
+   "confidence": "推测"
+  },
+  "pol_teutonic": {
+   "boundary": "historical",
+   "dataset": "historical-basemaps",
+   "year": 1492,
+   "feature": "Teutonic Knights",
+   "confidence": "史料"
+  },
+  "pol_muscovy": {
+   "boundary": "historical",
+   "dataset": "historical-basemaps",
+   "year": 1492,
+   "feature": "Grand Duchy of Moscow",
+   "confidence": "史料"
+  },
+  "pol_novgorod": {
+   "boundary": "historical",
+   "dataset": "historical-basemaps",
+   "year": 1400,
+   "feature": "Novgorod",
+   "confidence": "史料"
+  },
+  "pol_kalmar": {
+   "boundary": "historical",
+   "dataset": "historical-basemaps",
+   "year": 1492,
+   "feature": "Denmark-Norway",
+   "confidence": "史料"
+  },
+  "pol_ottoman": {
+   "boundary": "historical",
+   "dataset": "historical-basemaps",
+   "year": 1492,
+   "feature": "Ottoman Empire",
+   "confidence": "史料"
+  },
+  "pol_byzantium": {
+   "boundary": "historical",
+   "dataset": "historical-basemaps",
+   "year": 1400,
+   "feature": "Byzantine Empire",
+   "confidence": "史料"
+  },
+  "pol_trebizond": {
+   "boundary": "historical",
+   "dataset": "historical-basemaps",
+   "year": 1400,
+   "feature": "Trebizond",
+   "confidence": "史料"
+  },
+  "pol_mamluk": {
+   "boundary": "historical",
+   "dataset": "historical-basemaps",
+   "year": 1492,
+   "feature": "Mamluke Sultanate",
+   "confidence": "史料"
+  },
+  "pol_hafsid": {
+   "boundary": "historical",
+   "dataset": "historical-basemaps",
+   "year": 1492,
+   "feature": "Hafsid Caliphate",
+   "confidence": "史料"
+  },
+  "pol_marinid": {
+   "boundary": "historical",
+   "dataset": "historical-basemaps",
+   "year": 1400,
+   "feature": "Morocco",
+   "confidence": "史料"
+  },
+  "pol_tlemcen": {
+   "boundary": "approximate",
+   "method": "nearest-node",
+   "confidence": "推测"
+  },
+  "pol_cyprus": {
+   "boundary": "historical",
+   "dataset": "historical-basemaps",
+   "year": 1492,
+   "feature": "Cyprus",
+   "confidence": "史料"
+  },
+  "pol_rhodes": {
+   "boundary": "approximate",
+   "method": "nearest-node",
+   "confidence": "推测"
+  },
+  "pol_bosnia": {
+   "boundary": "historical",
+   "dataset": "historical-basemaps",
+   "year": 1400,
+   "feature": "Bosnia",
+   "confidence": "史料"
+  },
+  "pol_serbia": {
+   "boundary": "approximate",
+   "method": "nearest-node",
+   "confidence": "推测"
+  },
+  "pol_albania": {
+   "boundary": "approximate",
+   "method": "nearest-node",
+   "confidence": "推测"
+  },
+  "pol_ragusa": {
+   "boundary": "approximate",
+   "method": "nearest-node",
+   "confidence": "推测"
+  },
+  "pol_wallachia": {
+   "boundary": "historical",
+   "dataset": "historical-basemaps",
+   "year": 1400,
+   "feature": "Principality of Wallachia",
+   "confidence": "史料"
+  },
+  "pol_moldavia": {
+   "boundary": "approximate",
+   "method": "nearest-node",
+   "confidence": "推测"
+  },
+  "pol_crimea": {
+   "boundary": "historical",
+   "dataset": "historical-basemaps",
+   "year": 1492,
+   "feature": "Crimean Khanate",
+   "confidence": "史料"
+  }
+ }
+}
