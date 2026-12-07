@@ -218,51 +218,57 @@ def _dock(x, y, mats):
     return [_box((3.0, 1.0, 0.16), (x, y, 0.10), mats['wood'])]
 
 
-def build_kind(kind, mats):
+def build_kind(kind, mats, variant=0):
+    """按等级造聚落；variant 让同等级的聚落不完全一样。"""
+    import random
+    rng = random.Random(hash((kind, variant)) & 0xFFFFFFFF)
+
+    def jit(base, lo=0.82, hi=1.18):
+        return base * rng.uniform(lo, hi)
+
+    def ring(count, radius):
+        out = []
+        for i in range(count):
+            a = i * 2 * math.pi / count + rng.uniform(-0.12, 0.12)
+            out.append((math.cos(a) * radius, math.sin(a) * radius, a))
+        return out
+
     p = []
     if kind == 'capital':
-        n = 12
-        rad = 3.0
-        for i in range(n):
-            a = i * 2 * math.pi / n
-            p += _wall_segment(math.cos(a) * rad, math.sin(a) * rad,
-                               rad * 2 * math.pi / n * 0.92, 1.2, mats, a + math.pi / 2)
-        p += _tower(0, 0, 0.85, 4.2, mats)
-        p += _church(1.4, -0.6, mats, math.radians(90))
-        for i in range(6):
-            a = i * math.pi / 3
-            p += _house(math.cos(a) * 1.9, math.sin(a) * 1.9, 1.0, 1.0, 1.2, mats, a)
+        n = 11 + variant
+        rad = jit(3.0, 0.92, 1.08)
+        for (px, py, a) in ring(n, rad):
+            p += _wall_segment(px, py, rad * 2 * math.pi / n * 0.92, 1.2, mats, a + math.pi / 2)
+        p += _tower(0, 0, jit(0.85), jit(4.2), mats)
+        p += _church(jit(1.4, 1.1, 1.3), -jit(0.6), mats, math.radians(90 + variant * 18))
+        for (hx, hy, a) in ring(6 + variant, jit(1.9, 0.9, 1.1)):
+            p += _house(hx, hy, jit(1.0), jit(1.0), jit(1.2), mats, a)
     elif kind == 'city':
-        n = 10
-        rad = 2.7
-        for i in range(n):
-            a = i * 2 * math.pi / n
-            p += _wall_segment(math.cos(a) * rad, math.sin(a) * rad,
-                               rad * 2 * math.pi / n * 0.92, 1.0, mats, a + math.pi / 2)
-        p += _tower(0.2, 0.3, 0.7, 3.4, mats)
-        p += _church(-1.2, 0.5, mats)
-        for i in range(4):
-            a = i * math.pi / 2 + 0.4
-            p += _house(math.cos(a) * 1.7, math.sin(a) * 1.7, 0.95, 0.95, 1.1, mats, a)
+        n = 9 + variant
+        rad = jit(2.7, 0.92, 1.08)
+        for (px, py, a) in ring(n, rad):
+            p += _wall_segment(px, py, rad * 2 * math.pi / n * 0.92, 1.0, mats, a + math.pi / 2)
+        p += _tower(0.2, 0.3, jit(0.7), jit(3.4), mats)
+        p += _church(-jit(1.2), jit(0.5), mats, math.radians(variant * 30))
+        for (hx, hy, a) in ring(4 + variant, jit(1.7, 0.9, 1.1)):
+            p += _house(hx, hy, jit(0.95), jit(0.95), jit(1.1), mats, a)
     elif kind == 'town':
-        p += _tower(0, 0, 0.55, 2.8, mats)
-        p += _house(-1.3, 0.6, 1.0, 1.0, 1.15, mats)
-        p += _house(1.2, -0.7, 1.0, 1.0, 1.1, mats, 0.5)
-        p += _house(0.4, 1.3, 0.9, 0.9, 1.0, mats, 1.0)
+        p += _tower(0, 0, jit(0.55), jit(2.8), mats)
+        for (hx, hy, a) in ring(3 + variant, jit(1.4, 0.9, 1.15)):
+            p += _house(hx, hy, jit(1.0), jit(1.0), jit(1.1), mats, a)
     elif kind == 'castle':
-        p += _tower(0, 0, 0.95, 3.8, mats)
+        p += _tower(0, 0, jit(0.95), jit(3.8), mats)
         for i in range(4):
-            a = i * math.pi / 2 + math.pi / 4
-            p += _wall_segment(math.cos(a) * 1.5, math.sin(a) * 1.5, 2.6, 1.0, mats,
-                               a + math.pi / 2)
+            a = i * math.pi / 2 + math.pi / 4 + variant * 0.12
+            p += _wall_segment(math.cos(a) * jit(1.5), math.sin(a) * jit(1.5),
+                               jit(2.6), jit(1.0), mats, a + math.pi / 2)
     elif kind == 'port':
-        p += _house(-1.3, 0.5, 1.0, 1.0, 1.1, mats)
-        p += _house(0.2, 0.8, 0.9, 0.9, 1.0, mats, 0.6)
-        p += _house(1.4, 0.3, 1.0, 1.0, 1.15, mats, -0.4)
-        p += _dock(0, -1.3, mats)
+        for (hx, hy, a) in ring(3 + variant, jit(1.2, 0.9, 1.2)):
+            p += _house(hx, hy, jit(1.0), jit(1.0), jit(1.1), mats, a)
+        p += _dock(0, jit(-1.3), mats)
     else:  # village
-        p += _house(-0.8, 0, 0.95, 0.95, 1.0, mats)
-        p += _house(0.9, 0.5, 0.9, 0.9, 1.0, mats, 0.5)
+        for (hx, hy, a) in ring(2 + variant, jit(0.95, 0.9, 1.2)):
+            p += _house(hx, hy, jit(0.95), jit(0.95), jit(1.0), mats, a)
     return p
 
 
@@ -486,24 +492,28 @@ def place(locations, depth, height_at, protos, out_dir, bounds):
     created = []
     for loc in locations:
         kind, pol = loc['type'], loc['polity_id']
-        proto = protos.get((kind, pol))
+        h = hash(loc['id']) & 0xFFFFFFFF
+        variant = h % 3
+        proto = protos.get((kind, pol, variant))
         if proto is None:
-            parts = build_kind(kind, polity_materials(pol))
-            proto = join_parts(parts, 'prefab_%s_%s' % (kind, pol))
-            protos[(kind, pol)] = proto
+            parts = build_kind(kind, polity_materials(pol), variant)
+            proto = join_parts(parts, 'prefab_%s_%s_v%d' % (kind, pol, variant))
+            protos[(kind, pol, variant)] = proto
         obj = proto.copy()
         obj.data = proto.data
         obj.name = 'settle_%s' % loc['id']
         nx, ny = merc_norm(loc['lon'], loc['lat'], bounds)
         z = height_at(nx, ny)
         obj.location = ((nx - 0.5) * WORLD_WIDTH, (0.5 - ny) * depth, z)
-        s = SETTLEMENT_SCALE
+        s = SETTLEMENT_SCALE * (0.92 + ((h >> 8) % 17) / 100.0)
         obj.scale = (s, s, s)
+        obj.rotation_euler[2] = ((h >> 16) % 360) * math.pi / 180.0
         bpy.context.collection.objects.link(obj)
         created.append(obj)
-        placements.append(dict(id=loc['id'], kind=kind, polity=pol,
+        placements.append(dict(id=loc['id'], kind=kind, polity=pol, variant=variant,
                                x=round(obj.location.x, 3), y=round(obj.location.y, 3),
-                               z=round(z, 3), scale=s, rot=0.0))
+                               z=round(z, 3), scale=round(s, 3),
+                               rot=round(obj.rotation_euler[2], 4)))
     with open(os.path.join(out_dir, 'placement.json'), 'w', encoding='utf-8') as f:
         json.dump(dict(world_width=WORLD_WIDTH, world_depth=depth,
                        height_exaggeration=HEIGHT_EXAGGERATION,
@@ -591,13 +601,16 @@ def main():
         bobj = build_borders(borders, make_height_sampler(data), depth, bounds)
         print('边界色带 %d 个物体' % len(bobj))
 
-    # 逐等级导出聚落预制件（取每种等级的第一个）
+    # 逐等级 x 变体导出预制件（只用佛罗伦萨的配色，其余按需在场景里替换材质）
     done = set()
-    for (kind, pol), obj in protos.items():
-        if kind in done:
+    for (kind, pol, variant), obj in protos.items():
+        if pol != 'pol_firenze':
             continue
-        done.add(kind)
-        export_fbx(os.path.join(out_dir, 'settle_%s.fbx' % kind), [obj])
+        name = 'settle_%s_v%d.fbx' % (kind, variant)
+        if name in done:
+            continue
+        done.add(name)
+        export_fbx(os.path.join(out_dir, name), [obj])
 
     for obj in protos.values():
         bpy.data.objects.remove(obj, do_unlink=True)
