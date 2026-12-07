@@ -68,6 +68,8 @@ NAME_MAP = {
     'pol_marinid': [('Morocco', 1400)],
     # 1400 年数据集把南意大利本土与西西里岛都叫 Sicily，用纬度过滤器只取本土
     'pol_naples': [('Sicily', 1400)],
+    'pol_moldavia': [('Moldova', 1400)],
+    'pol_tlemcen': [('Zayyanid Caliphate', 1492)],
 }
 
 

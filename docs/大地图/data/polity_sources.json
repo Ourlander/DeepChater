@@ -240,9 +240,11 @@
    "confidence": "史料"
   },
   "pol_tlemcen": {
-   "boundary": "approximate",
-   "method": "nearest-node",
-   "confidence": "推测"
+   "boundary": "historical",
+   "dataset": "historical-basemaps",
+   "year": 1492,
+   "feature": "Zayyanid Caliphate",
+   "confidence": "史料"
   },
   "pol_cyprus": {
    "boundary": "historical",
@@ -286,9 +288,11 @@
    "confidence": "史料"
   },
   "pol_moldavia": {
-   "boundary": "approximate",
-   "method": "nearest-node",
-   "confidence": "推测"
+   "boundary": "historical",
+   "dataset": "historical-basemaps",
+   "year": 1400,
+   "feature": "Moldova",
+   "confidence": "史料"
   },
   "pol_crimea": {
    "boundary": "historical",
