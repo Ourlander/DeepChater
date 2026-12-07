@@ -291,10 +291,13 @@ def _dock(x, y, mats):
     return [_box((3.0, 1.0, 0.16), (x, y, 0.10), mats['wood'])]
 
 
+TERRACE_R = {}
+
+
 def _terrace(radius, mats):
     """定居点基座：把地面找平，避免房子和城墙在斜坡上悬空。用土色，别像石盘。"""
-    bpy.ops.mesh.primitive_cylinder_add(vertices=18, radius=radius, depth=0.7,
-                                        location=(0, 0, -0.18))
+    bpy.ops.mesh.primitive_cylinder_add(vertices=18, radius=radius, depth=3.0,
+                                        location=(0, 0, -1.33))
     t = bpy.context.object
     t.name = 'terrace'
     t.data.materials.append(mats['earth'])
@@ -386,6 +389,7 @@ def build_kind(kind, mats, variant=0):
         n = 11 + variant
         rad = jit(3.0, 0.92, 1.08)
         p.append(_terrace(rad + 0.7, mats))
+        TERRACE_R[(kind, variant)] = rad + 0.7
         ring_pts = ring(n, rad)
         for i, (px, py, a) in enumerate(ring_pts):
             if i == 0:                       # 留出城门位置
@@ -401,6 +405,7 @@ def build_kind(kind, mats, variant=0):
         n = 9 + variant
         rad = jit(2.7, 0.92, 1.08)
         p.append(_terrace(rad + 0.6, mats))
+        TERRACE_R[(kind, variant)] = rad + 0.6
         ring_pts = ring(n, rad)
         for i, (px, py, a) in enumerate(ring_pts):
             if i == 0:
@@ -414,6 +419,7 @@ def build_kind(kind, mats, variant=0):
             p += _house(hx, hy, jit(0.95), jit(0.95), jit(1.1), mats, a)
     elif kind == 'town':
         p.append(_terrace(2.0, mats))
+        TERRACE_R[(kind, variant)] = 2.0
         # 意大利城镇多带城墙，给一圈矮墙和一个城门
         n = 6
         rad = 1.6
@@ -430,6 +436,7 @@ def build_kind(kind, mats, variant=0):
             p += _house(hx, hy, jit(0.9), jit(0.9), jit(1.0), mats, a)
     elif kind == 'castle':
         p.append(_terrace(2.1, mats))
+        TERRACE_R[(kind, variant)] = 2.1
         p += _tower(0, 0, jit(0.95), jit(3.8), mats, flag=True, style=variant)
         rad = 1.5
         for i in range(4):
@@ -442,11 +449,13 @@ def build_kind(kind, mats, variant=0):
             p += _wall_segment(gx, gy, jit(2.6), jit(1.0), mats, a + math.pi / 2)
     elif kind == 'port':
         p.append(_terrace(1.7, mats))
+        TERRACE_R[(kind, variant)] = 1.7
         for (hx, hy, a) in ring(3 + variant, jit(1.2, 0.9, 1.2)):
             p += _house(hx, hy, jit(1.0), jit(1.0), jit(1.1), mats, a)
         p += _dock(0, jit(-1.3), mats)
     else:  # village
         p.append(_terrace(1.25, mats))
+        TERRACE_R[(kind, variant)] = 1.25
         for (hx, hy, a) in ring(2 + variant, jit(0.95, 0.9, 1.2)):
             p += _house(hx, hy, jit(0.95), jit(0.95), jit(1.0), mats, a)
     return p, gate
@@ -759,10 +768,20 @@ def place(locations, depth, height_at, protos, out_dir, bounds):
         obj.data = proto.data
         obj.name = 'settle_%s' % loc['id']
         nx, ny = merc_norm(loc['lon'], loc['lat'], bounds)
-        z = height_at(nx, ny)
         cx, cy = (nx - 0.5) * WORLD_WIDTH, (0.5 - ny) * depth
-        obj.location = (cx, cy, z)
+        # 台基要盖住整个footprint：取圆周上的地形最高点作为落位高度，
+        # 否则坡上会出现「半边悬空 / 地形冒出顶面」。
         s = SETTLEMENT_SCALE * (0.92 + ((h >> 8) % 17) / 100.0)
+        r_local = TERRACE_R.get((kind, variant), 0.0) * s
+        z = height_at(nx, ny)
+        if r_local > 0.05:
+            for k in range(16):
+                a = 2 * math.pi * k / 16
+                sx = cx + math.cos(a) * r_local
+                sy = cy + math.sin(a) * r_local
+                z = max(z, height_at(sx / WORLD_WIDTH + 0.5, 0.5 - sy / depth))
+            z += 0.2 * s     # 安全余量：陡坡上地形可能顶出台基顶面
+        obj.location = (cx, cy, z)
         obj.scale = (s, s, s)
         rot = ((h >> 16) % 360) * math.pi / 180.0
         obj.rotation_euler[2] = rot
@@ -777,6 +796,7 @@ def place(locations, depth, height_at, protos, out_dir, bounds):
                                x=round(obj.location.x, 3), y=round(obj.location.y, 3),
                                z=round(z, 3), scale=round(s, 3),
                                rot=round(rot, 4),
+                               terrace_r=round(TERRACE_R.get((kind, variant), 0.0) * s, 3),
                                gate=[round(gates[loc['id']][0], 3),
                                      round(gates[loc['id']][1], 3)] if loc['id'] in gates else None))
     with open(os.path.join(out_dir, 'placement.json'), 'w', encoding='utf-8') as f:

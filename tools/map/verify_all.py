@@ -37,6 +37,7 @@ CHECKS = [
     ('增量重绘一致性', ['tools/map/bench_state_redraw.py']),
     ('运行时寻路', ['tools/map/check_router.py']),
     ('兵人对照用例', ['tools/map/run_unit_cases.py']),
+    ('基座贴地', ['tools/map/check_base_contact.py']),
 ]
 
 
