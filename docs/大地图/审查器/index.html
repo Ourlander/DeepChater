@@ -67,6 +67,12 @@
     <button data-scene="2">三级 局部</button>
     <button data-scene="3">三级 转盘</button>
   </div>
+  <div id="modes" style="display:flex;gap:6px;margin:8px 0 4px">
+    <button data-mode="political" class="on">政治</button>
+    <button data-mode="terrain">地形</button>
+    <button data-mode="infra">道路水系</button>
+    <button data-mode="pop">人口</button>
+  </div>
 
   <div class="row">
     <button id="fit">适应窗口</button>
@@ -105,6 +111,15 @@
 <script src="units_render.js"></script>
 <script>
 // groundKm = 该级整张图覆盖的地面宽度（公里），用于跨级换算
+window.onerror = function (msg, src, line) {
+  const el = document.getElementById('perf');
+  if (el) {
+    el.style.display = 'block';
+    el.style.color = '#ff9a9a';
+    el.textContent = 'JS 错误: ' + msg + ' @' + line;
+  }
+};
+
 const SCENES = [
   {
     name: '一级 · 欧洲政治图 1450',
@@ -185,6 +200,36 @@ const legendEl = document.getElementById('legend');
 const autoBox = document.getElementById('auto');
 
 let scene = 0, layerIdx = 0, scale = 1, tx = 0, ty = 0;
+let mapMode = 'political';
+
+// 人口模式：每个二级省格按最近聚落的人口取色（现代人口，非 1450 实况）
+function buildPopColors() {
+  const P2 = window.L1_PROVINCES_LOD2;
+  const PL = window.L1_PLACES;
+  if (!P2 || !PL || P2.__popc) return;
+  const places = PL.places;
+  const cols = new Uint8Array(P2.provinces.length * 3);
+  const mix = (a, b, t) => a + (b - a) * t;
+  for (let i = 0; i < P2.provinces.length; i++) {
+    const c = P2.provinces[i].cell || [];
+    if (!c.length) continue;
+    let cx = 0, cy = 0;
+    for (const p of c) { cx += p[0]; cy += p[1]; }
+    cx /= c.length; cy /= c.length;
+    let best = 1e9, pop = 0;
+    for (const q of places) {
+      const dx = (q.lon - cx) * Math.cos(cy * Math.PI / 180);
+      const dy = q.lat - cy;
+      const d = dx * dx + dy * dy;
+      if (d < best) { best = d; pop = q.pop; }
+    }
+    const t = Math.max(0, Math.min(1, Math.log10(Math.max(1, pop)) / Math.log10(2000000)));
+    cols[i * 3] = Math.round(mix(238, 140, t));
+    cols[i * 3 + 1] = Math.round(mix(230, 45, t));
+    cols[i * 3 + 2] = Math.round(mix(208, 45, t));
+  }
+  P2.__popc = cols;
+}
 let baseW = 3200, baseH = 2000, front = 0, switching = false;
 let dragging = false, lastX = 0, lastY = 0;
 
@@ -400,7 +445,7 @@ function drawL2Vectors(ctx, W, H) {
         if (i === 0) ctx.moveTo(s[0], s[1]); else ctx.lineTo(s[0], s[1]);
       });
     }
-    ctx.lineWidth = cls === 'main' ? 1.5 : 0.9;
+    ctx.lineWidth = (cls === 'main' ? 1.5 : 0.9) * (mapMode === 'infra' ? 1.8 : 1);
     ctx.strokeStyle = cls === 'main' ? 'rgba(192,150,88,0.95)' : 'rgba(158,124,78,0.8)';
     ctx.stroke();
   }
@@ -720,7 +765,9 @@ function renderVector() {
 
   // 全欧地形：2400 km 内渐显，multiply 只叠起伏不盖政体色
   if (l1terrainReady && km < 2400 && scene === 0) {
-    const a1 = Math.max(0, Math.min(1.0, (2400 - km) / 1200));
+    const a1 = Math.max(0, Math.min(1.0, (2400 - km) / 1200)) *
+    (mapMode === 'terrain' ? 1.0 : mapMode === 'pop' ? 0.45 :
+     mapMode === 'infra' ? 0.6 : 1.0);
     ctx.save();
     ctx.globalAlpha = a1;
     ctx.globalCompositeOperation = 'multiply';
@@ -746,7 +793,8 @@ function renderVector() {
 
   // 意大利范围 z9 地形：近景叠在全欧地形之上，补清晰度
   if (l1italyReady && km < 600) {
-    const a2 = Math.max(0, Math.min(1, (600 - km) / 250));
+    const a2 = Math.max(0, Math.min(1, (600 - km) / 250)) *
+    (mapMode === 'terrain' ? 1.0 : mapMode === 'pop' ? 0.45 : 0.7);
     ctx.save();
     ctx.globalAlpha = a2;
     ctx.globalCompositeOperation = 'multiply';
@@ -755,7 +803,9 @@ function renderVector() {
   }
 
   // 政体填色（裁到陆地内，避免把海面染色）
-  const polAlpha = km < 350 ? 0.56 : 0.70;   // 近景让地形多透一些
+  const polAlpha = (km < 350 ? 0.56 : 0.70) *
+    (mapMode === 'political' ? 1 : mapMode === 'terrain' ? 0.16 :
+     mapMode === 'infra' ? 0.06 : 0);
   if (LAND) {
     ctx.save();
     landPath();
@@ -770,7 +820,7 @@ function renderVector() {
       }
       ctx.closePath();
     }
-    ctx.fillStyle = `rgba(${p.color[0]},${p.color[1]},${p.color[2]},0.78)`;
+    ctx.fillStyle = `rgba(${p.color[0]},${p.color[1]},${p.color[2]},${polAlpha})`;
     ctx.fill('evenodd');
   }
   if (LAND) ctx.restore();
@@ -807,6 +857,7 @@ function renderVector() {
       }
       ctx.closePath();
       if (km > 650) {
+        if (mapMode === 'infra') continue;
         const fa = (i % 2 === 0) ? 0.075 : 0.06;
         ctx.fillStyle = (i % 2 === 0)
           ? `rgba(255,255,255,${(fa * Math.max(0.15, lod1Alpha)).toFixed(3)})`
@@ -831,6 +882,7 @@ function renderVector() {
   // LOD2：1600 km 以内换成 3410 个二级省格（全欧）
   const P2 = window.L1_PROVINCES_LOD2;
   if (P2 && !P2.__bb) {
+    setTimeout(buildPopColors, 300);
     // 预计算每个格子的图像像素包围盒（只算一次），用于视口裁剪
     const toImg = (lon, lat) => window.VEC.imageXY(lon, lat, baseW, baseH);
     P2.__bb = P2.provinces.map(function (pv) {
@@ -888,10 +940,15 @@ function renderVector() {
           if (k === 0) ctx.moveTo(q[0], q[1]); else ctx.lineTo(q[0], q[1]);
         }
         ctx.closePath();
+        if (mapMode === 'infra') continue;
         const fa2 = (i % 2 === 0) ? 0.07 : 0.055;
-        ctx.fillStyle = (i % 2 === 0)
-          ? `rgba(255,255,255,${(fa2 * Math.max(0.15, lod2Alpha)).toFixed(3)})`
-          : `rgba(0,0,0,${(fa2 * Math.max(0.15, lod2Alpha)).toFixed(3)})`;
+        if (mapMode === 'pop' && P2.__popc) {
+          ctx.fillStyle = `rgba(${P2.__popc[i * 3]},${P2.__popc[i * 3 + 1]},${P2.__popc[i * 3 + 2]},0.9)`;
+        } else {
+          ctx.fillStyle = (i % 2 === 0)
+            ? `rgba(255,255,255,${(fa2 * Math.max(0.15, lod2Alpha)).toFixed(3)})`
+            : `rgba(0,0,0,${(fa2 * Math.max(0.15, lod2Alpha)).toFixed(3)})`;
+        }
         ctx.fill();
       }
     }
@@ -1076,7 +1133,7 @@ function renderVector() {
         if (i === 0) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]);
       }
     }
-    ctx.lineWidth = Math.max(0.9, Math.min(1.8, 900 / km));
+    ctx.lineWidth = Math.max(0.9, Math.min(1.8, 900 / km)) * (mapMode === 'infra' ? 1.8 : 1);
     ctx.strokeStyle = 'rgba(150,112,66,0.9)';
     ctx.stroke();
 
@@ -1393,7 +1450,30 @@ function render() {
     `<div><span class="sw" style="background:${c}"></span>${t}</div>`).join('');
   document.getElementById('kmv').textContent = Math.round(screenKm());
   document.getElementById('zv').textContent = scale.toFixed(2);
-  document.querySelectorAll('.tabs button').forEach(b =>
+
+
+  // ?mode=pop 等：初始地图模式
+(function () {
+  const m = new URLSearchParams(location.search).get('mode');
+  if (!m) return;
+  setTimeout(function () {
+    mapMode = m;
+    document.querySelectorAll('#modes button').forEach(function (x) {
+      x.classList.toggle('on', x.dataset.mode === m);
+    });
+    renderVector();
+  }, 600);
+})();
+
+document.querySelectorAll('#modes button').forEach(b =>
+  b.addEventListener('click', () => {
+    mapMode = b.dataset.mode;
+    document.querySelectorAll('#modes button').forEach(x =>
+      x.classList.toggle('on', x === b));
+    renderVector();
+  }));
+
+document.querySelectorAll('.tabs button').forEach(b =>
     b.classList.toggle('on', Number(b.dataset.scene) === scene));
   document.getElementById('mode').textContent =
     '图层：' + (layerIdx % s.layers.length + 1) + '/' + s.layers.length;
