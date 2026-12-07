@@ -43,4 +43,24 @@
   }
 
   window.VEC = { imageXY, proj, data: D };
+
+  // 通用 LCC：给二级/三级的经纬度叠加用（传自己的 bounds）
+  const fitCache = new Map();
+  window.LCC = {
+    imageXY(lon, lat, W, H, bounds) {
+      const p = proj(lon, lat);
+      const cs = [proj(bounds[0], bounds[1]), proj(bounds[2], bounds[3]),
+                  proj(bounds[0], bounds[3]), proj(bounds[2], bounds[1])];
+      const x0 = Math.min(...cs.map(c => c[0])), x1 = Math.max(...cs.map(c => c[0]));
+      const y0 = Math.min(...cs.map(c => c[1])), y1 = Math.max(...cs.map(c => c[1]));
+      const key = bounds.join(',') + '|' + W + 'x' + H;
+      let c = fitCache.get(key);
+      if (!c) {
+        const S = Math.min(W / (x1 - x0), H / (y1 - y0));
+        c = { S, OX: (W - (x1 - x0) * S) / 2, OY: (H - (y1 - y0) * S) / 2, x0, y0 };
+        fitCache.set(key, c);
+      }
+      return [(p[0] - c.x0) * c.S + c.OX, H - ((p[1] - c.y0) * c.S + c.OY)];
+    }
+  };
 })();

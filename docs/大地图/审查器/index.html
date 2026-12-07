@@ -62,6 +62,7 @@
     <button data-scene="0" class="on">一级 欧洲</button>
     <button data-scene="1">二级 托斯卡纳</button>
     <button data-scene="2">三级 局部</button>
+    <button data-scene="3">三级 转盘</button>
   </div>
 
   <div class="row">
@@ -85,6 +86,8 @@
 <script src="labels.js"></script>
 <script src="vector_l1.js"></script>
 <script src="vec.js"></script>
+<script src="units.js"></script>
+<script src="units_render.js"></script>
 <script>
 // groundKm = 该级整张图覆盖的地面宽度（公里），用于跨级换算
 const SCENES = [
@@ -134,9 +137,23 @@ const SCENES = [
       ['#6b7280', '边界为贴地细线']
     ],
     info: [['聚落', '87'], ['有城门', '47'], ['预制件', '20 个 FBX'], ['地形', '2221×2406']]
-  }
+  },
+  {
+    name: '三级 · 转盘（左右拖拽旋转）',
+    groundKm: 260,
+    bounds: [9.55, 42.2, 12.6, 44.6],
+    turntable: { frames: 12, pattern: '../toscana/campaign/turntable/turn_%02d.png' },
+    layers: [
+      { src: '../toscana/campaign/turntable/turn_00.png', label: '拖拽左右旋转视角（12 帧）' }
+    ],
+    legend: [
+      ['#c56a6a', '聚落按政体配色'],
+      ['#b9a06a', '道路吸附城门、沿地形绕行'],
+      ['#6b7280', '边界为贴地细线']
+    ],
+    info: [['帧数', '12'], ['聚落', '87'], ['地形', '2221×2406']]
+  },
 ];
-
 // 跨级阈值（屏幕宽度对应的地面公里数），带滞回，避免来回跳
 const T_IN =  [420, 95];    // 一级→二级、二级→三级
 const T_OUT = [900, 160];   // 二级→一级、三级→二级
@@ -207,6 +224,21 @@ function renderLabels() {
 // ---- 一级图矢量渲染：放大到一定程度后改画真实边界，避免位图糊 ----
 const vecCanvas = document.getElementById('vec');
 let vecOn = false;
+let unitsOn = true;
+let lastTs = 0;
+
+function startUnitsLoop() {
+  requestAnimationFrame(function tick(ts) {
+    const dt = lastTs ? Math.min(100, ts - lastTs) : 16;
+    lastTs = ts;
+    if (scene === 1 && unitsOn && window.UNITS_RENDER) {
+      window.UNITS_RENDER.step(dt);
+      renderVector();
+    }
+    requestAnimationFrame(tick);
+  });
+}
+startUnitsLoop();
 
 function vectorActive() {
   return scene === 0 && window.VEC && screenKm() < 1800;
@@ -227,6 +259,11 @@ function renderVector() {
 
   const active = vectorActive();
   vecOn = active;
+  if (scene === 1 && unitsOn && window.UNITS_RENDER) {
+    layers[front].querySelector('img').style.opacity = '1';
+    window.UNITS_RENDER.draw(ctx, W, H, tx, ty, scale, baseW, baseH, [9.55, 42.2, 12.6, 44.6], true);
+    return;
+  }
   if (!active) {
     layers[front].querySelector('img').style.opacity = '1';
     return;
@@ -396,6 +433,14 @@ function applyLayer(keepView) {
   img.src = l.src;
 }
 
+function imgSrcForFrame(n) {
+  const tt = cur().turntable;
+  if (!tt) return;
+  const src = tt.pattern.replace('%02d', String(n).padStart(2, '0'));
+  const img = imgs[front];
+  img.src = src;
+}
+
 function fit() {
   const r = stage.getBoundingClientRect();
   const s = Math.min(r.width / baseW, r.height / baseH) * 0.96;
@@ -425,12 +470,25 @@ stage.addEventListener('wheel', e => {
   zoomAt(e.clientX - r.left, e.clientY - r.top, e.deltaY < 0 ? 1.18 : 1 / 1.18);
 }, { passive: false });
 
+let ttAcc = 0, ttFrame = 0;
 stage.addEventListener('pointerdown', e => {
   dragging = true; lastX = e.clientX; lastY = e.clientY;
   stage.classList.add('dragging'); stage.setPointerCapture(e.pointerId);
 });
 stage.addEventListener('pointermove', e => {
   if (!dragging) return;
+  if (cur().turntable) {
+    ttAcc += e.clientX - lastX;
+    lastX = e.clientX; lastY = e.clientY;
+    const per = 26;
+    while (Math.abs(ttAcc) >= per) {
+      const step = Math.sign(ttAcc);
+      ttFrame = (ttFrame + step + cur().turntable.frames) % cur().turntable.frames;
+      ttAcc -= step * per;
+      imgSrcForFrame(ttFrame);
+    }
+    return;
+  }
   tx += e.clientX - lastX; ty += e.clientY - lastY;
   lastX = e.clientX; lastY = e.clientY; render();
 });
@@ -448,6 +506,12 @@ document.querySelectorAll('.tabs button').forEach(b =>
 document.getElementById('fit').onclick = () => { fit(); render(); };
 document.getElementById('reset').onclick = () => { scene = 0; layerIdx = 0; applyLayer(false); };
 document.getElementById('mode').onclick = () => { layerIdx++; applyLayer(true); };
+const unitsBtn = document.getElementById('units');
+if (unitsBtn) unitsBtn.onclick = () => {
+  unitsOn = !unitsOn;
+  unitsBtn.textContent = '兵人：' + (unitsOn ? '开' : '关');
+  renderVector();
+};
 const labBtn = document.getElementById('lab');
 if (labBtn) labBtn.onclick = () => {
   labelsOn = !labelsOn;
@@ -459,11 +523,11 @@ window.addEventListener('keydown', e => {
   if (e.key === '+' || e.key === '=') zoomAt(stage.clientWidth / 2, stage.clientHeight / 2, 1.2);
   if (e.key === '-') zoomAt(stage.clientWidth / 2, stage.clientHeight / 2, 1 / 1.2);
   if (e.key === '0') { fit(); render(); }
-  if (e.key >= '1' && e.key <= '3') switchScene(Number(e.key) - 1);
+  if (e.key >= '1' && e.key <= String(SCENES.length)) switchScene(Number(e.key) - 1);
 });
 
 const h = parseInt((location.hash || '').replace('#', ''), 10);
-if (h >= 1 && h <= 3) scene = h - 1;
+if (h >= 1 && h <= SCENES.length) scene = h - 1;
 applyLayer(false);
 </script>
 </body>

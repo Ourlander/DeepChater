@@ -812,6 +812,46 @@ def render_views(depth, out_dir):
         bpy.ops.render.render(write_still=True)
 
 
+def render_turntable(depth, out_dir, frames=12, width=900, height=560):
+    """绕地图中心渲染转盘帧，供审查器拖拽查看不同角度。"""
+    scene = bpy.context.scene
+    scene.render.engine = 'BLENDER_EEVEE_NEXT'
+    scene.render.resolution_x = width
+    scene.render.resolution_y = height
+    scene.eevee.taa_render_samples = 24
+    scene.view_settings.view_transform = 'Standard'
+
+    cam = bpy.data.objects.get('Cam')
+    if cam is None:
+        cam_data = bpy.data.cameras.new('Cam')
+        cam = bpy.data.objects.new('Cam', cam_data)
+        bpy.context.collection.objects.link(cam)
+        scene.camera = cam
+    cam.data.lens = 38
+
+    from mathutils import Vector
+
+    def look_at(camera, target):
+        d = Vector(target) - camera.location
+        camera.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler()
+
+    radius = WORLD_WIDTH * 1.02
+    height = WORLD_WIDTH * 0.52
+    out = os.path.join(out_dir, 'turntable')
+    os.makedirs(out, exist_ok=True)
+    for k in range(frames):
+        a = 2 * math.pi * k / frames
+        cam.location = (radius * math.sin(a), -radius * math.cos(a), height)
+        look_at(cam, (0, 0, 0))
+        scene.render.filepath = os.path.join(out, 'turn_%02d.png' % k)
+        bpy.ops.render.render(write_still=True)
+    with open(os.path.join(out_dir, 'turntable.json'), 'w', encoding='utf-8') as f:
+        json.dump(dict(frames=frames, width=width, height=height,
+                       note='绕地图中心的转盘帧，审查器拖拽查看四向角度'),
+                  f, ensure_ascii=False, indent=1)
+    print('转盘帧 %d 张已输出' % frames)
+
+
 def main():
     args = parse_args()
     clear_scene()
@@ -885,6 +925,9 @@ def main():
                              axis_forward='-Z', axis_up='Y', object_types={'MESH'})
 
     render_views(depth, out_dir)
+    frames = int(args.get('turntable') or 0)
+    if frames > 0:
+        render_turntable(depth, out_dir, frames=frames)
     print('CAMPAIGN_SCENE_PASS 聚落 %d 个，预制件 %d 种' % (len(created), len(done)))
 
 
