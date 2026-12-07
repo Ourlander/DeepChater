@@ -105,14 +105,32 @@ def main():
         a[0] += mn[0]
         a[1] += mn[1]
         a[2] += 1
+    # 行省标签落在“治所”而不是几何重心：重心常落在省界边上
+    TIER = {'capital': 0, 'city': 1, 'town': 2, 'port': 3}
+    seat = {}
+    for l in locs:
+        pid = l.get('province_id')
+        mn = l.get('map_norm')
+        if not pid or not mn:
+            continue
+        cur = seat.get(pid)
+        rank = TIER.get(l['type'], 9)
+        if cur is None or rank < cur[0]:
+            seat[pid] = (rank, mn[0], mn[1], l['name_zh'])
     province_out = []
     for p in provinces.values():
         a = prov_acc.get(p['id'])
-        if not a or not a[2]:
+        s0 = seat.get(p['id'])
+        if s0:
+            x, y = s0[1], s0[2]
+        elif a and a[2]:
+            x, y = a[0] / a[2], a[1] / a[2]
+        else:
             continue
         province_out.append(dict(
             id=p['id'], n=p.get('name_zh', p['id']), pol=p.get('polity_id'),
-            x=round(a[0] / a[2], 5), y=round(a[1] / a[2], 5),
+            x=round(x, 5), y=round(y, 5),
+            seat=s0[3] if s0 else None,
         ))
     province_out.sort(key=lambda x: -x['n'].__len__())
 
