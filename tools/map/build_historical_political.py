@@ -201,17 +201,35 @@ def main():
                      pidx.get(l['polity_id'], -1)] for l in locs], dtype=np.float64)
     valid = pts[:, 2] >= 0
     pts = pts[valid]
+    # 这些政体在数据集里的归属是错的（例如 1492 的法国包括了 1450 的勃艮第），
+    # 所以在真实多边形画完之后，用它们的最近地点区域盖回去。
+    OVERRIDE = {
+        'pol_burgundy', 'pol_savoy', 'pol_milan', 'pol_genoa', 'pol_naples',
+        'pol_florence', 'pol_siena', 'pol_lucca', 'pol_mantua', 'pol_ferrara', 'pol_urbino',
+    }
+    OVERRIDE_RADIUS = 6.0
+
     X, Y = np.meshgrid(np.arange(gw) + 0.5, np.arange(gh) + 0.5)
     d2 = (X[..., None] - pts[:, 0]) ** 2 + (Y[..., None] - pts[:, 1]) ** 2
     nearest = np.argmin(d2, axis=2)
-    idx_grid = pts[nearest, 2].astype(np.int16)
+    voro_grid = pts[nearest, 2].astype(np.int16)
+    voro_d = np.sqrt(np.take_along_axis(d2, nearest[..., None], axis=2)[..., 0])
     del d2, nearest
+
+    idx_grid = voro_grid.copy()
 
     # 再用数据集里的真实边界覆盖大国
     for pid in matched:
         img = draw_polys(NAME_MAP[pid], pidx[pid])
         if img is not None:
             idx_grid[np.array(img) > 0] = pidx[pid]
+
+    # 最后把被真实多边形"吞掉"的小邦盖回来
+    for pid in OVERRIDE:
+        if pid not in pidx:
+            continue
+        i = pidx[pid]
+        idx_grid[(voro_grid == i) & (voro_d <= OVERRIDE_RADIUS)] = i
 
     # 陆地遮罩（全分辨率）
     mask = Image.new('L', (W, H), 0)

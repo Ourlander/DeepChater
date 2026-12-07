@@ -160,6 +160,10 @@ EXTRA_ROADS = [
     ('loc_bastia', 'loc_ajaccio', 'land'),
     ('loc_bastia', 'loc_genoa', 'sea'),
     ('loc_malta', 'loc_palermo', 'sea'),
+    ('loc_besancon', 'loc_basel', 'land'),
+    ('loc_besancon', 'loc_dijon', 'land'),
+    ('loc_luxembourg', 'loc_strasbourg', 'land'),
+    ('loc_luxembourg', 'loc_bruges', 'land'),
 ]
 
 
@@ -200,6 +204,8 @@ REGIONS = [
 # id, 中文名, 本地名, 首都 location id, 类型, 统治者, 可信度, 备注
 POLITIES = [
     ('pol_france', '法兰西王国', 'Royaume de France', 'loc_paris', 'kingdom', '查理七世', '史料', ''),
+    ('pol_burgundy', '勃艮第公国', 'Duché de Bourgogne', 'loc_dijon', 'duchy', '好人菲利普', '史料',
+     '1450 年为独立强权；1477 年绝嗣后分裂给哈布斯堡与法国'),
     ('pol_england', '英格兰王国', 'Kingdom of England', 'loc_london', 'kingdom', '亨利六世', '史料',
      '1450 年仍在法国保有加来与部分领地'),
     ('pol_scotland', '苏格兰王国', 'Kingdom of Scotland', 'loc_edinburgh', 'kingdom', '詹姆斯二世', '史料', ''),
@@ -285,7 +291,7 @@ LOCATIONS = [
     ('loc_marseille', '马赛', 'Marseille', 5.37, 43.30, 'port', 'pol_france', 'reg_france', 'B'),
     ('loc_avignon', '阿维尼翁', 'Avignon', 4.81, 43.95, 'city', 'pol_papal', 'reg_france', 'C'),
     ('loc_lyon', '里昂', 'Lyon', 4.84, 45.76, 'city', 'pol_france', 'reg_france', 'B'),
-    ('loc_dijon', '第戎', 'Dijon', 5.04, 47.32, 'city', 'pol_france', 'reg_france', 'C'),
+    ('loc_dijon', '第戎', 'Dijon', 5.04, 47.32, 'city', 'pol_burgundy', 'reg_france', 'C'),
     ('loc_troyes', '特鲁瓦', 'Troyes', 4.07, 48.30, 'town', 'pol_france', 'reg_france', 'C'),
     ('loc_paris', '巴黎', 'Paris', 2.35, 48.86, 'capital', 'pol_france', 'reg_france', 'B'),
     ('loc_orleans', '奥尔良', 'Orléans', 1.90, 47.90, 'city', 'pol_france', 'reg_france', 'C'),
@@ -301,9 +307,11 @@ LOCATIONS = [
     ('loc_edinburgh', '爱丁堡', 'Edinburgh', -3.19, 55.95, 'capital', 'pol_scotland', 'reg_britain', 'C'),
     ('loc_dublin', '都柏林', 'Dublin', -6.26, 53.35, 'city', 'pol_england', 'reg_britain', 'C'),
     # 低地
-    ('loc_bruges', '布鲁日', 'Bruges', 3.22, 51.21, 'port', 'pol_hre', 'reg_lowlands', 'B'),
-    ('loc_ghent', '根特', 'Gent', 3.72, 51.05, 'city', 'pol_hre', 'reg_lowlands', 'C'),
-    ('loc_antwerp', '安特卫普', 'Antwerpen', 4.40, 51.22, 'port', 'pol_hre', 'reg_lowlands', 'C'),
+    ('loc_bruges', '布鲁日', 'Bruges', 3.22, 51.21, 'port', 'pol_burgundy', 'reg_lowlands', 'B'),
+    ('loc_ghent', '根特', 'Gent', 3.72, 51.05, 'city', 'pol_burgundy', 'reg_lowlands', 'C'),
+    ('loc_antwerp', '安特卫普', 'Antwerpen', 4.40, 51.22, 'port', 'pol_burgundy', 'reg_lowlands', 'C'),
+    ('loc_besancon', '贝桑松', 'Besançon', 6.02, 47.24, 'city', 'pol_burgundy', 'reg_france', 'C'),
+    ('loc_luxembourg', '卢森堡', 'Luxembourg', 6.13, 49.61, 'town', 'pol_burgundy', 'reg_lowlands', 'D'),
     ('loc_cologne', '科隆', 'Köln', 6.96, 50.94, 'city', 'pol_hre', 'reg_lowlands', 'B'),
     # 德意志与阿尔卑斯
     ('loc_mainz', '美因茨', 'Mainz', 8.27, 50.00, 'city', 'pol_hre', 'reg_germany', 'C'),

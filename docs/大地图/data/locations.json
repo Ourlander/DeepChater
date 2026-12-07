@@ -448,7 +448,7 @@
     "lon": 5.04,
     "lat": 47.32,
     "type": "city",
-    "polity_id": "pol_france",
+    "polity_id": "pol_burgundy",
     "region_id": "reg_france",
     "tier": "C",
     "map_norm": {
@@ -686,7 +686,7 @@
     "lon": 3.22,
     "lat": 51.21,
     "type": "port",
-    "polity_id": "pol_hre",
+    "polity_id": "pol_burgundy",
     "region_id": "reg_lowlands",
     "tier": "B",
     "map_norm": {
@@ -703,7 +703,7 @@
     "lon": 3.72,
     "lat": 51.05,
     "type": "city",
-    "polity_id": "pol_hre",
+    "polity_id": "pol_burgundy",
     "region_id": "reg_lowlands",
     "tier": "C",
     "map_norm": {
@@ -720,7 +720,7 @@
     "lon": 4.4,
     "lat": 51.22,
     "type": "port",
-    "polity_id": "pol_hre",
+    "polity_id": "pol_burgundy",
     "region_id": "reg_lowlands",
     "tier": "C",
     "map_norm": {
@@ -729,6 +729,40 @@
     },
     "confidence": "史料",
     "lod_min_zoom": 1.5
+  },
+  {
+    "id": "loc_besancon",
+    "name_zh": "贝桑松",
+    "name_local": "Besançon",
+    "lon": 6.02,
+    "lat": 47.24,
+    "type": "city",
+    "polity_id": "pol_burgundy",
+    "region_id": "reg_france",
+    "tier": "C",
+    "map_norm": {
+      "x": 0.396508,
+      "y": 0.5276
+    },
+    "confidence": "史料",
+    "lod_min_zoom": 1.5
+  },
+  {
+    "id": "loc_luxembourg",
+    "name_zh": "卢森堡",
+    "name_local": "Luxembourg",
+    "lon": 6.13,
+    "lat": 49.61,
+    "type": "town",
+    "polity_id": "pol_burgundy",
+    "region_id": "reg_lowlands",
+    "tier": "D",
+    "map_norm": {
+      "x": 0.40069,
+      "y": 0.483794
+    },
+    "confidence": "史料",
+    "lod_min_zoom": 2.0
   },
   {
     "id": "loc_cologne",

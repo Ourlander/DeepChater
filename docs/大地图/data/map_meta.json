@@ -37,9 +37,9 @@
     "distance": "km",
     "time": "day"
   },
-  "node_count": 170,
-  "road_count": 199,
-  "polity_count": 45,
+  "node_count": 172,
+  "road_count": 203,
+  "polity_count": 46,
   "caveats": [
     "政治边界没有可靠公开矢量数据，图上只标实体名与首都，不画精确边界。",
     "道路为战略抽象走廊，不是史实道路的精确走向。",

@@ -2862,5 +2862,57 @@
       ]
     ],
     "lod_min_zoom": 0.0
+  },
+  {
+    "id": "road_0200",
+    "from_id": "loc_besancon",
+    "to_id": "loc_basel",
+    "mode": "land",
+    "km": 123.4,
+    "days": 7,
+    "terrain": "mountains",
+    "danger": 3,
+    "seasonal": false,
+    "waypoints": [],
+    "lod_min_zoom": 0.0
+  },
+  {
+    "id": "road_0201",
+    "from_id": "loc_besancon",
+    "to_id": "loc_dijon",
+    "mode": "land",
+    "km": 74.5,
+    "days": 2,
+    "terrain": "plains",
+    "danger": 1,
+    "seasonal": false,
+    "waypoints": [],
+    "lod_min_zoom": 0.0
+  },
+  {
+    "id": "road_0202",
+    "from_id": "loc_luxembourg",
+    "to_id": "loc_strasbourg",
+    "mode": "land",
+    "km": 164.4,
+    "days": 5,
+    "terrain": "plains",
+    "danger": 1,
+    "seasonal": false,
+    "waypoints": [],
+    "lod_min_zoom": 0.0
+  },
+  {
+    "id": "road_0203",
+    "from_id": "loc_luxembourg",
+    "to_id": "loc_bruges",
+    "mode": "land",
+    "km": 272.3,
+    "days": 9,
+    "terrain": "plains",
+    "danger": 1,
+    "seasonal": false,
+    "waypoints": [],
+    "lod_min_zoom": 0.0
   }
 ]

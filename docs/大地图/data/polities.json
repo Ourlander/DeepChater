@@ -10,6 +10,16 @@
     "notes": ""
   },
   {
+    "id": "pol_burgundy",
+    "name_zh": "勃艮第公国",
+    "name_local": "Duché de Bourgogne",
+    "capital_id": "loc_dijon",
+    "type": "duchy",
+    "ruler": "好人菲利普",
+    "confidence": "史料",
+    "notes": "1450 年为独立强权；1477 年绝嗣后分裂给哈布斯堡与法国"
+  },
+  {
     "id": "pol_england",
     "name_zh": "英格兰王国",
     "name_local": "Kingdom of England",
