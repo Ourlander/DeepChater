@@ -197,9 +197,9 @@ window.MapPoliticalLayers=(()=>{
         if(ownerAt(midpoint)?.id===p.pol)provinceSegments.push([a,b]);
       }
     }
-    addLines(provinceSegments,0xf3dfab,0.28,"provinces",p=>Boolean(ownerAt(p)));
-    addLines(cartography.provinces.flatMap(p=>p.rings),0xf0deaf,0.55,"local",p=>Boolean(ownerAt(p)));
-    addLines(cartography.roads.map(r=>r.pts),0xd5ac73,0.8,"roads",p=>Boolean(ownerAt(p)));
+    addLines(provinceSegments,0x9fb4c9,0.34,"provinces",p=>Boolean(ownerAt(p)));
+    addLines(cartography.provinces.flatMap(p=>p.rings),0x9fb4c9,0.6,"local",p=>Boolean(ownerAt(p)));
+    addLines(cartography.roads.map(r=>r.pts),0x7a4a22,0.9,"roads",p=>Boolean(ownerAt(p)));
     addLines(cartography.rivers,0x376c7c,0.8,"rivers",null);
     // ---- 全欧细节：行政区划 / 道路 / 河流 / 湖泊（DSH 数据）----
     if(window.L1_PROVINCES_LOD2){
@@ -212,7 +212,7 @@ window.MapPoliticalLayers=(()=>{
           p2.push([a,b]);
         }
       }
-      addLines(p2,0xe8d6a8,0.30,"provinces2",null);
+      addLines(p2,0xaec2d4,0.30,"provinces2",null);
     }
     if(window.L1_WATER){
       addLines(window.L1_WATER.rivers.map(r=>r.pts),0x7cc3da,0.9,"eorivers",null);
@@ -226,8 +226,8 @@ window.MapPoliticalLayers=(()=>{
       for(const road of window.L1_ROADS.roads){
         (road.cls==="sec"?sec:main).push(road.pts);
       }
-      addLines(main,0xe0bf85,0.9,"eoroads",null);
-      addLines(sec,0xcaa877,0.65,"eoroads_sec",null);
+      addLines(main,0x7a4a22,0.95,"eoroads",null);
+      addLines(sec,0x8a5c33,0.75,"eoroads_sec",null);
     }
     function selectCity(id){
       const c=cities.find(c=>c.id===id);if(!c)return false;

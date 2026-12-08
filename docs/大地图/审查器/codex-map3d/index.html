@@ -103,11 +103,14 @@ function heightAt(tile,u,v){
 const EXAGGERATION=3.6;
 const forestTexture=new THREE.TextureLoader().load("../../art/forest_1450.png");
 forestTexture.colorSpace=THREE.SRGBColorSpace;
-const forestWeight={value:0.75};
+const forestWeight={value:0.0};
 window.forestWeightRef=forestWeight;
+const physicalTexture=new THREE.TextureLoader().load("physical_lcc.jpg");
+physicalTexture.colorSpace=THREE.SRGBColorSpace;
+physicalTexture.anisotropy=8;
 const politicalAtlas=MapPoliticalLayers.makeAtlas(data,locate,world);
 const politicalEnabled={value:1};
-const politicalStrength={value:0.82};
+const politicalStrength={value:0.45};
 for(const tile of tiles){
   const r=tile.rect,w=(r[2]-r[0])*data.worldWidth,h=(r[3]-r[1])*data.worldHeight;
   const geo=new THREE.PlaneGeometry(w,h,tile.w-1,tile.h-1);
@@ -136,9 +139,10 @@ for(const tile of tiles){
   geo.setAttribute("color",new THREE.BufferAttribute(colors,3));
   geo.computeVertexNormals();
   const mesh=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({
-    vertexColors:true,roughness:1,metalness:0,polygonOffset:tile!==tiles[0],
+    map:physicalTexture,vertexColors:false,roughness:1,metalness:0,polygonOffset:tile!==tiles[0],
     polygonOffsetFactor:-1,polygonOffsetUnits:-1
   }));
+  mesh.material.map=physicalTexture;mesh.material.needsUpdate=true;
   mesh.material.onBeforeCompile=shader=>{
     shader.uniforms.politicalTexture={value:politicalAtlas.texture};
     shader.uniforms.localPoliticalTexture={value:politicalAtlas.localTexture};
@@ -216,7 +220,7 @@ function pose(){
   countryNameWeight.value=THREE.MathUtils.smoothstep(distance,70,300);
   provinceNameWeight.value=document.getElementById("provinces").checked?
     THREE.MathUtils.smoothstep(distance,15,35)*(1-THREE.MathUtils.smoothstep(distance,65,170)):0;
-  politicalStrength.value=THREE.MathUtils.lerp(0.28,0.82,THREE.MathUtils.smoothstep(distance,15,220));
+  politicalStrength.value=THREE.MathUtils.lerp(0.22,0.55,THREE.MathUtils.smoothstep(distance,15,220));
   camera.near=Math.max(0.1,distance/100);
   camera.far=distance+6000;camera.updateProjectionMatrix();
   const t=THREE.MathUtils.clamp((Math.log(1550)-Math.log(distance))/(Math.log(1550)-Math.log(15)),0,1);

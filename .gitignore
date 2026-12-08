@@ -47,3 +47,4 @@ tools/map/source/ne/*.shp
 tools/map/source/ne/*.shx
 *.pyc
 __pycache__/
+tools/map/source/imagery/
