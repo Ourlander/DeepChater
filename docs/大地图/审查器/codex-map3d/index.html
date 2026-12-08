@@ -109,6 +109,10 @@ window.forestWeightRef=forestWeight;
 const physicalTexture=new THREE.TextureLoader().load("physical_lcc.jpg");
 physicalTexture.colorSpace=THREE.SRGBColorSpace;
 physicalTexture.anisotropy=8;
+const drapeLoader=new THREE.TextureLoader();
+const drapes=["drape_europe.jpg","drape_italy.jpg","drape_lazio.jpg","drape_flanders.jpg"]
+  .map(src=>{const t=drapeLoader.load(src);t.colorSpace=THREE.SRGBColorSpace;
+    t.anisotropy=8;t.wrapS=t.wrapT=THREE.ClampToEdgeWrapping;return t;});
 const politicalAtlas=MapPoliticalLayers.makeAtlas(data,locate,world);
 const politicalEnabled={value:1};
 const politicalStrength={value:0.45};
