@@ -55,14 +55,15 @@ button.city:hover,button.city:focus{outline:2px solid #ecd998;background:#344f43
 <script src="../l1_roads.js?v=9"></script>
 <script src="../l1_water.js?v=9"></script>
 <script src="../l1_lakes_10m.js?v=9"></script>
+<script src="../l1_hamlets.js"></script>
 <script src="../l1_provinces_lod2.js?v=9"></script>
 <script src="../l2_vectors.js"></script>
 <script src="../l2_detail.js"></script>
 <script src="cartography.js"></script>
 <script src="world-state.js"></script>
 <script src="campaign.js"></script>
-<script src="settlements.js"></script>
-<script src="layers.js?v=10"></script>
+<script src="settlements.js?v=13"></script>
+<script src="layers.js?v=13"></script>
 <script>
 "use strict";
 THREE.ColorManagement.legacyMode=false;
@@ -321,5 +322,8 @@ function loop(){
     " km · 地形高度 ×3.6";
 }
 loop();
+</script>
+<script>
+if(new URLSearchParams(location.search).get("revealall")==="1")window.__revealAll=true;
 </script>
 </html>

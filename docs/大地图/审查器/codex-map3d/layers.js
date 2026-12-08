@@ -264,7 +264,8 @@ window.MapPoliticalLayers=(()=>{
         update();
       });
     }
-    const settlements=MapSettlementModels.create(cities,locate,scene,api.fogMaterial);
+    const settlements=MapSettlementModels.create(cities,locate,scene,api.fogMaterial,groundAt);
+    window.__stl=settlements;
     const vector=new THREE.Vector3(),occupied=[];
     // tier 决定"多远还能看见"：tier1 重要城市 2000、tier2 1100、tier3 650
     function tierDistance(city){

@@ -1,6 +1,6 @@
 /* Original symbolic campaign-map meshes, not full-size explorable buildings. */
 window.MapSettlementModels=(()=>{
-  function create(cities,locate,scene,fogMaterial=()=>{}){
+  function create(cities,locate,scene,fogMaterial=()=>{},groundAt=()=>0){
     const stone=new THREE.MeshStandardMaterial({color:0xb9b6a0,roughness:1});
     const roof=new THREE.MeshStandardMaterial({color:0x8b5145,roughness:0.95});
     const timber=new THREE.MeshStandardMaterial({color:0x655c46,roughness:1});
@@ -64,6 +64,17 @@ window.MapSettlementModels=(()=>{
       const g=(prototypes[c.t]||prototypes.town).clone(true),p=locate(c.lon,c.lat);
       g.position.set(p.x,0,p.z);g.rotation.y=(c.lon+c.lat)*0.3;scene.add(g);return {g,c};
     });
+    // ---- 匿名小聚落：复用 village 原型，取 1/3 数量控制网格数 ----
+    let hamletTotal=0;
+    if(window.L1_HAMLETS&&window.L1_HAMLETS.places){
+      const pts=window.L1_HAMLETS.places;
+      for(let i=0;i<pts.length;i+=3){
+        const g=prototypes.village.clone(true);
+        entries.push({g,c:{lon:pts[i][0],lat:pts[i][1],t:"village",local:false,anonymous:true}});
+        hamletTotal++;
+      }
+    }
+
     const frustum=new THREE.Frustum(),matrix=new THREE.Matrix4();
     let visible=0;
     return {
@@ -72,11 +83,11 @@ window.MapSettlementModels=(()=>{
         visible=0;
         for(const {g,c} of entries){
           g.position.y=groundAt(g.position.x,g.position.z)+0.03;
-          g.visible=enabled&&known(g.position.x,g.position.z)&&distance<160&&(!c.local||distance<90)&&frustum.containsPoint(g.position);
-          if(g.visible){g.scale.setScalar(Math.max(0.13,Math.min(1.6,distance*0.012)));visible++;}
+          const limit=c.anonymous?45:(c.local?90:(c.t==="capital"?420:c.t==="village"?120:200));g.visible=enabled&&(window.__revealAll||known(g.position.x,g.position.z))&&distance<limit&&(c.anonymous||frustum.containsPoint(g.position));
+          if(g.visible){g.scale.setScalar(Math.max(c.anonymous?1.2:0.13,Math.min(1.6,distance*0.012)));visible++;}
         }
       },
-      state:()=>({total:entries.length,visible,variants:Object.keys(prototypes).length})
+      state:()=>({total:entries.length,visible,variants:Object.keys(prototypes).length,hamlets:hamletTotal})
     };
   }
   return {create};
