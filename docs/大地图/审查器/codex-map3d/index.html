@@ -113,6 +113,32 @@ const drapeLoader=new THREE.TextureLoader();
 const drapes=["drape_europe.jpg","drape_italy.jpg","drape_lazio.jpg","drape_flanders.jpg"]
   .map(src=>{const t=drapeLoader.load(src);t.colorSpace=THREE.SRGBColorSpace;
     t.anisotropy=8;t.wrapS=t.wrapT=THREE.ClampToEdgeWrapping;return t;});
+const overlayDefs=[
+  {rect:[0.3168,0.4906,0.3887,0.6220],src:"drape_france.jpg"}
+];
+const overlayMeshes=[];
+function buildOverlays(){
+  for(const od of overlayDefs){
+    const tex=new THREE.TextureLoader().load(od.src);
+    tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=8;
+    const [u0,v0,u1,v1]=od.rect;
+    const w=(u1-u0)*data.worldWidth,h=(v1-v0)*data.worldHeight;
+    const geo=new THREE.PlaneGeometry(w,h,128,128);geo.rotateX(-Math.PI/2);
+    const cx=((u0+u1)/2-0.5)*data.worldWidth,cz=((v0+v1)/2-0.5)*data.worldHeight;
+    const pos=geo.attributes.position;
+    for(let i=0;i<pos.count;i++){
+      pos.setY(i,groundAt(cx+pos.getX(i),cz+pos.getZ(i))+0.05);
+    }
+    geo.computeVertexNormals();
+    const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({
+      map:tex,roughness:1,metalness:0,
+      polygonOffset:true,polygonOffsetFactor:-6,polygonOffsetUnits:-6
+    }));
+    m.position.set(cx,0,cz);
+    scene.add(m);overlayMeshes.push(m);
+  }
+}
+setTimeout(buildOverlays,1200);
 const politicalAtlas=MapPoliticalLayers.makeAtlas(data,locate,world);
 const politicalEnabled={value:1};
 const politicalStrength={value:0.45};

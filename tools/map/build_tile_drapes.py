@@ -34,6 +34,7 @@ TILES = [
     ('italy', [0.36588, 0.57767, 0.46795, 0.74918], 'italy_z11', 'italy_z9', 2048),
     ('lazio', [0.42076, 0.67944, 0.45559, 0.74041], 'lazio_z12', 'lazio_z11', 1536),
     ('flanders', [0.35323, 0.46190, 0.40018, 0.54083], 'flanders_z12', 'flanders_z11', 1536),
+    ('france', [0.3168, 0.4906, 0.3887, 0.6220], 'france_z11', 'europe_z7', 4096),
 ]
 
 
@@ -124,11 +125,12 @@ def main():
             val[~inside] = (70, 104, 120)
             arr[y0:y1] = np.clip(val, 0, 255).astype(np.uint8)
 
-        im = Image.fromarray(arr).filter(ImageFilter.GaussianBlur(0.8))
+        im = Image.fromarray(arr).filter(ImageFilter.GaussianBlur(1.1))
         a2 = np.asarray(im, dtype=np.float32) / 255.0
         gray = (a2[:, :, 0] * 0.299 + a2[:, :, 1] * 0.587 + a2[:, :, 2] * 0.114)[..., None]
-        a2 = gray + (a2 - gray) * 0.55
-        a2 = np.clip(a2 * 0.94 + 0.08, 0, 1)
+        a2 = gray + (a2 - gray) * 0.42
+        a2 = np.clip((a2 - 0.5) * 1.05 + 0.50, 0, 1)
+        a2 *= np.array([1.0, 0.985, 0.94])
 
         # 山体阴影
         dpath = os.path.join(DEM, dem + '.npy')
@@ -143,7 +145,9 @@ def main():
         a2[:, :, 2] = np.clip(a2[:, :, 2] * 0.94, 0, 1)
 
         out = os.path.join(OUT, 'drape_%s.jpg' % name)
-        Image.fromarray((a2 * 255).astype(np.uint8)).save(out, quality=86, optimize=True)
+        im2 = Image.fromarray((a2 * 255).astype(np.uint8)).filter(
+            ImageFilter.UnsharpMask(radius=2, percent=70, threshold=2))
+        im2.save(out, quality=90, optimize=True)
         print('%s %d×%d  %.1f MB' % (name, wpx, hpx, os.path.getsize(out) / 1024 / 1024), flush=True)
     return 0
 
