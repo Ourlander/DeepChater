@@ -221,13 +221,15 @@ window.MapPoliticalLayers=(()=>{
       addLines(window.L1_LAKES10.lakes.flatMap(l=>l.rings.map(r=>r.concat([r[0]]))),
         0x7cc3da,0.95,"eolakes",null);
     }
-    if(window.L1_ROADS){
+    const RD = window.L1_ROADS_NATURAL || window.L1_ROADS;
+    if(RD){
       const main=[],sec=[];
-      for(const road of window.L1_ROADS.roads){
+      for(const road of RD.roads){
         (road.cls==="sec"?sec:main).push(road.pts);
       }
       addLines(main,0x7a4a22,0.95,"eoroads",null);
       addLines(sec,0x8a5c33,0.75,"eoroads_sec",null);
+      if(RD.tracks) addLines(RD.tracks.map(t=>t.pts),0x9c7a52,0.7,"tracks",null);
     }
     function selectCity(id){
       const c=cities.find(c=>c.id===id);if(!c)return false;
@@ -295,6 +297,7 @@ window.MapPoliticalLayers=(()=>{
           kind==="eolakes"?distance<1600:
           kind==="eoroads"?distance<1500:
           kind==="eoroads_sec"?distance<900:
+          kind==="tracks"?distance<45:
           distance<65;
       }
       occupied.length=0;visibleLabels=0;
