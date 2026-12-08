@@ -159,15 +159,6 @@ window.MapPoliticalLayers=(()=>{
       item.el.title=c.n;item.el.dataset.cityId=c.id;
       item.el.addEventListener("click",()=>selectCity(c.id));
     }
-    // 到最近城市的距离（度）：用来判断这块地有没有"内容"
-    function nearestCityDeg(lon,lat){
-      let best=99;
-      for(const c of cities){
-        const d=Math.hypot((c.lon-lon)*0.73,c.lat-lat);
-        if(d<best)best=d;
-      }
-      return best;
-    }
     function ownerAt(p){return politicalAtlas.at(p.x/data.worldWidth+0.5,p.z/data.worldHeight+0.5);}
     function addLines(segments,color,opacity,kind,clip){
       const coords=[];
@@ -200,39 +191,35 @@ window.MapPoliticalLayers=(()=>{
     for(const p of provinces){
       const cell=p.cell;
       if(!cell?.length)continue;
-      if(nearestCityDeg(
-        cell.reduce((s,v)=>s+v[0],0)/cell.length,
-        cell.reduce((s,v)=>s+v[1],0)/cell.length)>0.55)continue;   // >约 60 km 无城市 → 不画
       for(let i=0;i<cell.length;i++){
         const a=cell[i],b=cell[(i+1)%cell.length];
         const midpoint=locate((a[0]+b[0])/2,(a[1]+b[1])/2);
         if(ownerAt(midpoint)?.id===p.pol)provinceSegments.push([a,b]);
       }
     }
-    addLines(provinceSegments,0x8fa6bd,0.40,"provinces",p=>Boolean(ownerAt(p)));
-    addLines(cartography.provinces.flatMap(p=>p.rings),0x8fa6bd,0.55,"local",p=>Boolean(ownerAt(p)));
+    addLines(provinceSegments,0x9fb4c9,0.34,"provinces",p=>Boolean(ownerAt(p)));
+    addLines(cartography.provinces.flatMap(p=>p.rings),0x9fb4c9,0.6,"local",p=>Boolean(ownerAt(p)));
+    addLines(cartography.roads.map(r=>r.pts),0x7a4a22,0.9,"roads",p=>Boolean(ownerAt(p)));
+    addLines(cartography.rivers,0x376c7c,0.8,"rivers",null);
     // ---- 全欧细节：行政区划 / 道路 / 河流 / 湖泊（DSH 数据）----
     if(window.L1_PROVINCES_LOD2){
       const p2=[];
       for(const pv of window.L1_PROVINCES_LOD2.provinces){
         const cell=pv.cell;
         if(!cell||cell.length<3)continue;
-        const cx=cell.reduce((s,v)=>s+v[0],0)/cell.length;
-        const cy=cell.reduce((s,v)=>s+v[1],0)/cell.length;
-        if(nearestCityDeg(cx,cy)>0.36)continue;                     // >约 40 km 无城市 → 不画
         for(let i=0;i<cell.length;i++){
           const a=cell[i],b=cell[(i+1)%cell.length];
           p2.push([a,b]);
         }
       }
-      addLines(p2,0x8fa6bd,0.34,"provinces2",null);
+      addLines(p2,0xaec2d4,0.30,"provinces2",null);
     }
     if(window.L1_WATER){
-      addLines(window.L1_WATER.rivers.map(r=>r.pts),0x4f9cc0,0.85,"eorivers",null);
+      addLines(window.L1_WATER.rivers.map(r=>r.pts),0x7cc3da,0.9,"eorivers",null);
     }
     if(window.L1_LAKES10){
       addLines(window.L1_LAKES10.lakes.flatMap(l=>l.rings.map(r=>r.concat([r[0]]))),
-        0x4f9cc0,0.8,"eolakes",null);
+        0x7cc3da,0.95,"eolakes",null);
     }
     const RD = window.L1_ROADS_NATURAL || window.L1_ROADS;
     if(RD){
@@ -240,7 +227,9 @@ window.MapPoliticalLayers=(()=>{
       for(const road of RD.roads){
         (road.cls==="sec"?sec:main).push(road.pts);
       }
-      addLines(main,0x8a5a2e,0.9,"eoroads",null);
+      addLines(main,0x7a4a22,0.95,"eoroads",null);
+      addLines(sec,0x8a5c33,0.75,"eoroads_sec",null);
+      if(RD.tracks) addLines(RD.tracks.map(t=>t.pts),0x9c7a52,0.7,"tracks",null);
     }
     function selectCity(id){
       const c=cities.find(c=>c.id===id);if(!c)return false;
@@ -299,18 +288,16 @@ window.MapPoliticalLayers=(()=>{
       }
       for(const line of lines){
         const kind=line.userData.kind;
-        if(kind==="provinces"||kind==="provinces2"){
-          line.material.opacity=THREE.MathUtils.lerp(0.14,0.45,
-            1-THREE.MathUtils.smoothstep(distance,60,320));
-        }
         line.visible=kind==="borders"?settings.borders:
-          kind==="provinces"?settings.provinces&&distance<900&&distance>80:
-          kind==="provinces2"?settings.provinces&&distance<200:
+          kind==="provinces"?settings.provinces&&distance<1500&&distance>80:
+          kind==="provinces2"?settings.provinces&&distance<260:
           kind==="local"?settings.provinces&&distance<100:
           kind==="rivers"?distance<650:
           kind==="eorivers"?distance<1700:
           kind==="eolakes"?distance<1600:
           kind==="eoroads"?distance<1500:
+          kind==="eoroads_sec"?distance<900:
+          kind==="tracks"?distance<45:
           distance<65;
       }
       occupied.length=0;visibleLabels=0;
