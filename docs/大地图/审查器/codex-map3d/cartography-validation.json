@@ -1,0 +1,445 @@
+{
+  "pass": true,
+  "settlementOwnership": [
+    {
+      "id": "loc_fi_florence",
+      "owner": "pol_florence",
+      "pass": true
+    },
+    {
+      "id": "loc_fi_fiesole",
+      "owner": "pol_florence",
+      "pass": true
+    },
+    {
+      "id": "loc_fi_sesto",
+      "owner": "pol_florence",
+      "pass": true
+    },
+    {
+      "id": "loc_fi_calenzano",
+      "owner": "pol_florence",
+      "pass": true
+    },
+    {
+      "id": "loc_fi_impruneta",
+      "owner": "pol_florence",
+      "pass": true
+    },
+    {
+      "id": "loc_fi_pontassieve",
+      "owner": "pol_florence",
+      "pass": true
+    },
+    {
+      "id": "loc_fi_incisa",
+      "owner": "pol_florence",
+      "pass": true
+    },
+    {
+      "id": "loc_mu_borgo",
+      "owner": "pol_florence",
+      "pass": true
+    },
+    {
+      "id": "loc_mu_scarperia",
+      "owner": "pol_florence",
+      "pass": true
+    },
+    {
+      "id": "loc_mu_firenzuola",
+      "owner": "pol_florence",
+      "pass": true
+    },
+    {
+      "id": "loc_mu_barberino",
+      "owner": "pol_florence",
+      "pass": true
+    },
+    {
+      "id": "loc_mu_marradi",
+      "owner": "pol_florence",
+      "pass": true
+    },
+    {
+      "id": "loc_va_figline",
+      "owner": "pol_florence",
+      "pass": true
+    },
+    {
+      "id": "loc_va_sangiovanni",
+      "owner": "pol_florence",
+      "pass": true
+    },
+    {
+      "id": "loc_va_montevarchi",
+      "owner": "pol_florence",
+      "pass": true
+    },
+    {
+      "id": "loc_va_laterina",
+      "owner": "pol_florence",
+      "pass": true
+    },
+    {
+      "id": "loc_ch_greve",
+      "owner": "pol_florence",
+      "pass": true
+    },
+    {
+      "id": "loc_ch_panzano",
+      "owner": "pol_florence",
+      "pass": true
+    },
+    {
+      "id": "loc_ch_castellina",
+      "owner": "pol_florence",
+      "pass": true
+    },
+    {
+      "id": "loc_ch_rada",
+      "owner": "pol_florence",
+      "pass": true
+    },
+    {
+      "id": "loc_el_certaldo",
+      "owner": "pol_florence",
+      "pass": true
+    },
+    {
+      "id": "loc_el_castelfiorentino",
+      "owner": "pol_florence",
+      "pass": true
+    },
+    {
+      "id": "loc_el_sangimignano",
+      "owner": "pol_florence",
+      "pass": true
+    },
+    {
+      "id": "loc_el_poggibonsi",
+      "owner": "pol_florence",
+      "pass": true
+    },
+    {
+      "id": "loc_el_colle",
+      "owner": "pol_florence",
+      "pass": true
+    },
+    {
+      "id": "loc_el_monteriggioni",
+      "owner": "pol_florence",
+      "pass": true
+    },
+    {
+      "id": "loc_pi_pisa",
+      "owner": "pol_florence",
+      "pass": true
+    },
+    {
+      "id": "loc_pi_livorno",
+      "owner": "pol_florence",
+      "pass": true
+    },
+    {
+      "id": "loc_pi_pontedera",
+      "owner": "pol_florence",
+      "pass": true
+    },
+    {
+      "id": "loc_pi_cascina",
+      "owner": "pol_florence",
+      "pass": true
+    },
+    {
+      "id": "loc_pi_vicopisano",
+      "owner": "pol_florence",
+      "pass": true
+    },
+    {
+      "id": "loc_pi_sanminiat",
+      "owner": "pol_florence",
+      "pass": true
+    },
+    {
+      "id": "loc_pi_fucecchio",
+      "owner": "pol_florence",
+      "pass": true
+    },
+    {
+      "id": "loc_pi_empoli",
+      "owner": "pol_florence",
+      "pass": true
+    },
+    {
+      "id": "loc_pi_vinci",
+      "owner": "pol_florence",
+      "pass": true
+    },
+    {
+      "id": "loc_pt_pistoia",
+      "owner": "pol_florence",
+      "pass": true
+    },
+    {
+      "id": "loc_pt_prato",
+      "owner": "pol_florence",
+      "pass": true
+    },
+    {
+      "id": "loc_pt_sanmarcello",
+      "owner": "pol_florence",
+      "pass": true
+    },
+    {
+      "id": "loc_pt_cutigliano",
+      "owner": "pol_florence",
+      "pass": true
+    },
+    {
+      "id": "loc_ar_arezzo",
+      "owner": "pol_florence",
+      "pass": true
+    },
+    {
+      "id": "loc_ar_castiglion",
+      "owner": "pol_florence",
+      "pass": true
+    },
+    {
+      "id": "loc_ar_cortona",
+      "owner": "pol_florence",
+      "pass": true
+    },
+    {
+      "id": "loc_ar_lucignano",
+      "owner": "pol_florence",
+      "pass": true
+    },
+    {
+      "id": "loc_ar_foiano",
+      "owner": "pol_florence",
+      "pass": true
+    },
+    {
+      "id": "loc_ar_montepulciano",
+      "owner": "pol_florence",
+      "pass": true
+    },
+    {
+      "id": "loc_ar_chiusi",
+      "owner": "pol_florence",
+      "pass": true
+    },
+    {
+      "id": "loc_ar_chianciano",
+      "owner": "pol_florence",
+      "pass": true
+    },
+    {
+      "id": "loc_ar_sinalunga",
+      "owner": "pol_florence",
+      "pass": true
+    },
+    {
+      "id": "loc_vo_volterra",
+      "owner": "pol_florence",
+      "pass": true
+    },
+    {
+      "id": "loc_vo_pomarance",
+      "owner": "pol_florence",
+      "pass": true
+    },
+    {
+      "id": "loc_vo_montecatini",
+      "owner": "pol_florence",
+      "pass": true
+    },
+    {
+      "id": "loc_vo_lari",
+      "owner": "pol_florence",
+      "pass": true
+    },
+    {
+      "id": "loc_vo_peccioli",
+      "owner": "pol_florence",
+      "pass": true
+    },
+    {
+      "id": "loc_si_siena",
+      "owner": "pol_siena",
+      "pass": true
+    },
+    {
+      "id": "loc_si_sovicille",
+      "owner": "pol_siena",
+      "pass": true
+    },
+    {
+      "id": "loc_si_monteroni",
+      "owner": "pol_siena",
+      "pass": true
+    },
+    {
+      "id": "loc_si_asciano",
+      "owner": "pol_siena",
+      "pass": true
+    },
+    {
+      "id": "loc_si_buonconvento",
+      "owner": "pol_siena",
+      "pass": true
+    },
+    {
+      "id": "loc_si_montalcino",
+      "owner": "pol_siena",
+      "pass": true
+    },
+    {
+      "id": "loc_si_sanquirico",
+      "owner": "pol_siena",
+      "pass": true
+    },
+    {
+      "id": "loc_si_pienza",
+      "owner": "pol_siena",
+      "pass": true
+    },
+    {
+      "id": "loc_si_radicofani",
+      "owner": "pol_siena",
+      "pass": true
+    },
+    {
+      "id": "loc_si_sancasciano",
+      "owner": "pol_siena",
+      "pass": true
+    },
+    {
+      "id": "loc_si_massamarittima",
+      "owner": "pol_siena",
+      "pass": true
+    },
+    {
+      "id": "loc_si_grosseto",
+      "owner": "pol_siena",
+      "pass": true
+    },
+    {
+      "id": "loc_si_roccastrada",
+      "owner": "pol_siena",
+      "pass": true
+    },
+    {
+      "id": "loc_si_castiglione",
+      "owner": "pol_siena",
+      "pass": true
+    },
+    {
+      "id": "loc_si_montieri",
+      "owner": "pol_siena",
+      "pass": true
+    },
+    {
+      "id": "loc_si_chiusdino",
+      "owner": "pol_siena",
+      "pass": true
+    },
+    {
+      "id": "loc_lu_lucca",
+      "owner": "pol_lucca",
+      "pass": true
+    },
+    {
+      "id": "loc_lu_bagnidilucca",
+      "owner": "pol_lucca",
+      "pass": true
+    },
+    {
+      "id": "loc_lu_barga",
+      "owner": "pol_lucca",
+      "pass": true
+    },
+    {
+      "id": "loc_lu_castelnuovo",
+      "owner": "pol_lucca",
+      "pass": true
+    },
+    {
+      "id": "loc_lu_piazza",
+      "owner": "pol_lucca",
+      "pass": true
+    },
+    {
+      "id": "loc_lu_viareggio",
+      "owner": "pol_lucca",
+      "pass": true
+    },
+    {
+      "id": "loc_lu_pietrasanta",
+      "owner": "pol_lucca",
+      "pass": true
+    },
+    {
+      "id": "loc_lu_camaiore",
+      "owner": "pol_lucca",
+      "pass": true
+    },
+    {
+      "id": "loc_ma_massa",
+      "owner": "pol_malaspina",
+      "pass": true
+    },
+    {
+      "id": "loc_ma_carrara",
+      "owner": "pol_malaspina",
+      "pass": true
+    },
+    {
+      "id": "loc_ma_fivizzano",
+      "owner": "pol_malaspina",
+      "pass": true
+    },
+    {
+      "id": "loc_ma_pontremoli",
+      "owner": "pol_malaspina",
+      "pass": true
+    },
+    {
+      "id": "loc_ma_aulla",
+      "owner": "pol_malaspina",
+      "pass": true
+    },
+    {
+      "id": "loc_ma_sarzana",
+      "owner": "pol_malaspina",
+      "pass": true
+    },
+    {
+      "id": "loc_pb_piombino",
+      "owner": "pol_piombino",
+      "pass": true
+    },
+    {
+      "id": "loc_pb_suvereto",
+      "owner": "pol_piombino",
+      "pass": true
+    },
+    {
+      "id": "loc_pb_campiglia",
+      "owner": "pol_piombino",
+      "pass": true
+    },
+    {
+      "id": "loc_pb_follonica",
+      "owner": "pol_piombino",
+      "pass": true
+    }
+  ],
+  "overlapChecks": 990,
+  "countries": 45,
+  "cities": 252,
+  "localProvinces": 18,
+  "limitations": "艺术化历史参考；混合年代底稿，地方为地形加权近似，非行政疆界考证。"
+}

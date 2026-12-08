@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>新纪元 · 1450 战略地图</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#254b5b;font:13px Arial,sans-serif;color:#fff;letter-spacing:0}
+canvas{display:block;touch-action:none}
+#hud{position:absolute;bottom:12px;left:12px;pointer-events:none;background:#18252ce8;padding:8px;max-width:calc(100% - 40px);z-index:3}
+#toolbar{position:absolute;top:12px;left:12px;z-index:4;background:#263633ef;padding:10px;max-width:calc(100% - 44px);border:1px solid #a39870;border-radius:4px}
+#toolbar strong{display:block;margin-bottom:8px;font-size:16px}
+#toolbar label{display:inline-flex;align-items:center;margin-right:8px;min-height:26px;cursor:pointer}
+#toolbar small{display:block;color:#c7d2cd;margin-top:5px;max-width:470px;line-height:1.6}
+#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.map-label{position:absolute;white-space:nowrap;transform:translate(-50%,-50%);color:#fff9e5;text-shadow:0 1px 3px #162b25,1px 0 2px #162b25,-1px 0 2px #162b25;font-weight:600}
+.country{font:600 19px Georgia,"Microsoft YaHei",serif;color:#f4ebd2;letter-spacing:0}
+.province{font-size:13px;color:#f3e2b7}
+button.city{pointer-events:auto;cursor:pointer;font:13px Arial,sans-serif;border:0;border-bottom:1px solid #bfa47188;background:#27352c8c;border-radius:2px;padding:3px 5px;color:#fff4d7}
+button.city:hover,button.city:focus{outline:2px solid #ecd998;background:#344f43}
+#selection{position:absolute;right:12px;bottom:48px;z-index:4;width:250px;max-width:calc(100% - 48px);background:#192a30f2;border:1px solid #809395;border-radius:4px;padding:12px;line-height:1.8}
+#selection h2{font-size:17px;margin:0 0 6px}#selection p{margin:3px 0;color:#dce4d7}
+#selection button{float:right;border:0;background:transparent;color:white;font-size:20px;cursor:pointer}
+#selection button.command{float:none;font-size:14px;border:1px solid #a39870;padding:6px 15px}
+#campaign{position:absolute;right:12px;top:12px;z-index:4;background:#263633ef;padding:10px;border:1px solid #a39870;border-radius:4px;max-width:300px}
+#campaign button{background:#35483e;border:1px solid #7e8b6c;color:#f5ecd5;padding:5px 8px;cursor:pointer;margin-top:5px}
+#campaign-clock,#campaign-result{display:block;min-height:20px;line-height:1.5}
+@media(max-width:700px){#campaign{top:auto;bottom:48px;left:12px;right:auto;font-size:11px;max-width:calc(100% - 46px)}#selection{bottom:220px}#toolbar{max-width:calc(100% - 46px)}}
+@media(max-width:600px){#toolbar{font-size:12px}#toolbar small{font-size:11px}.country{font-size:14px}#selection{bottom:230px;max-height:calc(100% - 420px);overflow:auto}}
+</style>
+<div id="hud">正在载入地形</div>
+<div id="toolbar"><strong>新纪元 · 1450</strong>
+<label><input id="political" type="checkbox" checked>国家设色</label>
+<label><input id="borders" type="checkbox" checked>国界</label>
+<label><input id="provinces" type="checkbox" checked>行省／领地</label>
+<label><input id="cities" type="checkbox" checked>城市</label>
+<small>艺术化历史参考 · 近似疆界／算法领地区划 · 非封建产权</small>
+<select id="destination" aria-label="地点"><option value="">地点</option><option value="15,50,1550">欧洲</option><option value="11.2558,43.7696,45">托斯卡纳</option><option value="11.2558,43.7696,9">佛罗伦萨</option><option value="12.5,41.9,18">罗马</option></select>
+</div>
+<div id="campaign"><span id="campaign-clock">第 1 天 0:00 · 暂停</span>
+<label><input id="fog" type="checkbox" checked>探索迷雾</label>
+<button id="pause" title="暂停或继续">暂停／继续</button>
+<button id="learn-map">阅读地图抄本</button>
+<button id="save-world" title="保存地图进度">保存</button>
+<button id="load-world" title="读取地图进度">读取</button>
+<details><summary>情景演练</summary><button id="scenario">变更佛罗伦萨控制权</button></details>
+<span id="campaign-result" role="status"></span></div>
+<div id="labels"></div><section id="selection" hidden></section>
+<script src="../three.min.js"></script>
+<script src="terrain.js"></script>
+<script src="math.js"></script>
+<script src="../vector_l1.js"></script>
+<script src="../l1_provinces.js"></script>
+<script src="../l1_cities.js"></script>
+<script src="city-tiers.js"></script>
+<script src="../l1_roads.js?v=9"></script>
+<script src="../l1_water.js?v=9"></script>
+<script src="../l1_lakes_10m.js?v=9"></script>
+<script src="../l1_provinces_lod2.js?v=9"></script>
+<script src="../l2_vectors.js"></script>
+<script src="../l2_detail.js"></script>
+<script src="cartography.js"></script>
+<script src="world-state.js"></script>
+<script src="campaign.js"></script>
+<script src="settlements.js"></script>
+<script src="layers.js?v=10"></script>
+<script>
+"use strict";
+THREE.ColorManagement.legacyMode=false;
+const data = window.REVIEW_TERRAIN;
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x345d6b);
+const renderer = new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setSize(innerWidth,innerHeight);
+renderer.outputEncoding=THREE.sRGBEncoding;
+renderer.toneMapping=THREE.NoToneMapping;
+document.body.appendChild(renderer.domElement);
+const camera = new THREE.PerspectiveCamera(45,innerWidth/innerHeight,0.1,10000);
+scene.add(new THREE.HemisphereLight(0xf6f3df,0x4a5340,0.62));
+const sun = new THREE.DirectionalLight(0xfff4d8,1.15);
+sun.position.set(-300,700,-250); scene.add(sun);
+const center = new THREE.Vector3();
+let distance=1550, yaw=0, pitch=1.36, pointer=null, frames=0;
+const world=MapWorldState.create(window.REVIEW_CARTOGRAPHY,locate);
+const campaign=MapCampaign.create({world,scene,groundAt,getDistance:()=>distance});
+const meshes=[];
+function decode(tile){
+  const binary=atob(tile.data),bytes=new Uint8Array(binary.length);
+  for(let i=0;i<bytes.length;i++)bytes[i]=binary.charCodeAt(i);
+  return new Float32Array(bytes.buffer);
+}
+const tiles=data.tiles.map(t=>({...t,values:decode(t)}));
+function heightAt(tile,u,v){
+  const r=tile.rect;
+  const x=THREE.MathUtils.clamp((u-r[0])/(r[2]-r[0])*(tile.w-1),0,tile.w-1);
+  const y=THREE.MathUtils.clamp((v-r[1])/(r[3]-r[1])*(tile.h-1),0,tile.h-1);
+  const ix=Math.floor(x),iy=Math.floor(y),nx=Math.min(ix+1,tile.w-1),ny=Math.min(iy+1,tile.h-1);
+  const dx=x-ix,dy=y-iy,a=tile.values;
+  return (a[iy*tile.w+ix]*(1-dx)+a[iy*tile.w+nx]*dx)*(1-dy)+
+    (a[ny*tile.w+ix]*(1-dx)+a[ny*tile.w+nx]*dx)*dy;
+}
+const EXAGGERATION=3.6;
+const forestTexture=new THREE.TextureLoader().load("../../art/forest_1450.png");
+forestTexture.colorSpace=THREE.SRGBColorSpace;
+const forestWeight={value:0.75};
+window.forestWeightRef=forestWeight;
+const politicalAtlas=MapPoliticalLayers.makeAtlas(data,locate,world);
+const politicalEnabled={value:1};
+const politicalStrength={value:0.82};
+for(const tile of tiles){
+  const r=tile.rect,w=(r[2]-r[0])*data.worldWidth,h=(r[3]-r[1])*data.worldHeight;
+  const geo=new THREE.PlaneGeometry(w,h,tile.w-1,tile.h-1);
+  geo.rotateX(-Math.PI/2);
+  const positions=geo.attributes.position,colors=new Float32Array(positions.count*3);
+  for(let i=0;i<positions.count;i++){
+    const meters=tile.values[i];
+    const u=r[0]+(i%tile.w)/(tile.w-1)*(r[2]-r[0]);
+    const v=r[1]+Math.floor(i/tile.w)/(tile.h-1)*(r[3]-r[1]);
+    let elevation=meters;
+    if(tile!==tiles[0]){
+      // Match the coarse triangulated surface at patch boundaries.
+      const edge=Math.min((u-r[0])/(r[2]-r[0]),(r[2]-u)/(r[2]-r[0]),
+                          (v-r[1])/(r[3]-r[1]),(r[3]-v)/(r[3]-r[1]));
+      const blend=THREE.MathUtils.smoothstep(edge,0,0.06);
+      elevation=heightAt(tiles[0],u,v)*(1-blend)+meters*blend;
+    }
+    positions.setY(i,MapReviewMath.heightToWorld(elevation,data.metersPerWorld,EXAGGERATION));
+    const color=new THREE.Color();
+    if(meters<=0)color.setHex(0x245e7d);
+    else if(meters<650)color.setHex(0x497b45).lerp(new THREE.Color(0x788457),meters/650);
+    else if(meters<2100)color.setHex(0x788457).lerp(new THREE.Color(0x85887a),(meters-650)/1450);
+    else color.setHex(0x85887a).lerp(new THREE.Color(0xd6dfdc),Math.min(1,(meters-2100)/2000));
+    colors.set([color.r,color.g,color.b],i*3);
+  }
+  geo.setAttribute("color",new THREE.BufferAttribute(colors,3));
+  geo.computeVertexNormals();
+  const mesh=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({
+    vertexColors:true,roughness:1,metalness:0,polygonOffset:tile!==tiles[0],
+    polygonOffsetFactor:-1,polygonOffsetUnits:-1
+  }));
+  mesh.material.onBeforeCompile=shader=>{
+    shader.uniforms.politicalTexture={value:politicalAtlas.texture};
+    shader.uniforms.localPoliticalTexture={value:politicalAtlas.localTexture};
+    shader.uniforms.localRect={value:new THREE.Vector4(...politicalAtlas.region)};
+    shader.uniforms.politicalEnabled=politicalEnabled;
+    shader.uniforms.forestTexture={value:forestTexture};
+    shader.uniforms.forestWeight=forestWeight;
+    shader.uniforms.politicalStrength=politicalStrength;
+    shader.uniforms.countryNameTexture={value:politicalAtlas.countryNames};
+    shader.uniforms.provinceNameTexture={value:politicalAtlas.provinceNames};
+    shader.uniforms.countryNameWeight=countryNameWeight;
+    shader.uniforms.provinceNameWeight=provinceNameWeight;
+    shader.uniforms.tileRect={value:new THREE.Vector4(...r)};
+    shader.vertexShader="varying vec2 politicalUv;\nuniform vec4 tileRect;\n"+shader.vertexShader;
+    shader.vertexShader=shader.vertexShader.replace("#include <begin_vertex>",
+      "#include <begin_vertex>\npoliticalUv=mix(tileRect.xy,tileRect.zw,vec2(uv.x,1.0-uv.y));");
+    shader.fragmentShader="varying vec2 politicalUv;\nuniform sampler2D forestTexture;\nuniform float forestWeight;\nuniform sampler2D countryNameTexture;\nuniform sampler2D provinceNameTexture;\nuniform float countryNameWeight;\nuniform float provinceNameWeight;\nuniform sampler2D politicalTexture;\nuniform sampler2D localPoliticalTexture;\nuniform vec4 localRect;\nuniform float politicalEnabled;\nuniform float politicalStrength;\n"+shader.fragmentShader;
+    shader.fragmentShader=shader.fragmentShader.replace("#include <color_fragment>",
+      "#include <color_fragment>\nvec4 political=texture2D(politicalTexture,vec2(politicalUv.x,1.0-politicalUv.y));"+
+      "\nvec2 localUv=(politicalUv-localRect.xy)/(localRect.zw-localRect.xy);"+
+      "\nif(all(greaterThan(localUv,vec2(0.0)))&&all(lessThan(localUv,vec2(1.0))))"+
+      "political=texture2D(localPoliticalTexture,vec2(localUv.x,1.0-localUv.y));"+
+      "\nif(political.a<0.5)discard;"+
+      "\nvec3 natural=mix(vec3(0.20,0.28,0.13),diffuseColor.rgb,0.65);"+
+      "\ndiffuseColor.rgb=mix(natural,pow(political.rgb,vec3(2.2)),politicalEnabled*politicalStrength);"+
+      "\nvec4 cn=texture2D(countryNameTexture,vec2(politicalUv.x,1.0-politicalUv.y));"+
+      "\nvec4 pn=vec4(0.0);if(all(greaterThan(localUv,vec2(0.0)))&&all(lessThan(localUv,vec2(1.0))))pn=texture2D(provinceNameTexture,vec2(localUv.x,1.0-localUv.y));"+
+      "\ndiffuseColor.rgb=mix(diffuseColor.rgb,pow(cn.rgb,vec3(2.2)),cn.a*countryNameWeight);"+
+      "\ndiffuseColor.rgb=mix(diffuseColor.rgb,pow(pn.rgb,vec3(2.2)),pn.a*provinceNameWeight);"
+      +"\nvec4 forestSample=texture2D(forestTexture,vec2(politicalUv.x,1.0-politicalUv.y));"
+      +"\nvec3 forested=diffuseColor.rgb*vec3(0.72,0.90,0.70);"
+      +"\ndiffuseColor.rgb=mix(diffuseColor.rgb,forested,forestSample.a*forestWeight);");
+  };
+  campaign.fogMaterial(mesh.material);
+  mesh.position.set(((r[0]+r[2])/2-0.5)*data.worldWidth,0,((r[1]+r[3])/2-0.5)*data.worldHeight);
+  mesh.userData.tile=tile;
+  mesh.userData.fullIndex=geo.index.array.slice();
+  mesh.userData.natural=colors.slice();
+  colors.set(mesh.userData.natural);
+  scene.add(mesh);meshes.push(mesh);
+}
+const sea=new THREE.Mesh(new THREE.PlaneGeometry(16000,16000),
+  new THREE.MeshBasicMaterial({color:0x345d6b}));
+sea.rotation.x=-Math.PI/2;sea.position.y=-1;scene.add(sea);
+campaign.fogMaterial(sea.material);
+function locate(lon,lat){
+  const p=data.projection,rad=Math.PI/180,phi=lat*rad;
+  const t=Math.tan(Math.PI/4-phi/2)/Math.pow((1-p.E*Math.sin(phi))/(1+p.E*Math.sin(phi)),p.E/2);
+  const rho=p.A*p.F*Math.pow(t,p.n),theta=p.n*(lon-15)*rad;
+  return {x:((rho*Math.sin(theta)-p.x0)/p.extentX-0.5)*data.worldWidth,
+    z:((p.y1-(p.rho0-rho*Math.cos(theta)))/p.extentY-0.5)*data.worldHeight};
+}
+function groundAt(x,z){
+  const u=x/data.worldWidth+0.5,v=z/data.worldHeight+0.5;
+  let value=heightAt(tiles[0],u,v);
+  if(distance<350)for(const tile of tiles.slice(1)){
+    const r=tile.rect;
+    if(u<r[0]||u>r[2]||v<r[1]||v>r[3])continue;
+    const edge=Math.min((u-r[0])/(r[2]-r[0]),(r[2]-u)/(r[2]-r[0]),
+      (v-r[1])/(r[3]-r[1]),(r[3]-v)/(r[3]-r[1]));
+    const blend=THREE.MathUtils.smoothstep(edge,0,0.06);
+    value=heightAt(tiles[0],u,v)*(1-blend)+heightAt(tile,u,v)*blend;
+  }
+  return MapReviewMath.heightToWorld(value,data.metersPerWorld,EXAGGERATION);
+}
+const countryNameWeight={value:1},provinceNameWeight={value:0};
+const layers=MapPoliticalLayers.create({scene,camera,data,locate,groundAt,politicalAtlas,world,
+  fogMaterial:campaign.fogMaterial,fogEnabled:campaign.enabled,
+  getDistance:()=>distance,setView:(lon,lat,d)=>{Object.assign(center,locate(lon,lat));distance=d;pose();},
+  setPolitical(enabled){
+    politicalEnabled.value=enabled?1:0;
+  }});
+campaign.onRefresh(()=>{politicalAtlas.refresh();layers.refresh();});
+function pose(){
+  countryNameWeight.value=THREE.MathUtils.smoothstep(distance,70,300);
+  provinceNameWeight.value=document.getElementById("provinces").checked?
+    THREE.MathUtils.smoothstep(distance,15,35)*(1-THREE.MathUtils.smoothstep(distance,65,170)):0;
+  politicalStrength.value=THREE.MathUtils.lerp(0.28,0.82,THREE.MathUtils.smoothstep(distance,15,220));
+  camera.near=Math.max(0.1,distance/100);
+  camera.far=distance+6000;camera.updateProjectionMatrix();
+  const t=THREE.MathUtils.clamp((Math.log(1550)-Math.log(distance))/(Math.log(1550)-Math.log(15)),0,1);
+  pitch=1.36-t*0.48;
+  const u=center.x/data.worldWidth+0.5,v=center.z/data.worldHeight+0.5;
+  let ground=heightAt(tiles[0],u,v);
+  for(const tile of tiles.slice(1)){
+    const r=tile.rect;
+    if(u>=r[0]&&u<=r[2]&&v>=r[1]&&v<=r[3])ground=heightAt(tile,u,v);
+  }
+  center.y=MapReviewMath.heightToWorld(ground,data.metersPerWorld,EXAGGERATION);
+  camera.position.copy(MapReviewMath.cameraPosition(center,distance,yaw,pitch));
+  camera.lookAt(center);camera.updateMatrixWorld();
+}
+function move(dx,dy){
+  const k=2*distance*Math.tan(camera.fov*Math.PI/360)/innerHeight;
+  center.x-=dx*k*Math.cos(yaw);center.z+=dx*k*Math.sin(yaw);
+  center.x-=dy*k*Math.sin(yaw)/Math.sin(pitch);center.z-=dy*k*Math.cos(yaw)/Math.sin(pitch);
+  center.x=THREE.MathUtils.clamp(center.x,-data.worldWidth/2,data.worldWidth/2);
+  center.z=THREE.MathUtils.clamp(center.z,-data.worldHeight/2,data.worldHeight/2);
+}
+const canvas=renderer.domElement;
+canvas.addEventListener("contextmenu",e=>e.preventDefault());
+canvas.addEventListener("pointerdown",e=>{
+  canvas.setPointerCapture(e.pointerId);pointer={x:e.clientX,y:e.clientY,rotate:e.button===2||e.shiftKey};
+});
+canvas.addEventListener("pointermove",e=>{
+  if(!pointer)return;
+  const dx=e.clientX-pointer.x,dy=e.clientY-pointer.y;
+  if(pointer.rotate)yaw-=dx*0.005;else move(dx,dy);
+  pointer.x=e.clientX;pointer.y=e.clientY;pose();
+});
+for(const name of ["pointerup","pointercancel","lostpointercapture"])canvas.addEventListener(name,()=>pointer=null);
+canvas.addEventListener("wheel",e=>{
+  e.preventDefault();distance=THREE.MathUtils.clamp(distance*Math.exp(e.deltaY*0.001),8,2100);pose();
+},{passive:false});
+addEventListener("resize",()=>{
+  camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);pose();
+});
+const q=new URLSearchParams(location.search);
+document.getElementById("destination").addEventListener("change",e=>{
+  if(!e.target.value)return;
+  const [lon,lat,d]=e.target.value.split(",").map(Number);
+  Object.assign(center,locate(lon,lat));distance=d;pose();e.target.value="";
+});
+if(q.has("at")){
+  const a=q.get("at").split(",").map(Number);
+  if(a.length===2&&a.every(Number.isFinite))Object.assign(center,locate(a[0],a[1]));
+}
+if(q.has("dist")&&Number.isFinite(Number(q.get("dist"))))distance=THREE.MathUtils.clamp(Number(q.get("dist")),8,2100);
+if(!q.has("at"))Object.assign(center,locate(11.2558,43.7696));
+if(!q.has("dist"))distance=45;
+pose();
+window.mapReview={
+  locate,move,world,
+  setView(lon,lat,d){Object.assign(center,locate(lon,lat));distance=d;pose();},
+  state(){return {center:center.toArray(),camera:camera.position.toArray(),distance,frames,
+    triangles:renderer.info.render.triangles,layers:layers.state(),campaign:campaign.state(),
+    visible:meshes.filter(m=>m.visible).map(m=>m.userData.tile.name)};},
+  selectCity:layers.selectCity
+};
+function loop(){
+  requestAnimationFrame(loop);frames++;
+  for(let i=1;i<meshes.length;i++){
+    // Patch overlays are a repair study, not a complete quadtree streaming implementation.
+    const tile=meshes[i].userData.tile,r=tile.rect;
+    const nearX=center.x/data.worldWidth+0.5,nearY=center.z/data.worldHeight+0.5;
+    meshes[i].visible=distance<350&&nearX>r[0]-0.06&&nearX<r[2]+0.06&&nearY>r[1]-0.06&&nearY<r[3]+0.06;
+  }
+  const signature=meshes.map(m=>Number(m.visible)).join("");
+  if(loop.signature!==signature){
+    // Remove covered parent triangles instead of drawing coincident coarse/fine surfaces.
+    for(let level=0;level<meshes.length;level++){
+      const mesh=meshes[level],tile=mesh.userData.tile,r=tile.rect;
+      const children=meshes.slice(level+1).filter(m=>m.visible&&
+        m.userData.tile.rect[0]>=r[0]&&m.userData.tile.rect[2]<=r[2]&&
+        m.userData.tile.rect[1]>=r[1]&&m.userData.tile.rect[3]<=r[3]);
+      const original=mesh.userData.fullIndex;
+      if(!children.length){mesh.geometry.setIndex(new THREE.BufferAttribute(original,1));continue;}
+      const kept=[];
+      for(let i=0;i<original.length;i+=3){
+        let u=0,v=0;
+        for(let k=0;k<3;k++){
+          const id=original[i+k];
+          u+=r[0]+(id%tile.w)/(tile.w-1)*(r[2]-r[0]);
+          v+=r[1]+Math.floor(id/tile.w)/(tile.h-1)*(r[3]-r[1]);
+        }
+        u/=3;v/=3;
+        if(children.some(c=>{const b=c.userData.tile.rect;return u>b[0]&&u<b[2]&&v>b[1]&&v<b[3];}))continue;
+        kept.push(original[i],original[i+1],original[i+2]);
+      }
+      mesh.geometry.setIndex(kept);
+    }
+    loop.signature=signature;
+  }
+  campaign.update();
+  provinceNameWeight.value=document.getElementById("provinces").checked?
+    THREE.MathUtils.smoothstep(distance,15,35)*(1-THREE.MathUtils.smoothstep(distance,65,170)):0;
+  if(frames%5===1)layers.update();
+  renderer.render(scene,camera);
+  if(frames%5===1)document.getElementById("hud").textContent=
+    "1450 · 视野约 "+MapReviewMath.viewWidth(distance,camera.fov,camera.aspect,data.metersPerWorld).toFixed(0)+
+    " km · 地形高度 ×3.6";
+}
+loop();
+</script>
+</html>

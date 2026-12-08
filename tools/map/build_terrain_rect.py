@@ -147,7 +147,7 @@ def main():
     # 边缘羽化，避免区域图与全欧地形交界出现硬边
     ax = np.minimum(np.arange(a.width) + 0.5, a.width - np.arange(a.width) - 0.5)
     ay = np.minimum(np.arange(a.height) + 0.5, a.height - np.arange(a.height) - 0.5)
-    feather = np.minimum(np.minimum(ax[None, :], ay[:, None]) / (0.12 * min(a.width, a.height)), 1.0)
+    feather = np.minimum(np.minimum(ax[None, :], ay[:, None]) / (0.18 * min(a.width, a.height)), 1.0)
     alpha = (np.where(land, 255, 0) * feather).astype(np.uint8)
 
     out_path = os.path.join(ROOT, a.out)

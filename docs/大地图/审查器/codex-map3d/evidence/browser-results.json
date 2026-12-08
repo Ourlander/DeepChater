@@ -1,0 +1,311 @@
+{
+  "pass": true,
+  "screenshots": [
+    {
+      "name": "europe",
+      "variance": 2376.9129683714445,
+      "center": [
+        -51.697382078579935,
+        0.2362680545040006,
+        29.222406132175692
+      ],
+      "camera": [
+        -51.697382078579935,
+        1515.9264018292442,
+        353.54233826387554
+      ],
+      "distance": 1550,
+      "frames": 163,
+      "triangles": 737282,
+      "layers": {
+        "settings": {
+          "political": true,
+          "borders": true,
+          "provinces": true,
+          "cities": true
+        },
+        "countries": 45,
+        "provinces": 860,
+        "cities": 252,
+        "localProvinces": 18,
+        "visibleLabels": 18,
+        "selected": null,
+        "models": {
+          "total": 252,
+          "visible": 0,
+          "variants": 6
+        },
+        "visibleBorders": [
+          "borders"
+        ]
+      },
+      "campaign": {
+        "fog": false,
+        "enemyVisible": false,
+        "unitPosition": [
+          -101.93666991042721,
+          0.28994435116870126,
+          143.48436014746954
+        ],
+        "hours": 2,
+        "revision": 78,
+        "explored": 17,
+        "learned": 523,
+        "events": 0,
+        "paused": true,
+        "player": {
+          "x": -101.93666991042721,
+          "z": 143.48436014746954,
+          "cityId": "loc_fi_fiesole",
+          "route": [],
+          "target": null
+        }
+      },
+      "visible": [
+        "europe_z7"
+      ]
+    },
+    {
+      "name": "italy",
+      "variance": 3756.039689650001,
+      "center": [
+        -92.98571273177588,
+        0.22844977896736787,
+        159.0300812940208
+      ],
+      "camera": [
+        -92.98571273177588,
+        163.56928142054892,
+        234.6592603100362
+      ],
+      "distance": 180,
+      "frames": 182,
+      "triangles": 1710255,
+      "layers": {
+        "settings": {
+          "political": true,
+          "borders": true,
+          "provinces": true,
+          "cities": true
+        },
+        "countries": 45,
+        "provinces": 860,
+        "cities": 252,
+        "localProvinces": 18,
+        "visibleLabels": 33,
+        "selected": null,
+        "models": {
+          "total": 252,
+          "visible": 0,
+          "variants": 6
+        },
+        "visibleBorders": [
+          "borders",
+          "provinces",
+          "rivers"
+        ]
+      },
+      "campaign": {
+        "fog": false,
+        "enemyVisible": false,
+        "unitPosition": [
+          -101.93666991042721,
+          0.3252989224331115,
+          143.48436014746954
+        ],
+        "hours": 2,
+        "revision": 78,
+        "explored": 17,
+        "learned": 523,
+        "events": 0,
+        "paused": true,
+        "player": {
+          "x": -101.93666991042721,
+          "z": 143.48436014746954,
+          "cityId": "loc_fi_fiesole",
+          "route": [],
+          "target": null
+        }
+      },
+      "visible": [
+        "europe_z7",
+        "italy_z9",
+        "lazio_z11"
+      ]
+    },
+    {
+      "name": "rome",
+      "variance": 3198.657862509681,
+      "center": [
+        -86.86015259235559,
+        0.05756051422431998,
+        179.87179101012973
+      ],
+      "camera": [
+        -86.86015259235559,
+        14.144782778944407,
+        191.07670818360202
+      ],
+      "distance": 18,
+      "frames": 207,
+      "triangles": 1710879,
+      "layers": {
+        "settings": {
+          "political": true,
+          "borders": true,
+          "provinces": true,
+          "cities": true
+        },
+        "countries": 45,
+        "provinces": 860,
+        "cities": 252,
+        "localProvinces": 18,
+        "visibleLabels": 2,
+        "selected": null,
+        "models": {
+          "total": 252,
+          "visible": 2,
+          "variants": 6
+        },
+        "visibleBorders": [
+          "borders",
+          "local",
+          "roads",
+          "rivers"
+        ]
+      },
+      "campaign": {
+        "fog": false,
+        "enemyVisible": false,
+        "unitPosition": [
+          -101.93666991042721,
+          0.3252989224331115,
+          143.48436014746954
+        ],
+        "hours": 2,
+        "revision": 78,
+        "explored": 17,
+        "learned": 523,
+        "events": 0,
+        "paused": true,
+        "player": {
+          "x": -101.93666991042721,
+          "z": 143.48436014746954,
+          "cityId": "loc_fi_fiesole",
+          "route": [],
+          "target": null
+        }
+      },
+      "visible": [
+        "europe_z7",
+        "italy_z9",
+        "lazio_z11"
+      ]
+    },
+    {
+      "name": "flanders",
+      "variance": 1768.5121921669395,
+      "center": [
+        -183.54370509712075,
+        0.011013230989672046,
+        -0.40602547088025576
+      ],
+      "camera": [
+        -183.54370509712075,
+        14.098235495709758,
+        10.798891702592055
+      ],
+      "distance": 18,
+      "frames": 224,
+      "triangles": 1260721,
+      "layers": {
+        "settings": {
+          "political": true,
+          "borders": true,
+          "provinces": true,
+          "cities": true
+        },
+        "countries": 45,
+        "provinces": 860,
+        "cities": 252,
+        "localProvinces": 18,
+        "visibleLabels": 3,
+        "selected": null,
+        "models": {
+          "total": 252,
+          "visible": 3,
+          "variants": 6
+        },
+        "visibleBorders": [
+          "borders",
+          "local",
+          "roads",
+          "rivers"
+        ]
+      },
+      "campaign": {
+        "fog": false,
+        "enemyVisible": false,
+        "unitPosition": [
+          -101.93666991042721,
+          0.3252989224331115,
+          143.48436014746954
+        ],
+        "hours": 2,
+        "revision": 78,
+        "explored": 17,
+        "learned": 523,
+        "events": 0,
+        "paused": true,
+        "player": {
+          "x": -101.93666991042721,
+          "z": 143.48436014746954,
+          "cityId": "loc_fi_fiesole",
+          "route": [],
+          "target": null
+        }
+      },
+      "visible": [
+        "europe_z7",
+        "flanders_z11"
+      ]
+    }
+  ],
+  "pan": true,
+  "zoom": true,
+  "rotation": true,
+  "mobile": true,
+  "politicalLayers": {
+    "settings": {
+      "political": true,
+      "borders": true,
+      "provinces": true,
+      "cities": true
+    },
+    "countries": 45,
+    "provinces": 860,
+    "cities": 252,
+    "localProvinces": 18,
+    "visibleLabels": 42,
+    "selected": null,
+    "models": {
+      "total": 252,
+      "visible": 98,
+      "variants": 6
+    },
+    "visibleBorders": [
+      "borders",
+      "local",
+      "roads",
+      "rivers"
+    ]
+  },
+  "cityClick": true,
+  "toggles": true,
+  "campaignMovement": true,
+  "learningWithoutEnemyIntel": true,
+  "ownershipAndRename": true,
+  "saveLoad": true,
+  "mobileSelectionAvoidance": true,
+  "pageErrors": []
+}

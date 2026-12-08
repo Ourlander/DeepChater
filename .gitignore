@@ -34,3 +34,16 @@
 **/*.opendb
 **/*.VC.db
 **/[Bb]in/
+
+# Account-bound third-party assets: local only, never publish raw source assets.
+/LocalAssetStaging/
+/Assets/ThirdPartyPrivate/
+/Assets/ThirdPartyPrivate.meta
+/tools/village/local/
+# 地图数据缓存（体积大，可重新下载）
+tools/map/source/dem_cache/
+tools/map/source/ne/*.dbf
+tools/map/source/ne/*.shp
+tools/map/source/ne/*.shx
+*.pyc
+__pycache__/
