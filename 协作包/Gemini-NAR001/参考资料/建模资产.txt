@@ -1,0 +1,2502 @@
+如果《新纪元》以**15世纪末至16世纪初的意大利，尤其是托斯卡纳地区**为主要视觉和历史基准，那么建筑与环境资产不能只理解为“房子、城堡、树木”。这个时期的欧洲已经有非常丰富的建筑类型：中世纪遗留的石砌村庄、哥特式教堂、文艺复兴宫殿、城墙与塔楼、庄园农场、商人住宅、行会建筑、港口设施，以及大量与日常生活有关的附属建筑。
+
+我建议把资产体系分成六大类：
+
+1. **乡村建筑**：村庄、农庄、葡萄园、磨坊、道路设施。
+2. **城镇建筑**：住宅、商铺、工坊、市场、公共设施。
+3. **宗教建筑**：教堂、修道院、礼拜堂、墓园。
+4. **军事建筑**：城堡、要塞、城墙、塔楼、军营。
+5. **贵族与统治建筑**：宫殿、庄园、官署、议事厅。
+6. **自然与人造景观**：山脉、河流、森林、农田、桥梁、道路、港口。
+
+下面按真实历史环境展开，尽量做到可以直接转化为 Unity 的模型资产清单。需要注意：15世纪末的意大利并不是所有建筑都已经变成文艺复兴风格。乡村和小城仍然大量保留中世纪建筑，城市中则同时存在罗马式、哥特式和文艺复兴风格。
+
+# **一、乡村建筑：村庄与农庄**
+
+这是当前托斯卡纳村庄垂直切片最应该优先建设的部分。
+
+## **1. 普通住宅**
+
+[Ferme En Pierre Divisée En Deux Dans Massa Marittima, Toscane, Italie à Vendre (16556345)](https://images.openai.com/static-rsc-4/1w2Nt_fqCllLyIGZGZETjk7rTVkpn_US3YNDnWf7DLXtBIBMOJkU7r4deflvbHquJLJvu0_M9-iQjVMD8MtiX0EGSKMZDbEFVOvhRYRPxyFBZNHw8BVoKjwZm2nlE332qcgwFEJuVdnj_7mJSjngEylyruQfIlkoHIVlTL7OPLU?purpose=inline)
+
+[Lugnano in Teverina: cosa vedere e cosa fare | ViaggiArt](https://images.openai.com/static-rsc-4/UfulTz1Gh1A7dcEYjVCsoeElhPha-AtiJ-P9qQvvMXsSx_JY4xEhtkLC1e1ezt1qSJ7vFJLUrwZWgoegEgbvO6qBJ0P7R_nZ7vh4yNxuM8zK2Ox27ET_msRV1QSL0qk_W-X2aj_KHF_ZVgIqQ45xWNVulgJqjeI7YIglcVf2zTg?purpose=inline)
+
+[Zabytkowe nieruchomości na sprzedaż - Toskania](https://images.openai.com/static-rsc-4/GFtSkpbjP55O-pREdWbnNyG3dZv2Q0MRXvUydL0HNEl2UsSbKT1v-V-0G88oTjXksnwJ4xmeD0nRzjEDs4iRdJVw9OPc5VXFEFAkAASrobcxbRZ2PAchS8sCoLUTsNCOzBqT-B_bhM67d4KycKWSvSVSFhox6AH_0tFeLBR9UQo?purpose=inline)
+
+19
+
+| 建筑类型    | 外观与结构          | 需要建模的细节         |
+| ------- | -------------- | --------------- |
+| 石砌农民住宅  | 不规则石墙、红陶瓦屋顶    | 石块墙面、木门、窗洞、烟囱   |
+| 双层农舍    | 一层储物和牲畜空间，二层居住 | 木梁、楼梯、阁楼、储藏空间   |
+| 贫民小屋    | 泥土、木材、石块混合     | 茅草或简易瓦顶、破旧门窗    |
+| 较富裕农户住宅 | 石墙、较规整窗户、瓦顶    | 石窗框、木百叶窗、壁炉     |
+| 塔式住宅    | 高而窄的石砌建筑       | 防御性小窗、楼层木梁、顶部平台 |
+| 连排住宅    | 多户住宅紧密排列       | 共墙、不同门面、屋顶错落    |
+| 庭院住宅    | 围绕小型庭院建造       | 院墙、井、棚架、排水沟     |
+
+\*\*重要：\*\*不要让所有住宅都使用同一个模型，仅仅改变颜色。至少设计5—8种真正不同的建筑轮廓，再通过屋顶、门窗、墙体材质、附属结构形成变体。
+
+## **2. 农业与畜牧建筑**
+
+[Podere | Podere San Giorgio](https://images.openai.com/static-rsc-4/hIt3yL2EvGoKNUgs6tgpGRUmeObnFLHJQEyBs1Z8qpVj_3a_QX18PcTeIzZrKX5eVm9vZz4ROnxgcqAuqDjvGBxYQ6230WaQiNe-wIiWGThS5u9hC368-Y-T_LkZlLaR-UGlPYAI1SWsGdZ0xJc2UwF9E-0cTeLMGQZLAy8QhAw?purpose=inline)
+
+[FATTORIA LA LOGGIA | Visit Tuscany](https://images.openai.com/static-rsc-4/bIPoMjh21kmMibOAbE3gggfuj3QLstfvqtSym-mzGjFpjRqFecmnL8atugzP6iKh65918pWxZEV2Uvsyip5Izrvp3Lr59JC9s1QV91OBMPXfppAihrWbe4zNg1apfE4et5MhFxLwwPzTEAXL_gvZLXEkfUqk2wg8voA7v9ZssSo?purpose=inline)
+
+[statue del gallo](https://images.openai.com/static-rsc-4/GDO81-7MoDrU2O3Qemx2OdhDvVD_FstdCSZRoNyTnxQtRa3OByz4haNwfJe2TWo0j49lVzW0e4aMrTGWk0JjdOXTsQjkRnMoBmneJBNxpmqo-wfQ0nD3bU9a8oyqPGyxu6haXxdEHakXtWUTVdBjnlv6So3qmnNTZBvGL_mZiTo?purpose=inline)
+
+17
+
+| 建筑     | 用途    | 模型细节          |
+| ------ | ----- | ------------- |
+| 谷仓     | 储存谷物  | 木门、通风孔、木地板、粮袋 |
+| 干草棚    | 储存干草  | 木柱、梁架、茅草或瓦顶   |
+| 马厩     | 饲养马匹  | 马槽、隔栏、拴马环     |
+| 牛棚     | 饲养牛   | 木围栏、饮水槽、粪便区   |
+| 猪圈     | 饲养猪   | 石墙、木栏、泥地      |
+| 鸡舍     | 饲养家禽  | 小木屋、巢箱、栅栏     |
+| 牲畜棚    | 遮蔽牲畜  | 木柱、遮雨顶、围栏     |
+| 车棚     | 停放马车  | 车轮、木架、工具      |
+| 粮食储藏室  | 储存谷物  | 木箱、陶罐、粮桶      |
+| 酒窖     | 储存葡萄酒 | 石拱顶、酒桶、酒架     |
+| 橄榄油储藏室 | 储存橄榄油 | 陶罐、油缸、压榨工具    |
+
+## **3. 农业加工设施**
+
+[Оливковое масло появилось задолго до Рима](https://images.openai.com/static-rsc-4/Kh6Bk0eMS5YUnvmWL9y5B_vxruRmvPamiAc_v7NSRqxpoKl01ugXvaX9UXSMP6TfUfCjKx8MhLLEdQAfH-FaA4H4GP6rAolb8lxrYPrKMhqcXrqZiFWaToyZz6NVM7D91DQH02LztYuyjoOCIZnG_vkE-SvcEMkPv8bKa4MyXQY?purpose=inline)
+
+[HistoryLy.com is for sale | HugeDomains](https://images.openai.com/static-rsc-4/QDitRWlxbWiFDLVo-SkL45NRAk1lDN8smV23ivj07074U2wiy8WhQKZOsQZn3EXRQs0L6Vq2zcBrstTbKClqLI8ecZyj76P2Y0LGWu0QXhvB4YMJJC_Hrd5-mdxDVxIOiT8hC8W2QOVVNkYBPCFKsoBDeh7bnqSC5BgtJy67AQU?purpose=inline)
+
+[Hotel L'Antico Pozzo, a Design Boutique Hotel San Gimignano, Italy](https://images.openai.com/static-rsc-4/yqvxLn1msW6EPj2pNFcXl9lODRTxglT9ErqUAKTY_K-EV79R_2C3RujdmAQGD0zt6TgBIGbLuBkPcbJLQOUizSJWeZbfbtoN2Udda0MyM0yF8PVd210ahWUtCzcPCEcNqah6E7vMSwqkaG3GAwWdB5XFNTqR80jkm5R64Fl-uiY?purpose=inline)
+
+15
+
+这些设施尤其重要，因为它们不仅是背景建筑，还可以形成完整的生产玩法。
+
+- **水磨坊**：磨谷物，包含水轮、磨盘、粮仓、进水渠。
+- **风车**：磨谷物，适合特定地形和地区，不必强行放进托斯卡纳每个村庄。
+- **橄榄油作坊**：石磨、压榨机、油缸、储藏陶罐。
+- **葡萄酒作坊**：葡萄压榨槽、木制压榨机、发酵桶、酒窖。
+- **面包房**：石砌烤炉、揉面台、面粉袋、木铲。
+- **奶酪作坊**：木架、奶桶、模具、储存空间。
+- **染坊**：染缸、晾布架、染料桶。
+- **制革作坊**：处理皮革的木架、浸泡池、刮刀。
+- **木炭窑**：烧制木炭的土堆式窑炉。
+- **砖瓦窑**：烧制陶砖、瓦片的窑炉。
+
+## **4. 村庄公共设施**
+
+[Castiglione d'Orcia, Siena, Tuscany, Italy: the square Piazza del Vecchietta with a 16th century well in the old town of the Val d'Orcia village](https://images.openai.com/static-rsc-4/WomM9PCH_crOksdUf3km_yG2NFVb7NF9R3XCVK0jwiroEm9iul4lcn9UFlDkECQ6DH01-aGWnN-NDLWC6W8bKpNp2JjTr7kXlXZ_8uOzWYobk8F4MjYJ2a1YWdm25UUu5XtTQjhfKBxIYehjlRIlEoZeSJsKfF3Y66a6FDpPqKB0Zf4gNAf4ca7BzsDPYypw?purpose=inline)
+
+[Vie quotidienne médiévale à Château-Larcher : guide 2026](https://images.openai.com/static-rsc-4/2QfHl4L7FXL9t6KmfdLzX_9J0WNg8I5rB51sLatheFFeMZPwA_8lqJjnM3hBM5SBi-gnNgdVhyp6_GLHPVraNCuSsy4RqHnijqOL324amCfhJJ_aimg8HeVK7DryMENfqOYk09a_HRRBtr2-3TloR5yWUR2fV16N_7T2fZfsAbc?purpose=inline)
+
+[Medieval Italian Village | Barrel & Bark Interactive](https://images.openai.com/static-rsc-4/LOdLD8014W-MrawaHwvqFRMcXkx_7JtAyJ4RzGq7CUiWU4F59CYfb2rVBncz-s6boogO57wdNLH9Ufvld3JkUOcxCmJfKkKRsiiGi3qiFwuvaZ92pL7Y333bU1m8xEGYJ9OLupPzyY5EaHLITq8SJr2Jecq7Q9nn1UJehq0Jjng?purpose=inline)
+
+16
+
+- 村庄广场。
+- 公共水井。
+- 公共喷泉。
+- 公共烤炉。
+- 洗衣池。
+- 牲畜饮水槽。
+- 集市摊位。
+- 木制公告板。
+- 村庄钟楼。
+- 小型岗亭。
+- 村庄仓库。
+- 公共谷仓。
+- 村庄议事场所。
+- 墓园。
+- 小型礼拜堂。
+- 村庄围墙和入口木门。
+
+# **二、城镇建筑：从小镇街道到繁华城市**
+
+托斯卡纳的城镇不能简单做成“村庄放大版”。城市内部有更复杂的街道结构、商业活动、公共权力机构和社会阶层。
+
+## **1. 城镇普通住宅**
+
+[Picturesque facades in Tuscany](https://images.openai.com/static-rsc-4/Gq5UjtZYslSXNPb47VsdPq7uLmEz2JwyMP4WKrgK7EtFu_-ERqGgftGsEdbraGQedcdjE-0eGaP_JHWLUhjmSYHgJJXHyA88K459Z0xcxHReEjC1JkV60YdVpGnjg2ROxrmTyF1N5yMx67gGTaK-JyYqY3CazYCbnbypBif2f53AzgKrxvX6QbGrxIa4XZX-?purpose=inline)
+
+[Architecture of historic Florence, Italy](https://images.openai.com/static-rsc-4/c4ALrTkZwaqdX_cWBL_xSENhe4t2UzpG53_UDa1ITzWl1uEcNWVI0_Foou28PRvA4spUS_rIHPkfOjiF1uI0cAntKvfY56eEOlxVi_j02Fui-4KZb_42dBH8FQHxwrFgTanfZ8SJhJNPOSaCyIw0Ghrw7FBMhIKXDxc-gTBxkC_RlCmxMM9t_NClRX_xm1HK?purpose=inline)
+
+[Tuscany's San Gimignano is Everything an Italian Hill Town Should Be](https://images.openai.com/static-rsc-4/7nJLp7QesIXWUG7XsYbJsdSXD34vISg4AnpfVJhKqZEJbLZCOban_MXbObpMaRQzolGY7M7oZzU6MkWQABFs573zHYS1sLg37d7GYdZHsWVr7uw8DjbTw3IFElOdSxhSp3Vcct92hYcwkJAyYnGrni-6gZUVpZd8n72ShJiM090?purpose=inline)
+
+12
+
+| 建筑类型   | 结构特征       | 建模重点         |
+| ------ | ---------- | ------------ |
+| 普通市民住宅 | 2—3层，窄面宽   | 石墙、窗户、木门、屋檐  |
+| 商人住宅   | 底层商铺，上层居住  | 店面、货物窗口、仓储   |
+| 手工业者住宅 | 住宅与工作间结合   | 作坊入口、工具、工作台  |
+| 富商住宅   | 更宽敞，装饰更精细  | 石质门框、庭院、壁画   |
+| 塔式住宅   | 高耸、厚重、窗户较少 | 塔体、楼层、顶部平台   |
+| 宫廷式住宅  | 庭院式布局      | 拱廊、楼梯、内院     |
+| 出租住宅   | 多户共用一栋建筑   | 多个入口、阳台、楼梯   |
+| 临街连排房屋 | 房屋紧密相连     | 高低错落的屋顶、不同立面 |
+
+特别值得注意的是托斯卡纳的塔楼住宅。它们是中世纪城市家族竞争和防御传统的遗留物，部分后来转化为更适合居住的住宅塔楼。可以参考圣吉米尼亚诺的城市轮廓，但不要把每一座城市都做成遍布高塔的样子。
+
+[image](https://www.google.com/s2/favicons?domain=https://ahnp.ub.uni-heidelberg.de\&sz=32)
+
+192-200
+
+
+
+## **2. 商业建筑**
+
+[Como era a alimentação na Itália medieval | Oriundi.net](https://images.openai.com/static-rsc-4/xOP0ZG3AcXRquSb5Tf7FjN5ryMs9sPl-A9H6-LnPCGA6HaIBOt346Dg5LnnZBDrs4nCa7IH1CnG2z9GJHAY05w_Zc3F1z1j614-kKoqo9zAHTrpFZ5gKjl0XYmaYdBgCXZ47lJXimYY-PukOn8lAoNdtf-CzLPeXbEEv2oS3H5k?purpose=inline)
+
+[What was a drugstore like in medieval Europe? | National Geographic](https://images.openai.com/static-rsc-4/zD-xLznxU0TR3bTqVLDVwZyHZn8NY8GzJa-EP9SqDdkWFeIaul3wIWcLbB-hvpRm0KFSKCIRf0TYQIuqEOUHoAue9GVZCgbMOWPj4xw_Si0eE6sUGJ7MZQZmgqN9VTc5sfVwJpWibsS3bVUBTlbW81BkbCbkpO6ZuUZXWiz88O8?purpose=inline)
+
+[Medici Bank, 15Th Century. /Ninterior Of A Bank Owned By The Medici Family Of Florence. Woodcut, Italian, 15Th Century. Poster Print by Granger Collection - Item # VARGRC0081371 - Posterazzi](https://images.openai.com/static-rsc-4/CTgc2wz80sSaXV_qhLVbrAtb1xUKHh0Y_8_VzUoG8fTpffw3BR304wk1bycg5k3FetGfRgJvzo6liSiXX2Ek0yyuGsb9PlFcwT1XG5lkSAF164yqWqAmpaJP_U_oTbJkA29iK-_j9jUb1xtlZkTMqfRuQwkAC5u6zfIHZhohHWs?purpose=inline)
+
+14
+
+| 建筑       | 功能         | 需要的模型            |
+| -------- | ---------- | ---------------- |
+| 杂货铺      | 销售日常用品     | 货架、陶罐、麻袋、柜台      |
+| 面包店      | 制作和销售面包    | 烤炉、面包架、木铲        |
+| 肉铺       | 屠宰和销售肉类    | 悬挂钩、案板、肉架        |
+| 鱼铺       | 销售鱼类       | 木桶、鱼筐、冰凉储存区的替代表现 |
+| 酒铺       | 销售葡萄酒      | 酒桶、酒杯、柜台         |
+| 药剂铺      | 药材和药剂      | 药瓶、陶罐、抽屉柜、药材架    |
+| 布料店      | 销售布匹       | 布卷、挂布、织物架        |
+| 裁缝铺      | 制作衣服       | 缝纫台、剪刀、针线、布料     |
+| 鞋匠铺      | 制作和修理鞋     | 鞋楦、皮革、工具         |
+| 铁匠铺      | 制作金属工具     | 熔炉、铁砧、风箱、锤子      |
+| 金匠铺      | 制作首饰和贵金属器物 | 小型炉、工作台、坩埚       |
+| 武器铺      | 销售武器和护具    | 武器架、盔甲架、货柜       |
+| 书籍抄写与文具铺 | 书籍、纸张、墨水   | 书架、羊皮纸、墨水瓶       |
+| 银行与兑换铺   | 存放、兑换钱币    | 柜台、账簿、钱箱         |
+| 商人仓库     | 存放贸易货物     | 木箱、货架、麻袋、货梯      |
+
+## **3. 城镇公共建筑**
+
+[FIRENZE 9 - PALAZZO VECCHIO](https://images.openai.com/static-rsc-4/iR-Ez5lXhEI2qEyka2nfH9H85aZBGqV0KyHPub0pmyij4zCq90Ecg73FlaOgYsAli2ZaCLSEEj8SjlMZZrS0SPabDcKD1VzmGff7NhJ9pie0bQCV2LUYGqpBcwoiDyJFuS0iwjoQG_9xT2vW399leFhO7drZqln9RxJs81LFcGM?purpose=inline)
+
+[Palazzo dei Priori | Volterra, Toscana](https://images.openai.com/static-rsc-4/bsoQDTZalWtHZ_RKMhZIyrUs3TV6kZq8chfrmy0S_sFE21MPpXJnXm7MmFfy4lQJBCDt4h25BY565S-sMQSF9mO2momy3-tr4evEbv-6Qc0D3e5_Vb9o4woKZpKuzwos4J5Mlun3CA9DYzDlvhZZSITdZP55RjiWEY7pY5CgS3U?purpose=inline)
+
+[Hôpital d'Altopascio | Visit Tuscany](https://images.openai.com/static-rsc-4/R_mhfdJX9Vc4-ns2_ww22w7VbZ7_S3j1AOK7J2OgvwOBfVzssxuFP2Je9WjiKprHxmGtDbiETnNeUrTksYitw6vIdxhE1lMmr6gLSMz06f8OqXK9wP1dqrKnBYY5wiaxEJaaWPtSFCmEnf0DYjRa2_X2X8uEWQv6eazEc2gWCgs?purpose=inline)
+
+15
+
+- **市政厅（Palazzo Comunale）**：城市行政和政治中心。
+- **议事厅**：议员、贵族或行会代表开会的场所。
+- **法院**：审判、裁决和行政办公。
+- **监狱**：牢房、看守室、庭院。
+- **海关与税务所**：检查货物、收税、登记。
+- **公共粮仓**：储备粮食。
+- **公共医院**：病房、药房、厨房、庭院。
+- **孤儿院**：居住空间、厨房、祈祷空间。
+- **公共凉廊（Loggia）**：集会、交易、公共活动。
+- **行会会馆**：不同职业组织的活动场所。
+- **城市钟楼**：报时、警报、公共象征。
+- **公共喷泉**：供水、洗涤和城市公共生活。
+- **屠宰场**：屠宰和肉类处理。
+- **公共洗衣场**：水槽、石台、晾晒架。
+- **城市粮食市场**：粮食交易和储存。
+- **邮递与驿站设施**：信件、马匹和旅客中转。
+
+## **4. 街道与城市空间**
+
+[Medieval narrow street Vicolo del Tone in Siena, Tuscany, Italy.](https://images.openai.com/static-rsc-4/HOZSrVOXvu6j479BzbZimfU9ClFXRWfEPh5u2e8fG8e0r7VgE-BRC0fdoKqATR7gSws1MWUhUhFTrRhMnzP6y6S187WpiVdVqPWQUBUtq3IxFh6l4fQSrW7iruymk82DK1jsXLfyfU7u_o8kuiXmiosFTfIZBAOD-dh7tocZPLy7K_nNCXbyTNlfc1mWWz6T?purpose=inline)
+
+[Siena, San Gimignano, & Monteriggioni Tour | Book Now!](https://images.openai.com/static-rsc-4/qX0T1VTxy-cBqhgAc1-linL6DoEmDDACTf1XEZ6ROXH1rlvSnkPEAlgxE_7YNsYxviXfkaosl3txdlzwqvJSiMNuraWR8Xx5_pe1OTM6tX6ZVNeh7pggM6SK8liSwTqKvMVqJPYrYg6PK9uFnS7_5RhVaAEnyVEl29AYRPGajLs?purpose=inline)
+
+[Montalcino & Val d’Orcia: Tuscany Group Tour](https://images.openai.com/static-rsc-4/gKTLCb3P6itaDdOdyV-RmEjfblCeHpnQ_lcW7AN3S7aztG_6hF-ALHvFxGKXAFU_oZrdkaqHaZPS3vWg7Z9q_ScTmXsn175GykfWWmosMwBQ9PBHJMBHLeS7nyxLERp6t58gdZZE5iPsXe2oxNCm2PC7fvPCzaxsagSxJ1ue2fU?purpose=inline)
+
+13
+
+城市并不是建筑模型的简单排列。街道本身也必须作为资产和场景系统设计。
+
+需要制作：
+
+- 狭窄石板街道。
+- 宽阔商业街道。
+- 城市主广场。
+- 小型居民广场。
+- 街巷交叉口。
+- 拱廊街道。
+- 台阶街道。
+- 坡地街道。
+- 排水沟和雨水槽。
+- 石阶和门前平台。
+- 城市排水渠。
+- 街道照明设施。
+- 木制招牌。
+- 街道遮阳布。
+- 窗台花盆。
+- 露台和阳台。
+- 衣物晾晒绳。
+- 井盖或排水石槽。
+- 马匹拴系点。
+- 货物装卸区域。
+- 垃圾堆放点。
+- 临时摊位和街头表演空间。
+
+\*\*一个很重要的设计建议：\*\*城市要有视觉上的层级。主广场宽阔、街道相对繁华、普通居民区拥挤、富人区建筑更宽敞、贫困区域更破旧。这样玩家不需要任何文字介绍，就能从建筑看出社会差异。
+
+# **三、宗教建筑：教堂、修道院与宗教生活**
+
+15世纪末的意大利，宗教建筑在城市和乡村中都占据重要位置。尤其是托斯卡纳，罗马式、哥特式和早期文艺复兴建筑可以同时出现。
+
+## **1. 教堂类型**
+
+[Parish Church of San Pietro in Gropina - Tuscany](https://images.openai.com/static-rsc-4/R8y0wVxTxeiW5yh32Fs5Dus3rHPNRPSSue2v0uOY7_9Tj8yUBSbkpmrTNQP5ZcZyClQmFywZhRjKzMA9LyQtVyM-VHNFyyCWqxt0q-veVqX2FN7_oBAU0YyEbBM9qNs1OMvWFIfu3ITZIXzKG1f7zrBuCzYAwP-gqEX7dXiWTwlCbLcwg7O1O9leY_2uAVSc?purpose=inline)
+
+[Siena Cathedral, Tuscany, Italy](https://images.openai.com/static-rsc-4/UkiUQCxwOxA8MKTkB15n8CSvR1DtwAvdZM5CGi_Zt5dEP15vt9gF1hShe2o3kYkt5qXRl9JnrDtcDab0Mwm45UCSy34k5qtiWPHLoI3xtZiTY_U-2Y3OyhPcfXN_kxiW6cJn_JWydvJHQ8humahXyYYCkApaQNXv1gxAMnci1otmP2Kvx9BdbdxDpMxd1rl-?purpose=inline)
+
+[File:Basilica di San Lorenzo, looking toward the altar.jpg - Wikimedia Commons](https://images.openai.com/static-rsc-4/YLUApzIA9Sg_XUUiRNzccRLdPAZZ9TKOKpS0d2r_t7UGhYNaiVZrSwdgT4Qwkpwr_MmnL7faw_MH5suAwhNKDqxFhSxbxieZxeUe8L1VmaceiM02I8KGRVjVGfrdR0p8iWuUaWZvmPfF4WzfrfA4IJXkIfwETikNpi_AfWWCGJY?purpose=inline)
+
+9
+
+| 建筑    | 典型结构      | 建模细节          |
+| ----- | --------- | ------------- |
+| 乡村小教堂 | 单中殿、简单立面  | 石墙、木门、小祭坛     |
+| 教区教堂  | 中等规模      | 中殿、侧廊、钟楼、圣器室  |
+| 城市大教堂 | 多中殿、复杂立面  | 拱顶、柱列、穹顶、彩色装饰 |
+| 修会教堂  | 根据修会传统设计  | 修士席、礼拜空间、侧堂   |
+| 小型礼拜堂 | 独立小空间     | 壁画、祭坛、烛台      |
+| 私人礼拜堂 | 贵族或富商家族使用 | 家族徽章、壁画、墓葬    |
+| 朝圣教堂  | 服务朝圣者     | 圣物空间、旅人休息设施   |
+
+## **2. 教堂内部**
+
+[Cappella Brancacci | Oltrarno, Florence | Attractions - Lonely Planet](https://images.openai.com/static-rsc-4/WOPSoxfsz668JZ6JTExb7Zs38BZ41Fq_ugNxlaY5css01iqfMLpHxvuREJM9xgjIJxk30Mmy06UXLs28ZBD390-ZCvUFORjeSfqrFW22Md6bdehnh5g8UQGcWYVhuTGk5FLqb36-2MUZ_dOHJoNW9jIyxzrHTJ9AGlMuJ7aULGI?purpose=inline)
+
+[CHIESA DI SAN GIORGIO | I Luoghi del Cuore - FAI](https://images.openai.com/static-rsc-4/lcqWwtZC_YXYszqz0muWIvSo272TEk5mz3eDCMuv7m1W51i9ua6sxKbKTRMpNA2dHHVoPlkVN_dBU9HkhV4FLOTMvSGmqUBDVDk4LYoOyzROm1ueosi3ujanJqwXgCd7lTW-f9mXZB1Pdc3C90b0LTpPpXKxlPfIA67r8ZCYU_g?purpose=inline)
+
+[Sacristy and Novitiate. Florence - Santa Croce](https://images.openai.com/static-rsc-4/s7dIMLtD8Cy819SAhciXNdXyoaZWEvpU3H43EW0X1sltbSgBkU0Z9gIAip13yivyHZuF0BDbbuh8es-UZQ7iSzzw0tfAjYg6xJ3lgonUUimQwdQT11AGmT2aRopjD3ECFq1iCaHpcFo2X_EGTO9hBAm3f0Lx1SR5hc8rpKC_HYY?purpose=inline)
+
+19
+
+需要独立制作：
+
+- 主祭坛。
+- 侧祭坛。
+- 祭坛屏风。
+- 讲坛。
+- 洗礼池。
+- 告解室。
+- 长椅。
+- 修士席。
+- 圣像。
+- 十字架。
+- 烛台。
+- 吊灯。
+- 圣物匣。
+- 圣器柜。
+- 圣餐器皿。
+- 彩色玻璃窗。
+- 壁画。
+- 木质天花板。
+- 石砌拱顶。
+- 地面墓碑。
+- 家族墓葬。
+- 钟楼内部的钟和绳索。
+- 圣器室家具。
+
+## **3. 修道院建筑群**
+
+[The Abbey of Sant'Antimo](https://images.openai.com/static-rsc-4/Kref41hhLDe9WgPu39qTUgcVdpdxcwCShe-lmoCieDRzXQ6Prej4IeI5Pao1OJvDTR7vKwxvn1ggVPBliFPAgRKaIGGFi-_nDqu9ZcsB-exC6N0bdtMl7-fbYvfC4iKzd6-qhmaiWVLysOCBs3F68Xkz32arz8RrWpvw63rD6RQ?purpose=inline)
+
+[Monastero della Santissima Trinit e Santa Mustiola par emmanuel PIERRE](https://images.openai.com/static-rsc-4/dV4oFZKaNhR8x19HIqhF_VQP4NVNsbL9hEhSJnNcCj4U0OeLyE_6Bb0mPuKqtSQW4d0fnlhfAxfRc-6-OPeZpS1Z1aQPsWnBt_GA-0JwMgcPmJP2-hJK2HFnXEmnzsggOpvx_88Utcc6YQ6IXVQAvJo__QEtSO0vr9JBmNQefH4?purpose=inline)
+
+[Abbazia di Monte Oliveto Maggiore tra arte e spiritualità](https://images.openai.com/static-rsc-4/pzHrpZ0EYjYVex_J2UuN1IZbT1TzNXKUv-GJaQj9cMPSrDZZzQ8sg7gDs5N-1YgV5t-QCnq5QvOP09np1XZa9aFhXTAKwErS_KjJAj_9j0o52zbX0UXrLTuF1_ji1P7bolU2ALEy8lNoPeLS8SQHepWPUmWHcGHgNC4z_2rt6Os?purpose=inline)
+
+13
+
+修道院不是一栋建筑，而是一组相互连接的建筑：
+
+- 修道院教堂。
+- 回廊（Cloister）。
+- 修士宿舍。
+- 院长住所。
+- 餐厅（Refectorium）。
+- 厨房。
+- 储藏室。
+- 图书室。
+- 抄写室。
+- 药草园。
+- 菜园。
+- 果园。
+- 水井。
+- 洗涤空间。
+- 接待旅客的客房。
+- 朝圣者住宿空间。
+- 修道院墓园。
+- 谷仓。
+- 酒窖。
+- 作坊。
+
+\*\*玩法价值很高：\*\*修道院可以成为玩家学习知识、抄写书籍、获得药物、接受委托、寻求庇护和进行贸易的地点。
+
+# **四、军事建筑：城堡、要塞、城墙与战争设施**
+
+15世纪末正是欧洲军事建筑发生重要转变的阶段。火炮逐渐改变传统高耸城墙的防御逻辑，因此不能把所有城堡都做成同一种中世纪尖塔城堡。
+
+## **1. 城堡类型**
+
+[The best deals to enjoy your holidays in Tuscany| Visit Tuscany](https://images.openai.com/static-rsc-4/gDLGplqDjc5qwPLr1widWNhEECak2_jXs3iQmcrP9MXbYPkp1S3RC_0kYjY9Du2rbz__X8NWaKwtshvk2i0z32Q4tR1ccA6qMvF0RjoUBhqqzPU3fWc8r3NDYSUZ2A5wFmZgpO68RjmADrn94cSnozCyIMSvdg9xNdAt4gja5Mc?purpose=inline)
+
+[Civita Castellana – Borghi e Città –VisitLazio](https://images.openai.com/static-rsc-4/TQbwkFA-PIT1DoORXR_sJJ8--xhUyA0nGroL9mkgS88sqnY1d7zFjvdslB2E_vNXYO6WOgpQZo_NzIldvJ2BxS9CAosbkpRyki_K_eFflAgBvJLqc-R1R9wZ4jbXuJevA_IPOjipRUqYqmmITq_10y9Rhr2W0bTfJMHwp-eiAMs?purpose=inline)
+
+[Weinberge der Toskana: Auf den Spuren des perfekten Chianti](https://images.openai.com/static-rsc-4/k1tM7baKzF0R9z6b5WSSs5jRdVH0yNEufK_vxcNqm-LoVnXqiSPadga95Ejmrv146nSuGnTljiD18nTJy40lFTQxLE6rN31xDA3ve3Wr8pQiKK1BiyybME_NxowkeyzPQh3o-6fBjw2lKDlrtVj72J9oAVWb2Iv6JXmQw42J8E0?purpose=inline)
+
+20
+
+| 类型    | 主要特征        | 建模重点       |
+| ----- | ----------- | ---------- |
+| 山顶城堡  | 占据高地，控制周边道路 | 山岩地基、城墙、塔楼 |
+| 贵族城堡  | 兼具住宅和防御功能   | 大厅、卧室、庭院   |
+| 边境要塞  | 重点控制通道      | 棱堡雏形、炮位、厚墙 |
+| 城镇城堡  | 位于城市内部或边缘   | 独立防御区、驻军空间 |
+| 小型防御塔 | 监视道路和周边区域   | 高塔、瞭望台     |
+| 堡垒式庄园 | 农业生产和防御结合   | 围墙、仓库、塔楼   |
+| 海岸要塞  | 防御海岸和港口     | 炮位、瞭望塔、仓库  |
+
+## **2. 城堡外部结构**
+
+[Patrimonio culturale dell'Emilia-Romagna](https://images.openai.com/static-rsc-4/6E8jkAlRRV9xtapJXlcbliZYRzGBDu_ReCNSYGojVgm8FSy3UhRjmnm3kywPD8szt_HNiIINGzCQAdJPT78scu_4Vucp8yuXJ8R7pVUEnR1FQNxbfW0rX3UadTVtQNnu4SkDEVq6dhR12FPK0i-X1CzglCPgYEOX-B4L5918-EY?purpose=inline)
+
+[Castelli da Visitare - IL CASTELLO DI GRADARA. il Castello di Paolo e Francesca - News dall'ITALIA: Località, Borghi, Strutture Ricettive, Laghi e Monti, Parchi, Archeologia, ecc.ecc. - Guida di Viaggi e Turismo in Italia - Visit Italy](https://images.openai.com/static-rsc-4/C5lStKvhl_KBSzKhlfTcE7NzU4PrbiwWRgxeY8-kMhU0wqvwZ5quWhlKVep6Jht_dB0o7076TwQPsknI4m6IHwUxvXRSITBPN-ifXju8sZMpAFIMtCZQrD07Gd3YH6c8VC9MedVkBsYEnleOcb0GlSIX_YPSi_OV-jiyMZV3FbU?purpose=inline)
+
+[Medieval Fortress](https://images.openai.com/static-rsc-4/eArzzAetEwMhXlFMyakNrMBsK9STNe9WACfMnU_oDbeZ_Dk8UKtsS2Nq0uUKj87s_JyXjaZAaXTaPZqCUciiqvTChfrhsvDRSrYTIr5HOipKA8L5HvZn7-j40vwQYqdBsN9ih4Etm9yEsj20G061v-zsLpIG3jo_aWBiGCh62L4w7izEaeVHlcq2F7sJqZbW?purpose=inline)
+
+14
+
+必须制作的模块：
+
+- 主城墙。
+- 内城墙。
+- 外城墙。
+- 城门楼。
+- 吊桥。
+- 护城河。
+- 城门闸门。
+- 城垛。
+- 箭孔。
+- 瞭望塔。
+- 角楼。
+- 主塔楼。
+- 城堡庭院。
+- 城墙步道。
+- 斜坡入口。
+- 防御性石阶。
+- 兵器库。
+- 炮位。
+- 城墙平台。
+- 警戒岗亭。
+- 城堡水井。
+- 地下储藏室。
+- 地下通道。
+
+## **3. 城堡内部**
+
+- 大厅。
+- 领主卧室。
+- 家族成员卧室。
+- 接待厅。
+- 餐厅。
+- 厨房。
+- 仆人房。
+- 卫兵宿舍。
+- 军官房间。
+- 武器库。
+- 盔甲储藏室。
+- 马厩。
+- 马车棚。
+- 粮仓。
+- 酒窖。
+- 地下监牢。
+- 审讯室。
+- 私人礼拜堂。
+- 领主书房。
+- 账房。
+- 地下储水设施。
+- 城堡花园。
+
+## **4. 城市防御系统**
+
+[Town Wall and Fortifications, Lucca, Tuscany, Italy](https://images.openai.com/static-rsc-4/gYGjUETJ_jMCVpPmTH53dhLewpsFdCeJ-H-7MIup7VyntlxDBEXwUCl1PaA6TS9nmqUioNVzdIa1kP82Sx2KYxqql85C5QZF4xsCA_ohht-p5DjY1FRsEj5yaBIUauuWl-Lesy-v2F3TnL1NW1KeK-oW3S4jm44g6YBRbqlrVkBXMafW8u_-SWTVdO1CKWUs?purpose=inline)
+
+[Surrounding wall of San Gimignano and Porta San Giovanni - Tuscany Italy](https://images.openai.com/static-rsc-4/Js18bDY9IHnJ5IXY8Fes66iVd2izfnqiPhV9Cd03qcceXYWfP5VuP5Hz5Zv2iBWPoFXxJbGbV-fz3anypq-WBa4OArFxFug46JplfrPKtUYDAoRx04AqQLL9Tj_-V5vlZ_d-6CQnxOnP0NJ2hFt8KNTyEToxadajnVE6fyCiaTA0zQwPyX6vYRWFWLeaLbOx?purpose=inline)
+
+[Porto Ercole - La Notte dei Pirati](https://images.openai.com/static-rsc-4/g1rXf4FKRzXRPYIBPHvYos1CWIo6j3RGvwK1xCqJdS_w8mhQXbk1FS2uA7ktV_BwbAvHJTx7nMYnMeb70aGfbN2hj4TqvZXa8V0eB74WkLC2HQKuHH_bRiEkbwrv1tPmbalndw1WxD0rCqLadDYoNZ9XUIn0X-ZJQhAk0TpRKdI?purpose=inline)
+
+12
+
+城市防御要单独作为一套系统：
+
+- 城市环形城墙。
+- 城门。
+- 城门塔。
+- 城墙上的巡逻道。
+- 护城河。
+- 外部防御工事。
+- 城市瞭望塔。
+- 炮台。
+- 城墙外壕沟。
+- 城市守卫营房。
+- 军需仓库。
+- 弹药储存空间。
+- 城市集合广场。
+
+注意时代差异：15世纪末已经出现适应火炮的低矮、厚实防御工事，但成熟的意大利式星形要塞主要在16世纪逐步发展。若游戏时间设在1490年前后，不应让所有城市都拥有成熟星形棱堡。
+
+# **五、贵族、富商与统治者建筑**
+
+这部分能够体现文艺复兴时期的财富、政治权力和审美变化。
+
+## **1. 城市宫殿（Palazzo）**
+
+[Palazzo Medici Riccardi, the courtyard](https://images.openai.com/static-rsc-4/R8K6oQRGEIxT-pHYjYr87M1krt6MH07YADlWi2j-hc8okhGaUFV0tbkK4Y6uDY25NCEFrjsU4SwWJFf-pPwH-ZLN_KA9o3IyL8m-yVKvGtLYWFMEXDxWS0Q-bfpCWqifVIKKPGnwZrNNHIcC6mRFDRjCDCvnIxeSwovYir2z04PepZHcLSn0b2VYlyosAn_L?purpose=inline)
+
+[15th-c.Palazzo Rucellai. Florence. Tuscany. Italy.](https://images.openai.com/static-rsc-4/qqMwvNHzDlI-0dIK0UYrGtNb0_uLB-UOatL96tC2vOKKPNZA4UAW7-X8s9bRrvUae_iX_wjugECPg2-G7cd6eU7K1qp5tbAtvkKM5q3qD9hJV6GqxfHczeKyRHvPlVq_CycHxeOho27e9yinmPxhyR_onWBPavBva9SZo3A1njc?purpose=inline)
+
+[Palazzo Ducale Galleria Nazionale delle Marche Urbino (2026) – Best of TikTok, Instagram & Reddit Travel Guide](https://images.openai.com/static-rsc-4/MdiIFAXN5GYNzyj-olphGncUcmXaP2HEkR2vnuK7QZqfj9U7EFPxVyrAqvJcUCnOcxTMcoja3gpB4Q6c1UIKm1B2KTQZSgB2Li0iV2_cBo1NIl-8efZMPevLBS3wZxIEqb0dju_stA9NKMybHmCW0nSeo-BgYW0ywydkoCwzq-0?purpose=inline)
+
+7
+
+需要建模：
+
+- 宫殿正立面。
+- 粗石砌底层。
+- 楼层分隔线。
+- 窗框。
+- 檐口。
+- 家族徽章。
+- 主入口。
+- 内部庭院。
+- 拱廊。
+- 楼梯。
+- 接待大厅。
+- 家族礼仪厅。
+- 私人卧室。
+- 书房。
+- 家族礼拜堂。
+- 仆人区域。
+- 厨房。
+- 花园。
+- 储藏空间。
+
+可以参考佛罗伦萨的美第奇宫和鲁切莱宫。文艺复兴宫殿通常会强调立面比例、水平分层、庭院组织和古典建筑元素。
+
+[image](https://www.google.com/s2/favicons?domain=https://www.metmuseum.org\&sz=32)
+
+The Metropolitan Museum of Art+1
+
+
+
+## **2. 城外别墅（Villa）**
+
+[Medici Villas and Gardens in Tuscany, Unesco Italy - GoVisity.com](https://images.openai.com/static-rsc-4/ggv4Zo-L7oZrRhBJtslaP-yRARJfznyV8tHL-hZFQrdLc5niPEQoYKdgiTw7YcEvNrrpPft9chx4vU8Wxc8eaPPpPSh4eXrTLAwiHCrLehi8wBI1FR-FWAbHpqgOmNBXuIUFpgIzIP8JAO3dQ6SSsa29UIYMJQOytSfWBeHuDDQ?purpose=inline)
+
+[Medici Villas, a Unesco heritage site in Tuscany - Italia.it](https://images.openai.com/static-rsc-4/c6osc_j8JW9Pt6ld0y81yQnRTa9MgUW7mEDogO-Yd4KTixsdFr3h6ULL3sPGk4tD66EhL6JWzQTibF4cPQkUPhfIiddPKi6sXfpWDEkOwNtpSbnkWisMPdSX-9Aj9nx-0rqaByyf5oyAujRckSRieOsyWsMicboPmfgjjd9J3c8?purpose=inline)
+
+[Prato Turismo - Villa Medicea di Poggio a Caiano: la regina delle Ville Medicee](https://images.openai.com/static-rsc-4/GQkjAJlU8OUIoQlCjoa09kqTYrTyzF_umbgZOj9JUfrR0J1bH_HgAd1lWotAE-E0Al4pRNCweZ7P6BGJ08iiFi8-o5Cm4bXoNxzmDEAE7gJz7uHpArRT2hZ8BA91iUoR8Y80ccg1WjU1ykrJCWk0LHZc6kGSKQ9bgnORB-IyFrg?purpose=inline)
+
+11
+
+别墅和普通农舍不同，也不等同于城堡。
+
+可制作：
+
+- 城外贵族别墅。
+- 带防御性塔楼的早期乡间别墅。
+- 带庭院的乡间住宅。
+- 具有观景露台的山坡别墅。
+- 乡间庄园主宅。
+- 狩猎别墅。
+- 附属农庄。
+- 庄园花园。
+- 私人葡萄园。
+- 私人橄榄园。
+- 马厩与车库。
+- 宾客住宿楼。
+
+早期美第奇乡间别墅中，有的保留塔楼、垛口等中世纪防御性外观；15世纪后期也出现更开放、更注重景观和古典比例的别墅。可以将这种变化作为建筑风格演化的一部分。
+
+[image](https://www.google.com/s2/favicons?domain=https://whc.unesco.org\&sz=32)
+
+Italie_villas Médicis_EN_final+1
+
+
+
+## **3. 其他权力与财富建筑**
+
+- 银行家宅邸。
+- 大商人宅邸。
+- 家族办公楼。
+- 外交使节住所。
+- 城市行政官员住所。
+- 贵族狩猎庄园。
+- 乡村领主庄园。
+- 家族墓葬建筑。
+- 私人艺术收藏室。
+- 图书馆。
+- 私人剧场或宴会空间。
+
+# **六、道路、桥梁、水利与交通设施**
+
+这些往往被游戏开发者忽略，但它们决定了整个世界是否可信。
+
+## **1. 道路系统**
+
+[Affittacamere Barberino Val d'Elsa | Vicino Chianti e San Gimignano | Homelink Tuscany](https://images.openai.com/static-rsc-4/aAc82Z5dQeWnmKEfMkDdjq0VLuX-9SDnR2OzCShGwK6drwv22KgGhm1D2YD228gPM5iyJlC_hrBVGRjX_1kO-OUR_4iS4rll8wrAGTPsbZQFwVTv86TdHyEXS7v9m1nJHAltzrdbi6BJSqmBl6JUhE_MAutlmdN2Eh0FU-LJGwc?purpose=inline)
+
+[San Vito Chietino - Entdecken Sie die Perle der Adria | Casa Bella Gialla](https://images.openai.com/static-rsc-4/j8nIJ8M1Ln_nuJE__OSiUcw2Qk3EZY__qCSbKNgm1J-p9gbdfIfbOeCpxUEAopA4BXqJdt3jSUW-w3JMvma4aVezl3nQ0tP7qanthmWMMLfsj-EXYc4Zj4NOYjip4qOFW6AxuZ5JYELdf7-OSVvgf199QsGju6cG-8i-aEOLji8?purpose=inline)
+
+[Hiking the historic Via Vandelli ancient road through the rugged Apuan Alps, Italy](https://images.openai.com/static-rsc-4/HlIZFduv2ZPd1X8SBSRM9CdBk5l4JkuGMBfblT_liKTbsoIUczPEpxKHR8aoXYhUfUCZD5ycGhloJ2CLQ1-7OCrhoDy5_F4CEiA_RyIJNsdOSu_rE9rdN8t2Lkn0p5ZogTzR-o9PFdXTeAb0MCXg-Qyj8Sp8FPjdVw-A74HnbH_pVoR8LaB6ssSk3gwcvEYT?purpose=inline)
+
+15
+
+| 类型     | 视觉特征       | 用途    |
+| ------ | ---------- | ----- |
+| 村庄土路   | 泥土、车辙、碎石   | 村内通行  |
+| 城镇石板路  | 不规则石板、排水沟  | 城市街道  |
+| 商贸大道   | 较宽，连接城镇    | 商队运输  |
+| 山地道路   | 狭窄、弯曲、坡度大  | 山区旅行  |
+| 林间小径   | 土路、树根、落叶   | 采集和狩猎 |
+| 朝圣道路   | 路标、礼拜堂、旅店  | 朝圣和旅行 |
+| 军事道路   | 较宽，方便部队通行  | 军队调动  |
+| 私人庄园道路 | 连接农舍、田地和主宅 | 农业生产  |
+
+道路附属资产：
+
+- 石质里程标。
+- 木质路标。
+- 十字架路标。
+- 道路边界石。
+- 路边小神龛。
+- 休息长椅。
+- 马匹饮水槽。
+- 拴马柱。
+- 路边排水沟。
+- 木制护栏。
+- 石砌挡土墙。
+- 车辙和泥坑。
+- 车轮压出的土路痕迹。
+
+## **2. 桥梁**
+
+[Il Ponte del Diavolo esiste davvero e si trova in Toscana](https://images.openai.com/static-rsc-4/s7B3JpBhNcQFPSOn59V9RLzDIW1x8Ab17GcbSMK3HtYvpGbaUrUT8tS2PagE7LFcNzfJQT3eIHFZYK-AtZwQdXw14bWWD4VRcqhiN2jHIY9sRdIeTNRv9H7k3wg0ZHWqAVFaOINfoNOJe_eFyM9yFs47fw-Aw93Rno2fEl1phHw?purpose=inline)
+
+[Borghi italiani: Millesimo | Meer](https://images.openai.com/static-rsc-4/c5dJ_5UWzZ-MhDtcxaV5t3WdrzvCkbjN1xACy_Q7NbkPiZxc9jAuZNIUPJvDWVOk3SEccQ3PhrQHdFKM9ejRDIV4nR4ZxfmAKm0KxaxELcTEnm4OYaiyKkRGJOtSYLmgucUrXowZESqw6TShK4kUeQYRXKJEmJX1TmhUvlWowlw?purpose=inline)
+
+[Walking holiday Tuscany - from olive groves to mountain peaks](https://images.openai.com/static-rsc-4/uKRbOwv33GR55PTg957OSqYG2xZj-D4Q-xmY8UZ8gOynFZ_syt6EC-Fv293d5bzB6C9p8jNos-EqCvlLgfXNHMQRUJyGURIUzzGSQtk1GLe3LJDRoOOgEg93NDnWv7IHTPtmv3c1OQl8Qqeg975z2b7OJZdJFHOOHXB1kUmspP4?purpose=inline)
+
+17
+
+需要制作：
+
+- 单拱石桥。
+- 多拱石桥。
+- 木桥。
+- 简易步行桥。
+- 山谷桥。
+- 城门桥。
+- 带塔楼的防御性桥梁。
+- 桥头堡。
+- 渡口。
+- 浅滩过河点。
+
+桥梁应根据地形生成不同规格，而不是所有河流都放同一个桥Prefab。
+
+## **3. 水利建筑**
+
+- 水渠。
+- 引水渠。
+- 灌溉沟。
+- 蓄水池。
+- 水井。
+- 喷泉。
+- 洗衣池。
+- 水磨坊水道。
+- 水坝。
+- 渡槽。
+- 排水涵洞。
+- 石砌护岸。
+- 河边取水平台。
+- 城市公共水池。
+
+## **4. 旅店与旅行设施**
+
+[Cosa vedere a San Ginesio, splendido borgo medievale](https://images.openai.com/static-rsc-4/_py9JnniBwLH4OgOduSO5k4Qi6hEDeGm37QhHefSDw4tIRYOsufFW9P4Ix_KYfEZInT4InD_zP2-cVGDUNWoTiqQYObcnLM416GBkDuKTRihv_b6CDBaom2DuaO4MHvVxN8c3q7qFrXLtXKMmIQwoSQ0PLr-Oup-95PEHXJe1Kg?purpose=inline)
+
+[An Italian Inn | Oil Painting Reproduction](https://images.openai.com/static-rsc-4/HefAZ23F9oS1KtPS7njIYY38uIDHp4lE4_yIJzsR4O-munm7MWMhpQRh_as12BinMO5g2jNohgRWRgqRoKqdSfpDJZEHs7G5Kkg4eHzDekFmGFYvUD_fYEjClbaOyk3uHT6Zgp0b7GKquHih8wCOQXZC4rzTqxyeVgR_-3I1AeM?purpose=inline)
+
+[Medieval tavern architecture fireplace furniture | Premium Photo  - rawpixel](https://images.openai.com/static-rsc-4/U1mOBSkgJpryQGRO-duPloptwpeLmpAmFpXRFJzMYyllHJkZMNyq31OtQ5Q9oq515ps9txMUOERDW0LGD-ar6iM1hx4qtPPrcOVrW5vgW2MQw-kJv0C81FdREeONbJwOgVjnl2ti7alXEHYdrUCPVS2owFxQpLI4jBWAlir5xXw?purpose=inline)
+
+11
+
+- 路边旅店。
+- 朝圣者收容所。
+- 商队客栈。
+- 马匹驿站。
+- 马厩。
+- 马车停放场。
+- 旅客公共厨房。
+- 旅店大厅。
+- 旅客卧室。
+- 仓库。
+- 守卫休息室。
+- 旅店院落。
+- 路边小礼拜堂。
+
+# **七、自然环境：山脉、丘陵、河流、森林和植被**
+
+这里我建议你不要把自然环境当作“给建筑填空的背景”。在《新纪元》里，自然环境本身应该成为可探索、可采集、可狩猎、可建设、可旅行的游戏内容。
+
+尤其是托斯卡纳，不应该是全地图统一的绿色平原。其典型景观包括起伏丘陵、河谷、农田、葡萄园、橄榄园、柏树、林地，以及山顶的城镇和村庄。瓦尔多尔恰的历史景观就保留了这种农业生产、聚落和自然环境相互交织的格局。
+
+[image](https://www.google.com/s2/favicons?domain=https://whc.unesco.org\&sz=32)
+
+UNESCO World Heritage Centre+1
+
+
+
+## **1. 山地与地形**
+
+[typical tuscan landscape](https://images.openai.com/static-rsc-4/SU_SrzU4Ok2iDtpQWuIJXrfRvRRj-HoWTq10oVUy9SX4JkzY8I5bZoplcsXquB9U26A434x5SSEDh6ZF0JTO20RBa3nL2t2JDhb7b04_Gmqh__CHVeyRX5fYNWUV4Xw3I8v6B-f_qK-e1_RxrdO3aPgGWOAM-Q95qS8VkYH-CVOfDHFdmCu1-8TMXK8ik12E?purpose=inline)
+
+[ESCURSIONI APUANE: Per saperne di più...](https://images.openai.com/static-rsc-4/cfDgu6F9gXNjKDT4nPZch30qXInmGDE3Lb14WvLu42_Xjg2pMZWE9ETMcZmaotmlxuYJ9DbQBZBQKT9O9SpWSOCoLj7Xkg-Shzl6G10gYkRRotcw32MEV6cgETbbeW2dREFgB7ruo7JWBM5G0YmM5m_2WszFsLq1Z4FKUkpfWUc?purpose=inline)
+
+[Castiglione d'Orcia - Off the beaten path between Pienza and Monte Amiata - Dolcevia.com](https://images.openai.com/static-rsc-4/yj3nXJlEqRow3ElPTb8pDqKGePfCltsks01aYp2vyr3rKNzLIOOl3yI5NL7cAzb9oCaAj2tDT0bewCcWk-YyN63Ldu-je203AP6qC9A4yQdnO8cQ5VqjghGqqa6OEfWbgRAbjAAl4pL7o6xrg361ceh6Bq_fjkI_Vd94kl-zYds?purpose=inline)
+
+16
+
+地形资产不只是几座山模型，而应该包括地形类型：
+
+| 地形    | 需要制作的内容       |
+| ----- | ------------- |
+| 缓坡丘陵  | 连绵起伏的草坡、农田、树木 |
+| 陡峭山坡  | 裸露岩石、碎石、灌木    |
+| 山脊    | 岩石脊线、狭窄道路、瞭望点 |
+| 山谷    | 河流、草地、林地      |
+| 山顶平台  | 城堡、村庄、瞭望塔     |
+| 石灰岩山地 | 浅色岩层、裸岩、碎石    |
+| 山地森林  | 高大树木、落叶、灌木    |
+| 河谷平原  | 农田、湿地、道路      |
+| 沟壑    | 冲刷地形、裸露土层     |
+| 山间隘口  | 狭窄道路、岩壁、关卡    |
+
+需要的自然模型：
+
+- 大型山体。
+- 岩壁。
+- 悬崖。
+- 巨石。
+- 碎石堆。
+- 裸露岩层。
+- 山坡草地。
+- 山谷地面。
+- 崩塌岩块。
+- 山洞。
+- 小型天然洞穴。
+- 地表裂缝。
+- 山地土坡。
+- 岩石露头。
+
+## **2. 河流、湖泊与水体**
+
+[Arno river in Tuscany, Italy](https://images.openai.com/static-rsc-4/gNVdeYF39upS6xJvfsMHA8eIy4Sxr15Q0rIoWYMaXEwUDXzFHmFkEhu7XBL0LuDTp-L3brxsnKnAbe4g_ySl0bPHl4k_InDTrd6DmcTFJxNsHRr2Mx2X6_5aGEpu09j1AIvanGslZnuprM6x1fz9dzq_4kV6RiB9eKG_nnU2RW2WKqM06BJBXd4VveOX9LoX?purpose=inline)
+
+[Amazing Autumn](https://images.openai.com/static-rsc-4/YNxFUB12sgBOSFMPyTy0Cr3QH-B65KotkGB8stZHKKx3JaBWqIvCRRDhv3PsXunLAnXMFEQbePSqVDAqh5jHcC6o2nsfaqRMPUakthxcJoFMT-gAdAIHCqxkGj_rpFOZDYlVSKr9Yuuz-nhN15Nh3fMz9LCrIR6ZJHDuZO1rnFlkWix2zHZDiF4QLa3UvlvE?purpose=inline)
+
+[Villafranca in Lunigiana (Lunigiana) - Italiapervoi Magazine](https://images.openai.com/static-rsc-4/aRk0H_WfgzgsDYn5J78CM7VbJxMwg802tMZggbGPzs4EzHDRJtq5Pmqax4MCphoo7sZpndVKHHbmfZqMZy_67PyJgYGYCodP7Ja0r8fhmfUeUhN9gKcejrY-_5SwjMS15o8s-dr-eF23sSRzr-l-PWyCzS-J9zjjTjC7HbINNE8?purpose=inline)
+
+8
+
+需要制作：
+
+- 大河。
+- 小河。
+- 山间溪流。
+- 季节性河沟。
+- 小型湖泊。
+- 山泉。
+- 水潭。
+- 湿地。
+- 沼泽地。
+- 河滩。
+- 瀑布。
+- 浅水滩。
+- 地下泉眼。
+- 岸边芦苇区。
+
+水边还需要：
+
+- 河岸石块。
+- 泥滩。
+- 水草。
+- 芦苇。
+- 枯木。
+- 浮木。
+- 石滩。
+- 河边小路。
+- 捕鱼平台。
+- 木制小码头。
+- 洗衣石台。
+- 渡河木筏。
+- 捕鱼网架。
+
+## **3. 树木：托斯卡纳优先植物清单**
+
+[iconic italian cypress trees an a dirt road to a farm house](https://images.openai.com/static-rsc-4/cdbYYRU52neum_BSAVyRnz3AniTaKnbm3Je0tHyOnrbi-p_lnUw_AkyKyQ81iRNausup3mljbkpCDwxIWnlrZRexKwZqgw7nUNF2ayHo0Y54B1c-amGj3kZwEuHrirv8kddONrE-SuMUr1-L5_XyvPTu7JvL0B3IwryDyx9s_LvbidGCJchXudpEDYkzXYVk?purpose=inline)
+
+[Olivenöl aus der Toskana: Top-Hersteller Italiens](https://images.openai.com/static-rsc-4/P_Y-x2qTV6KIZFWV_7HCy7A8l7ruD94WgJOeQhqztHKjzy8-hlpCBYbyELG1munlubrZEw7hJfIC5Jh1Tn2QAV79Ob094O13v9jUYsw5VXjyDx7w5OIZF7P47sI9NmxbtSWXLjShoPZBQRE6e7Kx9lC5aR5u_BmQ7-zQuv8dAVI?purpose=inline)
+
+[Row of pine trees in Parco degli Acquedotti, Rome Italy](https://images.openai.com/static-rsc-4/YzRTPdgNG49Bpf82TiWDAP8nangwIwivf7C4IjMbBIH_geg3zFgBriXuMa3qs9Mk7ZzY0R866MPt2aseJMdpLWPqiUyauzRDlGU-KUG_D3C6EZHyZFKjhKtSjgQAnz2l8rBvMgv_h0K5iwVDXMS1aJzuzRmsLThl8QsBAt2-nNzDuaZhzegUqaqrB1URYlM8?purpose=inline)
+
+12
+
+| 植物    | 主要用途和分布       | 模型要求       |
+| ----- | ------------- | ---------- |
+| 意大利柏树 | 道路、庄园、墓园、聚落周边 | 高耸、细长、柱状树冠 |
+| 橄榄树   | 橄榄园、农田        | 扭曲树干、灰绿色叶片 |
+| 意大利石松 | 林地、道路附近       | 高大树干、伞状树冠  |
+| 栎树    | 林地、山坡         | 宽阔树冠、粗壮树干  |
+| 栗树    | 山地林地          | 大型叶片、厚重树干  |
+| 山毛榉   | 较高海拔林地        | 浓密树冠       |
+| 榆树    | 田边、道路边        | 不规则树冠      |
+| 柳树    | 河流和湿地         | 下垂枝条       |
+| 杨树    | 河谷和水边         | 高而直的树干     |
+| 果树    | 农庄和庭院         | 苹果、梨、无花果等  |
+| 葡萄藤   | 葡萄园           | 藤蔓、支架、叶片   |
+| 月桂    | 庭院和温暖地区       | 常绿灌木或小乔木   |
+| 迷迭香   | 花园和灌木区        | 灌木形态       |
+| 杜松    | 山地灌丛          | 不规则枝叶      |
+
+特别注意：\*\*不要让所有树都长成现代公园里的整齐绿化树。\*\*橄榄树应该有扭曲的树干和不规则树冠；柏树可以形成道路两侧的视觉引导；森林中的树木则应有自然的高低差和密度变化。
+
+## **4. 草本植物与地表植被**
+
+[Spring meadow in bloom with a group of cypresses, San Quirico d'Orcia, Frühjahrswiese](https://images.openai.com/static-rsc-4/uwRwyaRwFmnAjvqXyK4K4-FKOuyT-JWM4H4pv-dvnkxwWhI2UE0DuDmOiAZfUtXTpD2vMkWoTj4BREVk1QoWtDNC9St0MPeodpGB3AoNPvLQOdyv23JqL2oJLJIBlo9GRpg0zkDCE5GGGMtv2CDshhicY1PrZuaD-7920-Rk59IrOTDgII6VhI9mHclbQY62?purpose=inline)
+
+[Assos (Behramkale) | Antik Tarih ve Gezi Rehberi | V'Asbos Estate](https://images.openai.com/static-rsc-4/dOGUhYzSWOLKmCtjG8d9QPRKv7Em7V_OjUlu4QNC-4qGlRDemSt2OIkL5U9yb0HyAsAyIJ03GDhUh5SFQ52AonRunqBbzLHWMlGYGvPq9RE2E7mLZaiZQBCVNcR5fP2Fey6PXy42G_4vBGh_gnT2uIXL2c3iZsW18qDASrnW-90?purpose=inline)
+
+[nature sceneries inside Casentinesi Forests in Apennines Tosco-Emiliani](https://images.openai.com/static-rsc-4/_xSekOOLV79VJI_ya15KiApHNHcvwiCc_Jz0iwOIWopm-UImB7Mzvwaj-SR6edUJ2POAl6GK6H_gbwEDiSbco310oP-ZPihVAigvErBJAoubBcwSy9PSmj8iGapO9qfuhtt-BWrRoLKvRSnyP-q9PF3EfeqxvQ4Kp5lvtp7jFJLyVWsr2G4OdXXHqoi2bCb6?purpose=inline)
+
+12
+
+需要制作：
+
+- 短草。
+- 高草。
+- 野花草地。
+- 干枯草。
+- 蕨类。
+- 苔藓。
+- 地衣。
+- 荆棘。
+- 野蔷薇。
+- 薰衣草。
+- 迷迭香。
+- 百里香。
+- 鼠尾草。
+- 野薄荷。
+- 蒲公英。
+- 蘑菇。
+- 野生浆果灌木。
+- 藤蔓。
+- 地面落叶。
+- 枯枝。
+- 草丛。
+- 荒地灌木。
+
+## **5. 农作物与农业景观**
+
+[The vineyard of Montalcino](https://images.openai.com/static-rsc-4/IfY5LlH0qLnv7sK4jbNCTMuIJ8MLtSIJDtoej7EQF47kPRLIX9KNcer9MjcnyylLbqBtHeow1b7EUquICyxt6Xc5gfCwM51ipZ7MVV06i3njKSvt1TRVd6lnDyXNrNjVmKuxeND3Uq72ZZnQLKcBfsX4KM4XMuiquR2ievCim9fmk4EAlHV7eQY_HVo2pQaB?purpose=inline)
+
+[Toskana: Erst die Arbeit, dann das Vergnügen!](https://images.openai.com/static-rsc-4/3QUwG1hBVDQocTgE4l5NefzPMZlTzGFAGLIsSIAahuRxhhBomcRZISqb057TuxIvKTddahHNqGex96Vup5UhRfQx821-GO6j04t8gy0bYH29274y_LFzCLJ9T6pgzkTKaxDjBNlk4REwbi8tDrq0k0-yo92-tSjILeFF3BW5LAo?purpose=inline)
+
+[Farm Palaia, indkvartering "ILDSTED" - Pelago | Vrbo](https://images.openai.com/static-rsc-4/okILCK7znbVR38MIgYGmpVXmT2YHTolEMyrIOhLViT464nwsFdVWS1m60VbFwQ2rHtQtVziwAm28IrY0jKkM-LHI82NGifL2fNSONY_P310SrfmuG3RB1rbhClm4zz2UhSgtX1h15j3yHIDGP1Lg-K1oqdu9NinqRwNlAiFXbKY?purpose=inline)
+
+14
+
+托斯卡纳农田建议制作：
+
+- 小麦田。
+- 大麦田。
+- 葡萄园。
+- 橄榄园。
+- 豆类田地。
+- 蔬菜园。
+- 洋葱地。
+- 卷心菜地。
+- 豌豆地。
+- 蚕豆地。
+- 果园。
+- 无花果树。
+- 栗子林。
+- 干草草场。
+- 放牧草场。
+- 休耕地。
+
+农业环境细节：
+
+- 犁沟。
+- 田埂。
+- 石砌田界。
+- 木栅栏。
+- 田间小路。
+- 灌溉沟。
+- 稻草堆。
+- 麦秸捆。
+- 谷物晒场。
+- 葡萄藤架。
+- 葡萄采收筐。
+- 橄榄采收网。
+- 农具棚。
+- 犁具。
+- 木制耙子。
+- 手推车。
+- 农民休息棚。
+
+这里有一个重要的历史提醒：不要直接照搬现代托斯卡纳所有景观。今天常见的某些整齐农舍布局、农业机械和田间设施，可能属于更晚的农业改革时期。15世纪末的庄园和农舍要结合当时的地权、佃农生产和地方建筑传统来设计。
+
+[image](https://www.google.com/s2/favicons?domain=https://whc.unesco.org\&sz=32)
+
+UNESCO World Heritage Centre+1
+
+
+
+# **八、动物：让环境真正活起来**
+
+[Tuscan Sheep in the Countryside](https://images.openai.com/static-rsc-4/EOyyP6UIZwzJKDZ59F31hV0OfObgmQbCoMP0-2rzaWhQJNDDWY1io86HlLcM0a2zAaP3dMuQwgkTJAbR3mUWhdK_AEA9stxDHYjjpd2x8SXXu1ew0U3ooy4rXzrMEMbBb7-nfeP78mAuuvoH-BDoROAndrW5m6TSoPZdLkXVFBSaW1_Yw1M20TgZVPLmJboQ?purpose=inline)
+
+[Wild Off-Grid mini Farm in National Park Forest - Farm stays for Rent in Chiusi della Verna, Arezzo, Italy - Airbnb](https://images.openai.com/static-rsc-4/YVjKjMJn2TzZd9qNFtdcV-8MEWaogEWwqXbduGPnj8dIWqKlCXWNUuisYXMxiN8taFh3NWK6t_GrHOuATtbnVwk-e2VazJuyaa_oXNoysJe-gsAcEknZUY1NeN0RGdr2S0YxTmvDyOV-jyAFtGn80zpXT8aFarrmpFvnh84or0w?purpose=inline)
+
+[Druhy poľovnej zveri na Slovensku – veľká a malá zver](https://images.openai.com/static-rsc-4/Ha8iGU1tna0BQsTY8HNmu7HjztC7lNMYzI8vqDSUPyKh6CTtmMsNbIf5jEeQlPIocX0mIhUC9Tq5VJ2peTQJbXEFrWBebtsRtE2fgyjPyK2OOUVFOQ1ozXwcdk6NHPqbDEPyr0ap3g13RlxABtf3hdlim9gtBSnOpnayfrjksaU?purpose=inline)
+
+14
+
+## **1. 家畜**
+
+- 马。
+- 驴。
+- 骡。
+- 牛。
+- 绵羊。
+- 山羊。
+- 猪。
+- 鸡。
+- 鸭。
+- 鹅。
+- 狗。
+- 猫。
+- 兔。
+
+## **2. 野生动物**
+
+- 鹿。
+- 野猪。
+- 狐狸。
+- 野兔。
+- 松鼠。
+- 刺猬。
+- 獾。
+- 狼。
+- 猛禽。
+- 乌鸦。
+- 麻雀。
+- 鸽子。
+- 猫头鹰。
+- 野鸭。
+- 鱼类。
+- 青蛙。
+- 蛇。
+- 蜥蜴。
+
+## **3. 动物相关资产**
+
+- 鸡窝。
+- 鸟巢。
+- 马槽。
+- 饮水槽。
+- 牲畜围栏。
+- 牧羊犬窝。
+- 鸽舍。
+- 养蜂箱。
+- 蜂巢。
+- 渔网。
+- 鱼篓。
+- 狩猎陷阱。
+- 马具。
+- 马鞍。
+- 缰绳。
+- 挽具。
+- 马车。
+
+动物不仅是装饰。它们可以和玩家职业、经济及生态系统关联：养殖、放牧、狩猎、运输、交易、驯养、捕捉和动物疾病。
+
+# **九、港口、采矿与工业设施**
+
+如果未来《新纪元》的世界从托斯卡纳扩展到整个欧洲和地中海，这一类非常重要。
+
+[Moyen Âge : activités commerciales, chargement de bateaux, dans un port de la région de Ligurie. Italie 14e siècle](https://images.openai.com/static-rsc-4/mX15Ki-q2RbVK3wgXS-uGol2R7NqVs_fMogySaD4keFj7edLw13d6qO8r45rVYNuw5uJQt-D2e_Ss5JOytWgzpKtyGa07mECKJ3BwoAqlgAx5oXBdoDXXYXOb1crI6iyEtF4QLL7HQcuf4WiGFKid1fthfAg9i15CD9wRjmNls8?purpose=inline)
+
+[ヴェネツィアの造船所でガレー船を建造する様子（1486年にラテン語で印刷された『Peregrinatio in Terram Sanctam』より）（木版画](https://images.openai.com/static-rsc-4/aJW_4zcJZ-1lzO6mmZy0YcNY5FT_JvKPEltxQdoREZFSLNEi--48TcP4BEkjv-YP5qJzuO55-gipWuLHyDIG7Wh9zMXJk-ugsIhjKkyP58zBzvM233efLmtHL0Aimfhtjhvq1rhBUwRzxLwAxovGqMqGTtUlAofDE5ZzfpiAOTQ?purpose=inline)
+
+[Medioevo: veduta aerea che rappresenta gli operai che lavoravano nelle cave di marmo di Carrara nel XV secolo. Sono rappresentate le diverse fasi, l'estrazione, la dimensione del blocco, il trasporto. Italia Illustrazione di Giorgio Albertini. (L'uso di qu](https://images.openai.com/static-rsc-4/18MsNd0u5v6aX4eQYKNctoNFGwVa9ic2iEMsIzM7jee1Q6xqfz-5_uaV-HL3MQe8dBD4kkI8WGQodrngfvOuh39oRKy0bbx7hEi52tWl6CSZAN_AWKF6MZW-NfS2Io1-6zWr6HBoiI6D7KxqLsY88h3P9_rX0AXcpA_HDJfzF1M?purpose=inline)
+
+15
+
+## **1. 港口建筑**
+
+- 海港城墙。
+- 港口城门。
+- 海关。
+- 港务管理建筑。
+- 港口仓库。
+- 商人仓库。
+- 船坞。
+- 造船厂。
+- 修船棚。
+- 码头。
+- 木制栈桥。
+- 石砌防波堤。
+- 灯塔或港口导航塔。
+- 港口市场。
+- 水手旅店。
+- 渔民住宅。
+- 渔网晾晒架。
+- 船员宿舍。
+- 港口教堂。
+- 海军仓库。
+
+## **2. 采矿与石料生产**
+
+- 石灰石采石场。
+- 大理石采石场。
+- 砂石采集点。
+- 铁矿开采点。
+- 矿井入口。
+- 矿工小屋。
+- 矿石储存场。
+- 石料加工棚。
+- 石匠作坊。
+- 石材运输道路。
+- 木材堆放区。
+- 窑炉。
+- 煤炭或木炭储存区。
+
+## **3. 手工业与生产设施**
+
+- 铁匠铺。
+- 铜匠铺。
+- 金银匠作坊。
+- 锁匠铺。
+- 木匠铺。
+- 制桶作坊。
+- 制陶作坊。
+- 玻璃作坊。
+- 皮革作坊。
+- 染坊。
+- 纺织作坊。
+- 织布工坊。
+- 造纸作坊。
+- 印刷作坊。
+- 武器制造作坊。
+- 马车制造作坊。
+
+这里要注意：15世纪末印刷术已经进入欧洲城市生活，印刷工坊可以作为城市中比较先进、具有时代特色的资产；但不必让每个小村庄都拥有印刷所。
+
+# **十、建筑以外的生活道具：数量可能比建筑还多**
+
+很多游戏的环境看起来假，不是因为建筑数量少，而是因为建筑内部和外部没有生活痕迹。
+
+我建议把道具也做成独立资产库。
+
+[À quoi ressemblait le mobilier au Moyen Âge ?](https://images.openai.com/static-rsc-4/ECP-ZYETJiYjEIfSRkfDUaLqyg7PN9Ll18uygdZojWlSbZViG0q5hqJxrgyo82TBkRHSlgVJjgKSBDpjlUAaFxzLv7chFr6DhRVIcyikbGsQ5Iw-xyxy21rliYX3_Ho0P_ejY0dYNELRt6OLrljchu2ZxDgfYiHP7dxPr959lDY?purpose=inline)
+
+[Allégorie de la Jalousie -   Louvre site des collections](https://images.openai.com/static-rsc-4/iuI33mpFD9LpioVBfcI515xwqexlVu0RsxF2SfHqAmHiDKbD0gFQlwvHHlPAXewikp3L_gv48ihJOmWe8oFeQ0oN6BGzaFmy2wgOQAUz610AacYL-Ot2yY1jc4uMlDOAfBEZ3xe2yr8ymuW50PEXphhabMx2RUpaqnzi-pWs8Ww?purpose=inline)
+
+[Medieval Asset Props – 3D Kitbash Collection (+40 Pieces) - Superhive (formerly Blender Market)](https://images.openai.com/static-rsc-4/ixXw8UeYhrQJ9-wn-HYfZo9W05kCGT4hRSAkdJcYGZsuqujVwPAB5A7HWUrke4BwUPFSUAxgniU5bTcYYiM_qXzBo2CAwesB6Dj5yxp-x25jz54hl47Lw7guykHbSVh1eyCunVY49Iq89KplYXsb3qSoGmExKMi3pghvRhcxMwE?purpose=inline)
+
+21
+
+## **1. 家具**
+
+- 木桌。
+- 木椅。
+- 长凳。
+- 木凳。
+- 木床。
+- 床垫。
+- 被褥。
+- 衣柜。
+- 木箱。
+- 储物柜。
+- 书桌。
+- 书架。
+- 壁柜。
+- 摇篮。
+- 屏风。
+- 壁炉。
+- 烛台。
+- 挂毯。
+- 地毯。
+- 帘子。
+- 木制隔断。
+- 墙面挂钩。
+
+## **2. 厨房用品**
+
+- 陶锅。
+- 铁锅。
+- 木碗。
+- 陶碗。
+- 木勺。
+- 木铲。
+- 铁叉。
+- 刀具。
+- 砧板。
+- 水壶。
+- 酒壶。
+- 陶罐。
+- 储粮桶。
+- 面包篮。
+- 烤炉。
+- 火钳。
+- 炉灰铲。
+- 烤肉架。
+- 食物储藏架。
+
+## **3. 商业和运输道具**
+
+- 木箱。
+- 木桶。
+- 麻袋。
+- 货筐。
+- 货架。
+- 货秤。
+- 天平。
+- 钱箱。
+- 钱袋。
+- 钱币。
+- 货物包裹。
+- 马车。
+- 两轮手推车。
+- 四轮货车。
+- 货物捆绳。
+- 运输担架。
+- 货物托盘。
+
+## **4. 农业工具**
+
+- 木犁。
+- 铁犁头。
+- 锄头。
+- 镰刀。
+- 铁锹。
+- 木耙。
+- 斧头。
+- 剪枝剪。
+- 葡萄采收篮。
+- 橄榄采收工具。
+- 木制独轮车。
+- 谷物筛。
+- 风选工具。
+- 木桶。
+- 水瓢。
+- 绳索。
+- 木梯。
+
+## **5. 手工业工具**
+
+- 铁锤。
+- 铁砧。
+- 钳子。
+- 锉刀。
+- 凿子。
+- 木工刨。
+- 锯子。
+- 木钻。
+- 缝纫工具。
+- 纺锤。
+- 织布机。
+- 纺车。
+- 陶轮。
+- 陶土工具。
+- 皮革刮刀。
+- 染料桶。
+- 秤。
+- 模具。
+- 工作台。
+
+## **6. 生活和装饰细节**
+
+- 陶制花盆。
+- 窗台植物。
+- 晾衣绳。
+- 晾晒衣物。
+- 门牌。
+- 木制招牌。
+- 家族徽章。
+- 城市旗帜。
+- 宗教旗帜。
+- 蜡烛。
+- 油灯。
+- 火把。
+- 纸张。
+- 账簿。
+- 羽毛笔。
+- 墨水瓶。
+- 蜡封。
+- 书籍。
+- 信件。
+- 地图。
+- 壁画。
+- 家族画像。
+- 挂毯。
+- 十字架。
+- 圣像。
+- 墓碑。
+- 雕塑。
+
+# **十一、建筑材料与表面材质库**
+
+模型本身做得好，但材质重复、缺少磨损，也会显得像现代3D素材拼起来的。
+
+建议建立独立材质库：
+
+[Texture of stone wall. Old castel wall, texture background. Tuscany, Italy](https://images.openai.com/static-rsc-4/mHAxS8uVAATMvVuJIjHJSzt_sGZS2Gct4iYlFSaRKujSPMN_PIXA9qdLSvhpB-V-oe7R13KhPerkO0VjuKlnX3jpffMcOsofPYHIFoP1O-wCs3J92OLNr68_I7mXCNMA4ws1NTQReGtKM9zxGTbBgJGtbHGTRhux7AubzhPxmulKkyLjmigcce-981WjHd8_?purpose=inline)
+
+**石材**
+
+不规则石块、切割石材、石灰岩、风化石材。
+
+[Roof background in Italy](https://images.openai.com/static-rsc-4/BqMl6GLpn2bg3aP7WhE0ub_y5GidoeOX2vVBz_nWFfixBWT-iaVtEj0gy_m0cX8_RLmzkuB2JQAgM6ADHGITTgqRmCcW-NQpNm5vMUasIUtF1ScweR4ESOK2SuW39FnffnY0c3qXUcgRmug9DmaNGBCAFGkw31V-9Gs29SJqoyqhSpsuax9khuYNxX0zzNmW?purpose=inline)
+
+**陶瓦**
+
+红陶瓦、破损瓦片、旧瓦、屋脊瓦。
+
+[Old Wood](https://images.openai.com/static-rsc-4/133-iRB8OHLbzjw1e5vzcu5DcBTI0B2VCskkO86B4CCMuAK0SXA2Ghj6zvY8BVIYxDa1stued5SnJVzD0MxGwgzdvS8-QA4mewZiiLZQjKIiOhEBgAyY05ZhgvnhWav6tY0iJegNrvizno_8hah9tgmBWf-eouQ6utH-zuFtm6uBWpSJSceuDtqUhFholYXk?purpose=inline)
+
+**木材**
+
+粗木梁、旧木板、木门、木窗。
+
+[Old traditional limewashed plaster stone wall](https://images.openai.com/static-rsc-4/daKhNiymdURzkIwn4FrvgRGFnJw1l1KWSZgZNJJdtBrY1snRADOF3xmCtNxxSJ1KvROfgslWDBqrNaJaomXQc28iRuqMOhmOxwGLubuJHckE2d-GPgmUtfeUDskbETA-_bn8TGHf4-LC7imUZQOhKEdpp6-K-8Wcq_z6m3MxmbHepFaUDhqxQPiC7ADtY2tf?purpose=inline)
+
+**灰泥**
+
+石灰灰泥、脱落灰泥、裂纹、修补痕迹。
+
+[Medieval vintage narrow street with ancient stone pavers with medieval buildings in old european city](https://images.openai.com/static-rsc-4/C0476H6tBJjdQJZopu-tpV4zeG2iR83YqWgsGDHUAXPFrL5ZPUTvrf31GK41Ky16ePUxcf6pTNU2ZXf7ZLNnru0xtqNiEiY41pWmwuTRrfqUMlJTjUcKtM2_RgTLDjCinZayn-39AmLad8GJaPg_XIUheE-iopcgphAJxKbKlgxv-Mr9PxkklD2VQ7-eKYEC?purpose=inline)
+
+**地面**
+
+石板、鹅卵石、泥土、碎石、车辙。
+
+[Neues Buch erschienen: „Bohlentüren und Eisenkunst des Mittelalters“ . Kulturelles Erbe des Landes Rheinland-Pfalz](https://images.openai.com/static-rsc-4/M7TU6GsQ7QudnCHc_EpDnMRvRvPgc3MMpIfVB6UMMpWroSprk_mD2D0h3KNzEqfB5Bah5g8Y0jBOy5AawMjvKHvrxZaC9jwlS6W6I9VKRKS_PakItJV69II_2_rUM5ijGhdLk7HXvf-p_UNL6SbBXd698n8DEaQZBxlxzirmtTw?purpose=inline)
+
+**金属**
+
+锻铁、铜、青铜、铁锈、旧锁具。
+
+每种材质都应该有几个状态：
+
+- 新建状态。
+- 正常使用状态。
+- 老化状态。
+- 破损状态。
+- 潮湿状态。
+- 积尘状态。
+- 烟熏状态。
+
+例如，同样一堵石墙，可以有新建、风化、苔藓覆盖、局部灰泥脱落、战斗损坏等不同版本。
+
+# **十二、天气、季节和环境效果**
+
+[fog at dawn in Tuscan valley](https://images.openai.com/static-rsc-4/Rl4VEwr009J9U6ngLQKz0HXQjaxAg62bDDd3ROC5gAU-6i6ABlFEzaZJ6tPoame70sxCWkpt12qaOsEBuB61gvNoZOSH4lOaCSOQDZtKcBc1lO2bAlicxvzfnX_sgZmMOPRcx9i5F5R4iLfknH98oE72KDTToK2rHvG4M79yHK1yWHxkpVYLRRd6YwwEtfCW?purpose=inline)
+
+[Tuscan hills](https://images.openai.com/static-rsc-4/g-qoc_XQjUCZsynwXBvjvc-GdapPmEsCX79PnBQqAIy8ZQDsxO2ztZrQ7vKsZgEiHuf7cj1MlfNLweAx4mQAII_yferTuZ5RbpIG2S76TbA2Dsx8CRLiyG89cZJD5RpjQbA4-9EJqHaVrpSofTHqHsBJ8b1pT7cSmvdtV0XfRNmmpsH9x-Qe1KfSpp-IQW7I?purpose=inline)
+
+[Toskanska vinet du måste prova i höst](https://images.openai.com/static-rsc-4/aN0Q73r6d02ZQ3mhGkDNLohrzcLGNWjnz2qPSmGcRy0dwb1CXy-FtsLomXnjq2MeCWr78MSaAiKO_NtckX0_m1mhILXiyvVBm5bmQsI1Sw3GR3DgVTJqNQCT5uzCLu31euzwfo0zZuWgtozQ7f9-OUV4v37yWC4tjENSUYtPM-o?purpose=inline)
+
+11
+
+如果游戏打算长期模拟世界，我非常建议从一开始就为季节变化预留系统接口。
+
+| 环境状态 | 场景表现            |
+| ---- | --------------- |
+| 春季   | 野花、嫩草、树木新叶      |
+| 夏季   | 金黄色麦田、干燥草地、强烈阳光 |
+| 秋季   | 葡萄采收、橄榄采收、树叶变化  |
+| 冬季   | 裸枝、湿冷、部分地区霜冻    |
+| 晴天   | 清晰远景、强日照        |
+| 阴天   | 柔和光照、灰暗天空       |
+| 雨天   | 湿润石路、泥泞、积水      |
+| 大雾   | 山谷雾气、能见度下降      |
+| 大风   | 树木摆动、旗帜飘动       |
+| 雷暴   | 闪电、雷声、暴雨        |
+
+环境特效还包括：
+
+- 炊烟。
+- 烟囱火星。
+- 灰尘。
+- 落叶。
+- 飞虫。
+- 蝴蝶。
+- 鸟群。
+- 蚊虫。
+- 水面波纹。
+- 水花。
+- 火焰。
+- 烟雾。
+- 雨滴。
+- 泥水飞溅。
+- 脚印。
+- 雪或霜。
+- 云层移动。
+- 远处鸟鸣。
+- 风吹草地。
+
+这些效果不用全部做成独立高精度模型，可以通过粒子系统、Shader、Terrain Detail、LOD和音效完成。
+
+# **十三、不同地区应该有不同建筑风格**
+
+这里有一个很容易犯的错误：把所有欧洲建筑都做成托斯卡纳风格。
+
+《新纪元》未来如果扩展到欧洲大陆，应当有地域建筑差异。
+
+[View of Trequanda in the province of Siena,Tuscany, Italy](https://images.openai.com/static-rsc-4/8Ay51nMmN6nv0NU68sRY0t5jBnaUBYDBmrZHvMHmOUtl1FtXz8Fle59QpvdSDlPalmwBlGRrjQ3iq3lqOGOhzsQSMWDYfh9EEh5XZKd3CktumbpE6k5v6NcJdD4LoQ69fEwCGmNeqOJxgCaFHMN0gaWO_tyUpNXBNGessIuuibU_gqSCaTOktWf_4cbq-DEr?purpose=inline)
+
+**托斯卡纳与中部意大利**
+
+石砌住宅、红陶瓦、塔楼、教堂、葡萄园、橄榄园、丘陵庄园。
+
+[Smarthistory  –  Ca’ d’Oro, Venice](https://images.openai.com/static-rsc-4/8ALWdJK3Fx1VmubRL6W3suYzvChGHeE7ILohK987s4POaBz9SiH9gj6mCYQEj-mLtCfeqVoYArmYx9BPsuZuJeCigKD9eYzL3Vw_sUIKcTOLByuDP1WLffH5fc34t6VAO_m7NoFKBHHzoU2ZfJtoLRCe63jzKYMAyGM7CS7wZFU?purpose=inline)
+
+**威尼斯与亚得里亚海沿岸**
+
+水上宫殿、商人宅邸、运河、码头、仓库、哥特式立面。
+
+[Ladyhawke, il Medioevo fantasy in scena a Soncino - Cremonaoggi](https://images.openai.com/static-rsc-4/qr7cg2D3bURBevMffFfiY6CXfvyw9szbV0s7dt3wCEk8hhu-o5qmOKesb77hj1l6VSJwyWjPzo4GD0SvUJQtLGWLYlbxHYMDdcTkc4k4LqFq-n8nMU-qwMY4cLjKnr6QF0X8AE_Bhvsso7s1aFZXqkKydx1A4S4rqRozABEB-Yg?purpose=inline)
+
+**伦巴第与北意大利**
+
+砖砌建筑、城堡、拱廊、封建庄园、平原农田。
+
+[I Villaggi più belli della Borgogna - The Wom Travel](https://images.openai.com/static-rsc-4/QpObb96sayi57mUQBtiQGh-KyXBW83ziKQ0kBpqPtY1ig0G8TQr6dezga556m1JEQ342cDEoTIhjRSdF7QRowAlPUbxuZVFfb8RnqVch0hKfUPDpgifGhjo__-xDyJxrMN81Jy8powjGKbOCp64rq10xrigtvlIRIQvkXR4Bxvc?purpose=inline)
+
+**法国**
+
+石砌城堡、哥特式教堂、木骨架房屋、城墙和集市。
+
+[Ranking überrascht: Deutschlands schönste Altstadt](https://images.openai.com/static-rsc-4/hlMlJm3_4qeZjfrSlbQB9RPyTDZb29EnpKnQnUC1lT9sgJDUotyZfye8JNetvwrubrUDAaFWaQ5ocuE1LFSUIzwJx-XmsEUreIyR6w6BmXHldGswRXPpV-oWzJWziNno90iE4PDGi-KGi_XwhJh7s84tyytHpm7M_sEVYTY8Wdo?purpose=inline)
+
+**德意志地区**
+
+木骨架住宅、尖顶、城市城墙、行会建筑、市集广场。
+
+[Ni Patones ni Chinchón: el pueblo medieval más bonito de España a una hora de Madrid, perfecto en primavera](https://images.openai.com/static-rsc-4/k4qHOhv2um65b3lwOvg_-zO9mG3J2C-lhLuZK8oSPEObj-ceH5dh2bTV_0GncPGeqYoF3UWWFrCBlcxpK7RVlbBqJHd5iaggPv4THKO0rSOY2V4wj3xtcLZsgU0l_mg5ma9w3F_36QMruyYnq8-tYKX7OK-xiZqRx5dT73UAReM?purpose=inline)
+
+**伊比利亚半岛**
+
+石砌城堡、城市宫殿、庭院住宅、伊斯兰建筑传统影响下的装饰。
+
+[Chilham: An endearing Picture Postcard Village - Graham John](https://images.openai.com/static-rsc-4/rlFbBNIL7VwGsc0PTSIMURw7JI7hzhxTqshzfbpQX4K22gm54356VbFJHmbXY9SbToiTEy1ch-zumnS57MyYDYC-1vYuQCVc6bpmTZsFcynn3AIQoFtNOoPnj_4HWVl_zoU8uhbOVPN7yxlryD0xdrnlaFSCQzK8I2iV_GtvTVo?purpose=inline)
+
+**英格兰**
+
+木骨架住宅、石砌庄园、乡村教堂、庄园农场。
+
+这些是地域风格概括，不意味着每个地区内部都只有一种建筑。真正开发时，应该按照具体地点、年代和建筑用途进一步确定参考。
+
+# **十四、把这些内容变成《新纪元》的实际建模资产库**
+
+以上清单如果全部同时开工，会成为一个规模极大的项目。你们三个人都是刚开始接触游戏开发，我建议采用**模块化资产库 + 可复用建筑套件 + 地区资产包**的方式。
+
+## **1. 建议建立的资产目录**
+
+```
+Assets/_Project/Art/
+│
+├── Architecture/
+│   ├── Rural/
+│   │   ├── Houses/
+│   │   ├── Barns/
+│   │   ├── Stables/
+│   │   ├── Mills/
+│   │   ├── Workshops/
+│   │   └── Wells/
+│   │
+│   ├── Town/
+│   │   ├── Houses/
+│   │   ├── Shops/
+│   │   ├── Markets/
+│   │   ├── PublicBuildings/
+│   │   └── Streets/
+│   │
+│   ├── Religious/
+│   │   ├── Churches/
+│   │   ├── Chapels/
+│   │   ├── Monasteries/
+│   │   └── Cemeteries/
+│   │
+│   ├── Military/
+│   │   ├── Castles/
+│   │   ├── Walls/
+│   │   ├── Towers/
+│   │   ├── Gates/
+│   │   └── Fortifications/
+│   │
+│   ├── Noble/
+│   │   ├── Palaces/
+│   │   ├── Villas/
+│   │   └── Estates/
+│   │
+│   └── Infrastructure/
+│       ├── Roads/
+│       ├── Bridges/
+│       ├── Aqueducts/
+│       └── Harbors/
+│
+├── Nature/
+│   ├── Terrain/
+│   ├── Rocks/
+│   ├── Trees/
+│   ├── Bushes/
+│   ├── Grass/
+│   ├── Flowers/
+│   ├── Crops/
+│   ├── Rivers/
+│   └── Waterfalls/
+│
+├── Props/
+│   ├── Furniture/
+│   ├── Kitchen/
+│   ├── Agriculture/
+│   ├── Blacksmith/
+│   ├── Market/
+│   ├── Religious/
+│   ├── Military/
+│   └── Household/
+│
+├── Characters/
+│   ├── Peasants/
+│   ├── Merchants/
+│   ├── Craftsmen/
+│   ├── Clergy/
+│   ├── Nobles/
+│   ├── Soldiers/
+│   └── Animals/
+│
+├── Materials/
+│   ├── Stone/
+│   ├── Wood/
+│   ├── Plaster/
+│   ├── Terracotta/
+│   ├── Metal/
+│   ├── Soil/
+│   └── Vegetation/
+│
+└── VFX/
+    ├── Weather/
+    ├── Fire/
+    ├── Smoke/
+    ├── Dust/
+    ├── Water/
+    └── Ambient/
+```
+
+## **2. 当前托斯卡纳村庄，应该优先做什么？**
+
+我建议按照下面的顺序，避免把时间花在大量暂时用不到的资产上。
+
+## **第一阶段：村庄核心资产**
+
+最高优先级
+
+[Borgo di Gebbia In Civitella in val di Chiana - Tuscany - Civitella in Val di Chiana | Vrbo](https://images.openai.com/static-rsc-4/H3ETC9AhTn81KKLLvzIdmppzzP1AGTCsE6RLu4WL0Vu1xU316pRRJu5Lk8g9-SHI-k2dUgDV4VLmFy3m7597o8_AMLJ28ziwJ1skyjlMiY6eJvf63uz13sY3HhqbCAkHW25pyKuzpeAIBpBvrI2waAbrrtel81UNDIe67ZiG2TQ?purpose=inline)
+
+**住宅建筑**
+
+5种以上独立外观，至少一种可进入。
+
+[Parish Church of San Pietro in Gropina - Tuscany](https://images.openai.com/static-rsc-4/R8y0wVxTxeiW5yh32Fs5Dus3rHPNRPSSue2v0uOY7_9Tj8yUBSbkpmrTNQP5ZcZyClQmFywZhRjKzMA9LyQtVyM-VHNFyyCWqxt0q-veVqX2FN7_oBAU0YyEbBM9qNs1OMvWFIfu3ITZIXzKG1f7zrBuCzYAwP-gqEX7dXiWTwlCbLcwg7O1O9leY_2uAVSc?purpose=inline)
+
+**教堂**
+
+外部、内部、钟楼和祭坛。
+
+[Pin by Chance Jarrod Asher on A Forge&forged | Blacksmithing, Blacksmith shop, Medieval houses](https://images.openai.com/static-rsc-4/dLU0Wji_rqgDtaviW4NAwFdHC19cF_tgd6v2F3kG_ZxwLmTdd8nEY2D3ObPYs-seb7qz-SvsJmVqhnXCxFTGx1txy1QtGgkxjxSI31JxJdDCM_5fl63-iTVUx-54XqCRm1EjpCuDNjLxh2bKW6_f9HGsODNc_VO7ssnAF9p9t_g?purpose=inline)
+
+**铁匠铺**
+
+炉子、铁砧、工作台和工具。
+
+[Wine bar | Castello di Proceno](https://images.openai.com/static-rsc-4/nKPQvuyYBDdDi5OUTz6a8NUYYRxokpoHzt3cFsjHpOBoilc6qjsYwqWhziwe8GUySMqOw0UuhHgQQ0VWBgDrbxt9bi99ln62qX3Wygp_76gXpLbmajsGKYnXrZ_C4BNY-tkyULoC7ubKlVG8RkvMpjhsUJTxGb8LYNiH3rIs8j0?purpose=inline)
+
+**酒馆**
+
+柜台、桌椅、壁炉、酒桶和厨房。
+
+[Guided tour of San Gimignano | Visit Tuscany](https://images.openai.com/static-rsc-4/YH37iT72mKXERhnmypE-WL-ZP7ALlLjkGuozScx9BzyXG6RiREBlNAYfLlMExp6SWzg4AJfYwhcaKLA5DEKsejXB5vMAZJGMA-CSj-k7uhLR7822vYBHNZMfwWbWW8wY-e2HA2Fof5059UlVxfdCG3ZcPtZpWTs7v3VOmr9ux4k?purpose=inline)
+
+**村庄广场**
+
+水井、摊位、长椅和公告板。
+
+[Italian-Americans reconnect with their heritage through wine — Commonwealth Wine School - Wine Classes - WSET - Private and Corporate Events - Wine Travel](https://images.openai.com/static-rsc-4/LMhyRy2EPI4-yJvhR2tO6TfYf0QX73NrmnBvjL38HnFe42mtSHAB_IuJuoub64Y0kGykHzFM5U7K9VKsAhFjxjN_mowLlPK1FcWJCJpiD1F5ycKzbD8xso3j0_3iVXezYg0Yc0N6hdKq1ZExkMzG_LgIVavnwRUzdyXUh6NmW7Y?purpose=inline)
+
+**农业环境**
+
+葡萄园、橄榄树、麦田和农舍。
+
+## **第二阶段：生活与探索**
+
+第二优先级
+
+- 农场、谷仓、马厩、鸡舍。
+- 小溪、石桥、森林、山坡。
+- 旅店、磨坊、采石场。
+- 更多职业人物和动物。
+- 住宅内部家具、厨房和储藏室。
+- 村庄道路、围墙、墓园。
+  ## **第三阶段：地区扩展**
+  后续阶段
+- 小镇及其城墙。
+- 大型修道院。
+- 贵族庄园和文艺复兴别墅。
+- 城堡与军事要塞。
+- 城市宫殿、市政厅和行会会馆。
+- 港口、造船厂和大型市场。
+- 不同欧洲地区的建筑风格。
+
+## **3. 我认为最重要的建模原则**
+
+**不要按“每栋建筑一个模型”的思路制作整个游戏。要按建筑构件制作一套可复用的建筑系统。**
+
+例如，先制作：
+
+- 8种石墙模块。
+- 4种墙角模块。
+- 6种门窗模块。
+- 5种屋顶模块。
+- 4种屋脊模块。
+- 3种烟囱模块。
+- 4种楼梯模块。
+- 3种阳台模块。
+- 5种木结构模块。
+
+再使用这些构件制作不同住宅、酒馆、仓库和作坊。
+
+但是，模块化不能变成所有建筑都长得一样。每栋重要建筑仍然要有独立的轮廓、比例、屋顶组合、窗户布局和细节设计。
+
+\*\*人物也一样：\*\*不能只给同一个基础人形换衣服。至少要有不同体型、脸型、年龄、发型、服装剪裁和动作。
+
+## **4. 历史参考资料建议**
+
+下面这些资料适合在正式建模前建立视觉参考库：
+
+- [UNESCO：Val d’Orcia](https://whc.unesco.org/en/list/1026/?utm_source=chatgpt.com) —— 托斯卡纳丘陵、农田、村庄、农舍和道路的整体景观。
+- [大都会艺术博物馆：意大利文艺复兴建筑](https://www.metmuseum.org/essays/architecture-in-renaissance-italy?utm_source=chatgpt.com) —— 文艺复兴宫殿、教堂及建筑构成。
+- [UNESCO：托斯卡纳美第奇别墅评估资料](https://whc.unesco.org/archive/advisory_body_evaluation/175.pdf?utm_source=chatgpt.com#page=2) —— 早期美第奇乡间别墅的历史演变。
+- [意大利文艺复兴艺术建筑专题指南](https://qualifications.pearson.com/content/dam/pdf/A%20Level/history-of-art/2017/teaching-and-learning-materials/c1-renaissance-topic-guide.pdf?utm_source=chatgpt.com#page=21) —— 1420—1520年宗教和世俗建筑实例。
+- [UNESCO：瓦尔多尔恰文化景观](https://whc.unesco.org/en/list/1026?utm_source=chatgpt.com) —— 传统农田、橄榄园、葡萄园、柏树和山顶聚落。
+
+## **我的最终建议：先建立一个完整的托斯卡纳地区资产标准**
+
+我希望你们最终不是做出一个漂亮村庄，而是建立一套可以持续扩展的欧洲历史世界资产体系。
+
+第一张地图可以是一个村庄，第二张地图是附近小镇，第三张地图是城堡和庄园，之后再扩展城市、贸易路线和其他地区。
+
+**建议把当前村庄定义为《新纪元》的美术与玩法质量基准场景：**
+
+- 建筑：至少12种独立建筑外观。
+- 可进入建筑：至少5栋。
+- 人物：至少8种不同外观的村民。
+- 动物：至少6种。
+- 树木：至少8种不同树种。
+- 植被：至少15种。
+- 道具：至少60件。
+- 自然环境：山坡、小溪、森林、农田、道路。
+- 可交互设施：水井、铁匠炉、酒馆柜台、门、箱子、工作台等。
+
+这些是建议的首轮目标，不是历史上的固定数量。比起单纯堆数量，更重要的是模型质量、比例、材质、场景布局和可玩性。
+
+下一步我建议直接把上面的清单转化成一份\*\*《新纪元》15世纪末欧洲3D资产总目录 V1.0\*\*，给每个资产编号、标注历史地区、年代、制作优先级、是否需要内部模型、是否可交互、是否可复用，以及由 Blender 还是 Unity 制作。这样 Codex 就能按资产编号逐项开发，而不是每次临时发挥。# 《新纪元》15世纪末欧洲3D资产总目录 V1.0
+
+**项目名称：**《新纪元》（New Era）  
+**资产体系版本：** V1.0  
+**历史基准：** 1490—1520年  
+**首个开发地区：** 意大利托斯卡纳  
+**引擎：** Unity 6.3 LTS  
+**建模工具：** Blender  
+**游戏类型：** 第三人称/上帝视角历史开放世界沙盒 RPG  
+**文件用途：** 作为 Codex、Blender 建模工作流、Unity 场景搭建和后续资产扩展的统一生产标准。
+
+---
+
+# 第一章：资产生产总原则
+
+## 1.1 历史真实性
+
+所有资产必须明确其历史定位：
+
+- 年代：1490—1520年，除非资产明确标注其他年代。
+- 地区：托斯卡纳、意大利中部或其他具体地区。
+- 建筑风格：中世纪遗留、罗马式、哥特式、早期文艺复兴等。
+- 功能：住宅、商业、宗教、军事、农业或其他用途。
+- 参考依据：历史建筑、博物馆藏品、考古资料、可靠历史图像。
+
+不得将现代乡村景观直接当成15世纪末景观。
+
+不得将16—17世纪成熟的建筑形式无差别提前使用。
+
+不得把整个欧洲统一制作成托斯卡纳风格。
+
+## 1.2 模型质量标准
+
+禁止把Cube、Sphere、Cylinder等基础几何体简单拼接后作为最终高质量建筑或人物模型。
+
+允许基础几何体用于：
+
+- 白盒布局。
+- 碰撞体。
+- 临时占位模型。
+- 远距离简化资产。
+- 特殊程序化辅助结构。
+
+正式资产必须具有合理结构、比例、拓扑、材质和细节。
+
+重要建筑应有独立设计，不得只通过改变材质颜色制造虚假的建筑多样性。
+
+## 1.3 资产分级
+
+| 等级 | 名称 | 质量要求 |
+|---|---|---|
+| A | 英雄资产 | 高质量独立模型，近距离观察，完整细节和内部 |
+| B | 标准资产 | 高质量模块组合或独立模型，可近距离观察 |
+| C | 环境资产 | 中等细节，主要用于环境构成 |
+| D | 远景资产 | 低面数、简化材质、LOD或Billboard |
+
+重要地标、主要人物、核心交互设施优先采用A/B级。
+
+## 1.4 制作工具约定
+
+| 任务 | 推荐工具 |
+|---|---|
+| 建筑主体 | Blender |
+| 建筑构件 | Blender |
+| 人物模型 | Blender或合法商业角色资源 |
+| 人物服装 | Blender或合法服装资产 |
+| 动物模型 | Blender或合法动物资产 |
+| 植被模型 | Blender或合法植被资产 |
+| 地形 | Unity Terrain及Blender辅助 |
+| 水体 | Unity Shader及水体系统 |
+| 材质 | Blender/Unity URP |
+| 场景组装 | Unity Prefab |
+| 交互逻辑 | Unity C# |
+| 动画 | Blender、Mixamo等合法来源或自制动画 |
+| 特效 | Unity Particle System及Shader |
+
+任何外部资产必须核查商业使用、修改、再分发和署名许可。不得默认网络图片或模型可以商用。
+
+---
+
+# 第二章：资产编号与字段规范
+
+## 2.1 编号规则
+
+统一使用以下格式：
+
+`类别-地区-序号`
+
+例如：
+
+- `ARC-TS-001`：托斯卡纳建筑资产001
+- `NAT-TS-001`：托斯卡纳自然资产001
+- `CHR-TS-001`：托斯卡纳人物资产001
+- `ANI-TS-001`：托斯卡纳动物资产001
+- `PRP-TS-001`：托斯卡纳道具资产001
+- `MAT-TS-001`：托斯卡纳材质资产001
+- `VFX-TS-001`：托斯卡纳环境特效001
+
+地区代码：
+
+| 代码 | 地区 |
+|---|---|
+| TS | 托斯卡纳 |
+| IT | 意大利其他地区 |
+| VE | 威尼斯地区 |
+| FR | 法国 |
+| DE | 德意志地区 |
+| ES | 伊比利亚半岛 |
+| EN | 英格兰 |
+| NL | 尼德兰地区 |
+| EU | 欧洲通用或跨地区资产 |
+
+## 2.2 每项资产必须记录的字段
+
+1. 资产编号。
+2. 中文名称。
+3. 英文名称。
+4. 历史年代。
+5. 历史地区。
+6. 资产类别。
+7. 优先级。
+8. 质量等级。
+9. 是否需要内部模型。
+10. 是否可交互。
+11. 是否可以模块化复用。
+12. 制作方式。
+13. 依赖资产。
+14. 历史参考资料。
+15. 制作状态。
+16. 验收状态。
+
+状态只能使用：
+
+- 未开始。
+- 参考收集中。
+- 白盒完成。
+- 建模中。
+- 材质制作中。
+- Unity导入中。
+- 待验收。
+- 已验收。
+- 返工中。
+
+---
+
+# 第三章：建筑资产目录
+
+优先级说明：
+
+- P0：当前托斯卡纳村庄垂直切片必须完成。
+- P1：村庄扩展和附近小镇需要。
+- P2：未来城镇、城堡、城市和地区扩展。
+- P3：远期内容。
+
+## 3.1 乡村住宅与农庄
+
+| 编号 | 资产名称 | 优先级 | 内部模型 | 可交互 | 制作方式 |
+|---|---|---|---|---|---|
+| ARC-TS-001 | 普通石砌农舍 | P0 | 是 | 是 | Blender |
+| ARC-TS-002 | 双层农舍 | P0 | 是 | 是 | Blender |
+| ARC-TS-003 | 贫困村民小屋 | P0 | 可选 | 是 | Blender |
+| ARC-TS-004 | 富裕农户住宅 | P1 | 是 | 是 | Blender |
+| ARC-TS-005 | 塔式住宅 | P1 | 是 | 是 | Blender |
+| ARC-TS-006 | 连排住宅模块 | P1 | 可选 | 是 | Blender模块 |
+| ARC-TS-007 | 庭院式住宅 | P1 | 是 | 是 | Blender |
+| ARC-TS-008 | 乡村仓库 | P0 | 是 | 是 | Blender |
+| ARC-TS-009 | 谷仓 | P0 | 是 | 是 | Blender |
+| ARC-TS-010 | 干草棚 | P0 | 否 | 是 | Blender |
+| ARC-TS-011 | 马厩 | P0 | 是 | 是 | Blender |
+| ARC-TS-012 | 牛棚 | P1 | 是 | 是 | Blender |
+| ARC-TS-013 | 猪圈 | P1 | 否 | 是 | Blender |
+| ARC-TS-014 | 鸡舍 | P0 | 否 | 是 | Blender |
+| ARC-TS-015 | 牲畜棚 | P1 | 否 | 是 | Blender |
+| ARC-TS-016 | 车棚 | P1 | 否 | 是 | Blender |
+| ARC-TS-017 | 酒窖 | P1 | 是 | 是 | Blender |
+| ARC-TS-018 | 农庄主宅 | P2 | 是 | 是 | Blender |
+| ARC-TS-019 | 农庄附属院墙 | P1 | 否 | 是 | Blender模块 |
+| ARC-TS-020 | 农庄大门 | P1 | 否 | 是 | Blender |
+
+## 3.2 村庄商业与生产建筑
+
+| 编号 | 资产名称 | 优先级 | 内部模型 | 可交互 | 制作方式 |
+|---|---|---|---|---|---|
+| ARC-TS-021 | 铁匠铺 | P0 | 是 | 是 | Blender |
+| ARC-TS-022 | 酒馆 | P0 | 是 | 是 | Blender |
+| ARC-TS-023 | 面包房 | P1 | 是 | 是 | Blender |
+| ARC-TS-024 | 木匠作坊 | P1 | 是 | 是 | Blender |
+| ARC-TS-025 | 制陶作坊 | P2 | 是 | 是 | Blender |
+| ARC-TS-026 | 制革作坊 | P2 | 是 | 是 | Blender |
+| ARC-TS-027 | 染坊 | P2 | 是 | 是 | Blender |
+| ARC-TS-028 | 葡萄酒作坊 | P1 | 是 | 是 | Blender |
+| ARC-TS-029 | 橄榄油作坊 | P1 | 是 | 是 | Blender |
+| ARC-TS-030 | 水磨坊 | P1 | 是 | 是 | Blender |
+| ARC-TS-031 | 石灰窑 | P2 | 可选 | 是 | Blender |
+| ARC-TS-032 | 木炭窑 | P2 | 否 | 是 | Blender |
+| ARC-TS-033 | 采石场设施 | P2 | 可选 | 是 | Blender |
+| ARC-TS-034 | 公共粮仓 | P1 | 是 | 是 | Blender |
+| ARC-TS-035 | 农具储藏棚 | P1 | 否 | 是 | Blender |
+
+## 3.3 村庄公共设施
+
+| 编号 | 资产名称 | 优先级 | 可交互 | 制作方式 |
+|---|---|---|---|---|
+| ARC-TS-036 | 村庄中央广场 | P0 | 是 | Unity场景 |
+| ARC-TS-037 | 石砌水井 | P0 | 是 | Blender |
+| ARC-TS-038 | 公共喷泉 | P1 | 是 | Blender |
+| ARC-TS-039 | 公共烤炉 | P1 | 是 | Blender |
+| ARC-TS-040 | 洗衣池 | P1 | 是 | Blender |
+| ARC-TS-041 | 牲畜饮水槽 | P1 | 是 | Blender |
+| ARC-TS-042 | 木制集市摊位 | P0 | 是 | Blender模块 |
+| ARC-TS-043 | 村庄公告板 | P0 | 是 | Blender |
+| ARC-TS-044 | 村庄钟楼 | P1 | 是 | Blender |
+| ARC-TS-045 | 村庄岗亭 | P1 | 是 | Blender |
+| ARC-TS-046 | 村庄仓储设施 | P1 | 是 | Blender |
+| ARC-TS-047 | 村庄墓园 | P1 | 是 | Unity场景 |
+| ARC-TS-048 | 村庄入口与木门 | P0 | 是 | Blender |
+| ARC-TS-049 | 村庄围墙 | P1 | 是 | Blender模块 |
+| ARC-TS-050 | 路边小神龛 | P1 | 是 | Blender |
+
+## 3.4 宗教建筑
+
+| 编号 | 资产名称 | 优先级 | 内部模型 | 制作方式 |
+|---|---|---|---|---|
+| ARC-TS-051 | 乡村小教堂 | P0 | 是 | Blender |
+| ARC-TS-052 | 教区教堂 | P1 | 是 | Blender |
+| ARC-TS-053 | 独立钟楼 | P1 | 是 | Blender |
+| ARC-TS-054 | 小型礼拜堂 | P1 | 是 | Blender |
+| ARC-TS-055 | 修道院教堂 | P2 | 是 | Blender |
+| ARC-TS-056 | 修道院回廊 | P2 | 是 | Blender模块 |
+| ARC-TS-057 | 修士宿舍 | P2 | 是 | Blender |
+| ARC-TS-058 | 修道院餐厅 | P2 | 是 | Blender |
+| ARC-TS-059 | 修道院图书室 | P2 | 是 | Blender |
+| ARC-TS-060 | 修道院药草园 | P2 | 否 | Unity场景 |
+| ARC-TS-061 | 修道院厨房 | P2 | 是 | Blender |
+| ARC-TS-062 | 教堂墓园 | P1 | 否 | Unity场景 |
+
+## 3.5 城镇建筑
+
+| 编号 | 资产名称 | 优先级 | 内部模型 | 制作方式 |
+|---|---|---|---|---|
+| ARC-TS-063 | 普通市民住宅 | P1 | 可选 | Blender |
+| ARC-TS-064 | 商人住宅 | P1 | 是 | Blender |
+| ARC-TS-065 | 手工业者住宅 | P1 | 是 | Blender |
+| ARC-TS-066 | 富商宅邸 | P2 | 是 | Blender |
+| ARC-TS-067 | 城镇塔式住宅 | P2 | 是 | Blender |
+| ARC-TS-068 | 杂货铺 | P1 | 是 | Blender |
+| ARC-TS-069 | 肉铺 | P1 | 是 | Blender |
+| ARC-TS-070 | 药剂铺 | P2 | 是 | Blender |
+| ARC-TS-071 | 布料店 | P2 | 是 | Blender |
+| ARC-TS-072 | 鞋匠铺 | P2 | 是 | Blender |
+| ARC-TS-073 | 金匠铺 | P2 | 是 | Blender |
+| ARC-TS-074 | 银行与兑换铺 | P2 | 是 | Blender |
+| ARC-TS-075 | 商人仓库 | P1 | 是 | Blender |
+| ARC-TS-076 | 城镇旅店 | P1 | 是 | Blender |
+| ARC-TS-077 | 城市医院 | P2 | 是 | Blender |
+| ARC-TS-078 | 市政厅 | P2 | 是 | Blender |
+| ARC-TS-079 | 行会会馆 | P2 | 是 | Blender |
+| ARC-TS-080 | 法院与监狱 | P2 | 是 | Blender |
+| ARC-TS-081 | 城市公共凉廊 | P2 | 是 | Blender |
+| ARC-TS-082 | 城市钟楼 | P2 | 是 | Blender |
+| ARC-TS-083 | 城市公共粮仓 | P2 | 是 | Blender |
+
+## 3.6 贵族与统治建筑
+
+| 编号 | 资产名称 | 优先级 | 内部模型 | 制作方式 |
+|---|---|---|---|---|
+| ARC-TS-084 | 文艺复兴城市宫殿 | P2 | 是 | Blender |
+| ARC-TS-085 | 贵族乡间别墅 | P2 | 是 | Blender |
+| ARC-TS-086 | 庄园主宅 | P1 | 是 | Blender |
+| ARC-TS-087 | 狩猎别墅 | P3 | 是 | Blender |
+| ARC-TS-088 | 宫殿内庭院 | P2 | 否 | Unity场景 |
+| ARC-TS-089 | 宫殿接待大厅 | P2 | 是 | Blender |
+| ARC-TS-090 | 贵族私人礼拜堂 | P2 | 是 | Blender |
+| ARC-TS-091 | 贵族花园 | P2 | 否 | Unity场景 |
+| ARC-TS-092 | 家族办公楼 | P3 | 是 | Blender |
+
+## 3.7 城堡与军事建筑
+
+| 编号 | 资产名称 | 优先级 | 内部模型 | 制作方式 |
+|---|---|---|---|---|
+| ARC-TS-093 | 山顶石砌城堡 | P2 | 是 | Blender |
+| ARC-TS-094 | 小型防御塔 | P1 | 是 | Blender |
+| ARC-TS-095 | 城堡主塔 | P2 | 是 | Blender |
+| ARC-TS-096 | 城堡城墙模块 | P2 | 否 | Blender模块 |
+| ARC-TS-097 | 城堡城门楼 | P2 | 是 | Blender |
+| ARC-TS-098 | 城堡吊桥 | P2 | 否 | Blender |
+| ARC-TS-099 | 城堡庭院 | P2 | 否 | Unity场景 |
+| ARC-TS-100 | 城堡大厅 | P2 | 是 | Blender |
+| ARC-TS-101 | 城堡厨房 | P2 | 是 | Blender |
+| ARC-TS-102 | 城堡马厩 | P2 | 是 | Blender |
+| ARC-TS-103 | 城堡兵器库 | P2 | 是 | Blender |
+| ARC-TS-104 | 城堡监牢 | P2 | 是 | Blender |
+| ARC-TS-105 | 城堡地下储藏室 | P2 | 是 | Blender |
+| ARC-TS-106 | 城市城墙 | P3 | 否 | Blender模块 |
+| ARC-TS-107 | 城市城门 | P3 | 是 | Blender |
+| ARC-TS-108 | 炮台与早期火炮阵地 | P3 | 否 | Blender |
+| ARC-TS-109 | 城墙巡逻道 | P3 | 否 | Blender模块 |
+| ARC-TS-110 | 城市护城河 | P3 | 否 | Unity地形/水体 |
+
+注意：成熟意大利式星形要塞不能无差别用于1490—1520年的场景。军事建筑必须按照具体建造年代确定形态。
+
+## 3.8 道路、桥梁与基础设施
+
+| 编号 | 资产名称 | 优先级 | 可交互 | 制作方式 |
+|---|---|---|---|---|
+| ARC-TS-111 | 村庄土路 | P0 | 是 | Unity地形 |
+| ARC-TS-112 | 石板街道 | P0 | 是 | Unity/Blender |
+| ARC-TS-113 | 商贸大道 | P1 | 是 | Unity地形 |
+| ARC-TS-114 | 山地道路 | P1 | 是 | Unity地形 |
+| ARC-TS-115 | 林间小径 | P1 | 是 | Unity地形 |
+| ARC-TS-116 | 单拱石桥 | P0 | 是 | Blender |
+| ARC-TS-117 | 多拱石桥 | P2 | 是 | Blender |
+| ARC-TS-118 | 木桥 | P1 | 是 | Blender |
+| ARC-TS-119 | 渡口 | P2 | 是 | Blender/Unity |
+| ARC-TS-120 | 水渠 | P1 | 是 | Blender/Unity |
+| ARC-TS-121 | 灌溉沟 | P1 | 是 | Unity地形 |
+| ARC-TS-122 | 石砌挡土墙 | P0 | 否 | Blender模块 |
+| ARC-TS-123 | 道路里程碑 | P1 | 是 | Blender |
+| ARC-TS-124 | 路边神龛 | P1 | 是 | Blender |
+| ARC-TS-125 | 路边旅店 | P2 | 是 | Blender |
+
+---
+
+# 第四章：自然环境资产目录
+
+自然环境必须支持地形、生态、采集、旅行和季节变化。
+
+## 4.1 地形与岩石
+
+| 编号 | 资产名称 | 优先级 | 制作方式 |
+|---|---|---|---|
+| NAT-TS-001 | 托斯卡纳缓坡丘陵 | P0 | Unity Terrain |
+| NAT-TS-002 | 陡峭山坡 | P1 | Unity Terrain |
+| NAT-TS-003 | 山脊 | P1 | Unity Terrain |
+| NAT-TS-004 | 山谷 | P0 | Unity Terrain |
+| NAT-TS-005 | 河谷平原 | P1 | Unity Terrain |
+| NAT-TS-006 | 石灰岩岩壁 | P1 | Blender |
+| NAT-TS-007 | 大型天然岩石 | P0 | Blender |
+| NAT-TS-008 | 碎石堆 | P0 | Blender |
+| NAT-TS-009 | 崩塌岩块 | P1 | Blender |
+| NAT-TS-010 | 岩洞入口 | P2 | Blender |
+| NAT-TS-011 | 山地沟壑 | P1 | Unity Terrain |
+| NAT-TS-012 | 裸露土层 | P0 | Unity Terrain |
+| NAT-TS-013 | 悬崖 | P2 | Unity Terrain/Blender |
+| NAT-TS-014 | 山间隘口 | P2 | Unity Terrain |
+
+## 4.2 水体与河岸
+
+| 编号 | 资产名称 | 优先级 | 制作方式 |
+|---|---|---|---|
+| NAT-TS-015 | 山间溪流 | P0 | Unity水体 |
+| NAT-TS-016 | 小型河流 | P1 | Unity水体 |
+| NAT-TS-017 | 大型河流 | P3 | Unity水体 |
+| NAT-TS-018 | 小型湖泊 | P2 | Unity水体 |
+| NAT-TS-019 | 山泉 | P1 | Unity/Blender |
+| NAT-TS-020 | 水潭 | P1 | Unity水体 |
+| NAT-TS-021 | 湿地 | P2 | Unity Terrain |
+| NAT-TS-022 | 瀑布 | P2 | Unity VFX |
+| NAT-TS-023 | 河岸石块 | P0 | Blender |
+| NAT-TS-024 | 河岸泥滩 | P0 | Unity Terrain |
+| NAT-TS-025 | 芦苇丛 | P1 | Blender |
+| NAT-TS-026 | 河边枯木 | P1 | Blender |
+| NAT-TS-027 | 浮木 | P2 | Blender |
+| NAT-TS-028 | 河边捕鱼平台 | P2 | Blender |
+
+## 4.3 树木
+
+| 编号 | 资产名称 | 优先级 | 说明 |
+|---|---|---|---|
+| NAT-TS-029 | 意大利柏树 | P0 | 托斯卡纳标志性树种 |
+| NAT-TS-030 | 橄榄树 | P0 | 农业与庄园 |
+| NAT-TS-031 | 意大利石松 | P1 | 伞状树冠 |
+| NAT-TS-032 | 栎树 | P0 | 林地 |
+| NAT-TS-033 | 栗树 | P1 | 山地 |
+| NAT-TS-034 | 山毛榉 | P2 | 较高海拔地区 |
+| NAT-TS-035 | 榆树 | P1 | 田边和道路 |
+| NAT-TS-036 | 柳树 | P1 | 河岸 |
+| NAT-TS-037 | 杨树 | P1 | 河谷 |
+| NAT-TS-038 | 苹果树 | P1 | 果园 |
+| NAT-TS-039 | 梨树 | P1 | 果园 |
+| NAT-TS-040 | 无花果树 | P1 | 农庄 |
+| NAT-TS-041 | 月桂 | P2 | 庭院 |
+| NAT-TS-042 | 杜松 | P2 | 灌丛 |
+
+每种树至少需要：
+
+- 近距离版本。
+- 中距离LOD。
+- 远距离LOD。
+- 夏季版本。
+- 冬季或落叶版本（适用时）。
+- 不同高度和形态变体。
+
+## 4.4 灌木、草本与地表植被
+
+| 编号 | 资产名称 | 优先级 |
+|---|---|---|
+| NAT-TS-043 | 普通短草 | P0 |
+| NAT-TS-044 | 高草 | P0 |
+| NAT-TS-045 | 野花草地 | P1 |
+| NAT-TS-046 | 干枯草 | P0 |
+| NAT-TS-047 | 蕨类 | P1 |
+| NAT-TS-048 | 苔藓 | P1 |
+| NAT-TS-049 | 地衣 | P2 |
+| NAT-TS-050 | 荆棘 | P1 |
+| NAT-TS-051 | 野蔷薇 | P2 |
+| NAT-TS-052 | 薰衣草 | P2 |
+| NAT-TS-053 | 迷迭香 | P1 |
+| NAT-TS-054 | 百里香 | P2 |
+| NAT-TS-055 | 鼠尾草 | P2 |
+| NAT-TS-056 | 野薄荷 | P2 |
+| NAT-TS-057 | 蘑菇 | P1 |
+| NAT-TS-058 | 野生浆果灌木 | P1 |
+| NAT-TS-059 | 藤蔓 | P1 |
+| NAT-TS-060 | 落叶与枯枝 | P0 |
+
+## 4.5 农业景观
+
+| 编号 | 资产名称 | 优先级 |
+|---|---|---|
+| NAT-TS-061 | 小麦田 | P0 |
+| NAT-TS-062 | 大麦田 | P1 |
+| NAT-TS-063 | 葡萄园 | P0 |
+| NAT-TS-064 | 橄榄园 | P0 |
+| NAT-TS-065 | 豆类田 | P1 |
+| NAT-TS-066 | 蔬菜园 | P1 |
+| NAT-TS-067 | 果园 | P1 |
+| NAT-TS-068 | 干草草场 | P0 |
+| NAT-TS-069 | 休耕地 | P1 |
+| NAT-TS-070 | 田间灌溉沟 | P1 |
+| NAT-TS-071 | 田界石墙 | P0 |
+| NAT-TS-072 | 木质田界围栏 | P0 |
+| NAT-TS-073 | 谷物晒场 | P1 |
+| NAT-TS-074 | 葡萄藤架 | P1 |
+
+---
+
+# 第五章：人物、动物和交通工具
+
+## 5.1 人物资产
+
+| 编号 | 角色 | 优先级 | 核心要求 |
+|---|---|---|---|
+| CHR-TS-001 | 男性农民 | P0 | 劳动服装、工具、自然体型 |
+| CHR-TS-002 | 女性村民 | P0 | 日常服装、围裙、头饰 |
+| CHR-TS-003 | 老年男性村民 | P0 | 年龄差异、体态变化 |
+| CHR-TS-004 | 老年女性村民 | P1 | 年龄差异、服饰变化 |
+| CHR-TS-005 | 铁匠 | P0 | 围裙、工作服、工具 |
+| CHR-TS-006 | 酒馆老板 | P0 | 商业服装、围裙 |
+| CHR-TS-007 | 村庄守卫 | P1 | 武器、护具、制服 |
+| CHR-TS-008 | 神职人员 | P0 | 宗教服装 |
+| CHR-TS-009 | 商人 | P1 | 商人服饰、账簿 |
+| CHR-TS-010 | 木匠 | P1 | 工具、围裙 |
+| CHR-TS-011 | 牧羊人 | P1 | 牧羊服装、牧杖 |
+| CHR-TS-012 | 贵族男性 | P2 | 阶层服饰 |
+| CHR-TS-013 | 贵族女性 | P2 | 阶层服饰 |
+| CHR-TS-014 | 旅行者 | P1 | 旅行装备 |
+| CHR-TS-015 | 商队护卫 | P2 | 武器、装备 |
+| CHR-TS-016 | 修士 | P2 | 修会服饰 |
+
+每个人物需要有：
+
+- 正确人体比例。
+- 完整骨骼。
+- 可靠蒙皮。
+- Idle、Walk、Run、Turn。
+- Talk、PickUp、Carry。
+- Sit、Stand。
+- Work。
+- 根据职业增加专属动画。
+- 可替换服装与外观变体。
+
+## 5.2 动物
+
+| 编号 | 动物 | 优先级 |
+|---|---|---|
+| ANI-TS-001 | 马 | P0 |
+| ANI-TS-002 | 驴 | P1 |
+| ANI-TS-003 | 骡 | P1 |
+| ANI-TS-004 | 牛 | P1 |
+| ANI-TS-005 | 绵羊 | P0 |
+| ANI-TS-006 | 山羊 | P1 |
+| ANI-TS-007 | 猪 | P1 |
+| ANI-TS-008 | 鸡 | P0 |
+| ANI-TS-009 | 鸭 | P2 |
+| ANI-TS-010 | 鹅 | P2 |
+| ANI-TS-011 | 狗 | P0 |
+| ANI-TS-012 | 猫 | P0 |
+| ANI-TS-013 | 鹿 | P2 |
+| ANI-TS-014 | 野猪 | P2 |
+| ANI-TS-015 | 狐狸 | P2 |
+| ANI-TS-016 | 野兔 | P1 |
+| ANI-TS-017 | 狼 | P3 |
+| ANI-TS-018 | 猛禽 | P2 |
+
+动物应支持适合其物种的移动、休息、进食、警戒和互动动画。
+
+## 5.3 交通工具
+
+- PRP-TS-001：两轮手推车。
+- PRP-TS-002：四轮货车。
+- PRP-TS-003：马车。
+- PRP-TS-004：驮马运输装备。
+- PRP-TS-005：木制独轮车。
+- PRP-TS-006：小型木船。
+- PRP-TS-007：渡河木筏。
+- PRP-TS-008：商队货物架。
+- PRP-TS-009：马鞍与马具。
+- PRP-TS-010：货物捆绑组件。
+
+---
+
+# 第六章：生活道具资产
+
+## 6.1 家具
+
+PRP-TS-011 木桌  
+PRP-TS-012 木椅  
+PRP-TS-013 长凳  
+PRP-TS-014 木床  
+PRP-TS-015 衣柜  
+PRP-TS-016 储物柜  
+PRP-TS-017 木箱  
+PRP-TS-018 书架  
+PRP-TS-019 书桌  
+PRP-TS-020 壁炉  
+PRP-TS-021 摇篮  
+PRP-TS-022 挂毯  
+PRP-TS-023 屏风  
+PRP-TS-024 烛台  
+PRP-TS-025 油灯  
+
+## 6.2 厨房用品
+
+PRP-TS-026 陶锅  
+PRP-TS-027 铁锅  
+PRP-TS-028 木碗  
+PRP-TS-029 陶碗  
+PRP-TS-030 木勺  
+PRP-TS-031 木铲  
+PRP-TS-032 铁刀  
+PRP-TS-033 砧板  
+PRP-TS-034 水壶  
+PRP-TS-035 酒壶  
+PRP-TS-036 陶罐  
+PRP-TS-037 储粮桶  
+PRP-TS-038 面包篮  
+PRP-TS-039 烤炉工具  
+
+## 6.3 商业与运输用品
+
+PRP-TS-040 木箱  
+PRP-TS-041 木桶  
+PRP-TS-042 麻袋  
+PRP-TS-043 货筐  
+PRP-TS-044 货架  
+PRP-TS-045 货秤  
+PRP-TS-046 天平  
+PRP-TS-047 钱箱  
+PRP-TS-048 钱袋  
+PRP-TS-049 钱币  
+PRP-TS-050 货物包裹  
+PRP-TS-051 运输绳索  
+PRP-TS-052 木制托盘  
+
+## 6.4 农业工具
+
+PRP-TS-053 木犁  
+PRP-TS-054 铁犁头  
+PRP-TS-055 锄头  
+PRP-TS-056 镰刀  
+PRP-TS-057 铁锹  
+PRP-TS-058 木耙  
+PRP-TS-059 斧头  
+PRP-TS-060 剪枝工具  
+PRP-TS-061 葡萄采收篮  
+PRP-TS-062 橄榄采收工具  
+PRP-TS-063 谷物筛  
+PRP-TS-064 木梯  
+
+## 6.5 手工业工具
+
+PRP-TS-065 铁锤  
+PRP-TS-066 铁砧  
+PRP-TS-067 钳子  
+PRP-TS-068 锉刀  
+PRP-TS-069 凿子  
+PRP-TS-070 木工刨  
+PRP-TS-071 锯子  
+PRP-TS-072 木钻  
+PRP-TS-073 缝纫工具  
+PRP-TS-074 纺锤  
+PRP-TS-075 织布机  
+PRP-TS-076 纺车  
+PRP-TS-077 陶轮  
+PRP-TS-078 皮革工具  
+
+---
+
+# 第七章：材质与表面库
+
+| 编号 | 材质名称 | 主要用途 |
+|---|---|---|
+| MAT-TS-001 | 不规则石墙 | 农舍、围墙 |
+| MAT-TS-002 | 切割石材 | 宫殿、教堂 |
+| MAT-TS-003 | 风化石材 | 古建筑 |
+| MAT-TS-004 | 石灰岩 | 建筑与岩石 |
+| MAT-TS-005 | 石灰灰泥 | 墙体 |
+| MAT-TS-006 | 脱落灰泥 | 老旧墙体 |
+| MAT-TS-007 | 红陶瓦 | 屋顶 |
+| MAT-TS-008 | 旧陶瓦 | 老建筑 |
+| MAT-TS-009 | 粗木梁 | 建筑结构 |
+| MAT-TS-010 | 旧木板 | 门、地板 |
+| MAT-TS-011 | 木门表面 | 门 |
+| MAT-TS-012 | 锻铁 | 门锁、工具 |
+| MAT-TS-013 | 铜与青铜 | 装饰、器具 |
+| MAT-TS-014 | 泥土地面 | 农舍、道路 |
+| MAT-TS-015 | 石板地面 | 城镇 |
+| MAT-TS-016 | 鹅卵石 | 道路 |
+| MAT-TS-017 | 田间土壤 | 农田 |
+| MAT-TS-018 | 潮湿泥土 | 雨天环境 |
+| MAT-TS-019 | 草地 | 自然环境 |
+| MAT-TS-020 | 枯草 | 夏季和休耕地 |
+
+重要材质应有正常、老化、破损、潮湿等变化状态。
+
+---
+
+# 第八章：环境特效与音效资产
+
+## 8.1 视觉特效
+
+- VFX-TS-001：烟囱炊烟。
+- VFX-TS-002：铁匠炉火。
+- VFX-TS-003：火星飞溅。
+- VFX-TS-004：炉火烟雾。
+- VFX-TS-005：环境灰尘。
+- VFX-TS-006：落叶。
+- VFX-TS-007：飞虫。
+- VFX-TS-008：蝴蝶。
+- VFX-TS-009：鸟群。
+- VFX-TS-010：水面波纹。
+- VFX-TS-011：水花。
+- VFX-TS-012：雨滴。
+- VFX-TS-013：泥水飞溅。
+- VFX-TS-014：大雾。
+- VFX-TS-015：云层移动。
+- VFX-TS-016：风吹草地。
+- VFX-TS-017：火把火焰。
+- VFX-TS-018：蜡烛火焰。
+
+## 8.2 音效
+
+- 村庄环境底噪。
+- 风声。
+- 鸟鸣。
+- 鸡鸣。
+- 牛羊叫声。
+- 狗叫。
+- 马蹄声。
+- 车轮声。
+- 水流声。
+- 雨声。
+- 雷声。
+- 炉火声。
+- 铁匠敲击声。
+- 木工加工声。
+- 市集人群声。
+- 酒馆谈话声。
+- 教堂钟声。
+- 教堂内部混响。
+- 脚步声：石板、泥土、木板、草地。
+- 开门和关门声。
+- 木箱移动声。
+- 物品拾取声。
+
+---
+
+# 第九章：模块化建筑构件
+
+建筑模块必须形成统一的比例和接口规范。
+
+## 9.1 第一批托斯卡纳建筑模块
+
+- MOD-TS-001：石墙直线模块。
+- MOD-TS-002：石墙转角模块。
+- MOD-TS-003：石墙T形连接模块。
+- MOD-TS-004：木梁模块。
+- MOD-TS-005：墙体开窗模块。
+- MOD-TS-006：墙体开门模块。
+- MOD-TS-007：石窗框。
+- MOD-TS-008：木窗框。
+- MOD-TS-009：木百叶窗。
+- MOD-TS-010：木门。
+- MOD-TS-011：拱形门洞。
+- MOD-TS-012：木楼梯。
+- MOD-TS-013：石楼梯。
+- MOD-TS-014：坡屋顶模块。
+- MOD-TS-015：屋顶转角模块。
+- MOD-TS-016：屋脊模块。
+- MOD-TS-017：烟囱模块。
+- MOD-TS-018：阳台模块。
+- MOD-TS-019：木质檐口。
+- MOD-TS-020：石质檐口。
+
+模块必须有清晰的尺寸规范、原点位置、连接规则和碰撞体规则。
+
+模块化资产只能用于合理的结构复用，不得导致所有建筑看起来完全相同。
+
+---
+
+# 第十章：Unity工程规范
+
+## 10.1 文件结构
+
+```text
+Assets/_Project/Art/
+├── Architecture/
+│   ├── Rural/
+│   ├── Town/
+│   ├── Religious/
+│   ├── Military/
+│   ├── Noble/
+│   └── Infrastructure/
+├── Nature/
+│   ├── Terrain/
+│   ├── Rocks/
+│   ├── Trees/
+│   ├── Bushes/
+│   ├── Grass/
+│   ├── Crops/
+│   └── Water/
+├── Characters/
+├── Animals/
+├── Props/
+├── Materials/
+├── Textures/
+├── Animations/
+├── VFX/
+└── Audio/
+```
+
+## 10.2 命名规则
+
+统一使用：
+
+`类别_地区_资产名_变体`
+
+例如：
+
+- `ARC_TS_Farmhouse_A`
+- `ARC_TS_Farmhouse_B`
+- `NAT_TS_OliveTree_A`
+- `CHR_TS_Farmer_Male_A`
+- `ANI_TS_Sheep_A`
+- `PRP_TS_WoodenBarrel_A`
+- `MAT_TS_Limestone_Weathered`
+
+## 10.3 模型导入规范
+
+每个模型必须检查：
+
+- 比例正确。
+- 原点合理。
+- 旋转轴正确。
+- 法线正确。
+- UV完整。
+- 材质正确。
+- 碰撞体合理。
+- 模型没有明显穿插。
+- 不存在无意义的高面数。
+- 需要时有LOD。
+- 需要时有光照贴图UV。
+- 需要时有骨骼和动画。
+
+## 10.4 静态与动态对象
+
+静态对象：
+
+- 建筑。
+- 石墙。
+- 树木。
+- 大型岩石。
+- 道路。
+- 地形。
+
+动态对象：
+
+- 门。
+- 箱子。
+- 桶。
+- 可拾取物。
+- 可使用工具。
+- 交互家具。
+- 可破坏设施。
+
+动态对象必须有明确的运行时状态和交互接口，不应仅仅是没有功能的模型。
+
+---
+
+# 第十一章：第一批实际生产目标
+
+当前不要同时制作全部资产。第一阶段只生产托斯卡纳村庄核心资产包。
+
+## 11.1 第一批交付清单
+
+**建筑：**
+
+1. 普通石砌农舍。
+2. 双层农舍。
+3. 贫困村民小屋。
+4. 乡村小教堂。
+5. 铁匠铺。
+6. 酒馆。
+7. 谷仓。
+8. 马厩。
+9. 鸡舍。
+10. 村庄入口。
+11. 水井。
+12. 公共广场。
+
+**自然：**
+
+1. 缓坡丘陵。
+2. 山间溪流。
+3. 石桥。
+4. 柏树。
+5. 橄榄树。
+6. 栎树。
+7. 葡萄园。
+8. 小麦田。
+9. 高草。
+10. 野花草地。
+11. 岩石。
+12. 灌木。
+
+**人物：**
+
+1. 男性农民。
+2. 女性村民。
+3. 老年村民。
+4. 铁匠。
+5. 酒馆老板。
+6. 守卫。
+7. 神职人员。
+8. 牧羊人。
+
+**动物：**
+
+1. 马。
+2. 绵羊。
+3. 鸡。
+4. 狗。
+5. 猫。
+6. 牛。
+
+**道具：**
+
+1. 木桌。
+2. 木椅。
+3. 木床。
+4. 木箱。
+5. 木桶。
+6. 麻袋。
+7. 陶罐。
+8. 铁砧。
+9. 铁锤。
+10. 风箱。
+11. 农具。
+12. 酒馆柜台。
+13. 烤炉。
+14. 木推车。
+15. 公告板。
+
+## 11.2 第一批验收标准
+
+- 建筑不再是简单基础几何体拼接。
+- 建筑比例、屋顶、门窗和结构合理。
+- 主要建筑至少有可进入内部。
+- 至少一个室内空间达到可近距离观察的质量。
+- 人物具备正确人体结构和自然动作。
+- 树木和植物不再全部使用相同模型。
+- 自然地形具有高低变化。
+- 水体与地形合理结合。
+- 重要物品可以交互。
+- 场景在Unity中正常运行。
+- 不新增编译错误和严重运行时异常。
+- 提交实际运行截图和测试结果。
+
+---
+
+# 第十二章：AI协作与生产管理
+
+## 12.1 职责分配
+
+**ChatGPT：**
+
+- 历史研究与参考资料判断。
+- 资产需求拆解。
+- 资产规范制定。
+- 建筑与自然环境设计审核。
+- 代码和工程架构审查。
+- 质量验收标准制定。
+- 独立检查AI生成成果。
+
+**Codex：**
+
+- Unity工程结构。
+- C#系统。
+- Prefab组装。
+- 资源导入自动化。
+- 场景搭建辅助。
+- 交互和动画控制。
+- 自动化检查和测试。
+
+**Blender工作流：**
+
+- 建筑模型。
+- 人物模型。
+- 动物模型。
+- 家具和道具。
+- UV和模型优化。
+- 资产导出。
+
+其他AI可承担历史资料检索、建模方案、材质参考、代码审查和测试，但必须明确每个资产的唯一制作负责人。
+
+## 12.2 每项资产的交付要求
+
+每个资产提交时必须包含：
+
+1. 资产编号。
+2. 资产名称。
+3. 历史依据。
+4. 参考图片或资料。
+5. Blender源文件（如为自制）。
+6. Unity导入文件。
+7. 材质和贴图。
+8. Prefab。
+9. 碰撞体。
+10. LOD（需要时）。
+11. 交互接口（需要时）。
+12. 实际运行截图。
+13. 测试结果。
+14. 已知问题。
+15. Git提交记录。
+
+不能把概念图、参考图或白盒模型说成已完成资产。
+
+## 12.3 历史与美术验收
+
+每个重要资产至少通过三项审查：
+
+- 历史审查：年代、地区、用途是否合理。
+- 美术审查：比例、结构、材质、细节是否达标。
+- 工程审查：导入、碰撞、性能、交互是否正常。
+
+---
+
+# 第十三章：本版本的完成定义
+
+V1.0不是要求所有资产都已经建模完成。
+
+V1.0的完成意味着：
+
+- 资产分类和编号体系已经建立。
+- 托斯卡纳地区的核心资产范围已经明确。
+- 建筑、自然、人物、动物、道具、材质和特效有统一标准。
+- 每项资产有优先级。
+- 每项资产有制作和验收要求。
+- 后续可以逐项生产、测试、迭代和扩展。
+
+**当前最高优先级：完成第一批托斯卡纳村庄核心资产包。**
+
+后续V1.1将补充资产参考图片、历史文献来源、尺寸标准、建模规范和详细验收图例。
+
+《新纪元》的目标不是堆积大量模型，而是建立一个可信、连贯、可交互、可持续扩展的15世纪末欧洲世界。

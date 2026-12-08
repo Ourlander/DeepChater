@@ -48,3 +48,6 @@ tools/map/source/ne/*.shx
 *.pyc
 __pycache__/
 tools/map/source/imagery/
+dist/
+tools/pro-modeling-toolkit/
+tools/village/

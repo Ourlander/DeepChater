@@ -1,0 +1,521 @@
+{
+  "schemaVersion": 1,
+  "standard": "建模资产.txt",
+  "scope": "本登记仅覆盖已核对的建筑候选，不表示P0资产包完成",
+  "pathPolicy": "保留Assets/NewEra现有路径，不为目录示例迁移已工作资源",
+  "assets": [
+    {
+      "assetId": "ARC-TS-002",
+      "buildingTier": "按场景实例待定",
+      "nameZh": "双层农舍",
+      "nameEn": "Two-storey farmhouse",
+      "period": "1490-1520",
+      "region": "Tuscany",
+      "category": "Architecture/Rural",
+      "priority": "P0",
+      "targetQuality": "B",
+      "requiresInterior": true,
+      "interactive": true,
+      "reusable": true,
+      "method": "Blender authored mesh",
+      "dependencies": [
+        "ArtStudy materials",
+        "VillagePlayer",
+        "InteractableObject"
+      ],
+      "historicalReferences": [
+        "docs/资料库/08-托斯卡纳垂直切片美术参考.md"
+      ],
+      "productionStatus": "待验收",
+      "acceptanceStatus": "待验收",
+      "source": "tools/village/source/FarmhouseStudy",
+      "unity": "Assets/NewEra/ArtStudy",
+      "evidence": "codex-dsh交流区/Codex-ART016-住宅通行与LOD.md",
+      "limitations": [
+        "美术未验收",
+        "未集成完整村庄"
+      ]
+    },
+    {
+      "assetId": "ARC-TS-021",
+      "buildingTier": "按场景实例待定",
+      "nameZh": "铁匠铺",
+      "nameEn": "Smithy",
+      "period": "1490-1520",
+      "region": "Tuscany",
+      "category": "Architecture/Rural/Production",
+      "priority": "P0",
+      "targetQuality": "B",
+      "requiresInterior": true,
+      "interactive": false,
+      "reusable": true,
+      "method": "Blender authored mesh",
+      "dependencies": [
+        "ArtStudy materials",
+        "BuildingTemplateInstance"
+      ],
+      "historicalReferences": [
+        "docs/资料库/08-托斯卡纳垂直切片美术参考.md"
+      ],
+      "productionStatus": "待验收",
+      "acceptanceStatus": "待验收",
+      "source": "tools/village/source/SmithyTemplate",
+      "unity": "Assets/NewEra/BuildingTemplates",
+      "evidence": "codex-dsh交流区/Codex-ART020-曲面与石面.md",
+      "limitations": [
+        "用户认可建筑开发方向，非最终质量验收",
+        "无锻造玩法",
+        "屋面需改进"
+      ]
+    },
+    {
+      "assetId": "ARC-TS-009",
+      "buildingTier": "按场景实例待定",
+      "nameZh": "谷仓",
+      "nameEn": "Granary",
+      "period": "1490-1520",
+      "region": "Tuscany",
+      "category": "Architecture/Rural/Agriculture",
+      "priority": "P0",
+      "targetQuality": "B",
+      "requiresInterior": true,
+      "interactive": false,
+      "reusable": true,
+      "method": "Blender authored mesh",
+      "dependencies": [
+        "ArtStudy materials",
+        "BuildingTemplateInstance"
+      ],
+      "historicalReferences": [
+        "docs/资料库/托斯卡纳/05-聚落形态与建筑.md"
+      ],
+      "productionStatus": "待验收",
+      "acceptanceStatus": "待验收",
+      "source": "tools/village/source/GranaryTemplate",
+      "unity": "Assets/NewEra/BuildingTemplates/Granary",
+      "evidence": "codex-dsh交流区/Codex-ART021-谷仓模板.md",
+      "limitations": [
+        "无LOD",
+        "无Play角色穿门验收",
+        "无仓储玩法"
+      ],
+      "countingRule": "仅计谷仓，不重复计ARC-TS-008乡村仓库"
+    },
+    {
+      "assetId": "ARC-TS-051",
+      "buildingTier": "按场景实例待定",
+      "nameZh": "乡村小教堂",
+      "nameEn": "Rural church",
+      "period": "1490-1520",
+      "region": "Tuscany",
+      "category": "Architecture/Religious",
+      "priority": "P0",
+      "targetQuality": "B",
+      "requiresInterior": true,
+      "interactive": true,
+      "reusable": true,
+      "method": "Blender authored mesh",
+      "dependencies": [
+        "ArtStudy materials",
+        "Granary shared materials",
+        "VillagePlayer",
+        "InteractableObject",
+        "BuildingTemplateInstance"
+      ],
+      "historicalReferences": [
+        "建模资产.txt 第3.4节",
+        "docs/资料库/托斯卡纳/05-聚落形态与建筑.md",
+        "docs/资料库/08-托斯卡纳垂直切片美术参考.md"
+      ],
+      "historicalCaveat": "中世纪遗留罗马式语汇的游戏化推测，不是历史建筑实测复原；具体钟架与平面仍待历史审查",
+      "productionStatus": "待验收",
+      "acceptanceStatus": "待验收",
+      "source": "tools/village/source/ChurchTemplate/ARC_TS_RuralChurch_A.blend",
+      "unity": "Assets/NewEra/BuildingTemplates/Church",
+      "evidence": "codex-dsh交流区/Codex-ART023-交互建筑精修.md",
+      "limitations": [
+        "美术与历史审查未通过",
+        "本轮优先外壳，不扩展内饰库",
+        "无祭坛与家具",
+        "室内偏暗，未烘焙光照",
+        "后殿瓦面尚无LOD",
+        "不代表完整教堂功能"
+      ]
+    },
+    {
+      "assetId": "ARC-TS-042",
+      "buildingTier": "按场景实例待定",
+      "nameZh": "木制集市摊位",
+      "nameEn": "Timber market stall",
+      "period": "1490-1520",
+      "region": "Tuscany",
+      "category": "Architecture/Market",
+      "priority": "P0",
+      "targetQuality": "B",
+      "requiresInterior": false,
+      "interactive": false,
+      "reusable": true,
+      "method": "Blender authored mesh",
+      "dependencies": [
+        "ArtStudy shared materials",
+        "BuildingTemplateInstance"
+      ],
+      "historicalReferences": [
+        "建模资产.txt ARC-TS-042",
+        "docs/资料库/托斯卡纳/05-聚落形态与建筑.md"
+      ],
+      "historicalCaveat": "结构尺寸与布篷形式为设计推测，非实测历史复原",
+      "productionStatus": "待验收",
+      "acceptanceStatus": "待验收",
+      "source": "tools/village/source/MarketTemplate/ARC_TS_MarketStall_A.blend",
+      "unity": "Assets/NewEra/BuildingTemplates/Market",
+      "evidence": "codex-dsh交流区/Codex-ART024-集市摊位.md",
+      "limitations": [
+        "无交易玩法或货品",
+        "无LOD和专项性能测量",
+        "绳索暂无纹理UV",
+        "美术与历史未验收"
+      ]
+    },
+    {
+      "assetId": "ARC-TS-003",
+      "buildingTier": "按场景实例待定",
+      "nameZh": "贫困村民小屋",
+      "nameEn": "PoorCottage",
+      "period": "1490-1520",
+      "region": "Tuscany",
+      "category": "Architecture/Rural",
+      "priority": "P0",
+      "targetQuality": "B",
+      "requiresInterior": true,
+      "interactive": true,
+      "reusable": true,
+      "method": "Blender authored mesh",
+      "dependencies": [
+        "ArtStudy shared materials",
+        "Granary shared materials",
+        "BuildingTemplateInstance"
+      ],
+      "historicalReferences": [
+        "建模资产.txt ARC-TS-003",
+        "docs/资料库/托斯卡纳/05-聚落形态与建筑.md"
+      ],
+      "productionStatus": "结构候选已导入，待美术验收",
+      "acceptanceStatus": "待验收",
+      "source": "tools/village/source/VillageBatch/PoorCottage/ARC_TS_PoorCottage_A.blend",
+      "unity": "Assets/NewEra/BuildingTemplates/VillageBatch/Prefabs/PoorCottage.prefab",
+      "evidence": "codex-dsh交流区/Codex-ART025-十种模板.md",
+      "limitations": [
+        "结构候选非美术成品",
+        "无设施服务/任务/村庄接入",
+        "历史构造尺寸为推测，待审查"
+      ]
+    },
+    {
+      "assetId": "ARC-TS-010",
+      "buildingTier": "按场景实例待定",
+      "nameZh": "干草棚",
+      "nameEn": "HayShed",
+      "period": "1490-1520",
+      "region": "Tuscany",
+      "category": "Architecture/Rural",
+      "priority": "P0",
+      "targetQuality": "B",
+      "requiresInterior": false,
+      "interactive": false,
+      "reusable": true,
+      "method": "Blender authored mesh",
+      "dependencies": [
+        "ArtStudy shared materials",
+        "Granary shared materials",
+        "BuildingTemplateInstance"
+      ],
+      "historicalReferences": [
+        "建模资产.txt ARC-TS-010",
+        "docs/资料库/托斯卡纳/05-聚落形态与建筑.md"
+      ],
+      "productionStatus": "结构候选已导入，待美术验收",
+      "acceptanceStatus": "待验收",
+      "source": "tools/village/source/VillageBatch/HayShed/ARC_TS_HayShed_A.blend",
+      "unity": "Assets/NewEra/BuildingTemplates/VillageBatch/Prefabs/HayShed.prefab",
+      "evidence": "codex-dsh交流区/Codex-ART025-十种模板.md",
+      "limitations": [
+        "结构候选非美术成品",
+        "无设施服务/任务/村庄接入",
+        "历史构造尺寸为推测，待审查"
+      ]
+    },
+    {
+      "assetId": "ARC-TS-011",
+      "buildingTier": "按场景实例待定",
+      "nameZh": "马厩",
+      "nameEn": "Stable",
+      "period": "1490-1520",
+      "region": "Tuscany",
+      "category": "Architecture/Rural",
+      "priority": "P0",
+      "targetQuality": "B",
+      "requiresInterior": true,
+      "interactive": false,
+      "reusable": true,
+      "method": "Blender authored mesh",
+      "dependencies": [
+        "ArtStudy shared materials",
+        "Granary shared materials",
+        "BuildingTemplateInstance"
+      ],
+      "historicalReferences": [
+        "建模资产.txt ARC-TS-011",
+        "docs/资料库/托斯卡纳/05-聚落形态与建筑.md"
+      ],
+      "productionStatus": "结构候选已导入，待美术验收",
+      "acceptanceStatus": "待验收",
+      "source": "tools/village/source/VillageBatch/Stable/ARC_TS_Stable_A.blend",
+      "unity": "Assets/NewEra/BuildingTemplates/VillageBatch/Prefabs/Stable.prefab",
+      "evidence": "codex-dsh交流区/Codex-ART025-十种模板.md",
+      "limitations": [
+        "结构候选非美术成品",
+        "无设施服务/任务/村庄接入",
+        "历史构造尺寸为推测，待审查"
+      ]
+    },
+    {
+      "assetId": "ARC-TS-014",
+      "buildingTier": "按场景实例待定",
+      "nameZh": "鸡舍",
+      "nameEn": "ChickenHouse",
+      "period": "1490-1520",
+      "region": "Tuscany",
+      "category": "Architecture/Rural",
+      "priority": "P0",
+      "targetQuality": "B",
+      "requiresInterior": false,
+      "interactive": false,
+      "reusable": true,
+      "method": "Blender authored mesh",
+      "dependencies": [
+        "ArtStudy shared materials",
+        "Granary shared materials",
+        "BuildingTemplateInstance"
+      ],
+      "historicalReferences": [
+        "建模资产.txt ARC-TS-014",
+        "docs/资料库/托斯卡纳/05-聚落形态与建筑.md"
+      ],
+      "productionStatus": "结构候选已导入，待美术验收",
+      "acceptanceStatus": "待验收",
+      "source": "tools/village/source/VillageBatch/ChickenHouse/ARC_TS_ChickenHouse_A.blend",
+      "unity": "Assets/NewEra/BuildingTemplates/VillageBatch/Prefabs/ChickenHouse.prefab",
+      "evidence": "codex-dsh交流区/Codex-ART025-十种模板.md",
+      "limitations": [
+        "结构候选非美术成品",
+        "无设施服务/任务/村庄接入",
+        "历史构造尺寸为推测，待审查"
+      ]
+    },
+    {
+      "assetId": "ARC-TS-016",
+      "buildingTier": "按场景实例待定",
+      "nameZh": "车棚",
+      "nameEn": "CartShelter",
+      "period": "1490-1520",
+      "region": "Tuscany",
+      "category": "Architecture/Rural",
+      "priority": "P1",
+      "targetQuality": "B",
+      "requiresInterior": false,
+      "interactive": false,
+      "reusable": true,
+      "method": "Blender authored mesh",
+      "dependencies": [
+        "ArtStudy shared materials",
+        "Granary shared materials",
+        "BuildingTemplateInstance"
+      ],
+      "historicalReferences": [
+        "建模资产.txt ARC-TS-016",
+        "docs/资料库/托斯卡纳/05-聚落形态与建筑.md"
+      ],
+      "productionStatus": "结构候选已导入，待美术验收",
+      "acceptanceStatus": "待验收",
+      "source": "tools/village/source/VillageBatch/CartShelter/ARC_TS_CartShelter_A.blend",
+      "unity": "Assets/NewEra/BuildingTemplates/VillageBatch/Prefabs/CartShelter.prefab",
+      "evidence": "codex-dsh交流区/Codex-ART025-十种模板.md",
+      "limitations": [
+        "结构候选非美术成品",
+        "无设施服务/任务/村庄接入",
+        "历史构造尺寸为推测，待审查"
+      ]
+    },
+    {
+      "assetId": "ARC-TS-037",
+      "buildingTier": "按场景实例待定",
+      "nameZh": "石砌水井",
+      "nameEn": "StoneWell",
+      "period": "1490-1520",
+      "region": "Tuscany",
+      "category": "Architecture/Public",
+      "priority": "P0",
+      "targetQuality": "B",
+      "requiresInterior": false,
+      "interactive": false,
+      "reusable": true,
+      "method": "Blender authored mesh",
+      "dependencies": [
+        "ArtStudy shared materials",
+        "Granary shared materials",
+        "BuildingTemplateInstance"
+      ],
+      "historicalReferences": [
+        "建模资产.txt ARC-TS-037",
+        "docs/资料库/托斯卡纳/05-聚落形态与建筑.md"
+      ],
+      "productionStatus": "结构候选已导入，待美术验收",
+      "acceptanceStatus": "待验收",
+      "source": "tools/village/source/VillageBatch/StoneWell/ARC_TS_StoneWell_A.blend",
+      "unity": "Assets/NewEra/BuildingTemplates/VillageBatch/Prefabs/StoneWell.prefab",
+      "evidence": "codex-dsh交流区/Codex-ART025-十种模板.md",
+      "limitations": [
+        "结构候选非美术成品",
+        "无设施服务/任务/村庄接入",
+        "历史构造尺寸为推测，待审查"
+      ]
+    },
+    {
+      "assetId": "ARC-TS-039",
+      "buildingTier": "按场景实例待定",
+      "nameZh": "公共烤炉",
+      "nameEn": "PublicOven",
+      "period": "1490-1520",
+      "region": "Tuscany",
+      "category": "Architecture/Public",
+      "priority": "P1",
+      "targetQuality": "B",
+      "requiresInterior": false,
+      "interactive": false,
+      "reusable": true,
+      "method": "Blender authored mesh",
+      "dependencies": [
+        "ArtStudy shared materials",
+        "Granary shared materials",
+        "BuildingTemplateInstance"
+      ],
+      "historicalReferences": [
+        "建模资产.txt ARC-TS-039",
+        "docs/资料库/托斯卡纳/05-聚落形态与建筑.md"
+      ],
+      "productionStatus": "结构候选已导入，待美术验收",
+      "acceptanceStatus": "待验收",
+      "source": "tools/village/source/VillageBatch/PublicOven/ARC_TS_PublicOven_A.blend",
+      "unity": "Assets/NewEra/BuildingTemplates/VillageBatch/Prefabs/PublicOven.prefab",
+      "evidence": "codex-dsh交流区/Codex-ART025-十种模板.md",
+      "limitations": [
+        "结构候选非美术成品",
+        "无设施服务/任务/村庄接入",
+        "历史构造尺寸为推测，待审查"
+      ]
+    },
+    {
+      "assetId": "ARC-TS-040",
+      "buildingTier": "按场景实例待定",
+      "nameZh": "洗衣池",
+      "nameEn": "WashBasin",
+      "period": "1490-1520",
+      "region": "Tuscany",
+      "category": "Architecture/Public",
+      "priority": "P1",
+      "targetQuality": "B",
+      "requiresInterior": false,
+      "interactive": false,
+      "reusable": true,
+      "method": "Blender authored mesh",
+      "dependencies": [
+        "ArtStudy shared materials",
+        "Granary shared materials",
+        "BuildingTemplateInstance"
+      ],
+      "historicalReferences": [
+        "建模资产.txt ARC-TS-040",
+        "docs/资料库/托斯卡纳/05-聚落形态与建筑.md"
+      ],
+      "productionStatus": "结构候选已导入，待美术验收",
+      "acceptanceStatus": "待验收",
+      "source": "tools/village/source/VillageBatch/WashBasin/ARC_TS_WashBasin_A.blend",
+      "unity": "Assets/NewEra/BuildingTemplates/VillageBatch/Prefabs/WashBasin.prefab",
+      "evidence": "codex-dsh交流区/Codex-ART025-十种模板.md",
+      "limitations": [
+        "结构候选非美术成品",
+        "无设施服务/任务/村庄接入",
+        "历史构造尺寸为推测，待审查"
+      ]
+    },
+    {
+      "assetId": "ARC-TS-041",
+      "buildingTier": "按场景实例待定",
+      "nameZh": "牲畜饮水槽",
+      "nameEn": "AnimalTrough",
+      "period": "1490-1520",
+      "region": "Tuscany",
+      "category": "Architecture/Public",
+      "priority": "P1",
+      "targetQuality": "B",
+      "requiresInterior": false,
+      "interactive": false,
+      "reusable": true,
+      "method": "Blender authored mesh",
+      "dependencies": [
+        "ArtStudy shared materials",
+        "Granary shared materials",
+        "BuildingTemplateInstance"
+      ],
+      "historicalReferences": [
+        "建模资产.txt ARC-TS-041",
+        "docs/资料库/托斯卡纳/05-聚落形态与建筑.md"
+      ],
+      "productionStatus": "结构候选已导入，待美术验收",
+      "acceptanceStatus": "待验收",
+      "source": "tools/village/source/VillageBatch/AnimalTrough/ARC_TS_AnimalTrough_A.blend",
+      "unity": "Assets/NewEra/BuildingTemplates/VillageBatch/Prefabs/AnimalTrough.prefab",
+      "evidence": "codex-dsh交流区/Codex-ART025-十种模板.md",
+      "limitations": [
+        "结构候选非美术成品",
+        "无设施服务/任务/村庄接入",
+        "历史构造尺寸为推测，待审查"
+      ]
+    },
+    {
+      "assetId": "ARC-TS-043",
+      "buildingTier": "按场景实例待定",
+      "nameZh": "村庄公告板",
+      "nameEn": "NoticeBoard",
+      "period": "1490-1520",
+      "region": "Tuscany",
+      "category": "Architecture/Public",
+      "priority": "P0",
+      "targetQuality": "B",
+      "requiresInterior": false,
+      "interactive": false,
+      "reusable": true,
+      "method": "Blender authored mesh",
+      "dependencies": [
+        "ArtStudy shared materials",
+        "Granary shared materials",
+        "BuildingTemplateInstance"
+      ],
+      "historicalReferences": [
+        "建模资产.txt ARC-TS-043",
+        "docs/资料库/托斯卡纳/05-聚落形态与建筑.md"
+      ],
+      "productionStatus": "结构候选已导入，待美术验收",
+      "acceptanceStatus": "待验收",
+      "source": "tools/village/source/VillageBatch/NoticeBoard/ARC_TS_NoticeBoard_A.blend",
+      "unity": "Assets/NewEra/BuildingTemplates/VillageBatch/Prefabs/NoticeBoard.prefab",
+      "evidence": "codex-dsh交流区/Codex-ART025-十种模板.md",
+      "limitations": [
+        "结构候选非美术成品",
+        "无设施服务/任务/村庄接入",
+        "历史构造尺寸为推测，待审查"
+      ]
+    }
+  ]
+}

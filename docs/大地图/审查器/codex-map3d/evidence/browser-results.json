@@ -3,7 +3,7 @@
   "screenshots": [
     {
       "name": "europe",
-      "variance": 2376.9129683714445,
+      "variance": 2305.4654118405115,
       "center": [
         -51.697382078579935,
         0.2362680545040006,
@@ -15,7 +15,7 @@
         353.54233826387554
       ],
       "distance": 1550,
-      "frames": 163,
+      "frames": 136,
       "triangles": 737282,
       "layers": {
         "settings": {
@@ -31,12 +31,15 @@
         "visibleLabels": 18,
         "selected": null,
         "models": {
-          "total": 252,
+          "total": 1389,
           "visible": 0,
-          "variants": 6
+          "variants": 6,
+          "hamlets": 1137
         },
         "visibleBorders": [
-          "borders"
+          "borders",
+          "eorivers",
+          "eolakes"
         ]
       },
       "campaign": {
@@ -67,7 +70,7 @@
     },
     {
       "name": "italy",
-      "variance": 3756.039689650001,
+      "variance": 3819.2593371631224,
       "center": [
         -92.98571273177588,
         0.22844977896736787,
@@ -79,8 +82,8 @@
         234.6592603100362
       ],
       "distance": 180,
-      "frames": 182,
-      "triangles": 1710255,
+      "frames": 151,
+      "triangles": 1755482,
       "layers": {
         "settings": {
           "political": true,
@@ -95,14 +98,20 @@
         "visibleLabels": 33,
         "selected": null,
         "models": {
-          "total": 252,
-          "visible": 0,
-          "variants": 6
+          "total": 1389,
+          "visible": 59,
+          "variants": 6,
+          "hamlets": 1137
         },
         "visibleBorders": [
           "borders",
           "provinces",
-          "rivers"
+          "rivers",
+          "provinces2",
+          "eorivers",
+          "eolakes",
+          "eoroads",
+          "eoroads_sec"
         ]
       },
       "campaign": {
@@ -135,7 +144,7 @@
     },
     {
       "name": "rome",
-      "variance": 3198.657862509681,
+      "variance": 3193.121977429183,
       "center": [
         -86.86015259235559,
         0.05756051422431998,
@@ -147,7 +156,7 @@
         191.07670818360202
       ],
       "distance": 18,
-      "frames": 207,
+      "frames": 174,
       "triangles": 1710879,
       "layers": {
         "settings": {
@@ -163,15 +172,21 @@
         "visibleLabels": 2,
         "selected": null,
         "models": {
-          "total": 252,
-          "visible": 2,
-          "variants": 6
+          "total": 1389,
+          "visible": 1139,
+          "variants": 6,
+          "hamlets": 1137
         },
         "visibleBorders": [
           "borders",
           "local",
           "roads",
-          "rivers"
+          "rivers",
+          "provinces2",
+          "eorivers",
+          "eolakes",
+          "eoroads",
+          "eoroads_sec"
         ]
       },
       "campaign": {
@@ -204,7 +219,7 @@
     },
     {
       "name": "flanders",
-      "variance": 1768.5121921669395,
+      "variance": 1834.5213804436903,
       "center": [
         -183.54370509712075,
         0.011013230989672046,
@@ -216,7 +231,7 @@
         10.798891702592055
       ],
       "distance": 18,
-      "frames": 224,
+      "frames": 193,
       "triangles": 1260721,
       "layers": {
         "settings": {
@@ -232,15 +247,21 @@
         "visibleLabels": 3,
         "selected": null,
         "models": {
-          "total": 252,
-          "visible": 3,
-          "variants": 6
+          "total": 1389,
+          "visible": 1140,
+          "variants": 6,
+          "hamlets": 1137
         },
         "visibleBorders": [
           "borders",
           "local",
           "roads",
-          "rivers"
+          "rivers",
+          "provinces2",
+          "eorivers",
+          "eolakes",
+          "eoroads",
+          "eoroads_sec"
         ]
       },
       "campaign": {
@@ -289,15 +310,21 @@
     "visibleLabels": 42,
     "selected": null,
     "models": {
-      "total": 252,
+      "total": 1389,
       "visible": 98,
-      "variants": 6
+      "variants": 6,
+      "hamlets": 1137
     },
     "visibleBorders": [
       "borders",
       "local",
       "roads",
-      "rivers"
+      "rivers",
+      "provinces2",
+      "eorivers",
+      "eolakes",
+      "eoroads",
+      "eoroads_sec"
     ]
   },
   "cityClick": true,

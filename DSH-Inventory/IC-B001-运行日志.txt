@@ -1,0 +1,116 @@
+﻿IC-B001 真实运行记录（本机 Windows / .NET SDK 8.0.404 / 运行时 8.0.11）
+命令：powershell -ExecutionPolicy Bypass -File tools/inventory-crafting/build-and-test.ps1 -SingleNode
+说明：-SingleNode 仅因本机沙箱禁止命名管道、MSBuild 工作节点无法启动；与代码无关，普通机器不需要该参数。
+
+========== 1. 构建（清理 bin/obj 后从零构建） ==========
+== dotnet build (Release) ==
+  正在确定要还原的项目…
+  已还原 <repo>\tools\inventory-crafting\NewEra.InventoryCrafting.csproj (用时 43 毫秒)。
+  已还原 <repo>\tools\inventory-crafting\Tests\NewEra.InventoryCrafting.Tests.csproj (用时 47 毫秒)。
+  已还原 <repo>\tools\inventory-crafting\Demo\NewEra.InventoryCrafting.Demo.csproj (用时 47 毫秒)。
+  NewEra.InventoryCrafting -> <repo>\tools\inventory-crafting\bin\Release\netstandard2.1\NewEra.InventoryCrafting.dll
+  NewEra.InventoryCrafting.Tests -> <repo>\tools\inventory-crafting\Tests\bin\Release\net8.0\NewEra.InventoryCrafting.Tests.dll
+  NewEra.InventoryCrafting.Demo -> <repo>\tools\inventory-crafting\Demo\bin\Release\net8.0\NewEra.InventoryCrafting.Demo.dll
+
+已成功生成。
+    0 个警告
+    0 个错误
+
+已用时间 00:00:03.74
+
+========== 2. 自测分组统计（逐条断言明细见 IC-B001-测试记录.md） ==========
+  库存基础与边界（容量/堆叠/溢出）：43 项断言
+  双库转移（原子性/自身转移/未知库存）：23 项断言
+  即时制作（手工/设施/工具/多产出/容量）：52 项断言
+  命令去重（同负载/不同负载/淘汰边界）：26 项断言
+  快照与严格恢复（坏档不污染）：49 项断言
+  事件（成功后发出/异常隔离/重入/实例隔离）：26 项断言
+  单线程约束：7 项断言
+  目录一致性（错误定义必须尽早暴露）：17 项断言
+  Fake 宿主集成闭环与确定性：25 项断言
+
+自测结束：通过 268 / 失败 0 / 合计 268
+结果：全部通过
+
+========== 3. 命令行演示（逐字输出） ==========
+== demo (save dir: <workspace>\_toolchain\tmp\newera-inventory-demo) ==
+《新纪元》DSH-Inventory · IC-B001 命令行演示（开发样例数据，非史料复原）
+运行环境：.NET 8.0.11 / Microsoft Windows NT 10.0.26300.0
+
+
+【0. 物品定义】
+   bulk_grain / 散装谷物（仅边界测试用） / 堆叠上限 2147483647
+   hammer / 锤子（工具·开发样例） / 堆叠上限 1 / 工具
+   iron_part / 既有铁件（开发样例） / 堆叠上限 20
+   repair_kit / 修理套件（开发样例） / 堆叠上限 5
+   saw / 锯（工具·开发样例） / 堆叠上限 1 / 工具
+   wood_handle / 木柄（开发样例） / 堆叠上限 10
+   wood_log / 木料 / 堆叠上限 20
+   wood_shaving / 木屑（开发样例副产物） / 堆叠上限 30
+
+【1. 拾取（往村庄暂存区加物品；同一 commandId 重复提交不会多给）】
+   成功：增加 wood_log×3 → village_store
+     变化：village_store:wood_log+3
+   成功：增加 iron_part×1 → village_store
+     变化：village_store:iron_part+1
+   成功：增加 hammer×1 → village_store
+     变化：village_store:hammer+1
+   backpack（0/8 条目）：（空）
+   village_store（3/6 条目）：hammer×1，iron_part×1，wood_log×3
+
+【2. 重复提交同一条拾取命令（幂等）】
+   成功：增加 wood_log×2 → village_store
+     变化：village_store:wood_log+2
+   成功：重复命令不再执行（原记录：增加 wood_log×2 → village_store）。
+
+【3. 转移到背包】
+   成功：转移 wood_log×5：village_store → backpack
+     变化：village_store:wood_log-5，backpack:wood_log+5
+   成功：转移 iron_part×1：village_store → backpack
+     变化：village_store:iron_part-1，backpack:iron_part+1
+   成功：转移 hammer×1：village_store → backpack
+     变化：village_store:hammer-1，backpack:hammer+1
+   backpack（3/8 条目）：hammer×1，iron_part×1，wood_log×5
+   village_store（0/6 条目）：（空）
+
+【4. 查看制作所缺（公开查询接口，界面无需复制规则）】
+   可以制作：削制木柄（开发样例·手工）
+     · 材料 wood_log 需 2 / 有 5
+   无法制作：装配修理套件（开发样例·需工作台）（缺料 wood_handle×1）
+     · 材料 iron_part 需 1 / 有 1
+     · 材料 wood_handle 需 1 / 有 0（缺 1）
+
+【5. 制作：先手工，再试需要工作台的配方】
+   成功：制作 削制木柄（开发样例·手工） → backpack
+     变化：backpack:wood_handle+1，backpack:wood_log-2，backpack:wood_shaving+1
+   无法制作：装配修理套件（开发样例·需工作台）（缺设施 workbench）
+     · 材料 iron_part 需 1 / 有 1
+     · 材料 wood_handle 需 1 / 有 1
+     · 缺设施：workbench
+   → 没有工作台时尝试装配修理套件：
+   拒绝：无法制作：装配修理套件（开发样例·需工作台）（缺设施 workbench）
+   backpack（5/8 条目）：hammer×1，iron_part×1，wood_handle×1，wood_log×3，wood_shaving×1
+
+【6. 在工作台旁装配修理套件（锤子作为工具不被扣除）】
+   成功：制作 装配修理套件（开发样例·需工作台） → backpack
+     变化：backpack:iron_part-1，backpack:repair_kit+2，backpack:wood_handle-1
+   backpack（4/8 条目）：hammer×1，repair_kit×2，wood_log×3，wood_shaving×1
+
+【7. 保存快照（版本化 DTO → JSON 文件）】
+   已写入：<workspace>\_toolchain\tmp\newera-inventory-demo\inventory-snapshot.json
+   文件大小：2806 字节
+   快照版本：1，库存 3 个，命令记录 9 条
+
+【8. 恢复：读回 JSON 并重建会话】
+   恢复成功
+   backpack（4/8 条目）：hammer×1，repair_kit×2，wood_log×3，wood_shaving×1
+   village_store（0/6 条目）：（空）
+   存档后再次提交旧 commandId：Replayed/None：重复命令不再执行（原记录：增加 wood_log×2 → village_store）。
+
+9. 坏档演示：版本号改成 99 后恢复
+   结果：被拒绝（UnsupportedVersion：不支持的快照版本：99（本模块支持 1）。）
+
+────────────────────────────────────────
+演示结束：全部步骤符合预期
+All steps passed.
+

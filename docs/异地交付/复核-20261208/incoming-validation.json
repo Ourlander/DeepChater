@@ -1,0 +1,147 @@
+{
+  "package": "Gemini-NAR001-v0.1.zip",
+  "files": [
+    {
+      "path": "docs/叙事/Gemini/NAR-001/00-交付说明.md",
+      "bytes": 11845
+    },
+    {
+      "path": "docs/叙事/Gemini/NAR-001/01-叙事基调与设定边界.md",
+      "bytes": 4627
+    },
+    {
+      "path": "docs/叙事/Gemini/NAR-001/02-人物关系与映射.md",
+      "bytes": 10370
+    },
+    {
+      "path": "docs/叙事/Gemini/NAR-001/03-任务设计.md",
+      "bytes": 9036
+    },
+    {
+      "path": "docs/叙事/Gemini/NAR-001/04-对话审读稿.md",
+      "bytes": 73153
+    },
+    {
+      "path": "docs/叙事/Gemini/NAR-001/05-历史模拟规则.md",
+      "bytes": 12594
+    },
+    {
+      "path": "docs/叙事/Gemini/NAR-001/06-史料与疑点.md",
+      "bytes": 8847
+    },
+    {
+      "path": "docs/叙事/Gemini/NAR-001/07-验收用例.md",
+      "bytes": 7382
+    },
+    {
+      "path": "docs/叙事/Gemini/NAR-001/dialogues.json",
+      "bytes": 114421
+    },
+    {
+      "path": "docs/叙事/Gemini/NAR-001/events.json",
+      "bytes": 14223
+    },
+    {
+      "path": "docs/叙事/Gemini/NAR-001/manifest.json",
+      "bytes": 2050
+    },
+    {
+      "path": "docs/叙事/Gemini/NAR-001/npcs.json",
+      "bytes": 21925
+    },
+    {
+      "path": "docs/叙事/Gemini/NAR-001/quests.json",
+      "bytes": 28778
+    }
+  ],
+  "counts": {
+    "dialogues": 104,
+    "events": 6,
+    "npcs": 8,
+    "quests": 4
+  },
+  "duplicateIds": [],
+  "manifest": {
+    "schemaVersion": 1,
+    "packageId": "gem_nar001_v01",
+    "title": "《新纪元》NAR-001 村庄叙事与历史模拟内容包 V0.1",
+    "version": "0.1.0",
+    "status": "draft_unintegrated",
+    "author": "Gemini-Narrative",
+    "createdDate": "2026-12-07",
+    "targetEra": "approx_1500_candidate (isolated from 1450 baseline)",
+    "referenceVersions": {
+      "taskBrief": "给Gemini-叙事与历史模拟任务书.md (2026-12-07)",
+      "baselineDoc": "docs/新纪元-基准对照.md (2026-12-06)",
+      "playerFreedomDoc": "docs/玩家探索优先.md",
+      "tuscanyDocs": "docs/资料库/托斯卡纳/00..07 (2026-12-06 archive)",
+      "interiorTemplate": "codex-dsh交流区/Codex-ART030-室内模板.md (2026-12-07)",
+      "webVerificationDate": "2026-12-07"
+    },
+    "counts": {
+      "npcs": 8,
+      "quests": 4,
+      "dialogueNodes": 104,
+      "dialogueNodesPerNpc": 13,
+      "localEvents": 6,
+      "regionalHistoryCandidates": 3,
+      "acceptanceCases": 18
+    },
+    "files": [
+      {
+        "path": "docs/叙事/Gemini/NAR-001/00-交付说明.md",
+        "kind": "doc"
+      },
+      {
+        "path": "docs/叙事/Gemini/NAR-001/01-叙事基调与设定边界.md",
+        "kind": "doc"
+      },
+      {
+        "path": "docs/叙事/Gemini/NAR-001/02-人物关系与映射.md",
+        "kind": "doc"
+      },
+      {
+        "path": "docs/叙事/Gemini/NAR-001/03-任务设计.md",
+        "kind": "doc"
+      },
+      {
+        "path": "docs/叙事/Gemini/NAR-001/04-对话审读稿.md",
+        "kind": "doc"
+      },
+      {
+        "path": "docs/叙事/Gemini/NAR-001/05-历史模拟规则.md",
+        "kind": "doc"
+      },
+      {
+        "path": "docs/叙事/Gemini/NAR-001/06-史料与疑点.md",
+        "kind": "doc"
+      },
+      {
+        "path": "docs/叙事/Gemini/NAR-001/07-验收用例.md",
+        "kind": "doc"
+      },
+      {
+        "path": "docs/叙事/Gemini/NAR-001/npcs.json",
+        "kind": "data_npcs"
+      },
+      {
+        "path": "docs/叙事/Gemini/NAR-001/quests.json",
+        "kind": "data_quests"
+      },
+      {
+        "path": "docs/叙事/Gemini/NAR-001/dialogues.json",
+        "kind": "data_dialogues"
+      },
+      {
+        "path": "docs/叙事/Gemini/NAR-001/events.json",
+        "kind": "data_events"
+      },
+      {
+        "path": "docs/叙事/Gemini/NAR-001/manifest.json",
+        "kind": "manifest"
+      }
+    ]
+  },
+  "inventorySourceFilesFound": 0,
+  "status": "JSON结构与ID检查通过；内容/条件可达性/奖励幂等性未运行，未接Unity"
+}
