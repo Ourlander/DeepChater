@@ -159,6 +159,15 @@ window.MapPoliticalLayers=(()=>{
       item.el.title=c.n;item.el.dataset.cityId=c.id;
       item.el.addEventListener("click",()=>selectCity(c.id));
     }
+    // 到最近城市的距离（度）：用来判断这块地有没有"内容"
+    function nearestCityDeg(lon,lat){
+      let best=99;
+      for(const c of cities){
+        const d=Math.hypot((c.lon-lon)*0.73,c.lat-lat);
+        if(d<best)best=d;
+      }
+      return best;
+    }
     function ownerAt(p){return politicalAtlas.at(p.x/data.worldWidth+0.5,p.z/data.worldHeight+0.5);}
     function addLines(segments,color,opacity,kind,clip){
       const coords=[];
@@ -191,13 +200,16 @@ window.MapPoliticalLayers=(()=>{
     for(const p of provinces){
       const cell=p.cell;
       if(!cell?.length)continue;
+      if(nearestCityDeg(
+        cell.reduce((s,v)=>s+v[0],0)/cell.length,
+        cell.reduce((s,v)=>s+v[1],0)/cell.length)>0.55)continue;   // >约 60 km 无城市 → 不画
       for(let i=0;i<cell.length;i++){
         const a=cell[i],b=cell[(i+1)%cell.length];
         const midpoint=locate((a[0]+b[0])/2,(a[1]+b[1])/2);
         if(ownerAt(midpoint)?.id===p.pol)provinceSegments.push([a,b]);
       }
     }
-    addLines(provinceSegments,0x9fb4c9,0.34,"provinces",p=>Boolean(ownerAt(p)));
+    addLines(provinceSegments,0x6f8296,0.42,"provinces",p=>Boolean(ownerAt(p)));
     addLines(cartography.provinces.flatMap(p=>p.rings),0x9fb4c9,0.6,"local",p=>Boolean(ownerAt(p)));
     addLines(cartography.roads.map(r=>r.pts),0x7a4a22,0.9,"roads",p=>Boolean(ownerAt(p)));
     addLines(cartography.rivers,0x376c7c,0.8,"rivers",null);
@@ -207,12 +219,15 @@ window.MapPoliticalLayers=(()=>{
       for(const pv of window.L1_PROVINCES_LOD2.provinces){
         const cell=pv.cell;
         if(!cell||cell.length<3)continue;
+        const cx=cell.reduce((s,v)=>s+v[0],0)/cell.length;
+        const cy=cell.reduce((s,v)=>s+v[1],0)/cell.length;
+        if(nearestCityDeg(cx,cy)>0.36)continue;                     // >约 40 km 无城市 → 不画
         for(let i=0;i<cell.length;i++){
           const a=cell[i],b=cell[(i+1)%cell.length];
           p2.push([a,b]);
         }
       }
-      addLines(p2,0xaec2d4,0.30,"provinces2",null);
+      addLines(p2,0x7d90a4,0.38,"provinces2",null);
     }
     if(window.L1_WATER){
       addLines(window.L1_WATER.rivers.map(r=>r.pts),0x7cc3da,0.9,"eorivers",null);
@@ -288,9 +303,13 @@ window.MapPoliticalLayers=(()=>{
       }
       for(const line of lines){
         const kind=line.userData.kind;
+        if(kind==="provinces"||kind==="provinces2"){
+          line.material.opacity=THREE.MathUtils.lerp(0.14,0.45,
+            1-THREE.MathUtils.smoothstep(distance,60,320));
+        }
         line.visible=kind==="borders"?settings.borders:
-          kind==="provinces"?settings.provinces&&distance<1500&&distance>80:
-          kind==="provinces2"?settings.provinces&&distance<260:
+          kind==="provinces"?settings.provinces&&distance<900&&distance>80:
+          kind==="provinces2"?settings.provinces&&distance<200:
           kind==="local"?settings.provinces&&distance<100:
           kind==="rivers"?distance<650:
           kind==="eorivers"?distance<1700:

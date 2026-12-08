@@ -64,7 +64,7 @@ button.city:hover,button.city:focus{outline:2px solid #ecd998;background:#344f43
 <script src="world-state.js"></script>
 <script src="campaign.js"></script>
 <script src="settlements.js?v=13"></script>
-<script src="layers.js?v=13"></script>
+<script src="layers.js?v=15"></script>
 <script>
 "use strict";
 THREE.ColorManagement.legacyMode=false;
@@ -117,10 +117,12 @@ for(const tile of tiles){
   const geo=new THREE.PlaneGeometry(w,h,tile.w-1,tile.h-1);
   geo.rotateX(-Math.PI/2);
   const positions=geo.attributes.position,colors=new Float32Array(positions.count*3);
+  const uvs=new Float32Array(positions.count*2);
   for(let i=0;i<positions.count;i++){
     const meters=tile.values[i];
     const u=r[0]+(i%tile.w)/(tile.w-1)*(r[2]-r[0]);
     const v=r[1]+Math.floor(i/tile.w)/(tile.h-1)*(r[3]-r[1]);
+    uvs[i*2]=u;uvs[i*2+1]=1-v;
     let elevation=meters;
     if(tile!==tiles[0]){
       // Match the coarse triangulated surface at patch boundaries.
@@ -138,6 +140,7 @@ for(const tile of tiles){
     colors.set([color.r,color.g,color.b],i*3);
   }
   geo.setAttribute("color",new THREE.BufferAttribute(colors,3));
+  geo.setAttribute("uv",new THREE.BufferAttribute(uvs,2));
   geo.computeVertexNormals();
   const mesh=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({
     map:physicalTexture,vertexColors:false,roughness:1,metalness:0,polygonOffset:tile!==tiles[0],
