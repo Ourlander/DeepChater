@@ -1,0 +1,11 @@
+{
+  "size": [
+    4096,
+    2560
+  ],
+  "seed": 145014,
+  "source": "existing DEM and artistic cover only",
+  "palette": "artistic sRGB, unlit albedo, no coast baked",
+  "historicalLandUse": false,
+  "newElevationData": false
+}

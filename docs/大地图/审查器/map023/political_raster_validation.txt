@@ -1,0 +1,4 @@
+l1 total records 860 visible IDs 827
+l2 total records 3410 visible IDs 2906
+local total records 18 visible IDs 18
+pixels {'landPixels': 9389638, 'assignedPixels': 5410727, 'unknownPixels': 3976683, 'overlapPixels': 2228} water zero, ID ranges, source hashes, release gate OK

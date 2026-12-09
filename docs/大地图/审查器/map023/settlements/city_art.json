@@ -1,0 +1,164 @@
+{
+  "version": "MAP-020",
+  "scope": "artistic strategic miniature, not historical reconstruction",
+  "nearRebuilt": {
+    "atlantic_capital_near": {
+      "before": 2196,
+      "after": 5930
+    },
+    "atlantic_castle_near": {
+      "before": 480,
+      "after": 2730
+    },
+    "atlantic_city_near": {
+      "before": 1932,
+      "after": 5292
+    },
+    "atlantic_port_near": {
+      "before": 1134,
+      "after": 2230
+    },
+    "atlantic_town_near": {
+      "before": 852,
+      "after": 1588
+    },
+    "atlantic_village_near": {
+      "before": 528,
+      "after": 974
+    },
+    "bruges_near": {
+      "before": 1338,
+      "after": 2912
+    },
+    "central_capital_near": {
+      "before": 2916,
+      "after": 6960
+    },
+    "central_castle_near": {
+      "before": 480,
+      "after": 2762
+    },
+    "central_city_near": {
+      "before": 2508,
+      "after": 5900
+    },
+    "central_port_near": {
+      "before": 1710,
+      "after": 2870
+    },
+    "central_town_near": {
+      "before": 1284,
+      "after": 2068
+    },
+    "central_village_near": {
+      "before": 816,
+      "after": 1326
+    },
+    "eastern_capital_near": {
+      "before": 2238,
+      "after": 6042
+    },
+    "eastern_castle_near": {
+      "before": 480,
+      "after": 2730
+    },
+    "eastern_city_near": {
+      "before": 1974,
+      "after": 5270
+    },
+    "eastern_port_near": {
+      "before": 1176,
+      "after": 2304
+    },
+    "eastern_town_near": {
+      "before": 894,
+      "after": 1566
+    },
+    "eastern_village_near": {
+      "before": 528,
+      "after": 942
+    },
+    "florence_near": {
+      "before": 1780,
+      "after": 6188
+    },
+    "iberian_capital_near": {
+      "before": 2238,
+      "after": 5876
+    },
+    "iberian_castle_near": {
+      "before": 480,
+      "after": 2730
+    },
+    "iberian_city_near": {
+      "before": 1974,
+      "after": 5302
+    },
+    "iberian_port_near": {
+      "before": 1176,
+      "after": 2240
+    },
+    "iberian_town_near": {
+      "before": 894,
+      "after": 1630
+    },
+    "iberian_village_near": {
+      "before": 528,
+      "after": 1006
+    },
+    "italian_capital_near": {
+      "before": 2238,
+      "after": 5710
+    },
+    "italian_castle_near": {
+      "before": 480,
+      "after": 2730
+    },
+    "italian_city_near": {
+      "before": 1974,
+      "after": 5302
+    },
+    "italian_port_near": {
+      "before": 1176,
+      "after": 2272
+    },
+    "italian_town_near": {
+      "before": 894,
+      "after": 1630
+    },
+    "italian_village_near": {
+      "before": 528,
+      "after": 974
+    },
+    "northern_capital_near": {
+      "before": 2916,
+      "after": 6564
+    },
+    "northern_castle_near": {
+      "before": 480,
+      "after": 2762
+    },
+    "northern_city_near": {
+      "before": 2508,
+      "after": 5932
+    },
+    "northern_port_near": {
+      "before": 1710,
+      "after": 2902
+    },
+    "northern_town_near": {
+      "before": 1284,
+      "after": 2004
+    },
+    "northern_village_near": {
+      "before": 816,
+      "after": 1230
+    },
+    "venice_near": {
+      "before": 1002,
+      "after": 3612
+    }
+  },
+  "midUnchanged": true,
+  "placementUnchanged": true
+}

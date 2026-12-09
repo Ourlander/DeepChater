@@ -1,0 +1,5 @@
+{
+  "groveAndFarmCases": 10000,
+  "shaderStateCases": 32,
+  "shaderInjection": "passed (not GPU compile)"
+}

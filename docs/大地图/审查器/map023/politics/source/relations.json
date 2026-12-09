@@ -1,0 +1,29 @@
+[
+  {
+    "kind": "personal_union",
+    "members": [
+      "pol_aragon",
+      "pol_naples",
+      "pol_sicily"
+    ],
+    "asOf": "1450-09-01",
+    "sources": [
+      "sicily",
+      "sicily_admin"
+    ],
+    "note": "同一君主，不合并实体；非自动领土继承规则"
+  },
+  {
+    "kind": "imperial_membership",
+    "members": [
+      "pol_nuremberg"
+    ],
+    "framework": "pol_hre",
+    "asOf": "1450-09-01",
+    "sources": [
+      "nuremberg",
+      "hre"
+    ],
+    "note": "仅已考证示例，不是完整帝国成员表"
+  }
+]

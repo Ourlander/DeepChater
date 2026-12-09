@@ -1,0 +1,14 @@
+{
+  "baseline": "MAP-014",
+  "unchangedFiles": 307,
+  "directories": [
+    "data",
+    "near",
+    "native_dem",
+    "settlements",
+    "politics",
+    "relief",
+    "surface",
+    "landscape"
+  ]
+}

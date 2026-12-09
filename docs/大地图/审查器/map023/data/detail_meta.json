@@ -1,0 +1,27 @@
+{
+  "maskSize": [
+    8192,
+    5120
+  ],
+  "sourceRings": 279,
+  "sourceVertices": 12191,
+  "maskSpacingKm": [
+    0.76466722772842,
+    0.76466722772842
+  ],
+  "baseSize": [
+    3200,
+    2000
+  ],
+  "detailSize": [
+    512,
+    512
+  ],
+  "worldRepeatsKm": [
+    32,
+    6,
+    1.2
+  ],
+  "seed": 1450,
+  "notes": "artistic periodic detail only; not measured terrain or 1450 land cover; mask inherits source coverage and uncertainty"
+}

@@ -1,0 +1,11 @@
+{
+  "assets": 78,
+  "records": 252,
+  "plans": 2016,
+  "maxTriangles": 77998,
+  "maxCount": 96,
+  "anchors": {
+    "original_land": 238,
+    "visual_land_offset": 14
+  }
+}

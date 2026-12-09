@@ -1,0 +1,17 @@
+{
+  "seed": 145019,
+  "dimensions": [
+    2048,
+    2048
+  ],
+  "repeatMapKm": 14,
+  "parcelsPerRepeat": 196,
+  "classes": {
+    "cereal": 75,
+    "pasture": 55,
+    "vineyard_like": 44,
+    "orchard_like": 22
+  },
+  "historicalLandUse": false,
+  "note": "Symbolic agriculture. Periodic texture; no individual historical parcel, crop, farm owner or production data. Rows/crowns enlarged for legibility."
+}

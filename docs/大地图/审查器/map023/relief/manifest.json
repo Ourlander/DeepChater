@@ -1,0 +1,25 @@
+{
+  "globalSize": [
+    4096,
+    2560
+  ],
+  "parentSize": [
+    1024,
+    1024
+  ],
+  "parents": [
+    "5_4",
+    "5_5",
+    "6_4",
+    "6_5",
+    "6_6",
+    "6_7",
+    "7_6",
+    "7_7",
+    "5_6",
+    "5_7",
+    "7_5"
+  ],
+  "filterSigmaSamples": 0.85,
+  "data": "MAP-012 unchanged elevation; artistic shading only"
+}

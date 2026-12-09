@@ -1,0 +1,730 @@
+[
+  {
+    "id": "pol_france",
+    "name": "法兰西王国",
+    "legacyName": "法兰西王国",
+    "color": [
+      104,
+      134,
+      164
+    ],
+    "kind": "unreviewed",
+    "review": "pending",
+    "geometryStatus": "mixed_date_reference_only",
+    "sources": []
+  },
+  {
+    "id": "pol_burgundy",
+    "name": "勃艮第公国",
+    "legacyName": "勃艮第公国",
+    "color": [
+      140,
+      96,
+      126
+    ],
+    "kind": "unreviewed",
+    "review": "pending",
+    "geometryStatus": "mixed_date_reference_only",
+    "sources": []
+  },
+  {
+    "id": "pol_england",
+    "name": "英格兰王国",
+    "legacyName": "英格兰王国",
+    "color": [
+      164,
+      91,
+      89
+    ],
+    "kind": "unreviewed",
+    "review": "pending",
+    "geometryStatus": "mixed_date_reference_only",
+    "sources": []
+  },
+  {
+    "id": "pol_scotland",
+    "name": "苏格兰王国",
+    "legacyName": "苏格兰王国",
+    "color": [
+      167,
+      145,
+      85
+    ],
+    "kind": "unreviewed",
+    "review": "pending",
+    "geometryStatus": "mixed_date_reference_only",
+    "sources": []
+  },
+  {
+    "id": "pol_castile",
+    "name": "卡斯蒂利亚王国",
+    "legacyName": "卡斯蒂利亚王国",
+    "color": [
+      195,
+      167,
+      95
+    ],
+    "kind": "unreviewed",
+    "review": "pending",
+    "geometryStatus": "mixed_date_reference_only",
+    "sources": []
+  },
+  {
+    "id": "pol_aragon",
+    "name": "阿拉贡王冠",
+    "legacyName": "阿拉贡王冠",
+    "color": [
+      185,
+      133,
+      87
+    ],
+    "kind": "crown",
+    "review": "institution_reviewed",
+    "geometryStatus": "mixed_date_reference_only",
+    "sources": [
+      "sicily"
+    ],
+    "note": "与那不勒斯、西西里存在共主关系。"
+  },
+  {
+    "id": "pol_naples",
+    "name": "那不勒斯王国",
+    "legacyName": "那不勒斯王国",
+    "color": [
+      155,
+      154,
+      105
+    ],
+    "kind": "kingdom",
+    "review": "institution_reviewed",
+    "geometryStatus": "mixed_date_reference_only",
+    "sources": [
+      "sicily",
+      "sicily_admin"
+    ],
+    "note": "与西西里共主，不合并行政实体。"
+  },
+  {
+    "id": "pol_portugal",
+    "name": "葡萄牙王国",
+    "legacyName": "葡萄牙王国",
+    "color": [
+      98,
+      140,
+      121
+    ],
+    "kind": "unreviewed",
+    "review": "pending",
+    "geometryStatus": "mixed_date_reference_only",
+    "sources": []
+  },
+  {
+    "id": "pol_granada",
+    "name": "格拉纳达酋长国",
+    "legacyName": "格拉纳达酋长国",
+    "color": [
+      156,
+      133,
+      142
+    ],
+    "kind": "unreviewed",
+    "review": "pending",
+    "geometryStatus": "mixed_date_reference_only",
+    "sources": []
+  },
+  {
+    "id": "pol_navarre",
+    "name": "纳瓦拉王国",
+    "legacyName": "纳瓦拉王国",
+    "color": [
+      153,
+      155,
+      116
+    ],
+    "kind": "unreviewed",
+    "review": "pending",
+    "geometryStatus": "mixed_date_reference_only",
+    "sources": []
+  },
+  {
+    "id": "pol_papal",
+    "name": "教宗国",
+    "legacyName": "教宗国",
+    "color": [
+      199,
+      191,
+      155
+    ],
+    "kind": "unreviewed",
+    "review": "pending",
+    "geometryStatus": "mixed_date_reference_only",
+    "sources": []
+  },
+  {
+    "id": "pol_venice",
+    "name": "威尼斯共和国",
+    "legacyName": "威尼斯共和国",
+    "color": [
+      98,
+      148,
+      157
+    ],
+    "kind": "republic",
+    "review": "institution_reviewed",
+    "geometryStatus": "mixed_date_reference_only",
+    "sources": [
+      "met_north"
+    ],
+    "note": "城市与大陆领地分别考证。"
+  },
+  {
+    "id": "pol_milan",
+    "name": "米兰公国",
+    "legacyName": "米兰公国",
+    "color": [
+      107,
+      136,
+      128
+    ],
+    "kind": "duchy",
+    "review": "institution_reviewed",
+    "geometryStatus": "mixed_date_reference_only",
+    "sources": [
+      "met_north",
+      "milan"
+    ],
+    "note": "1450年斯福尔扎掌权；帝国册封问题另行表示。"
+  },
+  {
+    "id": "pol_florence",
+    "name": "佛罗伦萨共和国",
+    "legacyName": "佛罗伦萨共和国",
+    "color": [
+      166,
+      95,
+      87
+    ],
+    "kind": "republic",
+    "review": "institution_reviewed",
+    "geometryStatus": "mixed_date_reference_only",
+    "sources": [
+      "florence"
+    ],
+    "note": "比萨与里窝那属于佛罗伦萨。"
+  },
+  {
+    "id": "pol_siena",
+    "name": "锡耶纳共和国",
+    "legacyName": "锡耶纳共和国",
+    "color": [
+      104,
+      127,
+      155
+    ],
+    "kind": "unreviewed",
+    "review": "pending",
+    "geometryStatus": "mixed_date_reference_only",
+    "sources": []
+  },
+  {
+    "id": "pol_genoa",
+    "name": "热那亚共和国",
+    "legacyName": "热那亚共和国",
+    "color": [
+      170,
+      120,
+      108
+    ],
+    "kind": "unreviewed",
+    "review": "pending",
+    "geometryStatus": "mixed_date_reference_only",
+    "sources": []
+  },
+  {
+    "id": "pol_lucca",
+    "name": "卢卡共和国",
+    "legacyName": "卢卡共和国",
+    "color": [
+      165,
+      151,
+      103
+    ],
+    "kind": "unreviewed",
+    "review": "pending",
+    "geometryStatus": "mixed_date_reference_only",
+    "sources": []
+  },
+  {
+    "id": "pol_mantua",
+    "name": "曼托瓦侯国",
+    "legacyName": "曼托瓦侯国",
+    "color": [
+      131,
+      153,
+      163
+    ],
+    "kind": "unreviewed",
+    "review": "pending",
+    "geometryStatus": "mixed_date_reference_only",
+    "sources": []
+  },
+  {
+    "id": "pol_ferrara",
+    "name": "费拉拉领主国",
+    "legacyName": "费拉拉公国",
+    "color": [
+      156,
+      133,
+      142
+    ],
+    "kind": "lordship",
+    "review": "institution_reviewed",
+    "geometryStatus": "mixed_date_reference_only",
+    "sources": [
+      "met_north"
+    ],
+    "note": "1471年升为公国，1450年使用中性领主国称谓。"
+  },
+  {
+    "id": "pol_urbino",
+    "name": "乌尔比诺伯国",
+    "legacyName": "乌尔比诺公国",
+    "color": [
+      153,
+      155,
+      116
+    ],
+    "kind": "county",
+    "review": "institution_reviewed",
+    "geometryStatus": "mixed_date_reference_only",
+    "sources": [
+      "urbino"
+    ],
+    "note": "费德里科1450年为伯爵，1474年获公爵头衔。"
+  },
+  {
+    "id": "pol_savoy",
+    "name": "萨伏依公国",
+    "legacyName": "萨伏依公国",
+    "color": [
+      143,
+      155,
+      139
+    ],
+    "kind": "unreviewed",
+    "review": "pending",
+    "geometryStatus": "mixed_date_reference_only",
+    "sources": []
+  },
+  {
+    "id": "pol_hre",
+    "name": "神圣罗马帝国",
+    "legacyName": "神圣罗马帝国",
+    "color": [
+      162,
+      154,
+      115
+    ],
+    "kind": "imperial_framework",
+    "review": "institution_reviewed",
+    "geometryStatus": "mixed_date_reference_only",
+    "sources": [
+      "hre"
+    ],
+    "note": "帝国不是单一中央直属领地。"
+  },
+  {
+    "id": "pol_bohemia",
+    "name": "波希米亚王国",
+    "legacyName": "波希米亚王国",
+    "color": [
+      171,
+      118,
+      107
+    ],
+    "kind": "unreviewed",
+    "review": "pending",
+    "geometryStatus": "mixed_date_reference_only",
+    "sources": []
+  },
+  {
+    "id": "pol_hungary",
+    "name": "匈牙利王国",
+    "legacyName": "匈牙利王国",
+    "color": [
+      130,
+      146,
+      100
+    ],
+    "kind": "unreviewed",
+    "review": "pending",
+    "geometryStatus": "mixed_date_reference_only",
+    "sources": []
+  },
+  {
+    "id": "pol_poland",
+    "name": "波兰王国",
+    "legacyName": "波兰王国",
+    "color": [
+      172,
+      115,
+      126
+    ],
+    "kind": "unreviewed",
+    "review": "pending",
+    "geometryStatus": "mixed_date_reference_only",
+    "sources": []
+  },
+  {
+    "id": "pol_lithuania",
+    "name": "立陶宛大公国",
+    "legacyName": "立陶宛大公国",
+    "color": [
+      155,
+      137,
+      99
+    ],
+    "kind": "unreviewed",
+    "review": "pending",
+    "geometryStatus": "mixed_date_reference_only",
+    "sources": []
+  },
+  {
+    "id": "pol_teutonic",
+    "name": "条顿骑士团国",
+    "legacyName": "条顿骑士团国",
+    "color": [
+      178,
+      150,
+      124
+    ],
+    "kind": "unreviewed",
+    "review": "pending",
+    "geometryStatus": "mixed_date_reference_only",
+    "sources": []
+  },
+  {
+    "id": "pol_muscovy",
+    "name": "莫斯科大公国",
+    "legacyName": "莫斯科大公国",
+    "color": [
+      131,
+      153,
+      163
+    ],
+    "kind": "unreviewed",
+    "review": "pending",
+    "geometryStatus": "mixed_date_reference_only",
+    "sources": []
+  },
+  {
+    "id": "pol_novgorod",
+    "name": "诺夫哥罗德共和国",
+    "legacyName": "诺夫哥罗德共和国",
+    "color": [
+      156,
+      133,
+      142
+    ],
+    "kind": "unreviewed",
+    "review": "pending",
+    "geometryStatus": "mixed_date_reference_only",
+    "sources": []
+  },
+  {
+    "id": "pol_kalmar",
+    "name": "卡尔马联合（历史框架）",
+    "legacyName": "卡尔马联合",
+    "color": [
+      153,
+      155,
+      116
+    ],
+    "kind": "union_framework",
+    "review": "institution_reviewed",
+    "geometryStatus": "mixed_date_reference_only",
+    "sources": [
+      "sweden"
+    ],
+    "note": "1448年分裂，不作为单一领土所有者。"
+  },
+  {
+    "id": "pol_ottoman",
+    "name": "奥斯曼帝国",
+    "legacyName": "奥斯曼帝国",
+    "color": [
+      87,
+      145,
+      135
+    ],
+    "kind": "unreviewed",
+    "review": "pending",
+    "geometryStatus": "mixed_date_reference_only",
+    "sources": []
+  },
+  {
+    "id": "pol_byzantium",
+    "name": "拜占庭帝国",
+    "legacyName": "拜占庭帝国",
+    "color": [
+      150,
+      117,
+      152
+    ],
+    "kind": "empire",
+    "review": "institution_reviewed",
+    "geometryStatus": "mixed_date_reference_only",
+    "sources": [
+      "byz"
+    ],
+    "note": "1453年前君士坦丁堡仍属拜占庭。"
+  },
+  {
+    "id": "pol_trebizond",
+    "name": "特拉比松帝国",
+    "legacyName": "特拉比松帝国",
+    "color": [
+      131,
+      153,
+      163
+    ],
+    "kind": "unreviewed",
+    "review": "pending",
+    "geometryStatus": "mixed_date_reference_only",
+    "sources": []
+  },
+  {
+    "id": "pol_mamluk",
+    "name": "马穆鲁克苏丹国",
+    "legacyName": "马穆鲁克苏丹国",
+    "color": [
+      184,
+      163,
+      114
+    ],
+    "kind": "unreviewed",
+    "review": "pending",
+    "geometryStatus": "mixed_date_reference_only",
+    "sources": []
+  },
+  {
+    "id": "pol_hafsid",
+    "name": "哈夫斯王朝",
+    "legacyName": "哈夫斯王朝",
+    "color": [
+      153,
+      155,
+      116
+    ],
+    "kind": "unreviewed",
+    "review": "pending",
+    "geometryStatus": "mixed_date_reference_only",
+    "sources": []
+  },
+  {
+    "id": "pol_marinid",
+    "name": "马林王朝",
+    "legacyName": "马林王朝",
+    "color": [
+      143,
+      155,
+      139
+    ],
+    "kind": "unreviewed",
+    "review": "pending",
+    "geometryStatus": "mixed_date_reference_only",
+    "sources": []
+  },
+  {
+    "id": "pol_tlemcen",
+    "name": "特莱姆森王国",
+    "legacyName": "特莱姆森王国",
+    "color": [
+      178,
+      150,
+      124
+    ],
+    "kind": "unreviewed",
+    "review": "pending",
+    "geometryStatus": "mixed_date_reference_only",
+    "sources": []
+  },
+  {
+    "id": "pol_cyprus",
+    "name": "塞浦路斯王国",
+    "legacyName": "塞浦路斯王国",
+    "color": [
+      131,
+      153,
+      163
+    ],
+    "kind": "unreviewed",
+    "review": "pending",
+    "geometryStatus": "mixed_date_reference_only",
+    "sources": []
+  },
+  {
+    "id": "pol_bosnia",
+    "name": "波斯尼亚王国",
+    "legacyName": "波斯尼亚王国",
+    "color": [
+      156,
+      133,
+      142
+    ],
+    "kind": "unreviewed",
+    "review": "pending",
+    "geometryStatus": "mixed_date_reference_only",
+    "sources": []
+  },
+  {
+    "id": "pol_serbia",
+    "name": "塞尔维亚专制国",
+    "legacyName": "塞尔维亚专制国",
+    "color": [
+      153,
+      155,
+      116
+    ],
+    "kind": "unreviewed",
+    "review": "pending",
+    "geometryStatus": "mixed_date_reference_only",
+    "sources": []
+  },
+  {
+    "id": "pol_wallachia",
+    "name": "瓦拉几亚",
+    "legacyName": "瓦拉几亚",
+    "color": [
+      143,
+      155,
+      139
+    ],
+    "kind": "unreviewed",
+    "review": "pending",
+    "geometryStatus": "mixed_date_reference_only",
+    "sources": []
+  },
+  {
+    "id": "pol_moldavia",
+    "name": "摩尔达维亚",
+    "legacyName": "摩尔达维亚",
+    "color": [
+      178,
+      150,
+      124
+    ],
+    "kind": "unreviewed",
+    "review": "pending",
+    "geometryStatus": "mixed_date_reference_only",
+    "sources": []
+  },
+  {
+    "id": "pol_crimea",
+    "name": "克里米亚汗国",
+    "legacyName": "克里米亚汗国",
+    "color": [
+      131,
+      153,
+      163
+    ],
+    "kind": "unreviewed",
+    "review": "pending",
+    "geometryStatus": "mixed_date_reference_only",
+    "sources": []
+  },
+  {
+    "id": "pol_piombino",
+    "name": "皮翁比奥领主国",
+    "legacyName": "皮翁比奥领主国",
+    "color": [
+      113,
+      147,
+      120
+    ],
+    "kind": "unreviewed",
+    "review": "pending",
+    "geometryStatus": "mixed_date_reference_only",
+    "sources": []
+  },
+  {
+    "id": "pol_malaspina",
+    "name": "马拉斯皮纳领地",
+    "legacyName": "马拉斯皮纳领地",
+    "color": [
+      143,
+      122,
+      145
+    ],
+    "kind": "unreviewed",
+    "review": "pending",
+    "geometryStatus": "mixed_date_reference_only",
+    "sources": []
+  },
+  {
+    "id": "pol_sicily",
+    "name": "西西里王国",
+    "legacyName": null,
+    "kind": "kingdom",
+    "color": [
+      172,
+      144,
+      78
+    ],
+    "review": "institution_reviewed",
+    "geometryStatus": "missing",
+    "sources": [
+      "sicily",
+      "sicily_admin"
+    ]
+  },
+  {
+    "id": "pol_sweden",
+    "name": "瑞典王国",
+    "legacyName": null,
+    "kind": "kingdom",
+    "color": [
+      96,
+      145,
+      176
+    ],
+    "review": "institution_reviewed",
+    "geometryStatus": "missing",
+    "sources": [
+      "sweden"
+    ]
+  },
+  {
+    "id": "pol_nuremberg",
+    "name": "纽伦堡帝国城市",
+    "legacyName": null,
+    "kind": "imperial_city",
+    "color": [
+      191,
+      151,
+      90
+    ],
+    "review": "institution_reviewed",
+    "geometryStatus": "missing",
+    "sources": [
+      "nuremberg",
+      "hre"
+    ]
+  },
+  {
+    "id": "pol_hospitallers",
+    "name": "医院骑士团（罗德岛）",
+    "legacyName": null,
+    "kind": "military_order",
+    "color": [
+      163,
+      116,
+      132
+    ],
+    "review": "institution_reviewed",
+    "geometryStatus": "missing",
+    "sources": [
+      "rhodes"
+    ]
+  }
+]

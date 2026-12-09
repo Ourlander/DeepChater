@@ -1,0 +1,55 @@
+{
+  "lakeCount": 85,
+  "waterWidth": 8192,
+  "waterHeight": 5120,
+  "width": 2048,
+  "height": 1280,
+  "fieldRepeatKm": 14,
+  "seed": 1450,
+  "paths": 2648,
+  "pathCounts": {
+    "main": 183,
+    "road": 496,
+    "track": 1854,
+    "river": 115
+  },
+  "sourceNotes": [
+    "landscape cover and fields are artistic, not historical land use",
+    "original atlas roads and tracks are schematic, not navigable gameplay paths",
+    "Natural Earth modern rivers and lake outlines; Arno approximate control points; river width symbolic"
+  ],
+  "sourceHashes": {
+    "l1_roads_natural": "59a04dde5ee67b270f4ff37e1be8d4b5c11b1684237d7b19bfc111eed6289224",
+    "l1_water": "7f4d08e743eb98f0e554f7ca6918f35979e8426ab0dcc928cc73c66dfdd44565",
+    "l2_vectors": "5d04c680edfdac81bf35e98c7d378ee48250b40d30535ff7415a5868a42f6c1a"
+  },
+  "natureUpgrade": {
+    "fieldsTexture": [
+      1024,
+      1024
+    ],
+    "treeBudget": 8500,
+    "ribbonSegmentBudget": 18000,
+    "lakeTriangleBudget": 20000,
+    "lakeSurfaces": "lake_surfaces.json",
+    "shoreCorrectionCount": 2,
+    "note": "Modern reference lake level or approximate DEM-derived surface; artistic land cover; no new DEM."
+  },
+  "farmArt": {
+    "seed": 145019,
+    "dimensions": [
+      2048,
+      2048
+    ],
+    "repeatMapKm": 14,
+    "parcelsPerRepeat": 196,
+    "classes": {
+      "cereal": 75,
+      "pasture": 55,
+      "vineyard_like": 44,
+      "orchard_like": 22
+    },
+    "historicalLandUse": false,
+    "note": "Symbolic agriculture. Periodic texture; no individual historical parcel, crop, farm owner or production data. Rows/crowns enlarged for legibility."
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "source": "basemap-data 2.0.0 GSHHG 2.3.6 intermediate",
+  "license": "LGPL-3.0-or-later",
+  "sourceURL": "https://github.com/matplotlib/basemap/tree/v2.0.0/data/basemap_data",
+  "dataSha256": "ad5e6fcb424b9d6bf86c396d4d982ddf0392fcb9d568b3716e3434f04a733e5d",
+  "metaSha256": "7fded55ecd6c2467a93ed9900410524539588193b9e48141e97fa46aa5da9aa4",
+  "audit": [
+    {
+      "id": "lake_65_0",
+      "name": "日内瓦湖",
+      "beforePoints": 9,
+      "afterPoints": 19,
+      "levelM": 372,
+      "sourceId": "33537"
+    },
+    {
+      "id": "lake_91_0",
+      "name": "博登湖",
+      "beforePoints": 5,
+      "afterPoints": 24,
+      "levelM": 395,
+      "sourceId": "33590"
+    },
+    {
+      "id": "gshhg_33680",
+      "name": "加尔达湖",
+      "beforePoints": 0,
+      "afterPoints": 24,
+      "levelM": 65,
+      "sourceId": "33680"
+    },
+    {
+      "id": "gshhg_33979",
+      "name": "纳沙泰尔湖",
+      "beforePoints": 0,
+      "afterPoints": 11,
+      "levelM": 429,
+      "sourceId": "33979"
+    },
+    {
+      "id": "gshhg_34334",
+      "name": "科莫湖",
+      "beforePoints": 0,
+      "afterPoints": 23,
+      "levelM": 198,
+      "sourceId": "34334"
+    },
+    {
+      "id": "lake_85_0",
+      "name": "下湖",
+      "beforePoints": 6,
+      "afterPoints": 13,
+      "levelM": 395,
+      "sourceId": "35105"
+    },
+    {
+      "id": "gshhg_35296",
+      "name": "苏黎世湖",
+      "beforePoints": 0,
+      "afterPoints": 9,
+      "levelM": 406,
+      "sourceId": "35296"
+    },
+    {
+      "id": "gshhg_35506",
+      "name": "卢加诺湖",
+      "beforePoints": 0,
+      "afterPoints": 19,
+      "levelM": 271,
+      "sourceId": "35506"
+    },
+    {
+      "id": "gshhg_36166",
+      "name": "比尔湖",
+      "beforePoints": 0,
+      "afterPoints": 7,
+      "levelM": 429,
+      "sourceId": "36166"
+    }
+  ]
+}

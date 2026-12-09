@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "referenceDate": "1450-09-01",
+  "releaseReady": false,
+  "coordinateSystem": "WGS84 lon/lat; projection LCC 35/65/50/15",
+  "sources": {
+    "met_north": "https://www.metmuseum.org/ko/toah/ht/08/eustn",
+    "urbino": "https://www.vieniaurbino.it/settore/culture/?lang=en",
+    "florence": "https://www.cambridge.org/core/journals/papers-of-the-british-school-at-rome/article/abs/sea-consuls-of-florence-in-the-fifteenth-century/E098E4ED570ACC15D6A500799E40FDA2",
+    "war": "https://www.encyclopedia.com/history/modern-europe/wars-and-battles/hundred-years-war",
+    "byz": "https://www.metmuseum.org/zh/toah/ht/08/eusb",
+    "sweden": "https://historiska.se/en/explore-history/history-hub/karl-knutsson-bonde-and-the-engelbrekt_rebellion/",
+    "sicily": "https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/_Texts/CRAROS/Chronological_Table%2A.html",
+    "sicily_admin": "https://www.iris.unina.it/retrieve/e268a730-7da3-4c8f-e053-1705fe0a812c/Alfani-Sardone-Economic-Inequality.pdf",
+    "hre": "https://germanhistorydocs.org/en/from-the-reformations-to-the-thirty-years-war-1500-1648/cities-of-the-holy-roman-empire-c-1500",
+    "nuremberg": "https://www.historisches-lexikon-bayerns.de/Lexikon/EN%3ANuremberg%2C_Imperial_City%3A_Political_and_social_development",
+    "rhodes": "https://whc.unesco.org/en/list/493",
+    "milan": "https://erenow.org/postclassical/MedivalHistory7/98.php",
+    "rome": "https://www.metmuseum.org/zh/toah/ht/08/eustc"
+  },
+  "inputs": {
+    "map/cartography.js": "42304f4c778611f286f1b8c1a6f2833570c9ef2abd2c103170b44e1624b489d9",
+    "l1_provinces.js": "c9a85acb456cbdb063002631b23426d1e84d88ac6fcedca276b4d83b6bbba28d",
+    "l1_provinces_lod2.js": "fe8374d6fda18269e3633fec2907e4283808822abbf2c0010e94ad2515bca4e9"
+  }
+}

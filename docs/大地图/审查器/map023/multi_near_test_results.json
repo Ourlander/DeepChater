@@ -1,0 +1,11 @@
+{
+  "parentCount": 11,
+  "matchingFullParentEdges": 15,
+  "plans": 2200,
+  "actualChildMeshes": 496,
+  "internalEdges": 744,
+  "crossParentEdges": 80,
+  "coarseOuterEdges": 84,
+  "maxBudgetUsed": 641024,
+  "mismatchedFineEdgeFallback": "passed"
+}

@@ -1,0 +1,9 @@
+{
+  "priorityGrid": 10201,
+  "parcelTypes": {
+    "cereal": 75,
+    "pasture": 55,
+    "vineyard_like": 44,
+    "orchard_like": 22
+  }
+}

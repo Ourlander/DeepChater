@@ -1,0 +1,44 @@
+{
+  "Florence": {
+    "trees": 8099,
+    "roadSegments": 7598,
+    "riverSegments": 451,
+    "triangles": 436088,
+    "species": {
+      "pine": 2329,
+      "broad": 4791,
+      "cypress": 979
+    },
+    "treeTriangles": 419990,
+    "lakes": 0,
+    "lakeTriangles": 0
+  },
+  "Tuscany": {
+    "trees": 11538,
+    "roadSegments": 12815,
+    "riverSegments": 267,
+    "triangles": 387288,
+    "species": {
+      "pine": 3806,
+      "broad": 6414,
+      "cypress": 1318
+    },
+    "treeTriangles": 361124,
+    "lakes": 0,
+    "lakeTriangles": 0
+  },
+  "Lakes": {
+    "trees": 11913,
+    "roadSegments": 2223,
+    "riverSegments": 704,
+    "triangles": 394643,
+    "species": {
+      "pine": 5522,
+      "broad": 6391,
+      "cypress": 0
+    },
+    "treeTriangles": 388784,
+    "lakes": 2,
+    "lakeTriangles": 5
+  }
+}
